@@ -22,7 +22,8 @@ MM = 0.001
 
 # House rules. A spec that needs to break one says so under "exceptions", with a reason.
 GAP = 0.003                 # between fronts; each front gives up half
-FILLER = 0.030              # at a wall, in the door finish
+FILLER = 0.030              # at a wall, in the door finish; scribed on site, so it also takes what the modules leave over
+MAX_FILLER = 0.050
 PLINTH = 0.100
 DOOR_TOP = 2.800
 MAX_DOOR_HEIGHT = 2.700
@@ -102,13 +103,18 @@ def tiered_parts(spec):
     below_finish = SLAB_TOP[spec['storey']] - FINISHED_FLOOR[spec['storey']]
     names, finish = spec['object_names'], spec['finish']
     half = GAP / 2
-    end_width = {'filler': FILLER, 'corner': CORNER_STRIP}
     parts = []
 
     def part(kind, name, finish_name, u, d, z, **more):
         parts.append(dict(kind=kind, name=name, finish=finish_name, u=u, d=d, z=z, **more))
 
-    modules, left = [], end_width[spec['ends']['left']]
+    ends = spec['ends']
+    spare = length - sum(m['width'] for m in spec['modules']) * MM - CORNER_STRIP * list(ends.values()).count('corner')
+    filler_ends = [side for side in ends if ends[side] == 'filler']
+    assert filler_ends or abs(spare) < 1e-9, 'a run fixed between two surfaces needs a wall filler to take what the modules leave over'
+    # A run fixed between two surfaces gives its leftover to the wall filler, never to a door.
+    end_width = {side: CORNER_STRIP if ends[side] == 'corner' else spare / len(filler_ends) for side in ends}
+    modules, left = [], end_width['left']
     for m in spec['modules']:
         modules.append(dict(m, u0=left, u1=left + m['width'] * MM)); left += m['width'] * MM
     blind = spec.get('blind_corner', 0) * MM
@@ -188,7 +194,8 @@ def rule_breaks(spec, parts, length):
                 out.append(('nominal size', f"{p['name']} {where} has a nominal size of {mm(size)}"))
     for p in fillers:
         rule, want = ('corner', CORNER_STRIP) if p['end'] == 'corner' else ('filler', FILLER)
-        if not near(p['width'], want): out.append((rule, f"{p['name']} is {mm(p['width'])} wide, not {mm(want)}"))
+        fits = near(p['width'], want) if rule == 'corner' else FILLER - 1e-6 <= p['width'] <= MAX_FILLER + 1e-6
+        if not fits: out.append((rule, f"{p['name']} is {mm(p['width'])} wide, not {mm(want)}" + ('' if rule == 'corner' else f' to {mm(MAX_FILLER)}')))
         if p['finish'] != spec['finish']['fronts']: out.append((rule, f"{p['name']} is {p['finish']}, the doors are {spec['finish']['fronts']}"))
     if spec['ends']['right'] == 'corner' and not spec.get('blind_corner'):
         out.append(('corner', 'the run ends at an internal corner without a blind corner unit'))

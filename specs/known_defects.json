@@ -44,7 +44,6 @@
  {"run": "family-bath", "rule": "nominal size", "reason": "frozen run: fixed when the run is ported"},
  {"run": "family-bath", "rule": "plinth", "reason": "frozen run: fixed when the run is ported"},
  {"run": "unassigned", "rule": "no run", "row": "V4 WC Shelf", "reason": "waiting on Mike: does the joiner supply the WC oak shelf?"},
- {"run": "unassigned", "rule": "no run", "row": "FB Tall Unit LED", "reason": "sits 850 in front of the tall unit it is named after, so neither the crop nor the row can be fixed without the model"},
  {"run": "mudroom-bench", "rule": "panel labelled as a front", "source": "review", "reason": "the oak back panel prints 950 x 1940 like a front: it is a panel and gets no size label"},
  {"run": "wc-vanity", "rule": "mirror cabinet doors", "source": "review", "reason": "doors print 750 high; en-suite and family bath print 755: one design, one value (1 200 to 2 000)"},
  {"run": "en-suite-vanity", "rule": "mirror cabinet doors", "source": "review", "reason": "doors print 755 high; the WC prints 750: one design, one value (1 200 to 2 000)"},
