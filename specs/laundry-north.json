@@ -1,0 +1,85 @@
+{
+ "run": "laundry-north",
+ "room": "Laundry",
+ "storey": "FF",
+ "front_line": {
+  "from": [
+   9030,
+   6100
+  ],
+  "to": [
+   10350,
+   6100
+  ]
+ },
+ "depth": 700,
+ "ceiling": 2988,
+ "ends": {
+  "left": "corner",
+  "right": "filler"
+ },
+ "modules": [
+  {
+   "width": 575,
+   "units": [
+    {
+     "face": "doors",
+     "hinge": "left",
+     "bottom": 100,
+     "top": 2800
+    }
+   ]
+  },
+  {
+   "width": 335,
+   "units": [
+    {
+     "face": "doors",
+     "hinge": "left",
+     "bottom": 1850,
+     "top": 2800
+    }
+   ]
+  },
+  {
+   "width": 335,
+   "units": [
+    {
+     "face": "doors",
+     "hinge": "right",
+     "bottom": 1850,
+     "top": 2800
+    }
+   ]
+  }
+ ],
+ "openings": [
+  {
+   "appliance": "washer below, dryer above",
+   "left": 620,
+   "right": 1320,
+   "bottom": 0,
+   "top": 1850
+  }
+ ],
+ "exceptions": [
+  {
+   "rule": "door width",
+   "reason": "the tall unit takes the 575 left between the corner strip and the 700 machine niche; waiting on Mike: keep, or narrow the door and widen the strip"
+  }
+ ],
+ "finish": {
+  "fronts": "matt white lacquer",
+  "filler": "matt white lacquer",
+  "carcass": "matt white lacquer",
+  "strip": "wall colour"
+ },
+ "object_names": {
+  "door": "V4 Laundry Fit Doors",
+  "filler": "V4 Laundry Fit Fillers",
+  "carcass": "V4 Laundry Fit Joinery",
+  "plinth": "V4 Laundry Fit Gaps",
+  "strip": "V4 Laundry Fit Fascia",
+  "opening": "V4 Laundry Fit Machine Niche"
+ }
+}

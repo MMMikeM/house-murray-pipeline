@@ -20,13 +20,13 @@ Fittings are a closed list: pulls, hanging rails, LED profiles built into the jo
 
 ## Spec (per run, `specs/<run>.json`)
 Millimetres; heights above the finished floor of the storey (`sheets/levels.py`). A spec records intended values, never a copy of a model inconsistency.
-`front_line` (the face of the doors, left to right as you face the run), `depth` to the wall, `ceiling`, `ends` (panel / filler), `modules` (width, face, hinge side, top door height), `finish`, `exceptions`, and `object_names`, which keeps the model's object names until they are renamed once after the port.
+`front_line` (the face of the doors, left to right as you face the run), `depth` to the wall, `ceiling`, `ends` (panel / filler / corner), `blind_corner`, `modules` (width, then either hinge side and top door height, or `units`: face, hinge, bottom, top and an optional shallower depth), `openings` for appliances, `finish`, `exceptions`, and `object_names`, which keeps the model's object names until they are renamed once after the port.
 
 ## House rules (in `generators/joinery_rows.py`, checked by the tests on every generated run)
 - full overlay, 3 mm gaps
 - 30 filler at walls, in the door finish
 - exposed end: the last door laps the end panel
-- internal corner: blind corner unit and a 45 strip (not checked yet: no generated run has a corner)
+- internal corner: blind corner unit and a 45 strip on each run
 - hinged doors no wider than 500
 - door tops at 2 800, no door taller than 2 700
 - strip above set back 20, wall colour
@@ -34,11 +34,11 @@ Millimetres; heights above the finished floor of the storey (`sheets/levels.py`)
 - nominal sizes on a 5 mm step
 - no panel edge showing between fronts
 
-A run breaks a rule only through `exceptions` in its spec: `{"rule": "door top", "reason": "..."}`. The tests print every exception, fail on a break with no exception, and fail on an exception that is no longer needed. Rule names: `gaps`, `filler`, `exposed end`, `door width`, `door top`, `door height`, `strip`, `plinth`, `nominal size`, `panel edge`.
+A run breaks a rule only through `exceptions` in its spec: `{"rule": "door top", "reason": "..."}`. The tests print every exception, fail on a break with no exception, and fail on an exception that is no longer needed. Rule names: `gaps`, `filler`, `corner`, `exposed end`, `door width`, `door top`, `door height`, `strip`, `plinth`, `nominal size`, `panel edge`.
 
 Also fixed in the generator, as intended values: fronts 19 thick, end panels 20, pulls 17 from the door edge with their centre 1 050 above the finished floor.
 
-## Feature inventory: what the 15 frozen runs need
+## Feature inventory: what the frozen runs need
 Read from the frozen rows and the sheet notes; each line is spec vocabulary or generator work that does not exist yet.
 
 | Feature | Runs |
@@ -67,7 +67,6 @@ Read from the frozen rows and the sheet notes; each line is spec vocabulary or g
 
 From the visual review of all 18 sheets at `2cfe8d2`. No check finds these; each is on `specs/known_defects.json` with `"source": "review"` and is fixed when its run is ported.
 
-- **laundry-north**, appliance opening: the washer and dryer niche is blank paper behind its label: the niche comes from the spec when the run is ported.
 - **mudroom-bench**, panel labelled as a front: the oak back panel prints 950 x 1940 like a front: it is a panel and gets no size label.
 - **wc-vanity**, mirror cabinet doors: doors print 750 high; en-suite and family bath print 755: one design, one value (1 200 to 2 000).
 - **en-suite-vanity**, mirror cabinet doors: doors print 755 high; the WC prints 750: one design, one value (1 200 to 2 000).
@@ -182,37 +181,6 @@ Every break below is on the known-defects list (`specs/known_defects.json`) as "
 - **nominal size**: a front with a nominal size of 788.1: `WC Vanity Drawer 2` [8.8758, 5.9236, 0.5106999999999999, 8.8952, 6.7087, 0.779]
 - **nominal size**: a front with a nominal size of 271.3: `WC Vanity Drawer 2` [8.8758, 5.9236, 0.5106999999999999, 8.8952, 6.7087, 0.779]
 
-### laundry-west: 18 breaks
-- **gaps**: 6.0 between two fronts: `V4 Laundry Fit Doors` [9.011, 5.603, 3.415, 9.03, 6.053, 6.109]; `V4 Laundry Fit Doors` [9.011, 5.102, 3.415, 9.03, 5.597, 4.179]
-- **gaps**: 4.0 between two fronts: `V4 Laundry Fit Doors` [9.011, 4.603, 3.415, 9.03, 5.098, 4.179]; `V4 Laundry Fit Doors` [9.011, 5.102, 3.415, 9.03, 5.597, 4.179]
-- **gaps**: 4.0 between two fronts: `V4 Laundry Fit Doors` [8.782, 4.603, 4.815, 8.8, 5.098, 6.109]; `V4 Laundry Fit Doors` [8.782, 5.102, 4.815, 8.8, 5.597, 6.109]
-- **nominal size**: a front with a nominal size of 453.0: `V4 Laundry Fit Doors` [9.011, 5.603, 3.415, 9.03, 6.053, 6.109]
-- **nominal size**: a front with a nominal size of 2697.0: `V4 Laundry Fit Doors` [9.011, 5.603, 3.415, 9.03, 6.053, 6.109]
-- **nominal size**: a front with a nominal size of 498.0: `V4 Laundry Fit Doors` [9.011, 4.603, 3.415, 9.03, 5.098, 4.179]
-- **nominal size**: a front with a nominal size of 767.0: `V4 Laundry Fit Doors` [9.011, 4.603, 3.415, 9.03, 5.098, 4.179]
-- **nominal size**: a front with a nominal size of 498.0: `V4 Laundry Fit Doors` [9.011, 5.102, 3.415, 9.03, 5.597, 4.179]
-- **nominal size**: a front with a nominal size of 767.0: `V4 Laundry Fit Doors` [9.011, 5.102, 3.415, 9.03, 5.597, 4.179]
-- **nominal size**: a front with a nominal size of 498.0: `V4 Laundry Fit Doors` [8.782, 4.603, 4.815, 8.8, 5.098, 6.109]
-- **nominal size**: a front with a nominal size of 1297.0: `V4 Laundry Fit Doors` [8.782, 4.603, 4.815, 8.8, 5.098, 6.109]
-- **nominal size**: a front with a nominal size of 498.0: `V4 Laundry Fit Doors` [8.782, 5.102, 4.815, 8.8, 5.597, 6.109]
-- **nominal size**: a front with a nominal size of 1297.0: `V4 Laundry Fit Doors` [8.782, 5.102, 4.815, 8.8, 5.597, 6.109]
-- **plinth**: the lowest front starts 101.5 above the floor: `V4 Laundry Fit Doors` [9.011, 5.603, 3.415, 9.03, 6.053, 6.109]
-- **door top**: the highest front tops out at 2798.5, not 2800.0: `V4 Laundry Fit Doors` [9.011, 5.603, 3.415, 9.03, 6.053, 6.109]
-- **filler**: a filler 63.0 wide: `V4 Laundry Fit Fillers` [9.011, 6.056, 3.415, 9.03, 6.119, 6.109]
-- **filler**: a filler 27.0 wide: `V4 Laundry Fit Fillers` [9.011, 4.573, 3.415, 9.03, 4.6, 4.179]
-- **filler**: a filler 27.0 wide: `V4 Laundry Fit Fillers` [8.782, 4.573, 4.815, 8.8, 4.6, 6.109]
-
-### laundry-north: 9 breaks
-- **gaps**: 4.0 between two fronts: `V4 Laundry Fit Doors` [9.651, 6.1, 5.165, 9.998, 6.119, 6.109]; `V4 Laundry Fit Doors` [10.002, 6.1, 5.165, 10.349, 6.119, 6.109]
-- **door width**: a door 573.0 wide: `V4 Laundry Fit Doors` [9.078, 6.1, 3.415, 9.648, 6.119, 6.109]
-- **nominal size**: a front with a nominal size of 573.0: `V4 Laundry Fit Doors` [9.078, 6.1, 3.415, 9.648, 6.119, 6.109]
-- **nominal size**: a front with a nominal size of 2697.0: `V4 Laundry Fit Doors` [9.078, 6.1, 3.415, 9.648, 6.119, 6.109]
-- **nominal size**: a front with a nominal size of 947.0: `V4 Laundry Fit Doors` [9.651, 6.1, 5.165, 9.998, 6.119, 6.109]
-- **nominal size**: a front with a nominal size of 947.0: `V4 Laundry Fit Doors` [10.002, 6.1, 5.165, 10.349, 6.119, 6.109]
-- **plinth**: the lowest front starts 101.5 above the floor: `V4 Laundry Fit Doors` [9.078, 6.1, 3.415, 9.648, 6.119, 6.109]
-- **door top**: the highest front tops out at 2798.5, not 2800.0: `V4 Laundry Fit Doors` [9.078, 6.1, 3.415, 9.648, 6.119, 6.109]
-- **filler**: a filler 45.0 wide: `V4 Laundry Fit Fillers` [9.03, 6.1, 3.415, 9.075, 6.119, 6.109]
-
 ### walk-in-west: 16 breaks
 - **door width**: a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 4.5795, 5.4015, 3.95, 5.0915, 6.1105]
 - **nominal size**: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 4.5795, 5.4015, 3.95, 5.0915, 6.1105]
@@ -281,8 +249,8 @@ Every break below is on the known-defects list (`specs/known_defects.json`) as "
 `python tests/run_tests.py`: the rows on file are the ones the specs make, every generated run keeps the house rules, and every row belongs to a drawn run. Porting a run changes its golden rows and sheet to the intended values; that change is committed with the port.
 
 ## Plan
-1. Done: guest wardrobe, kids' wardrobe, office cupboards (one run type: full-height doors with top boxes, end panel one side, filler at the wall).
-2. Port the other straight runs: living west wall, hall cupboard, laundry west and north.
+1. Done: guest wardrobe, kids' wardrobe, office cupboards (full-height doors with top boxes, end panel one side, filler at the wall); laundry west and north (tiers of base, wall and tall units, corner strips, a blind corner, an appliance opening).
+2. Port the other straight runs: living west wall, hall cupboard.
 3. Port the complex runs: kitchen west, north, east and island (start from `generators/v5_kitchen_runs_new.py`), walk-in west and east (`generators/v4_walkin_new.py`), the three vanities, the media wall, the mudroom bench.
 4. Write the Blender builder from the same specs. Only replace a hand-made mesh once its run is ported; re-render the views that show it (shot ids in `blender/v4_contractor_set.py`).
 5. Rename the model's object names once, in one commit that also updates the goldens.

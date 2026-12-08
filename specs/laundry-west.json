@@ -1,0 +1,85 @@
+{
+ "run": "laundry-west",
+ "room": "Laundry",
+ "storey": "FF",
+ "front_line": {
+  "from": [
+   9030,
+   4570
+  ],
+  "to": [
+   9030,
+   6100
+  ]
+ },
+ "depth": 580,
+ "ceiling": 2988,
+ "ends": {
+  "left": "filler",
+  "right": "corner"
+ },
+ "blind_corner": 700,
+ "modules": [
+  {
+   "width": 500,
+   "units": [
+    {
+     "face": "doors",
+     "hinge": "left",
+     "bottom": 100,
+     "top": 870
+    },
+    {
+     "face": "doors",
+     "hinge": "left",
+     "bottom": 1500,
+     "top": 2800,
+     "depth": 350
+    }
+   ]
+  },
+  {
+   "width": 500,
+   "units": [
+    {
+     "face": "doors",
+     "hinge": "right",
+     "bottom": 100,
+     "top": 870
+    },
+    {
+     "face": "doors",
+     "hinge": "right",
+     "bottom": 1500,
+     "top": 2800,
+     "depth": 350
+    }
+   ]
+  },
+  {
+   "width": 455,
+   "units": [
+    {
+     "face": "doors",
+     "hinge": "left",
+     "bottom": 100,
+     "top": 2800
+    }
+   ]
+  }
+ ],
+ "finish": {
+  "fronts": "matt white lacquer",
+  "filler": "matt white lacquer",
+  "carcass": "matt white lacquer",
+  "strip": "wall colour"
+ },
+ "object_names": {
+  "door": "V4 Laundry Fit Doors",
+  "filler": "V4 Laundry Fit Fillers",
+  "carcass": "V4 Laundry Fit Joinery",
+  "plinth": "V4 Laundry Fit Gaps",
+  "strip": "V4 Laundry Fit Fascia",
+  "opening": "V4 Laundry Fit Machine Niche"
+ }
+}

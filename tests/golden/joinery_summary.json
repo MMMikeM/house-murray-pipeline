@@ -77,7 +77,7 @@
   "W": 1.9,
   "fronts": 3,
   "id": "laundry-north",
-  "n": 13
+  "n": 14
  },
  "laundry-west": {
   "D": 0.58,
@@ -85,7 +85,7 @@
   "W": 2.23,
   "fronts": 5,
   "id": "laundry-west",
-  "n": 18
+  "n": 19
  },
  "living-west": {
   "D": 0.6,

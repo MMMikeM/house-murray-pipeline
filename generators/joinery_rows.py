@@ -30,6 +30,7 @@ MAX_HINGED_WIDTH = 0.500
 STRIP_SETBACK = 0.020       # the strip above the doors, behind the door face
 STRIP_FINISH = 'wall colour'
 NOMINAL_STEP = 5            # mm; a nominal size is the front plus its gap
+CORNER_STRIP = 0.045        # at an internal corner, beside the blind corner unit
 
 FRONT = 0.019               # front and filler thickness
 PANEL = 0.020               # end panel thickness
@@ -38,6 +39,7 @@ PLINTH_SETBACK, PLINTH_FACE = 0.050, 0.020
 PANEL_BELOW_CEILING = 0.003
 PULL_WIDTH, PULL_PROUD, PULL_LENGTH = 0.025, 0.028, 0.320
 PULL_INSET, PULL_CENTRE = 0.017, 1.050
+OPEN_BETWEEN_TIERS = 0.050  # a taller space between two fronts is an open zone, not a gap
 
 RENDER_MATERIAL = {
     'matt white lacquer': 'Matt White Joinery',
@@ -85,7 +87,52 @@ def wardrobe_parts(spec):
     part('carcass', names['carcass'], finish['carcass'], (PANEL, length), (FRONT, depth), (PLINTH, ceiling))
     part('panel', names['end_panel'], finish['end_panel'], (0, PANEL), (FRONT, depth), (below_finish, ceiling - PANEL_BELOW_CEILING))
     part('shadow', names['plinth'], 'shadow', (PANEL, length), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
-    part('filler', names['filler'], finish['filler'], (left + half, length), (0, FRONT), (fronts_bottom, fronts_top), module_line=left)
+    part('filler', names['filler'], finish['filler'], (left + half, length), (0, FRONT), (fronts_bottom, fronts_top), end='filler', width=length - left)
+    part('strip', names['strip'], finish['strip'], (0, length), (STRIP_SETBACK, STRIP_SETBACK + STRIP), (DOOR_TOP, ceiling))
+    return parts, length
+
+
+def tiered_parts(spec):
+    """A run whose modules stack units of their own heights and depths: base and wall units, tall units, doors over an appliance opening.
+
+    Each end is a filler at a wall, or a corner strip where the run meets another run's door face."""
+    (x0, y0), (x1, y1) = spec['front_line']['from'], spec['front_line']['to']
+    length = (abs(x1 - x0) + abs(y1 - y0)) * MM
+    depth, ceiling = spec['depth'] * MM, spec['ceiling'] * MM
+    below_finish = SLAB_TOP[spec['storey']] - FINISHED_FLOOR[spec['storey']]
+    names, finish = spec['object_names'], spec['finish']
+    half = GAP / 2
+    end_width = {'filler': FILLER, 'corner': CORNER_STRIP}
+    parts = []
+
+    def part(kind, name, finish_name, u, d, z, **more):
+        parts.append(dict(kind=kind, name=name, finish=finish_name, u=u, d=d, z=z, **more))
+
+    modules, left = [], end_width[spec['ends']['left']]
+    for m in spec['modules']:
+        modules.append(dict(m, u0=left, u1=left + m['width'] * MM)); left += m['width'] * MM
+    blind = spec.get('blind_corner', 0) * MM
+
+    def tiers(m):
+        """(bottom, top, how far the door face sits behind the run's front line) for each unit of a module."""
+        return [(unit['bottom'] * MM, unit['top'] * MM, depth - unit.get('depth', spec['depth']) * MM) for unit in m['units']]
+
+    for m in modules:
+        for unit, (bottom, top, back) in zip(m['units'], tiers(m)):
+            assert unit['face'] == 'doors', 'only door units are built so far'
+            part('front', names['door'], finish['fronts'], (m['u0'] + half, m['u1'] - half), (back, back + FRONT), (bottom + half, top - half), face='doors')
+            behind_other_run = m is modules[-1] and spec['ends']['right'] == 'corner'
+            part('carcass', names['carcass'], finish['carcass'], (m['u0'], length + blind if behind_other_run else m['u1']), (back + FRONT, depth), (bottom, top))
+        if m['units'][0]['bottom'] * MM == PLINTH:
+            part('shadow', names['plinth'], 'shadow', (m['u0'], m['u1']), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
+    for side, m in (('left', modules[0]), ('right', modules[-1])):
+        end = spec['ends'][side]
+        u = (0, m['u0'] - half) if side == 'left' else (m['u1'] + half, length)
+        line = m['u0'] if side == 'left' else length - m['u1']
+        for bottom, top, back in tiers(m):
+            part('filler', names['filler'], finish['filler'], u, (back, back + FRONT), (bottom + half, top - half), end=end, width=line)
+    for o in spec.get('openings', []):
+        part('opening', names['opening'], 'shadow', (o['left'] * MM, o['right'] * MM), (FRONT, depth), (o['bottom'] * MM, o['top'] * MM))
     part('strip', names['strip'], finish['strip'], (0, length), (STRIP_SETBACK, STRIP_SETBACK + STRIP), (DOOR_TOP, ceiling))
     return parts, length
 
@@ -115,28 +162,36 @@ def rule_breaks(spec, parts, length):
     columns = {}
     for p in fronts + fillers: columns.setdefault(p['u'], []).append(p)
     edges = sorted(columns)
-    if not near(edges[0][0], half):
+    is_filler = lambda u: columns[u][0]['kind'] == 'filler'
+    if spec['ends']['left'] == 'panel' and not near(edges[0][0], half):
         out.append(('exposed end', f'the first front starts {mm(edges[0][0])} from the end, so it does not lap the end panel'))
     for (a0, a1), (b0, b1) in zip(edges, edges[1:]):
         if not near(b0 - a1, GAP): out.append(('gaps', f'{mm(b0 - a1)} between fronts at {mm(a1)} along the run'))
-    last = edges[-1][1] + (0 if columns[edges[-1]][0]['kind'] == 'filler' else half)
-    if not near(last, length): out.append(('panel edge', f'fronts stop at {mm(last)} of {mm(length)}, leaving an edge showing'))
+    first = edges[0][0] - (0 if is_filler(edges[0]) else half)
+    last = edges[-1][1] + (0 if is_filler(edges[-1]) else half)
+    if not near(first, 0) or not near(last, length): out.append(('panel edge', f'fronts cover {mm(first)} to {mm(last)} of {mm(length)}, leaving an edge showing'))
     for u, stack in columns.items():
         stack.sort(key=lambda p: p['z'])
         for a, b in zip(stack, stack[1:]):
-            if not near(b['z'][0] - a['z'][1], GAP): out.append(('gaps', f"{mm(b['z'][0] - a['z'][1])} between {a['name']} and {b['name']}"))
-        if not near(stack[0]['z'][0], PLINTH + half): out.append(('plinth', f"{stack[0]['name']} starts {mm(stack[0]['z'][0] - half)} above the floor"))
+            gap = b['z'][0] - a['z'][1]
+            if gap < OPEN_BETWEEN_TIERS and not near(gap, GAP): out.append(('gaps', f"{mm(gap)} between {a['name']} at {mm(a['z'][1])} and the front above"))
+        if stack[0]['z'][0] < OPEN_BETWEEN_TIERS + PLINTH and not near(stack[0]['z'][0], PLINTH + half):
+            out.append(('plinth', f"{stack[0]['name']} starts {mm(stack[0]['z'][0] - half)} above the floor"))
         if not near(stack[-1]['z'][1], DOOR_TOP - half): out.append(('door top', f"{stack[-1]['name']} tops out at {mm(stack[-1]['z'][1] + half)}"))
     for p in fronts:
         w, h = p['u'][1] - p['u'][0] + GAP, p['z'][1] - p['z'][0] + GAP
-        if h - GAP > MAX_DOOR_HEIGHT + 1e-6: out.append(('door height', f"{p['name']} is {mm(h - GAP)} tall"))
-        if p['face'] == 'doors' and w > MAX_HINGED_WIDTH + 1e-6: out.append(('door width', f"{p['name']} is a {mm(w)} hinged door"))
+        where = f"at {mm(p['u'][0] - half)} along the run"
+        if h - GAP > MAX_DOOR_HEIGHT + 1e-6: out.append(('door height', f"{p['name']} {where} is {mm(h - GAP)} tall"))
+        if p['face'] == 'doors' and w > MAX_HINGED_WIDTH + 1e-6: out.append(('door width', f"{p['name']} {where} is a {mm(w)} hinged door"))
         for size in (w, h):
             if not near(mm(size) % NOMINAL_STEP, 0) and not near(mm(size) % NOMINAL_STEP, NOMINAL_STEP):
-                out.append(('nominal size', f"{p['name']} has a nominal size of {mm(size)}"))
+                out.append(('nominal size', f"{p['name']} {where} has a nominal size of {mm(size)}"))
     for p in fillers:
-        if not near(length - p['module_line'], FILLER): out.append(('filler', f"{p['name']} is {mm(length - p['module_line'])} wide"))
-        if p['finish'] != spec['finish']['fronts']: out.append(('filler', f"{p['name']} is {p['finish']}, the doors are {spec['finish']['fronts']}"))
+        rule, want = ('corner', CORNER_STRIP) if p['end'] == 'corner' else ('filler', FILLER)
+        if not near(p['width'], want): out.append((rule, f"{p['name']} is {mm(p['width'])} wide, not {mm(want)}"))
+        if p['finish'] != spec['finish']['fronts']: out.append((rule, f"{p['name']} is {p['finish']}, the doors are {spec['finish']['fronts']}"))
+    if spec['ends']['right'] == 'corner' and not spec.get('blind_corner'):
+        out.append(('corner', 'the run ends at an internal corner without a blind corner unit'))
     for p in parts:
         if p['kind'] == 'strip':
             if not near(p['d'][0], STRIP_SETBACK): out.append(('strip', f"{p['name']} is set back {mm(p['d'][0])}"))
@@ -169,7 +224,7 @@ def generate():
     """Rows per run for every run that has a spec, and what the house rules say about them."""
     rows, report = {}, {'breaks': [], 'exceptions': [], 'unused_exceptions': []}
     for spec in load_specs():
-        parts, length = wardrobe_parts(spec)
+        parts, length = tiered_parts(spec) if 'units' in spec['modules'][0] else wardrobe_parts(spec)
         rows[spec['run']] = rows_from(spec, parts)
         for key, found in zip(report, house_rules(spec, parts, length)): report[key] += found
     return rows, report
