@@ -38,6 +38,7 @@
  {"run": "unassigned", "rule": "no run", "row": "V4 WC Shelf", "reason": "waiting on Mike: does the joiner supply the WC oak shelf?"},
  {"run": "mudroom-bench", "rule": "panel labelled as a front", "source": "review", "reason": "the oak back panel prints 950 x 1940 like a front: it is a panel and gets no size label"},
  {"run": "kitchen-west", "rule": "appliance opening", "source": "review", "reason": "the oven niche carries no size: the data only held the oven itself"},
+ {"run": "media-wall", "rule": "AC grille", "source": "review", "reason": "the frozen grille row is drawn at fixed heights near the top of the band; the note says it is centred in the band, which is to suit"},
  {"run": "kitchen-west", "rule": "steel bar", "source": "review", "reason": "the steel bar on the microwave door is kept as a pull until Mike says whether kitchen fronts have handles"},
  {"run": "open decision", "rule": "plinth finish", "source": "review", "reason": "black in some runs, a grey shadow recess in others: waiting on Mike"}
 ]

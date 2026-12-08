@@ -84,8 +84,7 @@ From the visual review of all 18 sheets at `2cfe8d2`. No check finds these; each
 - **Plinth finish**: black in some runs, a grey shadow recess in others.
 - **kitchen-west**, steel bar on the microwave door: a pull, or do kitchen fronts have no handles?
 - **wc-vanity**, oak shelf: does the joiner supply it? Its rows stay unassigned until then.
-- **family-bath-tall**, door top: the tall unit's top door used to stop at 2 650, which came from the removed bathroom ceiling. It now meets the 2 800 default (450 x 845, was 450 x 695): keep 2 800, or is this unit 2 700?
-- **media-wall**, AC grille: the J-07 note gives the grille cut-out as 2 755 to 2 895 above the floor, inside the band that is now to suit. Its height needs confirming against the strip.
+- **family-bath-tall**, door top: recommended 2 700 (it is 2 800 now, the default; the top door prints 450 x 845). Waiting on Mike to confirm. The model's bathroom ceiling is about 2 653, below either door line.
 - **Door width rule**: doors over 900 high no wider than 500, doors up to 900 high up to 600. Not applied until confirmed.
 
 ## Frozen runs against the house rules
