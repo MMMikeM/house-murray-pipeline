@@ -1,19 +1,5 @@
 [
  {
-  "room": "Mudroom",
-  "o": "V4 Mudroom Bench Unit",
-  "m": "Matt White Joinery",
-  "b": [
-   1.78,
-   3.87,
-   2.7,
-   1.8,
-   4.45,
-   3.0
-  ],
-  "why": "above the suspended ceiling at 2 700; the sheets say nothing above it is joinery"
- },
- {
   "room": "WC",
   "o": "V4 WC Shelf",
   "m": "Oak Furniture HQ",
@@ -25,7 +11,7 @@
    6.74,
    1.2
   ],
-  "why": "left off the WC sheet on purpose; nobody has said whether the joiner supplies it"
+  "why": "waiting on Mike: does the joiner supply the WC oak shelf?"
  },
  {
   "room": "WC",
@@ -39,7 +25,7 @@
    6.8,
    1.2
   ],
-  "why": "left off the WC sheet on purpose; nobody has said whether the joiner supplies it"
+  "why": "waiting on Mike: does the joiner supply the WC oak shelf?"
  },
  {
   "room": "WC",
@@ -53,49 +39,7 @@
    6.93,
    1.2
   ],
-  "why": "left off the WC sheet on purpose; nobody has said whether the joiner supplies it"
- },
- {
-  "room": "WC",
-  "o": "WC Mirror",
-  "m": "Mirror",
-  "b": [
-   -0.24,
-   -0.003,
-   -0.24,
-   0.24,
-   0.003,
-   0.24
-  ],
-  "why": "exported in local coordinates"
- },
- {
-  "room": "WC",
-  "o": "WC Mirror Backer",
-  "m": "Gap Shadow",
-  "b": [
-   -0.08,
-   -0.01,
-   -0.08,
-   0.08,
-   0.01,
-   0.08
-  ],
-  "why": "exported in local coordinates"
- },
- {
-  "room": "WC",
-  "o": "WC Mirror Rim",
-  "m": "Brushed Steel",
-  "b": [
-   -0.251,
-   -0.251,
-   -0.007,
-   0.251,
-   0.251,
-   0.007
-  ],
-  "why": "exported in local coordinates"
+  "why": "waiting on Mike: does the joiner supply the WC oak shelf?"
  },
  {
   "room": "Family bath",
@@ -109,6 +53,6 @@
    3.2186,
    3.645
   ],
-  "why": "lies outside the family bathroom sheet"
+  "why": "sits 850 in front of the tall unit it is named after, so neither the crop nor the row can be fixed without the model"
  }
 ]

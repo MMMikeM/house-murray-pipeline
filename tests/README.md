@@ -14,6 +14,8 @@
 - `archive/_previews/rcp.json` - beams, ceilings and lights for the ceiling plans
 - `V4 Site/Ground floor - plan.jpg`, `First floor - plan.jpg` - plan underlay renders
 - `V4 Site/Contractor set/e_n.jpg` .. `e_w.jpg` - elevation renders
+**A golden of a frozen run is a "nothing changed by accident" check, not a statement that the run is correct.** A frozen run is one that no spec in `specs/` generates yet. Its house-rule breaks are listed in `specs/known_defects.json` (run, rule, reason); the test prints that list on every run, fails on a break or an unassigned row that is not on it, and fails on an entry nothing needs any more. `--update` refuses to accept a changed frozen row and prints the rows; `--update --accept-frozen` accepts them.
+
 The joinery input is `sheets/joinery_patched.json` itself. For runs that have a spec in `specs/`, the test also checks that those rows are what `generators/joinery_rows.py` makes from the spec.
 
 ## Updating

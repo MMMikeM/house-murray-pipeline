@@ -5,6 +5,7 @@ Rebuilds every sheet from the frozen inputs in tests/fixtures and compares the r
   - every joinery row belongs to a run that a joinery sheet draws
   - the rows on file for every run that has a spec in specs/ are the ones the generator makes from it
   - every generated run keeps the house rules, or names its exception with a reason (each exception is printed)
+  - every house-rule break in a frozen run, and every row without a run, is on specs/known_defects.json (the list is printed)
   - joinery sheet summaries (overall width, depth and height within 1 mm; row and front counts exactly)
   - every piece of text on every page: the string, size and rotation exactly, the position within 1 mm on the sheet
   - every sheet as an image, as a loose layout check: the joinery sheets, A-101, A-102, the ceiling plans and the elevations
@@ -12,6 +13,7 @@ Rebuilds every sheet from the frozen inputs in tests/fixtures and compares the r
 Usage:
   python tests/run_tests.py            run and compare; writes diff images to tests/_out/diff/
   python tests/run_tests.py --update   regenerate the golden files from the current scripts (do this only on purpose)
+  python tests/run_tests.py --update --accept-frozen   also accept changed rows in runs that no spec generates
   python tests/run_tests.py joinery    run one part only: joinery | plans | ceiling | elevations
 
 Needs: matplotlib, shapely, ezdxf, Pillow, numpy, pymupdf (to rasterise PDFs).
@@ -91,6 +93,7 @@ def build_joinery(dst):
     for r in joinery['rows']: rows.setdefault(r['run'], []).append(r)
     generator = json.loads(run([os.path.join(ROOT, 'generators', 'joinery_rows.py'), '--report']))
     for e in generator['exceptions']: print(f'joinery house-rule exception: {e}')
+    for e in generator['known_defects']: print(f'joinery known defect: {e}')
     return imgs, {'summary': summary, 'rows': rows, 'text': text, 'undrawn': undrawn_runs(joinery['rows']), 'generator': generator}
 
 
@@ -244,7 +247,28 @@ def text_file(part):
     return os.path.join(GOLD, 'text', f'{part}.json')
 
 
-def update_golden(part, imgs, data):
+def golden_rows():
+    gj = os.path.join(GOLD, 'joinery_rows')
+    return {f[:-5]: json.load(open(os.path.join(gj, f))) for f in os.listdir(gj) if f.endswith('.json')}
+
+
+def frozen_row_changes(golden, current, generated):
+    """Rows added to or taken from the runs no spec generates, the unassigned rows included."""
+    text = lambda r: f'{r.get("kind", "")} {r["o"]} {r["b"]}'.strip()
+    out = []
+    for run in sorted((set(golden) | set(current)) - set(generated)):
+        a, b = [text(r) for r in golden.get(run, [])], [text(r) for r in current.get(run, [])]
+        out += [f'{run}: removed {t}' for t in a if t not in b] + [f'{run}: added {t}' for t in b if t not in a]
+    return out
+
+
+def update_golden(part, imgs, data, accept_frozen=False):
+    if data.get('rows') is not None:
+        changed = frozen_row_changes(golden_rows(), data['rows'], data['generator']['generated'])
+        if changed and not accept_frozen:
+            sys.exit('Frozen joinery rows changed; nothing was updated for joinery:\n  ' + '\n  '.join(changed) +
+                     '\nFrozen runs are not edited by hand. If this change is meant, run --update again with --accept-frozen.')
+        for c in changed: print(f'accepted frozen row change: {c}')
     gimg = os.path.join(GOLD, 'images'); os.makedirs(gimg, exist_ok=True)
     for n, path in imgs.items(): shutil.copy(path, os.path.join(gimg, n))
     remove_stale(gimg, set(imgs), IMAGE_PREFIX[part])
@@ -269,23 +293,23 @@ def check(part, imgs, data, diff_dir):
     golden_text = json.load(open(text_file(part))) if os.path.exists(text_file(part)) else []
     fails += [f'{part} text: {e}' for e in (compare_text(golden_text, data['text']) if golden_text else ['no golden text'])]
     if data.get('rows') is not None:
-        gj = os.path.join(GOLD, 'joinery_rows')
-        golden = {f[:-5]: json.load(open(os.path.join(gj, f))) for f in os.listdir(gj) if f.endswith('.json')}
-        fails += [f'joinery rows: {e}' for e in compare_rows(golden, data['rows'])]
+        fails += [f'joinery rows: {e}' for e in compare_rows(golden_rows(), data['rows'])]
         gs = json.load(open(os.path.join(GOLD, 'joinery_summary.json')))
         fails += [f'joinery summary {e}' for e in compare_summaries(gs, data['summary'])]
         fails += [f'joinery run {run}: has rows but no sheet draws it' for run in data['undrawn']]
         fails += [f'joinery spec {e} (run generators/joinery_rows.py to rewrite the rows)' for e in data['generator']['differences']]
         fails += [f'joinery house rule broken: {e}' for e in data['generator']['breaks']]
         fails += [f'joinery {e}' for e in data['generator']['unused_exceptions']]
+        fails += [f'joinery defect not on the known-defects list: {e}' for e in data['generator']['unlisted_defects']]
+        fails += [f'joinery known defect no longer found, remove it from specs/known_defects.json: {e}' for e in data['generator']['stale_defects']]
     return fails
 
 
 def main():
     args = sys.argv[1:]
-    unknown = [a for a in args if a != '--update' and a not in PARTS]
+    unknown = [a for a in args if a not in ('--update', '--accept-frozen') and a not in PARTS]
     if unknown:
-        sys.exit(f'Unknown argument: {" ".join(unknown)}. Parts are {", ".join(PARTS)}; the only option is --update. Nothing was run.')
+        sys.exit(f'Unknown argument: {" ".join(unknown)}. Parts are {", ".join(PARTS)}; the options are --update and --accept-frozen. Nothing was run.')
     update = '--update' in args
     parts = [a for a in args if a in PARTS] or list(PARTS)
     meta_path = os.path.join(GOLD, 'meta.json')
@@ -300,7 +324,7 @@ def main():
     for p in parts:
         imgs, data = PARTS[p](cur_dir)
         if update:
-            update_golden(p, imgs, data)
+            update_golden(p, imgs, data, accept_frozen='--accept-frozen' in args)
             gold_env[p] = here_env
             json.dump(gold_env, open(meta_path, 'w'), indent=1)
             print(f'{p}: golden updated ({len(imgs)} images)'); continue

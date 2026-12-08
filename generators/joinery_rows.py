@@ -154,8 +154,15 @@ def house_rules(spec, parts, length):
             [f"{spec['run']}: exception for '{rule}' is not needed" for rule in excused if rule not in broken])
 
 
+KNOWN_DEFECTS = 'known_defects.json'
+
+
 def load_specs():
-    return [json.load(open(os.path.join(SPECS, f))) for f in sorted(os.listdir(SPECS)) if f.endswith('.json')]
+    return [json.load(open(os.path.join(SPECS, f))) for f in sorted(os.listdir(SPECS)) if f.endswith('.json') and f != KNOWN_DEFECTS]
+
+
+def known_defects():
+    return json.load(open(os.path.join(SPECS, KNOWN_DEFECTS)))
 
 
 def generate():
@@ -201,7 +208,8 @@ if __name__ == '__main__':
     doc = json.load(open(ROWS_FILE))
     made, report = generate()
     if '--report' in sys.argv[1:]:
-        print(json.dumps(dict(report, differences=differences(made, doc['rows'])))); sys.exit(0)
+        import frozen_rules
+        print(json.dumps(dict(report, differences=differences(made, doc['rows']), generated=sorted(made), **frozen_rules.against_known_defects()))); sys.exit(0)
     for kind, lines in report.items():
         for line in lines: print(f'{kind}: {line}')
     if '--check' in sys.argv[1:]:

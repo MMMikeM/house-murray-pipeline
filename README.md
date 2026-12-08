@@ -22,7 +22,8 @@ The Blender file (C:\Users\Mike\Downloads\GH7_designer_v4_nw_kitchen.blend) also
 `pip install -r requirements.txt`, then `python tests/run_tests.py` from this folder (about 25 s). It rebuilds every sheet from `tests/fixtures/` (a frozen copy of the inputs) and compares with `tests/golden/`:
 - joinery boxes per run, matched on kind, every coordinate within 1 mm (the precise check; the generator must reproduce these)
 - every joinery row belongs to a run that a sheet draws
-- the rows on file for each run with a spec are the ones `generators/joinery_rows.py` makes from it
+- the rows on file for each run with a spec are the ones `generators/joinery_rows.py` makes from it, and they keep the house rules
+- runs without a spec are frozen: their rule breaks must be on `specs/known_defects.json`, and `--update` needs `--accept-frozen` to take a changed row
 - joinery sheet summaries (overall sizes within 1 mm, row and front counts exactly)
 - every piece of text on every page: string, size and rotation exactly, position within 1 mm
 - every sheet as an image, as a loose layout check (joinery sheets, A-101, A-102, ceiling plans, elevations); diffs go to `tests/_out/diff/` with changed pixels in red
