@@ -4,7 +4,7 @@
 
 ## What is checked
 - **Joinery boxes** (`golden/joinery_rows/<group>.json`): every box the joinery sheets draw, per group, each matched to its own box with the same object name and material, every coordinate within 1 mm. This is the precise check, and the target for the JSON-spec generator: it must reproduce these rows.
-- **Joinery summaries** (`golden/joinery_summary.json`): overall width, depth and height per sheet within 2 mm (a size spans two edges, each allowed 1 mm), row count and front count exactly.
+- **Joinery summaries** (`golden/joinery_summary.json`): overall width, depth and height per sheet within 1 mm, row count and front count exactly.
 - **Sheet images** (`golden/images/`): J-01..J-18, A-101, A-102, the two ceiling plan sheets and the four elevation sheets. An image fails when more than 0.2% of its pixels change; diffs are written to `tests/_out/diff/` with changed pixels in red. These catch layout, label and linework changes; moves of a few millimetres are below a pixel at sheet scale, which is why the box check exists.
 
 ## Inputs (`fixtures/renders/`, a frozen copy of the renders folder as of 8 Dec 2026)

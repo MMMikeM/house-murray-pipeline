@@ -2,7 +2,7 @@
 
 Rebuilds every sheet from the frozen inputs in tests/fixtures and compares the result with tests/golden:
   - joinery rows per group (the boxes the joinery sheets draw), within 1 mm
-  - joinery sheet summaries (overall width, depth and height within 2 mm; row and front counts exactly)
+  - joinery sheet summaries (overall width, depth and height within 1 mm; row and front counts exactly)
   - every sheet as an image: J-01..J-18, A-101, A-102, the ceiling plans and the elevations
 
 Usage:
@@ -24,8 +24,6 @@ GOLD = os.path.join(HERE, 'golden')
 OUT = os.path.join(HERE, '_out')
 DPI = 60                 # raster resolution for PDF pages
 TOL_ROW = 0.001          # metres, per box coordinate
-# An overall size spans two edges, and each may move by TOL_ROW. Every float in a sheet summary is such a size.
-TOL_SIZE = 2 * TOL_ROW
 FLOAT_NOISE = 1e-9
 PIX_LEVEL = 24           # a pixel counts as changed when any channel moves more than this (0-255)
 PIX_SHARE = 0.002        # an image fails when more than this share of its pixels changed
@@ -61,7 +59,6 @@ def shrink(src, dst, width=1200):
     im.save(dst)
 
 
-# ---------------------------------------------------------------- builders: each returns {name: path} of images, plus data
 def build_joinery(dst):
     o = os.path.join(dst, 'joinery'); os.makedirs(o, exist_ok=True)
     log = run(['joinery_sheets.py', o])
@@ -104,7 +101,6 @@ def build_elevations(dst):
 PARTS = {'joinery': build_joinery, 'plans': build_plans, 'ceiling': build_ceiling, 'elevations': build_elevations}
 
 
-# ---------------------------------------------------------------- comparisons
 def max_move(row, other):
     return max(abs(x - y) for x, y in zip(row['b'], other['b']))
 
@@ -137,7 +133,7 @@ def compare_summaries(golden, current):
         a, b = golden.get(k), current.get(k)
         if a is None or b is None or set(a) != set(b):
             errs.append(f'{k}: {a} -> {b}'); continue
-        moved = [f for f in a if (abs(a[f] - b[f]) > TOL_SIZE + FLOAT_NOISE if isinstance(a[f], float) and isinstance(b[f], float) else a[f] != b[f])]
+        moved = [f for f in a if (abs(a[f] - b[f]) > TOL_ROW + FLOAT_NOISE if isinstance(a[f], float) and isinstance(b[f], float) else a[f] != b[f])]
         if moved: errs.append(f'{k}: ' + ', '.join(f'{f} {a[f]} -> {b[f]}' for f in moved))
     return errs
 
@@ -160,7 +156,10 @@ def render_env():
     """What turns a sheet into pixels: matplotlib and FreeType draw the text, pymupdf rasterises the PDFs, Pillow resizes the PNGs."""
     import matplotlib, matplotlib.ft2font as ft
     from importlib.metadata import version
-    return {'matplotlib': matplotlib.__version__, 'freetype': ft.__freetype_version__, 'pymupdf': version('pymupdf'), 'pillow': version('pillow')}
+    # Hinting is set by sheets/house_font.py, which only the sheet scripts import.
+    hinting = run(['-c', "import house_font, matplotlib; print(matplotlib.rcParams['text.hinting'])"]).strip()
+    return {'matplotlib': matplotlib.__version__, 'freetype': ft.__freetype_version__, 'hinting': hinting,
+            'pymupdf': version('pymupdf'), 'pillow': version('pillow')}
 
 
 def env_warning(gold_env, here_env, parts):
