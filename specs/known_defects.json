@@ -49,6 +49,6 @@
  {"run": "family-bath", "rule": "mirror cabinet doors", "source": "review", "reason": "doors print 755 high; the WC prints 750: one design, one value (1 200 to 2 000)"},
  {"run": "family-bath", "rule": "drawer heights", "source": "review", "reason": "vanity drawers are 270 + 275; the WC and en-suite are 270 + 270: make them match"},
  {"run": "kitchen-west", "rule": "appliance opening", "source": "review", "reason": "the oven niche carries no size: the data only held the oven itself"},
- {"run": "kitchen-west", "rule": "steel bar", "source": "review", "reason": "a steel bar on the pantry front is kept as a pull until Mike says whether kitchen fronts have handles"},
+ {"run": "kitchen-west", "rule": "steel bar", "source": "review", "reason": "the steel bar on the microwave door is kept as a pull until Mike says whether kitchen fronts have handles"},
  {"run": "open decision", "rule": "plinth finish", "source": "review", "reason": "black in some runs, a grey shadow recess in others: waiting on Mike"}
 ]
