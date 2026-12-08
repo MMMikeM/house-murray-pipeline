@@ -325,7 +325,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on a front give its nominal module, width x height. Fronts are drawn with a 3 mm gap.",
+    "s": "Numbers on a front give its nominal size, width x height. Fronts are drawn with a 3 mm gap.",
     "x": 235.26,
     "y": 220.91,
     "size": 9.5,
@@ -827,7 +827,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -1259,7 +1259,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -1600,7 +1600,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -1815,7 +1815,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -2044,7 +2044,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -2364,7 +2364,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -2656,7 +2656,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -2927,7 +2927,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -3233,7 +3233,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -3511,7 +3511,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -3789,7 +3789,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -4088,7 +4088,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Low zone: open shoe shelves in both side\n  bays.",
+    "s": "- Low zone: open shoe shelves in both side\n  modules.",
     "x": 346.55,
     "y": 179.33,
     "size": 7.0,
@@ -4102,7 +4102,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Middle bay is the en-suite doorway (800,\n  centred in the bay): only the top box\n  bridges it. Door opens into the en-suite.",
+    "s": "- Middle module is the en-suite doorway\n  (800, centred in the module): only the top\n  box bridges it. Door opens into the en-\n  suite.",
     "x": 346.55,
     "y": 149.32,
     "size": 7.0,
@@ -4111,47 +4111,47 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 131.83,
+    "y": 126.85,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 120.6,
+    "y": 115.62,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 112.94,
+    "y": 107.96,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 105.28,
+    "y": 100.3,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 97.61,
+    "y": 92.63,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "LED strip",
     "x": 355.57,
-    "y": 89.95,
+    "y": 84.97,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -4520,7 +4520,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Low zone: twelve oak drawers with routed\n  finger pulls, four per bay.",
+    "s": "- Low zone: twelve oak drawers with routed\n  finger pulls, four per module.",
     "x": 346.55,
     "y": 179.33,
     "size": 7.0,
@@ -4576,7 +4576,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -4812,7 +4812,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -5083,7 +5083,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -5354,7 +5354,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -5611,7 +5611,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,
@@ -5854,7 +5854,7 @@
     "rot": 0.0
    },
    {
-    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
     "size": 7.2,

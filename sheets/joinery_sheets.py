@@ -59,7 +59,7 @@ def merge(vals, tol=0.012):
 
 
 def nom(v_mm):
-    """Nominal module size of a front: the front plus its 3 mm gap, to the nearest 5 mm (fronts already on a 5 mm step are kept)."""
+    """Nominal size of a front: the front plus its 3 mm gap, to the nearest 5 mm (fronts already on a 5 mm step are kept)."""
     v = round(v_mm)
     return v if v % 5 == 0 else int(round((v + 3) / 5.0) * 5)
 
@@ -263,7 +263,7 @@ def sheet(pdf, outdir, sh, rows):
             tb.add_patch(Rectangle((0.06, y - 0.018), 0.09, 0.018, fc=c, ec='k', lw=0.5))
             tb.text(0.19, y - 0.009, lab, fontsize=7, va='center')
             y -= 0.03
-    tb.text(0.06, 0.2, 'Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.', fontsize=7.2, va='top')
+    tb.text(0.06, 0.2, 'Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.', fontsize=7.2, va='top')
     tb.text(0.06, 0.085, 'Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.', fontsize=6.8, va='top', style='italic')
     tb.text(0.06, 0.018, f'House Murray, Geroskipou   |   {DATE}', fontsize=7, va='bottom')
     pdf.savefig(fig)
@@ -292,7 +292,7 @@ if __name__ == '__main__':
             x = 0.56; y = 0.80
             fig.text(x, y, 'NOTES', fontsize=11, weight='bold'); y -= 0.03
             for t in ['Each sheet covers one run: an elevation facing the run, with its plan below.',
-                      'Numbers on a front give its nominal module, width x height. Fronts are drawn with a 3 mm gap.',
+                      'Numbers on a front give its nominal size, width x height. Fronts are drawn with a 3 mm gap.',
                       'The row under the elevation gives module widths; the long line gives the overall length.',
                       'Red dashed outlines on a plan are units above 950.',
                       '',
