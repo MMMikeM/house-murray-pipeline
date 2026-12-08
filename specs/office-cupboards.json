@@ -1,0 +1,78 @@
+{
+ "run": "office-cupboards",
+ "room": "Office",
+ "storey": "GF",
+ "front_line": {
+  "from": [
+   11520,
+   3834
+  ],
+  "to": [
+   13950,
+   3834
+  ]
+ },
+ "depth": 620,
+ "ceiling": 3000,
+ "ends": {
+  "left": "panel",
+  "right": "filler"
+ },
+ "end_panel": 20,
+ "strip_setback": 17,
+ "modules": [
+  {
+   "width": 480,
+   "face": "doors",
+   "hinge": "left",
+   "top_door": 400
+  },
+  {
+   "width": 480,
+   "face": "doors",
+   "hinge": "right",
+   "top_door": 400
+  },
+  {
+   "width": 480,
+   "face": "doors",
+   "hinge": "left",
+   "top_door": 400
+  },
+  {
+   "width": 480,
+   "face": "doors",
+   "hinge": "right",
+   "top_door": 400
+  },
+  {
+   "width": 480,
+   "face": "doors",
+   "hinge": "right",
+   "top_door": 400
+  }
+ ],
+ "pulls": {
+  "centre": 1050,
+  "inset": 15.5
+ },
+ "finish": {
+  "fronts": "matt white lacquer",
+  "end_panel": "matt white lacquer",
+  "filler": "matt white lacquer",
+  "carcass": "white carcass board",
+  "strip": "wall colour",
+  "pulls": "solid oak"
+ },
+ "object_names": {
+  "number_from": "left",
+  "door": "OF Cupboard Door {n}",
+  "top_door": "OF Cupboard Top Door {n}",
+  "pull": "OF Cupboard Pull {n}",
+  "carcass": "OF Cupboards Carcass",
+  "end_panel": "OF Cupboards End Panel",
+  "plinth": "OF Cupboards Plinth",
+  "filler": "OF Cupboards Filler",
+  "strip": "OF Cupboards Top Strip"
+ }
+}

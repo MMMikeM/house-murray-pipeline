@@ -1,0 +1,72 @@
+{
+ "run": "kids-wardrobe",
+ "room": "Kids wardrobe",
+ "storey": "FF",
+ "front_line": {
+  "from": [
+   7551,
+   2200
+  ],
+  "to": [
+   7551,
+   250
+  ]
+ },
+ "depth": 600,
+ "ceiling": 2988,
+ "ends": {
+  "left": "panel",
+  "right": "filler"
+ },
+ "end_panel": 19,
+ "strip_setback": 19,
+ "modules": [
+  {
+   "width": 480,
+   "face": "doors",
+   "hinge": "left",
+   "top_door": 400
+  },
+  {
+   "width": 480,
+   "face": "doors",
+   "hinge": "right",
+   "top_door": 400
+  },
+  {
+   "width": 480,
+   "face": "doors",
+   "hinge": "left",
+   "top_door": 400
+  },
+  {
+   "width": 480,
+   "face": "doors",
+   "hinge": "right",
+   "top_door": 400
+  }
+ ],
+ "pulls": {
+  "centre": 1038,
+  "inset": 17
+ },
+ "finish": {
+  "fronts": "matt white lacquer",
+  "end_panel": "matt white lacquer",
+  "filler": "matt white lacquer",
+  "carcass": "white carcass board",
+  "strip": "wall colour",
+  "pulls": "solid oak"
+ },
+ "object_names": {
+  "number_from": "right",
+  "door": "WR Bedroom 2 Door {n}",
+  "top_door": "WR Bedroom 2 Top Door {n}",
+  "pull": "WR Bedroom 2 Pull {n}",
+  "carcass": "WR Bedroom 2 Carcass",
+  "end_panel": "WR Bedroom 2 End Panel",
+  "plinth": "WR Bedroom 2 Plinth",
+  "filler": "WR Bedroom 2 Filler",
+  "strip": "WR Bedroom 2 Top Strip"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "run": "guest-wardrobe",
+ "room": "Guest wardrobe",
+ "storey": "FF",
+ "front_line": {
+  "from": [
+   12001,
+   3846
+  ],
+  "to": [
+   13951,
+   3846
+  ]
+ },
+ "depth": 600,
+ "ceiling": 2988,
+ "ends": {
+  "left": "panel",
+  "right": "filler"
+ },
+ "end_panel": 19,
+ "strip_setback": 17,
+ "modules": [
+  {
+   "width": 480,
+   "face": "doors",
+   "hinge": "left",
+   "top_door": 400
+  },
+  {
+   "width": 480,
+   "face": "doors",
+   "hinge": "right",
+   "top_door": 400
+  },
+  {
+   "width": 480,
+   "face": "doors",
+   "hinge": "left",
+   "top_door": 400
+  },
+  {
+   "width": 480,
+   "face": "doors",
+   "hinge": "right",
+   "top_door": 400
+  }
+ ],
+ "pulls": {
+  "centre": 1038,
+  "inset": 17
+ },
+ "finish": {
+  "fronts": "matt white lacquer",
+  "end_panel": "matt white lacquer",
+  "filler": "matt white lacquer",
+  "carcass": "white carcass board",
+  "strip": "wall colour",
+  "pulls": "solid oak"
+ },
+ "object_names": {
+  "number_from": "left",
+  "door": "WR Bedroom 1 Door {n}",
+  "top_door": "WR Bedroom 1 Top Door {n}",
+  "pull": "WR Bedroom 1 Pull {n}",
+  "carcass": "WR Bedroom 1 Carcass",
+  "end_panel": "WR Bedroom 1 End Panel",
+  "plinth": "WR Bedroom 1 Plinth",
+  "filler": "WR Bedroom 1 Filler",
+  "strip": "WR Bedroom 1 Top Strip"
+ }
+}

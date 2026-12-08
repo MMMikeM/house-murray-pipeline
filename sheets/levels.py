@@ -1,4 +1,7 @@
-"""Finished floor level of each storey: the top of the floor finish, in model metres."""
+"""Floor levels of each storey, in model metres."""
 
-# FF is the model's 3.3 slab plus a 12 mm finish until the contractor gives the real build-up.
+# Top of the floor finish. FF is the model's slab plus a 12 mm finish until the contractor gives the real build-up.
 FINISHED_FLOOR = {'GF': 0.0, 'FF': 3.312}
+
+# Top of the structure: end panels and plinths stand on it, below the finish.
+SLAB_TOP = {'GF': 0.0, 'FF': 3.3}
