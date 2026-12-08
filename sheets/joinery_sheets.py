@@ -59,10 +59,10 @@ VIEWS = [
     ('J-04', 'Kitchen island', ['Kitchen'], 'W', box(xmin=2.9, xmax=4.01, ymin=4.44, ymax=5.98, zmax=1.0), 0,
      ['Drawer fronts both long sides (same on the far side).', 'Kickplate runs the full length of the unit, set back 100 from the drawer fronts on the long sides.']),
     ('J-05', 'Mudroom bench and coat niche', ['Mudroom'], 'N', box(xmax=1.2), 0, ['Coat hooks on the oak back panel.', '30 filler at the west wall beside the overhead doors.']),
-    ('J-06', 'Entrance hall tall cupboard', ['Hall'], 'W', box(), 0, ['Bulkhead above closes to the ceiling.', '30 filler at the north (WC) wall.', 'Back is stepped around the column: 290 deep for the first 575 at the left (south) end, 440 deep for the rest.']),
-    ('J-07', 'Living room: west cabinet wall', ['Living west wall'], 'W', box(), 0, ['Oak-lined open niche between the lower and upper doors.', '30 filler at the south wall; the north door laps the end panel.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, about 100 at a 2 900 ceiling: scribe it to the ceiling on site. No door taller than 2 700.']),
+    ('J-06', 'Entrance hall tall cupboard', ['Hall'], 'W', box(), 0, ['Strip above the doors closes to the ceiling, wall colour: by the joiner or the builder, to your detail.', '30 filler at the north (WC) wall.', 'Back is stepped around the column: 290 deep for the first 575 at the left (south) end, 440 deep for the rest.']),
+    ('J-07', 'Living room: west cabinet wall', ['Living west wall'], 'W', box(), 0, ['Oak-lined open niche between the lower and upper doors.', '30 filler at the south wall; the north door laps the end panel.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, closing to the ceiling: by the joiner or the builder, to your detail. No door taller than 2 700.']),
     ('J-08', 'Living room: media wall', ['Media wall'], 'E', box(), 0, ['Central recess for the TV. Open shelves both ends with LED strips under.', 'Top band: cut-out for the AC linear supply grille, 2 040 long x 140 high, centred on the unit, 2 755 to 2 895 above the floor. The supply duct runs inside the top of the unit: keep the void clear.']),
-    ('J-09', 'Office cupboards', ['Office'], 'N', box(xmin=11.4, ymin=3.7, ymax=4.5), 0, ['Five 480 modules. Oak pulls: doors 1+2 and 3+4 as pairs, door 5 single.', 'West end exposed: door laps the end panel. East end: 30 filler to the wall.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, about 100 at a 2 900 ceiling: scribe it to the ceiling on site. No door taller than 2 700.']),
+    ('J-09', 'Office cupboards', ['Office'], 'N', box(xmin=11.4, ymin=3.7, ymax=4.5), 0, ['Five 480 modules. Oak pulls: doors 1+2 and 3+4 as pairs, door 5 single.', 'West end exposed: door laps the end panel. East end: 30 filler to the wall.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, closing to the ceiling: by the joiner or the builder, to your detail. No door taller than 2 700.']),
     ('J-10', 'Downstairs WC: vanity and mirror cabinet', ['WC'], 'W', box(xmin=8.3, xmax=9.0, ymin=5.7, ymax=7.0), 0, ['Wall-hung vanity, LED strip under.', 'Vanity underside 200 above the finished floor.', 'Mirror cabinet from 1 200 to 2 000 above the finished floor.']),
     ('J-11', 'Laundry: west run', ['Laundry'], 'W', box(xmax=9.06), 1, [], [(1.88, 1.3, 'blind corner behind\nthe north run\n(see J-12)')], ()),
     ('J-12', 'Laundry: north run and machine stack', ['Laundry'], 'N', box(ymin=6.09), 1, ['Washer and dryer stacked, cupboard over.'], [(0.3, 1.3, 'west run\ntall unit\n(see J-11)'), (1.56, 1.02, 'washer below, dryer above')], ()),
@@ -80,8 +80,8 @@ VIEWS = [
       'Top boxes: matt white push-to-open doors up to the 2 800 line, same as the west run.']),
     ('J-15', 'En-suite: double vanity and mirror cabinets', ['En-suite'], 'W', box(xmin=1.1, xmax=1.7, ymin=5.8, ymax=7.8), 1, ['Wall-hung vanity, LED strip under.', 'Two mirror cabinets with side light bars, from 1 200 to 2 000 above the finished floor.', 'Vanity underside 200 above the finished floor.']),
     ('J-16', 'Family bathroom: vanity, mirror cabinet, tall unit', ['Family bath'], 'W', box(xmin=8.2, xmax=8.8, ymin=1.1, ymax=3.3), 1, ['Wall-hung vanity.', 'Mirror cabinet from 1 200 to 2 000 above the finished floor.', 'Tall unit on a plinth.', 'Vanity underside 200 above the finished floor.']),
-    ('J-17', 'Guest room wardrobe', ['Guest wardrobe'], 'N', box(), 1, ['Four 480 doors with top boxes over. West end exposed: door laps the end panel. East end: 30 filler to the wall.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, about 100 at a 2 900 ceiling: scribe it to the ceiling on site. No door taller than 2 700.']),
-    ('J-18', "Kids' room wardrobe", ['Kids wardrobe'], 'E', box(), 1, ['Four 480 doors with top boxes over. North end exposed: door laps the end panel. South end: 30 filler to the wall.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, about 100 at a 2 900 ceiling: scribe it to the ceiling on site. No door taller than 2 700.']),
+    ('J-17', 'Guest room wardrobe', ['Guest wardrobe'], 'N', box(), 1, ['Four 480 doors with top boxes over. West end exposed: door laps the end panel. East end: 30 filler to the wall.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, closing to the ceiling: by the joiner or the builder, to your detail. No door taller than 2 700.']),
+    ('J-18', "Kids' room wardrobe", ['Kids wardrobe'], 'E', box(), 1, ['Four 480 doors with top boxes over. North end exposed: door laps the end panel. South end: 30 filler to the wall.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, closing to the ceiling: by the joiner or the builder, to your detail. No door taller than 2 700.']),
 ]
 
 
@@ -343,7 +343,7 @@ if __name__ == '__main__':
                       'Red dashed outlines on a plan are units above 950.',
                       '',
                       'Heights are measured from the finished floor of each room.',
-                      'Where a run meets the ceiling, the top strip is marked "to suit" and is cut to the ceiling as built.',
+                      'Where a run meets the ceiling, the strip above the doors is marked "to suit": by the joiner or the builder, to your detail.',
                       'Ceiling heights shown are approximate.',
                       'Wall-to-wall sizes will move a little once the rooms are plastered and tiled. Our intent is to keep',
                       'the module sizes and take up the difference in the end fillers. Happy to discuss alternatives.',

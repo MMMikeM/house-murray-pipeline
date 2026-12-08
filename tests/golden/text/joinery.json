@@ -353,7 +353,7 @@
     "rot": 0.0
    },
    {
-    "s": "Where a run meets the ceiling, the top strip is marked \"to suit\" and is cut to the ceiling as built.",
+    "s": "Where a run meets the ceiling, the strip above the doors is marked \"to suit\": by the joiner or the builder, to your detail.",
     "x": 235.26,
     "y": 182.31,
     "size": 9.5,
@@ -2322,7 +2322,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, about 100 at a 2 900\n  ceiling: scribe it to the ceiling on site.\n  No door taller than 2 700.",
+    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, closing to the\n  ceiling: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
     "x": 346.55,
     "y": 184.31,
     "size": 7.0,
@@ -2878,7 +2878,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Bulkhead above closes to the ceiling.",
+    "s": "- Strip above the doors closes to the\n  ceiling, wall colour: by the joiner or the\n  builder, to your detail.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
@@ -2887,14 +2887,14 @@
    {
     "s": "- 30 filler at the north (WC) wall.",
     "x": 346.55,
-    "y": 201.8,
+    "y": 191.84,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Back is stepped around the column: 290\n  deep for the first 575 at the left (south)\n  end, 440 deep for the rest.",
     "x": 346.55,
-    "y": 194.27,
+    "y": 184.31,
     "size": 7.0,
     "rot": 0.0
    },
@@ -3198,7 +3198,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, about 100 at a 2 900\n  ceiling: scribe it to the ceiling on site.\n  No door taller than 2 700.",
+    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, closing to the\n  ceiling: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
     "x": 346.55,
     "y": 184.31,
     "size": 7.0,
@@ -3476,7 +3476,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, about 100 at a 2 900\n  ceiling: scribe it to the ceiling on site.\n  No door taller than 2 700.",
+    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, closing to the\n  ceiling: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
     "x": 346.55,
     "y": 191.84,
     "size": 7.0,
@@ -3754,7 +3754,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, about 100 at a 2 900\n  ceiling: scribe it to the ceiling on site.\n  No door taller than 2 700.",
+    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, closing to the\n  ceiling: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
     "x": 346.55,
     "y": 191.84,
     "size": 7.0,
