@@ -2,7 +2,7 @@
  {
   "run": "laundry-north",
   "room": "Laundry",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "V4 Laundry Fit Gaps",
   "m": "Gap Shadow",
   "b": [

@@ -17,7 +17,7 @@
  {
   "run": "kitchen-north",
   "room": "Kitchen",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "V4 Kitchen Carcass",
   "m": "Gap Shadow",
   "b": [
@@ -377,7 +377,7 @@
  {
   "run": "kitchen-north",
   "room": "Kitchen",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "V4 Kitchen Wall Units",
   "m": "Gap Shadow",
   "b": [

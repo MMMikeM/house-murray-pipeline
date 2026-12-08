@@ -17,7 +17,7 @@
  {
   "run": "media-wall",
   "room": "Media wall",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "Alt Media Wall",
   "m": "Gap Shadow",
   "b": [
@@ -32,7 +32,7 @@
  {
   "run": "media-wall",
   "room": "Media wall",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "Alt Media Wall",
   "m": "Gap Shadow",
   "b": [

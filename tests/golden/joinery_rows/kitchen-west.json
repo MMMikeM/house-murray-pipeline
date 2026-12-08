@@ -2,7 +2,7 @@
  {
   "run": "kitchen-west",
   "room": "Kitchen",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "V4 Kitchen Carcass",
   "m": "Gap Shadow",
   "b": [
@@ -62,7 +62,7 @@
  {
   "run": "kitchen-west",
   "room": "Kitchen",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "V4 Kitchen Carcass",
   "m": "Gap Shadow",
   "b": [
@@ -242,7 +242,7 @@
  {
   "run": "kitchen-west",
   "room": "Kitchen",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "V4 Kitchen Wall Units",
   "m": "Gap Shadow",
   "b": [
@@ -362,7 +362,7 @@
  {
   "run": "kitchen-west",
   "room": "Kitchen",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "V4 Kitchen Wall Units",
   "m": "Gap Shadow",
   "b": [
@@ -482,7 +482,7 @@
  {
   "run": "kitchen-west",
   "room": "Mudroom",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "V4 Mudroom Bench Unit",
   "m": "Gap Shadow",
   "b": [
@@ -497,7 +497,7 @@
  {
   "run": "kitchen-west",
   "room": "Mudroom",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "V4 Mudroom Bench Unit",
   "m": "Gap Shadow",
   "b": [

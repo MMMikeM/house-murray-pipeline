@@ -2,7 +2,7 @@
  {
   "run": "hall-cupboard",
   "room": "Hall",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "DV2 Hall Tall Unit",
   "m": "Gap Shadow",
   "b": [
@@ -17,7 +17,7 @@
  {
   "run": "hall-cupboard",
   "room": "Hall",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "DV2 Hall Tall Unit",
   "m": "Gap Shadow",
   "b": [
@@ -182,7 +182,7 @@
  {
   "run": "hall-cupboard",
   "room": "Hall",
-  "kind": "carcass",
+  "kind": "strip",
   "o": "V4 Hall Cupboard Head",
   "m": "Render White",
   "b": [

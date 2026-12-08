@@ -77,7 +77,7 @@
  {
   "run": "walk-in-west",
   "room": "Walk-in",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "V4 Walk-in Joinery",
   "m": "Gap Shadow",
   "b": [
@@ -287,7 +287,7 @@
  {
   "run": "walk-in-west",
   "room": "Walk-in",
-  "kind": "opening",
+  "kind": "shadow",
   "o": "V4 Walk-in Joinery",
   "m": "Gap Shadow",
   "b": [
