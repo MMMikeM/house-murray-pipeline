@@ -143,6 +143,13 @@ def tiered_parts(spec):
         """(bottom, top, how far the door face sits behind the run's front line) for each unit of a module."""
         return [(unit['bottom'] * MM, unit['top'] * MM, depth - unit.get('depth', spec['depth']) * MM) for unit in m['units']]
 
+    def depth_pieces(u0, u1):
+        """(u0, u1, depth) pieces of a span: a `back_steps` entry makes the run shallower over part of its length, around a column."""
+        cuts = sorted({u0, u1} | {s[k] * MM for s in spec.get('back_steps', []) for k in ('from', 'to') if u0 < s[k] * MM < u1})
+        def depth_at(u):
+            return next((s['depth'] * MM for s in spec.get('back_steps', []) if s['from'] * MM <= u < s['to'] * MM), depth)
+        return [(a, b, depth_at((a + b) / 2)) for a, b in zip(cuts, cuts[1:])]
+
     def inside_panels(u0, u1):
         return (u0 + (PANEL if u0 == 0 and ends['left'] == 'panel' else 0), u1 - (PANEL if near_end(u1) and ends['right'] == 'panel' else 0))
 
@@ -161,14 +168,16 @@ def tiered_parts(spec):
             assert unit['face'] == 'doors', 'only door units and open niches are built so far'
             part('front', names['door'], finish['fronts'], (m['u0'] + half, m['u1'] - half), (back, back + FRONT), (bottom + half, top - half), face='doors')
             behind_other_run = m is modules[-1] and spec['ends']['right'] == 'corner'
-            part('carcass', names['carcass'], finish['carcass'], (m['u0'], length + blind) if behind_other_run else inside_panels(m['u0'], m['u1']), (back + FRONT, depth), (bottom, top))
+            for a, b, deep in depth_pieces(*((m['u0'], length + blind) if behind_other_run else inside_panels(m['u0'], m['u1']))):
+                part('carcass', names['carcass'], finish['carcass'], (a, b), (back + FRONT, deep), (bottom, top))
     for niche in open_niches(modules):
         lining_parts(part, names['lining'], niche, depth)
     for side, m in (('left', modules[0]), ('right', modules[-1])):
         end = spec['ends'][side]
         if end == 'panel':
             u = (0, PANEL) if side == 'left' else (length - PANEL, length)
-            part('panel', names['end_panel'], finish['end_panel'], u, (FRONT, depth), (below_finish, joinery_top - PANEL_BELOW_CEILING))
+            for a, b, deep in depth_pieces(*u):
+                part('panel', names['end_panel'], finish['end_panel'], (a, b), (FRONT, deep), (below_finish, joinery_top - PANEL_BELOW_CEILING))
             continue
         u = (0, m['u0'] - half) if side == 'left' else (m['u1'] + half, length)
         line = m['u0'] if side == 'left' else length - m['u1']

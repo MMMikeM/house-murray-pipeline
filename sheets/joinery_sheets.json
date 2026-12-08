@@ -212,6 +212,7 @@
    "id": "hall-cupboard",
    "ceiling": "hall",
    "title": "Entrance hall tall cupboard",
+   "under_ceiling": true,
    "runs": [
     "hall-cupboard"
    ],
@@ -219,9 +220,8 @@
    "clip": {},
    "storey": "GF",
    "notes": [
-    "Strip above the doors closes to the ceiling, wall colour: by the joiner or the builder, to your detail.",
     "30 filler at the north (WC) wall.",
-    "Back is stepped around the column: 290 deep for the first 575 at the left (south) end, 440 deep for the rest."
+    "Back is stepped around the column: 290 deep for the first 605 at the left (south) end, 440 deep for the rest."
    ]
   },
   {

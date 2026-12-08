@@ -25,11 +25,11 @@
  },
  "hall-cupboard": {
   "D": 0.44,
-  "H": 2.9,
+  "H": 2.7,
   "W": 1.23,
   "fronts": 6,
   "id": "hall-cupboard",
-  "n": 13
+  "n": 17
  },
  "kids-wardrobe": {
   "D": 0.6,

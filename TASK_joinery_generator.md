@@ -43,10 +43,8 @@ Read from the frozen rows and the sheet notes. Ported runs are struck from the l
 
 | Feature | Runs |
 |---|---|
-| Black recessed plinth (`finish.plinth: black`; built) | kitchen west, north, east, island; mudroom bench; hall cupboard; media wall |
-| Strip above the doors: generated as a skin set back 20; no strip where the doors meet the ceiling (built) | hall cupboard |
-| Door top at the ceiling where it is below 2 800 (`CEILING` in `sheets/levels.py`; built) | hall cupboard, kitchen west, north, east (2 700) |
-| Back stepped around a column | hall cupboard |
+| Black recessed plinth (`finish.plinth: black`; built) | kitchen west, north, east, island; mudroom bench; media wall |
+| Door top at the ceiling where it is below 2 800 (`CEILING` in `sheets/levels.py`; built) | kitchen west, north, east (2 700) |
 | Filler at one wall, end panel lapped by the last door at the other (built) | kitchen runs |
 | Drawer stacks (2 and 3 high) | kitchen west, north, east, island; walk-in east; all three vanities |
 | Appliance opening: oven niche, fridge space between full-height panels, washer and dryer niche, extractor housing | kitchen west, kitchen east, laundry north |
@@ -74,7 +72,6 @@ From the visual review of all 18 sheets at `2cfe8d2`. No check finds these; each
 - **kitchen-west**, appliance opening: the oven niche carries no size: the data only held the oven itself.
 - **kitchen-west**, steel bar: the steel bar on the microwave door is kept as a pull until Mike says whether kitchen fronts have handles.
 - **open decision**, plinth finish: black in some runs, a grey shadow recess in others: waiting on Mike.
-- **hall-cupboard**, strip and door top: the ceiling plan drops the hall ceiling to 2 700, so door tops meet that ceiling and there is no strip above.
 - **walk-in-west, walk-in-east**, door width: top doors are 515 wide, over the 500 limit (12 doors). Ask Mike before choosing a new arrangement or an exception.
 
 ## Waiting on Mike
@@ -106,14 +103,13 @@ Every break below is on the known-defects list (`specs/known_defects.json`).
 | kitchen-east | 1 port | 3 port | 2 decision | - | - | - | 2 port | 8 |
 | kitchen-island | 2 port | - | - | - | - | - | 6 port | 8 |
 | mudroom-bench | - | - | 1 class. | 1 decision | 2 decision | 1 class. | 2 class. | 7 |
-| hall-cupboard | - | - | - | - | 1 decision | - | - | 1 |
 | media-wall | 8 port | - | 2 decision | 1 decision | - | 1 decision | 2 port | 14 |
 | wc-vanity | 1 port | - | - | - | - | - | 4 port, 2 class. | 7 |
 | walk-in-west | - | 2 decision | 6 decision | - | 1 decision | 1 class. | 6 port | 16 |
 | walk-in-east | - | 2 decision | 6 decision | - | 1 decision | - | 6 port | 15 |
 | en-suite-vanity | 2 port | - | - | - | - | - | 4 port, 4 class. | 10 |
 | family-bath | 2 port | - | - | 1 decision | - | 1 decision | 3 port, 2 class. | 9 |
-| **All** | 23 | 12 | 26 | 3 | 5 | 4 | 53 | 41 decision, 72 port, 13 class. |
+| **All** | 23 | 12 | 26 | 3 | 4 | 4 | 53 | 40 decision, 72 port, 13 class. |
 
 Classification breaks:
 - en-suite-vanity, nominal size: a mirror cabinet back read as a front.
@@ -198,10 +194,6 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 - door top (decision): the highest front tops out at 2700.0, not 2800.0: `V4 Mudroom Bench Unit` [0.2815, 3.85, 2.4415, 0.7385, 3.87, 2.6985]
 - strip (decision): the strip above is set back 0.0: `V4 Mudroom Bench Unit` [0.25, 3.85, 2.7, 1.2, 3.87, 3.0]
 - strip (decision): the strip above is Matt White Joinery: `V4 Mudroom Bench Unit` [0.25, 3.85, 2.7, 1.2, 3.87, 3.0]
-
-**hall-cupboard**: 1 breaks
-
-- strip (decision): the strip above is set back 0.0: `V4 Hall Cupboard Head` [8.6, 4.445, 2.7, 8.9, 5.675, 3.0]
 
 **media-wall**: 14 breaks
 
@@ -303,7 +295,7 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 
 ## Plan
 1. Done: guest wardrobe, kids' wardrobe, office cupboards (full-height doors with top boxes, end panel one side, filler at the wall); laundry west and north (tiers of base, wall and tall units, corner strips, a blind corner, an appliance opening).
-2. Done: living west wall (open oak-lined niche across three modules, end panel at the right, black plinth). Next: hall cupboard.
-3. Port the complex runs: kitchen west, north, east and island (start from `generators/v5_kitchen_runs_new.py`), walk-in west and east (`generators/v4_walkin_new.py`), the three vanities, the media wall, the mudroom bench.
+2. Done: living west wall (open oak-lined niche across three modules, end panel at the right, black plinth). Hall cupboard (door tops at the 2 700 hall ceiling with no strip, back stepped around the column with `back_steps`).
+3. Next, the complex runs: kitchen west, north, east and island (start from `generators/v5_kitchen_runs_new.py`), walk-in west and east (`generators/v4_walkin_new.py`), the three vanities, the media wall, the mudroom bench.
 4. Write the Blender builder from the same specs. Only replace a hand-made mesh once its run is ported; re-render the views that show it (shot ids in `blender/v4_contractor_set.py`).
 5. Rename the model's object names once, in one commit that also updates the goldens.

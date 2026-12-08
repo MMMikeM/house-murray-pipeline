@@ -1,0 +1,91 @@
+{
+ "run": "hall-cupboard",
+ "room": "Hall",
+ "storey": "GF",
+ "front_line": {
+  "from": [
+   8900,
+   4445
+  ],
+  "to": [
+   8900,
+   5675
+  ]
+ },
+ "depth": 440,
+ "back_steps": [
+  {
+   "from": 0,
+   "to": 605,
+   "depth": 290,
+   "reason": "the column at the south end"
+  }
+ ],
+ "ends": {
+  "left": "panel",
+  "right": "filler"
+ },
+ "modules": [
+  {
+   "width": 400,
+   "units": [
+    {
+     "face": "doors",
+     "bottom": 100,
+     "top": 2400
+    },
+    {
+     "face": "doors",
+     "bottom": 2400,
+     "top": 2700
+    }
+   ]
+  },
+  {
+   "width": 400,
+   "units": [
+    {
+     "face": "doors",
+     "bottom": 100,
+     "top": 2400
+    },
+    {
+     "face": "doors",
+     "bottom": 2400,
+     "top": 2700
+    }
+   ]
+  },
+  {
+   "width": 400,
+   "units": [
+    {
+     "face": "doors",
+     "bottom": 100,
+     "top": 2400
+    },
+    {
+     "face": "doors",
+     "bottom": 2400,
+     "top": 2700
+    }
+   ]
+  }
+ ],
+ "finish": {
+  "fronts": "matt white lacquer",
+  "filler": "matt white lacquer",
+  "end_panel": "matt white lacquer",
+  "carcass": "white carcass board",
+  "strip": "wall colour",
+  "plinth": "black"
+ },
+ "object_names": {
+  "door": "DV2 Hall Tall Unit",
+  "filler": "DV2 Hall Tall Unit",
+  "end_panel": "DV2 Hall Tall Unit",
+  "carcass": "DV2 Hall Tall Unit",
+  "plinth": "DV2 Hall Tall Unit",
+  "strip": "V4 Hall Cupboard Head"
+ }
+}

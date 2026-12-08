@@ -2,14 +2,149 @@
  {
   "run": "hall-cupboard",
   "room": "Hall",
-  "kind": "shadow",
+  "kind": "plinth",
   "o": "DV2 Hall Tall Unit",
-  "m": "Gap Shadow",
+  "m": "Black Glass",
+  "b": [
+   8.83,
+   4.465,
+   0.0,
+   8.85,
+   5.645,
+   0.1
+  ]
+ },
+ {
+  "run": "hall-cupboard",
+  "room": "Hall",
+  "kind": "front",
+  "o": "DV2 Hall Tall Unit",
+  "m": "Matt White Joinery",
+  "b": [
+   8.881,
+   4.4465,
+   0.1015,
+   8.9,
+   4.8435,
+   2.3985
+  ]
+ },
+ {
+  "run": "hall-cupboard",
+  "room": "Hall",
+  "kind": "carcass",
+  "o": "DV2 Hall Tall Unit",
+  "m": "White Matt Carcass",
   "b": [
    8.61,
    4.465,
    0.1,
-   8.88,
+   8.881,
+   4.845,
+   2.4
+  ]
+ },
+ {
+  "run": "hall-cupboard",
+  "room": "Hall",
+  "kind": "front",
+  "o": "DV2 Hall Tall Unit",
+  "m": "Matt White Joinery",
+  "b": [
+   8.881,
+   4.4465,
+   2.4015,
+   8.9,
+   4.8435,
+   2.6985
+  ]
+ },
+ {
+  "run": "hall-cupboard",
+  "room": "Hall",
+  "kind": "carcass",
+  "o": "DV2 Hall Tall Unit",
+  "m": "White Matt Carcass",
+  "b": [
+   8.61,
+   4.465,
+   2.4,
+   8.881,
+   4.845,
+   2.7
+  ]
+ },
+ {
+  "run": "hall-cupboard",
+  "room": "Hall",
+  "kind": "front",
+  "o": "DV2 Hall Tall Unit",
+  "m": "Matt White Joinery",
+  "b": [
+   8.881,
+   4.8465,
+   0.1015,
+   8.9,
+   5.2435,
+   2.3985
+  ]
+ },
+ {
+  "run": "hall-cupboard",
+  "room": "Hall",
+  "kind": "carcass",
+  "o": "DV2 Hall Tall Unit",
+  "m": "White Matt Carcass",
+  "b": [
+   8.61,
+   4.845,
+   0.1,
+   8.881,
+   5.05,
+   2.4
+  ]
+ },
+ {
+  "run": "hall-cupboard",
+  "room": "Hall",
+  "kind": "carcass",
+  "o": "DV2 Hall Tall Unit",
+  "m": "White Matt Carcass",
+  "b": [
+   8.46,
+   5.05,
+   0.1,
+   8.881,
+   5.245,
+   2.4
+  ]
+ },
+ {
+  "run": "hall-cupboard",
+  "room": "Hall",
+  "kind": "front",
+  "o": "DV2 Hall Tall Unit",
+  "m": "Matt White Joinery",
+  "b": [
+   8.881,
+   4.8465,
+   2.4015,
+   8.9,
+   5.2435,
+   2.6985
+  ]
+ },
+ {
+  "run": "hall-cupboard",
+  "room": "Hall",
+  "kind": "carcass",
+  "o": "DV2 Hall Tall Unit",
+  "m": "White Matt Carcass",
+  "b": [
+   8.61,
+   4.845,
+   2.4,
+   8.881,
    5.05,
    2.7
   ]
@@ -17,46 +152,76 @@
  {
   "run": "hall-cupboard",
   "room": "Hall",
-  "kind": "shadow",
+  "kind": "carcass",
   "o": "DV2 Hall Tall Unit",
-  "m": "Gap Shadow",
+  "m": "White Matt Carcass",
   "b": [
    8.46,
    5.05,
+   2.4,
+   8.881,
+   5.245,
+   2.7
+  ]
+ },
+ {
+  "run": "hall-cupboard",
+  "room": "Hall",
+  "kind": "front",
+  "o": "DV2 Hall Tall Unit",
+  "m": "Matt White Joinery",
+  "b": [
+   8.881,
+   5.2465,
+   0.1015,
+   8.9,
+   5.6435,
+   2.3985
+  ]
+ },
+ {
+  "run": "hall-cupboard",
+  "room": "Hall",
+  "kind": "carcass",
+  "o": "DV2 Hall Tall Unit",
+  "m": "White Matt Carcass",
+  "b": [
+   8.46,
+   5.245,
    0.1,
-   8.88,
-   5.675,
-   2.69
+   8.881,
+   5.645,
+   2.4
   ]
  },
  {
   "run": "hall-cupboard",
   "room": "Hall",
-  "kind": "plinth",
+  "kind": "front",
   "o": "DV2 Hall Tall Unit",
-  "m": "Black Glass",
+  "m": "Matt White Joinery",
   "b": [
-   8.61,
-   4.485,
-   0,
-   8.84,
-   5.05,
-   0.1
+   8.881,
+   5.2465,
+   2.4015,
+   8.9,
+   5.6435,
+   2.6985
   ]
  },
  {
   "run": "hall-cupboard",
   "room": "Hall",
-  "kind": "plinth",
+  "kind": "carcass",
   "o": "DV2 Hall Tall Unit",
-  "m": "Black Glass",
+  "m": "White Matt Carcass",
   "b": [
    8.46,
-   5.05,
-   0,
-   8.84,
-   5.655,
-   0.1
+   5.245,
+   2.4,
+   8.881,
+   5.645,
+   2.7
   ]
  },
  {
@@ -68,10 +233,10 @@
   "b": [
    8.61,
    4.445,
-   0,
-   8.88,
+   0.0,
+   8.881,
    4.465,
-   2.7
+   2.697
   ]
  },
  {
@@ -81,117 +246,12 @@
   "o": "DV2 Hall Tall Unit",
   "m": "Matt White Joinery",
   "b": [
-   8.88,
+   8.881,
    5.6465,
-   0.101,
+   0.1015,
    8.9,
    5.675,
-   2.699
-  ]
- },
- {
-  "run": "hall-cupboard",
-  "room": "Hall",
-  "kind": "front",
-  "o": "DV2 Hall Tall Unit",
-  "m": "Matt White Joinery",
-  "b": [
-   8.88,
-   4.4465,
-   0.101,
-   8.9,
-   4.8435,
-   2.398
-  ]
- },
- {
-  "run": "hall-cupboard",
-  "room": "Hall",
-  "kind": "front",
-  "o": "DV2 Hall Tall Unit",
-  "m": "Matt White Joinery",
-  "b": [
-   8.88,
-   4.4465,
-   2.401,
-   8.9,
-   4.8435,
-   2.699
-  ]
- },
- {
-  "run": "hall-cupboard",
-  "room": "Hall",
-  "kind": "front",
-  "o": "DV2 Hall Tall Unit",
-  "m": "Matt White Joinery",
-  "b": [
-   8.88,
-   4.8465,
-   0.101,
-   8.9,
-   5.2435,
-   2.398
-  ]
- },
- {
-  "run": "hall-cupboard",
-  "room": "Hall",
-  "kind": "front",
-  "o": "DV2 Hall Tall Unit",
-  "m": "Matt White Joinery",
-  "b": [
-   8.88,
-   4.8465,
-   2.401,
-   8.9,
-   5.2435,
-   2.699
-  ]
- },
- {
-  "run": "hall-cupboard",
-  "room": "Hall",
-  "kind": "front",
-  "o": "DV2 Hall Tall Unit",
-  "m": "Matt White Joinery",
-  "b": [
-   8.88,
-   5.2465,
-   0.101,
-   8.9,
-   5.6435,
-   2.398
-  ]
- },
- {
-  "run": "hall-cupboard",
-  "room": "Hall",
-  "kind": "front",
-  "o": "DV2 Hall Tall Unit",
-  "m": "Matt White Joinery",
-  "b": [
-   8.88,
-   5.2465,
-   2.401,
-   8.9,
-   5.6435,
-   2.699
-  ]
- },
- {
-  "run": "hall-cupboard",
-  "room": "Hall",
-  "kind": "strip",
-  "o": "V4 Hall Cupboard Head",
-  "m": "Render White",
-  "b": [
-   8.6,
-   4.445,
-   2.7,
-   8.9,
-   5.675,
-   3.0
+   2.6985
   ]
  }
 ]

@@ -2669,169 +2669,155 @@
   "texts": [
    {
     "s": "finished floor",
-    "x": 127.21,
-    "y": 111.83,
+    "x": 125.2,
+    "y": 115.19,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "400 x 2300",
-    "x": 175.75,
-    "y": 169.21,
+    "x": 175.72,
+    "y": 174.94,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "400 x 2300",
-    "x": 194.42,
-    "y": 169.21,
+    "x": 195.15,
+    "y": 174.94,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "400 x 2300",
-    "x": 157.08,
-    "y": 169.21,
+    "x": 156.29,
+    "y": 174.94,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "400 x 300",
-    "x": 175.75,
-    "y": 229.9,
+    "x": 175.72,
+    "y": 238.09,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "400 x 300",
-    "x": 194.42,
-    "y": 229.9,
+    "x": 195.15,
+    "y": 238.09,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "400 x 300",
-    "x": 157.08,
-    "y": 229.9,
+    "x": 156.29,
+    "y": 238.09,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "400",
-    "x": 157.08,
-    "y": 103.66,
+    "x": 156.29,
+    "y": 106.69,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "400",
-    "x": 175.75,
-    "y": 103.66,
+    "x": 175.72,
+    "y": 106.69,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "400",
-    "x": 194.42,
-    "y": 103.66,
+    "x": 195.15,
+    "y": 106.69,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "30",
-    "x": 204.45,
-    "y": 103.66,
+    "x": 205.59,
+    "y": 106.69,
     "size": 5.5,
     "rot": 0.0
    },
    {
     "s": "1 230",
     "x": 176.45,
-    "y": 94.79,
+    "y": 97.46,
     "size": 8.5,
     "rot": 0.0
    },
    {
     "s": "100",
-    "x": 215.42,
-    "y": 115.61,
+    "x": 217.01,
+    "y": 119.15,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "2 400",
-    "x": 215.42,
-    "y": 222.88,
+    "x": 217.01,
+    "y": 230.8,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "2 700",
-    "x": 215.42,
-    "y": 236.85,
+    "x": 217.01,
+    "y": 245.37,
     "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "ceiling",
-    "x": 215.42,
-    "y": 246.23,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "to suit",
-    "x": 220.08,
-    "y": 241.54,
-    "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "height above\nfinished floor",
-    "x": 215.42,
-    "y": 249.5,
+    "x": 217.01,
+    "y": 248.77,
     "size": 6.0,
     "rot": 0.0
    },
    {
-    "s": "floor to ceiling, about 2 900",
-    "x": 135.38,
-    "y": 178.56,
+    "s": "2 700",
+    "x": 133.7,
+    "y": 179.8,
     "size": 8.5,
     "rot": 90.0
    },
    {
     "s": "ELEVATION  (you are facing west)",
-    "x": 136.08,
-    "y": 260.23,
+    "x": 134.43,
+    "y": 259.95,
     "size": 9.0,
     "rot": 0.0
    },
    {
     "s": "red dashed = units above 950",
-    "x": 205.15,
-    "y": 38.47,
+    "x": 206.32,
+    "y": 38.89,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "wall",
-    "x": 142.15,
-    "y": 62.74,
+    "x": 140.74,
+    "y": 64.15,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "440",
-    "x": 135.38,
-    "y": 52.48,
+    "x": 133.7,
+    "y": 53.47,
     "size": 8.0,
     "rot": 90.0
    },
    {
     "s": "PLAN  (front of the unit at the bottom)",
-    "x": 147.75,
-    "y": 72.08,
+    "x": 146.57,
+    "y": 73.87,
     "size": 9.0,
     "rot": 0.0
    },
@@ -2850,7 +2836,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  1 230 long x 440 deep x floor to ceiling",
+    "s": "Overall  1 230 long x 440 deep x 2 700 high",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -2864,23 +2850,30 @@
     "rot": 0.0
    },
    {
-    "s": "- Strip above the doors closes to the\n  ceiling, wall colour: by the joiner or the\n  builder, to your detail.",
+    "s": "- 30 filler at the north (WC) wall.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- 30 filler at the north (WC) wall.",
+    "s": "- Back is stepped around the column: 290\n  deep for the first 605 at the left (south)\n  end, 440 deep for the rest.",
     "x": 346.55,
-    "y": 191.84,
+    "y": 201.8,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Back is stepped around the column: 290\n  deep for the first 575 at the left (south)\n  end, 440 deep for the rest.",
+    "s": "- Units finish under the suspended ceiling\n  at 2 700. Nothing above it is joinery.",
     "x": 346.55,
     "y": 184.31,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Depth shown = wall to door face.",
+    "x": 346.55,
+    "y": 171.8,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2899,16 +2892,9 @@
     "rot": 0.0
    },
    {
-    "s": "Recess, shadow gap or open niche",
-    "x": 355.57,
-    "y": 131.7,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 124.04,
+    "y": 131.7,
     "size": 7.0,
     "rot": 0.0
    },
