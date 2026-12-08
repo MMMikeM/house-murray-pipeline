@@ -14,20 +14,6 @@
   "hid": false
  },
  {
-  "o": "ES Bench Top",
-  "b": [
-   1.2,
-   4.485,
-   3.732,
-   1.5,
-   5.604,
-   3.762
-  ],
-  "m": "Travertine",
-  "nf": 6,
-  "hid": false
- },
- {
   "o": "ES L Cabinet Back",
   "b": [
    1.2,
@@ -669,20 +655,5 @@
   "nf": 18,
   "hid": false,
   "r12": 1
- },
- {
-  "o": "ES Granite Top",
-  "b": [
-   1.2,
-   5.927,
-   4.072,
-   1.669,
-   7.7,
-   4.184
-  ],
-  "m": "Calacatta Marble",
-  "nf": 6,
-  "hid": false,
-  "nolabel": true
  }
 ]

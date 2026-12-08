@@ -621,20 +621,6 @@
   "hid": false
  },
  {
-  "o": "FB Vanity Top (old)",
-  "b": [
-   -0.455,
-   -0.255,
-   -0.015,
-   0.455,
-   0.255,
-   0.015
-  ],
-  "m": "Travertine",
-  "nf": 6,
-  "hid": false
- },
- {
   "o": "FB Vanity Towel Bar 2 (old)",
   "b": [
    -0.008,
@@ -675,20 +661,5 @@
   "m": "Brushed Steel",
   "nf": 18,
   "hid": false
- },
- {
-  "o": "FB Granite Top",
-  "b": [
-   8.26,
-   1.211,
-   4.072,
-   8.729,
-   2.11,
-   4.184
-  ],
-  "m": "Calacatta Marble",
-  "nf": 6,
-  "hid": false,
-  "nolabel": true
  }
 ]

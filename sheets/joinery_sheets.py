@@ -16,12 +16,12 @@ FFL = {0: 0.0, 1: 3.312}
 COL = {
     'Matt White Joinery': '#ffffff', 'White Matt Carcass': '#f3f3f1', 'Render White': '#ececec',
     'Oak': '#dcbd8f', 'Oak Furniture HQ': '#dcbd8f',
-    'Calacatta Marble': '#dfe3e6', 'Gap Shadow': '#8c8c8c', 'Black Glass': '#2b2b2b',
+    'Gap Shadow': '#8c8c8c', 'Black Glass': '#2b2b2b',
     'Appliance Steel': '#a9adb1', 'Brushed Steel': '#a9adb1', 'Black Steel': '#2b2b2b',
     'Sink Composite Black': '#2b2b2b', 'Mirror': '#cfe4ee', 'Glass': '#e4f0f4',
     'LED Diffuser Opal': '#ffe9a6', 'LED Diffuser Opal Low': '#ffe9a6', 'LED Strip Opal': '#ffe9a6', 'KL Ceiling Matte': '#ececec',
 }
-LEGEND = [('#ffffff', 'Matt white fronts / panels'), ('#dcbd8f', 'Oak'), ('#dfe3e6', 'Stone worktop / upstand'),
+LEGEND = [('#ffffff', 'Matt white fronts / panels'), ('#dcbd8f', 'Oak'),
           ('#8c8c8c', 'Recess, shadow gap or open niche'), ('#2b2b2b', 'Recessed plinth, black appliance or sink'),
           ('#a9adb1', 'Steel'), ('#cfe4ee', 'Mirror'), ('#ffe9a6', 'LED strip')]
 
@@ -51,13 +51,13 @@ def box(xmin=-99, xmax=99, ymin=-99, ymax=99, zmin=-99, zmax=99):
 # (sheet no, title, groups, view, filter, storey, notes)
 VIEWS = [
     ('J-01', 'Kitchen: west run with oven tower and pantry tall', ['Kitchen', 'Mudroom'], 'W', box(xmin=1.2, xmax=1.83, ymin=3.85, ymax=7.094), 0,
-     ['Black panel in the tall unit = built-in oven position.', 'Steel strip under the oak wall units = integrated extractor, 900 wide, over the hob.'], [(0.92, 1.36, 'OVEN'), (0.3, 1.36, 'microwave\nbehind door'), (2.29, 1.0, 'HOB below, extractor above')], [(2.29, 0.3, 'hob cut-out 830 x 510')]),
+     ['Black panel in the tall unit = built-in oven position.', 'Steel strip under the oak wall units = integrated extractor, 900 wide, over the hob.'], [(0.92, 1.36, 'OVEN'), (0.3, 1.36, 'microwave\nbehind door'), (2.29, 1.0, 'HOB below, extractor above')], ()),
     ('J-02', 'Kitchen: north run under the window', ['Kitchen'], 'N', box(ymin=7.075, xmin=1.2, xmax=5.72), 0,
-     ['Window sits between the upstand and the wall units.', 'Sink cut-out 760 x 450 in the worktop, centred on the two 450 doors.'], [(0.29, 0.48, 'west run\nsee J-01'), (4.23, 0.48, 'east run\nsee J-03'), (0.29, 2.34, 'west run\nsee J-01'), (4.23, 2.34, 'east run\nsee J-03'), (2.26, 1.52, 'WINDOW')], [(2.26, 0.27, 'sink 760 x 450')]),
+     ['Window sits below the wall units.'], [(0.29, 0.48, 'west run\nsee J-01'), (4.23, 0.48, 'east run\nsee J-03'), (0.29, 2.34, 'west run\nsee J-01'), (4.23, 2.34, 'east run\nsee J-03'), (2.26, 1.52, 'WINDOW')], [(2.26, 0.27, 'sink 760 x 450')]),
     ('J-03', 'Kitchen: east run with fridge housing', ['Kitchen'], 'E', box(xmin=5.09, xmax=5.73, ymin=4.45, ymax=7.094), 0,
      ['Open void between the two full-height panels = fridge-freezer space, 900 clear.'], [(1.585, 1.3, 'FRIDGE-FREEZER\nspace, 900 clear')], [(1.585, 0.3, 'fridge-freezer')]),
     ('J-04', 'Kitchen island', ['Kitchen'], 'W', box(xmin=2.9, xmax=4.01, ymin=4.44, ymax=5.98, zmax=1.0), 0,
-     ['Drawer fronts both long sides (same on the far side).', 'Kickplate runs tight between the two stone ends, set back 100 from the drawer fronts on the long sides.', 'Stone waterfall ends and top.']),
+     ['Drawer fronts both long sides (same on the far side).', 'Kickplate runs the full length of the unit, set back 100 from the drawer fronts on the long sides.']),
     ('J-05', 'Mudroom bench and coat niche', ['Mudroom'], 'N', box(xmax=1.2), 0, ['Coat hooks on the oak back panel.', '30 filler at the west wall beside the overhead doors.']),
     ('J-06', 'Entrance hall tall cupboard', ['Hall'], 'W', box(), 0, ['Bulkhead above closes to the ceiling.', '30 filler at the north (WC) wall.', 'Back is stepped around the column: 290 deep for the first 575 at the left (south) end, 440 deep for the rest.']),
     ('J-07', 'Living room: west cabinet wall', ['Living west wall'], 'W', box(), 0, ['Oak-lined open niche between the lower and upper doors.', '30 filler at the south wall; the north door laps the end panel.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, about 100 at a 2 900 ceiling: scribe it to the ceiling on site. No door taller than 2 700.']),
@@ -181,11 +181,11 @@ def sheet(pdf, outdir, no, title, groups, view, flt, storey, notes, data, ann_e=
     for r in R:
         r['h0'] -= H0; r['h1'] -= H0; r['d0'] -= D0; r['d1'] -= D0
     W, DP = H1 - H0, D1 - D0
-    _unit = [r for r in R if not any(k in r['o'] for k in ('Pull', 'Worktop', 'Granite', 'Handle', 'Towel')) and r['m'] != 'Calacatta Marble']
+    _unit = [r for r in R if not any(k in r['o'] for k in ('Pull', 'Handle', 'Towel'))]
     _doors = [r for r in _unit if r['d1'] - r['d0'] <= 0.03 and r['h1'] - r['h0'] >= 0.2 and r['v1'] - r['v0'] >= 0.2 and r['m'] not in ('Gap Shadow', 'Mirror', 'Glass')]
-    DJ = DP - min(r['d0'] for r in (_doors or _unit or R))   # unit depth: wall to the face of the doors (no pulls, no worktop overhang)
+    DJ = DP - min(r['d0'] for r in (_doors or _unit or R))   # unit depth: wall to the face of the doors (no pulls)
     if no in ('J-01', 'J-02', 'J-03'):
-        notes = list(notes) + ['Units finish under the suspended ceiling at 2 700. Nothing above it is joinery.', 'Depth shown = wall to door face. Worktop oversails the doors by 20.']
+        notes = list(notes) + ['Units finish under the suspended ceiling at 2 700. Nothing above it is joinery.', 'Depth shown = wall to door face.']
 
     def visible(r):
         cx, cy = (r['h0'] + r['h1']) / 2, (r['v0'] + r['v1']) / 2
@@ -276,7 +276,7 @@ def sheet(pdf, outdir, no, title, groups, view, flt, storey, notes, data, ann_e=
     for r in hi:
         ax2.add_patch(Rectangle((r['h0'], DP - r['d1']), r['h1'] - r['h0'], r['d1'] - r['d0'], fc='none', ec='#c0392b', lw=0.6, ls=(0, (4, 3))))
     if hi:
-        ax2.text(W, DP + 0.08, 'red dashed = units above worktop height', fontsize=6.5, color='#c0392b', ha='right', va='top')
+        ax2.text(W, DP + 0.08, 'red dashed = units above 950', fontsize=6.5, color='#c0392b', ha='right', va='top')
     for (hh, dd, tx) in ann_p:
         ax2.text(hh, DP - dd, renum(tx), fontsize=6.8, ha='center', va='center', color='#1b4f9c', weight='bold',
                  bbox=dict(boxstyle='round,pad=0.2', fc='white', ec='#1b4f9c', lw=0.6))
@@ -340,7 +340,7 @@ if __name__ == '__main__':
             for t in ['Each sheet covers one run: an elevation facing the run, with its plan below.',
                       'Numbers on a front give its nominal module, width x height. Fronts are drawn with a 3 mm gap.',
                       'The row under the elevation gives module widths; the long line gives the overall length.',
-                      'Red dashed outlines on a plan are units above worktop height.',
+                      'Red dashed outlines on a plan are units above 950.',
                       '',
                       'Heights are measured from the finished floor of each room.',
                       'Where a run meets the ceiling, the top strip is marked "to suit" and is cut to the ceiling as built.',
@@ -349,7 +349,7 @@ if __name__ == '__main__':
                       'the module sizes and take up the difference in the end fillers. Happy to discuss alternatives.',
                       '',
                       'Plinths are recessed, 100 high; black in the kitchen.',
-                      'Appliances, basins, taps and worktop stone are shown for position only.',
+                      'Appliances, basins and taps are shown for position only.',
                       'Handles, hinges, drawer runners and internal fittings are open for your recommendation.']:
                 fig.text(x, y, t, fontsize=9.5); y -= 0.026
             pdf.savefig(fig); plt.close(fig)

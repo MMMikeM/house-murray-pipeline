@@ -423,35 +423,5 @@
   "m": "Gap Shadow",
   "nf": 6,
   "hid": false
- },
- {
-  "o": "WC Vanity Top",
-  "b": [
-   -0.295,
-   -0.215,
-   -0.002999999999999999,
-   0.295,
-   0.215,
-   0.027
-  ],
-  "m": "Travertine",
-  "nf": 6,
-  "hid": false,
-  "r12": 1
- },
- {
-  "o": "WC Granite Top",
-  "b": [
-   8.45,
-   5.921,
-   0.772,
-   8.919,
-   6.71,
-   0.884
-  ],
-  "m": "Calacatta Marble",
-  "nf": 6,
-  "hid": false,
-  "nolabel": true
  }
 ]
