@@ -13,7 +13,6 @@
  {"run": "kitchen-east", "rule": "nominal size", "reason": "frozen run: fixed when the run is ported"},
  {"run": "kitchen-island", "rule": "gaps", "reason": "frozen run: fixed when the run is ported"},
  {"run": "kitchen-island", "rule": "nominal size", "reason": "frozen run: fixed when the run is ported"},
- {"run": "mudroom-bench", "rule": "door top", "reason": "frozen run: fixed when the run is ported"},
  {"run": "mudroom-bench", "rule": "door width", "reason": "frozen run: fixed when the run is ported"},
  {"run": "mudroom-bench", "rule": "nominal size", "reason": "frozen run: fixed when the run is ported"},
  {"run": "mudroom-bench", "rule": "plinth", "reason": "frozen run: fixed when the run is ported"},

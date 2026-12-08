@@ -6,7 +6,11 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
-from levels import FINISHED_FLOOR, CEILING, SLAB_CEILING
+from levels import FINISHED_FLOOR
+
+# A drawing placeholder, not a ceiling height: no ceiling height is known. It only sets where the line above the strip is drawn,
+# and nothing is measured from it; the generator and the checks never read it.
+TOP_LINE_PLACEHOLDER = 2.90
 from matplotlib.patches import Rectangle
 from matplotlib.backends.backend_pdf import PdfPages
 
@@ -109,7 +113,7 @@ def dim_v(ax, a, b, x, txt=None, fs=7.5, tick=0.02, side='left'):
 
 def sheet(pdf, outdir, sh, rows):
     title, view, notes = sh['title'], sh['facing'], list(sh['notes'])
-    clip, top = clip_to(**sh['clip']), CEILING[sh['ceiling']] if sh.get('under_ceiling') else None
+    clip = clip_to(**sh['clip'])
     shown = sh['runs'] + sh.get('context', [])
     ph, pd_ = PROJ[view]
     R = []
@@ -117,23 +121,25 @@ def sheet(pdf, outdir, sh, rows):
         b = clip(x['b']) if x['run'] in shown else None
         if b is None:
             continue
-        if top and b[5] > top:
-            b = list(b); b[5] = top
         h0, h1 = ph(b)
         d0, d1 = pd_(b)
-        R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind']))
+        R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit'))
     floor = FINISHED_FLOOR[sh['storey']]
     zmin = min(r['v0'] for r in R)
     z0 = sh.get('finished_floor', zmin if sh['storey'] == 'GF' and abs(zmin - floor) < 0.02 else floor)
     for r in R:
         r['v0'] -= z0
         r['v1'] -= z0
-    R = [r for r in R if r['v0'] < SLAB_CEILING - 1e-6]
-    for r in R:
-        r['v1'] = min(r['v1'], SLAB_CEILING)
+    R = [r for r in R if r['v0'] < TOP_LINE_PLACEHOLDER - 1e-6]
+    # Overall height: the top of what is designed. A part marked to suit, or one the model runs past the placeholder, goes on up to the line.
+    up_to_line = [r for r in R if r['to_suit'] or r['v1'] >= TOP_LINE_PLACEHOLDER - 1e-6]
+    HT = max(r['v1'] for r in R if r not in up_to_line and r['kind'] not in NOT_SOLID)
+    closure = bool(up_to_line) or sh.get('closure_above', False)
+    for r in up_to_line:
+        r['v1'] = TOP_LINE_PLACEHOLDER
     body = [r for r in R if r['kind'] != 'fitting']     # a towel bar or pull is not part of the overall length
     H0, H1 = min(r['h0'] for r in body), max(r['h1'] for r in body)
-    V1 = max(r['v1'] for r in R)
+    V1 = TOP_LINE_PLACEHOLDER if closure else HT
     D0, D1 = min(r['d0'] for r in R), max(r['d1'] for r in R)
     for r in R:
         r['h0'] -= H0; r['h1'] -= H0; r['d0'] -= D0; r['d1'] -= D0
@@ -141,8 +147,6 @@ def sheet(pdf, outdir, sh, rows):
     _unit = [r for r in R if not any(k in r['o'] for k in ('Pull', 'Handle', 'Towel'))]
     _doors = [r for r in _unit if r['d1'] - r['d0'] <= 0.03 and r['h1'] - r['h0'] >= 0.2 and r['v1'] - r['v0'] >= 0.2 and r['kind'] not in NOT_SOLID and r['m'] not in ('Mirror', 'Glass')]
     DJ = DP - min(r['d0'] for r in (_doors or _unit or R))   # unit depth: wall to the face of the doors (no pulls)
-    if top:
-        notes += [f'Units finish under the suspended ceiling at {r10(top)}. Nothing above it is joinery.', 'Depth shown = wall to door face.']
 
     def visible(r):
         cx, cy = (r['h0'] + r['h1']) / 2, (r['v0'] + r['v1']) / 2
@@ -211,15 +215,15 @@ def sheet(pdf, outdir, sh, rows):
         if v - last < 0.045:
             continue
         ax.plot([W + 0.03, xl], [v, v], color='k', lw=0.5)
-        to_ceiling = V1 >= SLAB_CEILING - 1e-6 and v >= V1 - 1e-6
+        to_ceiling = closure and v >= V1 - 1e-6
         tight = to_ceiling and last > 0 and v - last < 0.2
         ax.text(xl + 0.02, v + (0.035 if tight else 0), 'ceiling' if to_ceiling else r10(v), fontsize=6.8, va='center', ha='left')
         if to_ceiling and last > 0:
             ax.annotate('', xy=(xl + 0.09, v - 0.012), xytext=(xl + 0.09, last + 0.012), arrowprops=dict(arrowstyle='<->', lw=0.5, color='#b3261e'))
-            ax.text(xl + (0.3 if tight else 0.12), (v + last) / 2, 'strip to suit' if tight else 'to suit', fontsize=6, va='center', ha='left', color='#b3261e')
+            ax.text(xl + (0.3 if tight else 0.12), (v + last) / 2, 'strip to suit,\nmeasure on site' if tight else 'to suit,\nmeasure on site', fontsize=6, va='center', ha='left', color='#b3261e')
         last = v
     ax.text(xl + 0.02, V1 + 0.07, 'height above\nfinished floor', fontsize=6, ha='left', va='bottom')
-    dim_v(ax, 0, V1, -0.25, txt=f'floor to ceiling, about {r10(SLAB_CEILING)}' if V1 >= SLAB_CEILING - 1e-6 else r10(V1), fs=8.5)
+    dim_v(ax, 0, HT, -0.25, txt=r10(HT), fs=8.5)
     ax.text(-0.25, V1 + 0.3, f'ELEVATION  (you are facing {FACING[view]})', fontsize=9, weight='bold', va='bottom')
 
     # plan
@@ -248,7 +252,7 @@ def sheet(pdf, outdir, sh, rows):
     tb.add_patch(Rectangle((0, 0), 1, 1, fc='none', ec='k', lw=1, clip_on=False))
     tb.text(0.06, 0.96, PRINTED[sh['id']], fontsize=22, weight='bold', va='top')
     tb.text(0.06, 0.895, title, fontsize=11, weight='bold', va='top', wrap=True)
-    tb.text(0.06, 0.80, f'Overall  {r10(W)} long x {r10(DJ)} deep x ' + ('floor to ceiling' if V1 >= SLAB_CEILING - 1e-6 else f'{r10(V1)} high'), fontsize=8, va='top')
+    tb.text(0.06, 0.80, f'Overall  {r10(W)} long x {r10(DJ)} deep x {r10(HT)} high' + ('\nStrip above to suit, measure on site' if closure else ''), fontsize=8, va='top')
     tb.texts[1].set_text(textwrap.fill(title, 30))
     tb.text(0.06, 0.985, SECTION_OF[sh['id']].upper(), fontsize=7, va='top', color='#555')
     y = 0.75
@@ -270,7 +274,7 @@ def sheet(pdf, outdir, sh, rows):
     pdf.savefig(fig)
     fig.savefig(os.path.join(outdir, f"{sh['id']}.png"), dpi=70)
     plt.close(fig)
-    return dict(id=sh['id'], W=round(W, 3), D=round(DJ, 3), H=round(V1, 3), n=len(R), fronts=len(fronts))
+    return dict(id=sh['id'], W=round(W, 3), D=round(DJ, 3), H=round(HT, 3), n=len(R), fronts=len(fronts))
 
 
 if __name__ == '__main__':
@@ -298,8 +302,8 @@ if __name__ == '__main__':
                       'Red dashed outlines on a plan are units above 950.',
                       '',
                       'Heights are measured from the finished floor of each room.',
-                      'Where a run meets the ceiling, the strip above the doors is marked "to suit": by the joiner or the builder, to your detail.',
-                      'Ceiling heights shown are approximate.',
+                      'Above every door top there is a strip or closure, to suit, measure on site: by the joiner or the builder, to your detail.',
+                      'No ceiling heights are given. The line at the top of an elevation only marks where the strip ends.',
                       'Wall-to-wall sizes will move a little once the rooms are plastered and tiled. Our intent is to keep',
                       'the module sizes and take up the difference in the end fillers. Happy to discuss alternatives.',
                       '',

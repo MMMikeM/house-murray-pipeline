@@ -236,8 +236,9 @@
    0.0,
    8.881,
    4.465,
-   2.697
-  ]
+   2.7
+  ],
+  "top": "to suit"
  },
  {
   "run": "hall-cupboard",
@@ -253,5 +254,21 @@
    5.675,
    2.6985
   ]
+ },
+ {
+  "run": "hall-cupboard",
+  "room": "Hall",
+  "kind": "strip",
+  "o": "V4 Hall Cupboard Head",
+  "m": "Render White",
+  "b": [
+   8.878,
+   4.445,
+   2.7,
+   8.88,
+   5.675,
+   2.7
+  ],
+  "top": "to suit"
  }
 ]

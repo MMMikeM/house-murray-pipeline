@@ -9,13 +9,16 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'sheets'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from levels import FINISHED_FLOOR, CEILING  # noqa: E402
+from levels import FINISHED_FLOOR  # noqa: E402
 import joinery_rows as G  # noqa: E402
 
 TOL = 0.001
 # A break this close to its rule is left alone in the frozen rows: it resolves when the run is generated.
 RESOLVES_ON_PORT = 0.003
 SAME_PLANE = 0.003
+# Design door tops of the runs not yet ported; each moves into its spec as `door_top`. The island has no door line and is not checked.
+DOOR_TOP = {'kitchen-west': 2.700, 'kitchen-north': 2.700, 'kitchen-east': 2.700, 'mudroom-bench': 2.700,
+            'media-wall': 2.800, 'walk-in-west': 2.800, 'walk-in-east': 2.800}
 # as joinery_sheets.PROJ: the horizontal and the depth of a box for each facing
 ACROSS = {'N': lambda b: (b[0], b[3]), 'S': lambda b: (-b[3], -b[0]), 'W': lambda b: (b[1], b[4]), 'E': lambda b: (-b[4], -b[1])}
 AWAY = {'N': lambda b: (b[1], b[4]), 'S': lambda b: (-b[4], -b[1]), 'W': lambda b: (-b[3], -b[0]), 'E': lambda b: (b[0], b[3])}
@@ -32,7 +35,6 @@ def box_text(r):
 def frozen_breaks(run, rows, sheet):
     """(rule, what is wrong, the rows involved, how far off the rule in metres) for one frozen run, read in its own sheet's view."""
     floor = sheet.get('finished_floor', FINISHED_FLOOR[sheet['storey']])
-    door_top = min(G.DOOR_TOP, CEILING[sheet['ceiling']]) if 'ceiling' in sheet else G.DOOR_TOP
     view = [dict(r=r, u=ACROSS[sheet['facing']](r['b']), d=AWAY[sheet['facing']](r['b']), z=(r['b'][2] - floor, r['b'][5] - floor)) for r in rows]
     fronts = [p for p in view if p['r']['kind'] == 'front' and p['d'][1] - p['d'][0] <= 0.03]
     out = []
@@ -53,13 +55,13 @@ def frozen_breaks(run, rows, sheet):
             off = mm(size) % G.NOMINAL_STEP
             if min(off, G.NOMINAL_STEP - off) > mm(TOL) and p['r']['m'] not in ('Mirror', 'Glass'):
                 out.append(('nominal size', f'a front with a nominal size of {mm(size)}', [p['r']], min(off, G.NOMINAL_STEP - off) / 1000))
-    height = max(p['z'][1] for p in view)
     on_floor = min(p['z'][0] for p in view) < 0.02
     if fronts and on_floor:
         low = min(fronts, key=lambda p: p['z'][0])
         if abs(low['z'][0] - G.GAP / 2 - G.PLINTH) > TOL:
             out.append(('plinth', f"the lowest front starts {mm(low['z'][0] - G.GAP / 2)} above the floor", [low['r']], abs(low['z'][0] - G.GAP / 2 - G.PLINTH)))
-    if fronts and height > G.FULL_HEIGHT:
+    if fronts and run in DOOR_TOP:
+        door_top = DOOR_TOP[run]
         high = max(fronts, key=lambda p: p['z'][1])
         if abs(high['z'][1] + G.GAP / 2 - door_top) > TOL:
             out.append(('door top', f"the highest front tops out at {mm(high['z'][1] + G.GAP / 2)}, not {mm(door_top)}", [high['r']], abs(high['z'][1] + G.GAP / 2 - door_top)))

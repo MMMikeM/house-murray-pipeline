@@ -47,7 +47,6 @@
  "sheets": [
   {
    "id": "kitchen-west",
-   "ceiling": "kitchen",
    "title": "Kitchen: west run with oven tower and pantry tall",
    "runs": [
     "kitchen-west"
@@ -63,10 +62,11 @@
     "ymax": 7.094
    },
    "storey": "GF",
-   "under_ceiling": true,
    "notes": [
+    "Door tops at 2 700. Above them a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail.",
     "Grey opening in the tall unit = built-in oven niche.",
-    "Integrated extractor, 900 wide, housed under the oak wall units."
+    "Integrated extractor, 900 wide, housed under the oak wall units.",
+    "Depth shown = wall to door face."
    ],
    "elevation_labels": [
     [
@@ -84,11 +84,11 @@
      1.0,
      "extractor above"
     ]
-   ]
+   ],
+   "closure_above": true
   },
   {
    "id": "kitchen-north",
-   "ceiling": "kitchen",
    "title": "Kitchen: north run under the window",
    "runs": [
     "kitchen-north"
@@ -104,9 +104,10 @@
     "xmax": 5.72
    },
    "storey": "GF",
-   "under_ceiling": true,
    "notes": [
-    "Window sits below the wall units."
+    "Door tops at 2 700. Above them a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail.",
+    "Window sits below the wall units.",
+    "Depth shown = wall to door face."
    ],
    "elevation_labels": [
     [
@@ -134,11 +135,11 @@
      1.52,
      "WINDOW"
     ]
-   ]
+   ],
+   "closure_above": true
   },
   {
    "id": "kitchen-east",
-   "ceiling": "kitchen",
    "title": "Kitchen: east run with fridge housing",
    "runs": [
     "kitchen-east"
@@ -151,9 +152,10 @@
     "ymax": 7.094
    },
    "storey": "GF",
-   "under_ceiling": true,
    "notes": [
-    "Open void between the two full-height panels = fridge-freezer space, 900 clear."
+    "Door tops at 2 700. Above them a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail.",
+    "Open void between the two full-height panels = fridge-freezer space, 900 clear.",
+    "Depth shown = wall to door face."
    ],
    "elevation_labels": [
     [
@@ -168,11 +170,11 @@
      0.3,
      "fridge-freezer"
     ]
-   ]
+   ],
+   "closure_above": true
   },
   {
    "id": "kitchen-island",
-   "ceiling": "kitchen",
    "title": "Kitchen island",
    "runs": [
     "kitchen-island"
@@ -210,9 +212,7 @@
   },
   {
    "id": "hall-cupboard",
-   "ceiling": "hall",
    "title": "Entrance hall tall cupboard",
-   "under_ceiling": true,
    "runs": [
     "hall-cupboard"
    ],
@@ -220,13 +220,14 @@
    "clip": {},
    "storey": "GF",
    "notes": [
+    "Door tops at 2 700. Above them a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail.",
     "30 filler at the north (WC) wall.",
-    "Back is stepped around the column: 290 deep for the first 605 at the left (south) end, 440 deep for the rest."
+    "Back is stepped around the column: 290 deep for the first 605 at the left (south) end, 440 deep for the rest.",
+    "Depth shown = wall to door face."
    ]
   },
   {
    "id": "living-west",
-   "ceiling": "ground floor slab",
    "title": "Living room: west cabinet wall",
    "runs": [
     "living-west"
@@ -237,12 +238,11 @@
    "notes": [
     "Oak-lined open niche between the lower and upper doors.",
     "30 filler at the south wall; the north door laps the end panel.",
-    "Door tops at 2 800. Above them a strip set back 20, wall colour, closing to the ceiling: by the joiner or the builder, to your detail. No door taller than 2 700."
+    "Door tops at 2 800. Above them a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail. No door taller than 2 700."
    ]
   },
   {
    "id": "media-wall",
-   "ceiling": "ground floor slab",
    "title": "Living room: media wall",
    "runs": [
     "media-wall"
@@ -257,7 +257,6 @@
   },
   {
    "id": "office-cupboards",
-   "ceiling": "ground floor slab",
    "title": "Office cupboards",
    "runs": [
     "office-cupboards"
@@ -272,12 +271,11 @@
    "notes": [
     "Five 480 modules. Oak pulls: doors 1+2 and 3+4 as pairs, door 5 single.",
     "West end exposed: door laps the end panel. East end: 30 filler to the wall.",
-    "Door tops at 2 800. Above them a strip set back 20, wall colour, closing to the ceiling: by the joiner or the builder, to your detail. No door taller than 2 700."
+    "Door tops at 2 800. Above them a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail. No door taller than 2 700."
    ]
   },
   {
    "id": "wc-vanity",
-   "ceiling": "wc",
    "title": "Downstairs WC: vanity and mirror cabinet",
    "runs": [
     "wc-vanity"
@@ -300,7 +298,6 @@
   },
   {
    "id": "laundry-west",
-   "ceiling": "first floor slab",
    "title": "Laundry: west run",
    "runs": [
     "laundry-west"
@@ -324,7 +321,6 @@
   },
   {
    "id": "laundry-north",
-   "ceiling": "first floor slab",
    "title": "Laundry: north run and machine stack",
    "runs": [
     "laundry-north"
@@ -355,7 +351,6 @@
   },
   {
    "id": "walk-in-west",
-   "ceiling": "first floor slab",
    "title": "Walk-in wardrobe: west run",
    "runs": [
     "walk-in-west"
@@ -389,7 +384,6 @@
   },
   {
    "id": "walk-in-east",
-   "ceiling": "first floor slab",
    "title": "Walk-in wardrobe: east run",
    "runs": [
     "walk-in-east"
@@ -408,7 +402,6 @@
   },
   {
    "id": "en-suite-vanity",
-   "ceiling": "en-suite",
    "title": "En-suite: double vanity and mirror cabinets",
    "runs": [
     "en-suite-vanity"
@@ -430,7 +423,6 @@
   },
   {
    "id": "family-bath",
-   "ceiling": "family bathroom",
    "title": "Family bathroom: vanity, mirror cabinet, tall unit",
    "runs": [
     "family-bath",
@@ -454,7 +446,6 @@
   },
   {
    "id": "guest-wardrobe",
-   "ceiling": "first floor slab",
    "title": "Guest room wardrobe",
    "runs": [
     "guest-wardrobe"
@@ -464,12 +455,11 @@
    "storey": "FF",
    "notes": [
     "Four 480 doors with top boxes over. West end exposed: door laps the end panel. East end: 30 filler to the wall.",
-    "Door tops at 2 800. Above them a strip set back 20, wall colour, closing to the ceiling: by the joiner or the builder, to your detail. No door taller than 2 700."
+    "Door tops at 2 800. Above them a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail. No door taller than 2 700."
    ]
   },
   {
    "id": "kids-wardrobe",
-   "ceiling": "first floor slab",
    "title": "Kids' room wardrobe",
    "runs": [
     "kids-wardrobe"
@@ -479,7 +469,7 @@
    "storey": "FF",
    "notes": [
     "Four 480 doors with top boxes over. North end exposed: door laps the end panel. South end: 30 filler to the wall.",
-    "Door tops at 2 800. Above them a strip set back 20, wall colour, closing to the ceiling: by the joiner or the builder, to your detail. No door taller than 2 700."
+    "Door tops at 2 800. Above them a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail. No door taller than 2 700."
    ]
   }
  ]

@@ -13,7 +13,7 @@ import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'sheets'))
-from levels import FINISHED_FLOOR, SLAB_TOP, CEILING  # noqa: E402
+from levels import FINISHED_FLOOR, SLAB_TOP  # noqa: E402
 
 SPECS = os.path.join(ROOT, 'specs')
 ROWS_FILE = os.path.join(ROOT, 'sheets', 'joinery_patched.json')
@@ -26,7 +26,7 @@ GAP = 0.003                 # between fronts; each front gives up half
 FILLER = 0.030              # at a wall, in the door finish; scribed on site, so it also takes what the modules leave over
 MAX_FILLER = 0.050
 PLINTH = 0.100
-DOOR_TOP = 2.800
+DOOR_TOP = 2.800            # a spec sets its own with `door_top` where the design differs (2 700 in the kitchen, hall and mudroom)
 MAX_DOOR_HEIGHT = 2.700
 MAX_HINGED_WIDTH = 0.500
 STRIP_SETBACK = 0.020       # the strip above the doors, behind the door face
@@ -39,11 +39,9 @@ PANEL = 0.020               # end panel thickness
 LINING = 0.018              # boards lining an open niche
 STRIP = 0.002               # the strip is drawn as a skin
 PLINTH_SETBACK, PLINTH_FACE = 0.050, 0.020
-PANEL_BELOW_CEILING = 0.003
 PULL_WIDTH, PULL_PROUD, PULL_LENGTH = 0.025, 0.028, 0.320
 PULL_INSET, PULL_CENTRE = 0.017, 1.050
 OPEN_BETWEEN_TIERS = 0.050  # a taller space between two fronts is an open zone, not a gap
-FULL_HEIGHT = 2.600         # a column this tall is meant to reach the door line; lower units (vanities, mirror cabinets) are not
 
 # The vanity type: one design for every bathroom, so only position, widths and cabinets change between rooms.
 VANITY_DEPTH = 0.445        # wall to drawer face
@@ -64,18 +62,13 @@ def sheet_of(run):
     return next(sh for sh in json.load(open(SHEETS_FILE))['sheets'] if run in sh['runs'])
 
 
-def ceiling(run):
-    """The ceiling a run stands under, from its sheet: the joinery runs up to it."""
-    return CEILING[sheet_of(run)['ceiling']]
-
-
 def finished_floor(spec):
     """A sheet can set its own floor, where a room's finish differs from its storey's (the WC's tiles)."""
     return sheet_of(spec['run']).get('finished_floor', FINISHED_FLOOR[spec['storey']])
 
 
-def door_top(run):
-    return min(DOOR_TOP, ceiling(run))
+def door_top(spec):
+    return spec.get('door_top', DOOR_TOP * 1000) * MM
 
 
 RENDER_MATERIAL = {
@@ -98,7 +91,7 @@ def wardrobe_parts(spec):
     assert spec['ends'] == {'left': 'panel', 'right': 'filler'}, 'only a panel at the left and a filler at the right are built so far'
     (x0, y0), (x1, y1) = spec['front_line']['from'], spec['front_line']['to']
     length = (abs(x1 - x0) + abs(y1 - y0)) * MM
-    depth, joinery_top, doors_top = spec['depth'] * MM, ceiling(spec['run']), door_top(spec['run'])
+    depth, doors_top = spec['depth'] * MM, door_top(spec)
     below_finish = SLAB_TOP[spec['storey']] - FINISHED_FLOOR[spec['storey']]
     names, finish = spec['object_names'], spec['finish']
     half = GAP / 2
@@ -125,17 +118,17 @@ def wardrobe_parts(spec):
         else:
             edge = m['u0'] + half + PULL_INSET; u = (edge, edge + PULL_WIDTH)
         part('fitting', names['pull'].format(n=n), finish['pulls'], u, (-PULL_PROUD, 0), pull_z)
-    part('carcass', names['carcass'], finish['carcass'], (PANEL, length), (FRONT, depth), (PLINTH, joinery_top))
-    part('panel', names['end_panel'], finish['end_panel'], (0, PANEL), (FRONT, depth), (below_finish, joinery_top - PANEL_BELOW_CEILING))
+    part('carcass', names['carcass'], finish['carcass'], (PANEL, length), (FRONT, depth), (PLINTH, doors_top))
+    part('panel', names['end_panel'], finish['end_panel'], (0, PANEL), (FRONT, depth), (below_finish, doors_top), to_suit=True)
     part('shadow', names['plinth'], 'shadow', (PANEL, length), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
     part('filler', names['filler'], finish['filler'], (left + half, length), (0, FRONT), (fronts_bottom, fronts_top), end='filler', width=length - left)
-    strip_above(part, spec, length, doors_top, joinery_top)
+    strip_above(part, spec, length, doors_top)
     return parts, length
 
 
-def strip_above(part, spec, length, doors_top, joinery_top):
-    if joinery_top > doors_top + 1e-6:
-        part('strip', spec['object_names']['strip'], spec['finish']['strip'], (0, length), (STRIP_SETBACK, STRIP_SETBACK + STRIP), (doors_top, joinery_top))
+def strip_above(part, spec, length, doors_top):
+    """No ceiling height is known: the strip, and an end panel beside it, stop at the door top in the rows and are marked to suit."""
+    part('strip', spec['object_names']['strip'], spec['finish']['strip'], (0, length), (STRIP_SETBACK, STRIP_SETBACK + STRIP), (doors_top, doors_top), to_suit=True)
 
 
 def tiered_parts(spec):
@@ -145,7 +138,7 @@ def tiered_parts(spec):
     Each end is a filler at a wall, a corner strip where the run meets another run's door face, or an end panel the last door laps."""
     (x0, y0), (x1, y1) = spec['front_line']['from'], spec['front_line']['to']
     length = (abs(x1 - x0) + abs(y1 - y0)) * MM
-    depth, joinery_top, doors_top = spec['depth'] * MM, ceiling(spec['run']), door_top(spec['run'])
+    depth, doors_top = spec['depth'] * MM, door_top(spec)
     below_finish = SLAB_TOP[spec['storey']] - FINISHED_FLOOR[spec['storey']]
     names, finish = spec['object_names'], spec['finish']
     half = GAP / 2
@@ -203,7 +196,7 @@ def tiered_parts(spec):
         if end == 'panel':
             u = (0, PANEL) if side == 'left' else (length - PANEL, length)
             for a, b, deep in depth_pieces(*u):
-                part('panel', names['end_panel'], finish['end_panel'], (a, b), (FRONT, deep), (below_finish, joinery_top - PANEL_BELOW_CEILING))
+                part('panel', names['end_panel'], finish['end_panel'], (a, b), (FRONT, deep), (below_finish, doors_top), to_suit=True)
             continue
         u = (0, m['u0'] - half) if side == 'left' else (m['u1'] + half, length)
         line = m['u0'] if side == 'left' else length - m['u1']
@@ -211,7 +204,7 @@ def tiered_parts(spec):
             part('filler', names['filler'], finish['filler'], u, (back, back + FRONT), (bottom + half, top - half), end=end, width=line)
     for o in spec.get('openings', []):
         part('opening', names['opening'], 'shadow', (o['left'] * MM, o['right'] * MM), (FRONT, depth), (o['bottom'] * MM, o['top'] * MM))
-    strip_above(part, spec, length, doors_top, joinery_top)
+    strip_above(part, spec, length, doors_top)
     return parts, length
 
 
@@ -344,7 +337,8 @@ def rows_from(spec, parts):
         xs = sorted(x0 * MM + ax * u + dx * d for u, d in zip(p['u'], p['d']))
         ys = sorted(y0 * MM + ay * u + dy * d for u, d in zip(p['u'], p['d']))
         box = [xs[0], ys[0], floor + p['z'][0], xs[1], ys[1], floor + p['z'][1]]
-        rows.append({'run': spec['run'], 'room': spec['room'], 'kind': p['kind'], 'o': p['name'], 'm': RENDER_MATERIAL[p['finish']], 'b': [round(v, 4) for v in box]})
+        rows.append({'run': spec['run'], 'room': spec['room'], 'kind': p['kind'], 'o': p['name'], 'm': RENDER_MATERIAL[p['finish']], 'b': [round(v, 4) for v in box]}
+                    | ({'top': 'to suit'} if p.get('to_suit') else {}))
     return rows
 
 
@@ -377,7 +371,7 @@ def rule_breaks(spec, parts, length):
             if gap < OPEN_BETWEEN_TIERS and not near(gap, GAP) and not handle: out.append(('gaps', f"{mm(gap)} between {a['name']} at {mm(a['z'][1])} and the front above"))
         if stack[0]['z'][0] < OPEN_BETWEEN_TIERS + PLINTH and not near(stack[0]['z'][0], PLINTH + half):
             out.append(('plinth', f"{stack[0]['name']} starts {mm(stack[0]['z'][0] - half)} above the floor"))
-        if stack[-1]['z'][1] > FULL_HEIGHT and not near(stack[-1]['z'][1], door_top(spec['run']) - half): out.append(('door top', f"{stack[-1]['name']} tops out at {mm(stack[-1]['z'][1] + half)}, not {mm(door_top(spec['run']))}"))
+        if spec['type'] in TYPES_WITH_DOOR_TOP and not near(stack[-1]['z'][1], door_top(spec) - half): out.append(('door top', f"{stack[-1]['name']} tops out at {mm(stack[-1]['z'][1] + half)}, not {mm(door_top(spec))}"))
     for p in fronts + [p for p in parts if p['kind'] == 'front' and 'group' in p]:
         w, h = p['u'][1] - p['u'][0] + GAP, p['z'][1] - p['z'][0] + GAP
         where = f"at {mm(p['u'][0] - half)} along the run"
@@ -411,6 +405,7 @@ def house_rules(spec, parts, length):
 
 
 PARTS = {'wardrobe': wardrobe_parts, 'tiered': tiered_parts, 'vanity': vanity_parts}
+TYPES_WITH_DOOR_TOP = ('wardrobe', 'tiered')    # a vanity and its mirror cabinets stand on their own heights
 KNOWN_DEFECTS = 'known_defects.json'
 
 
@@ -440,7 +435,7 @@ def differences(generated, rows, tol=0.001):
         if len(unused) != len(made):
             out.append(f'{run}: {len(made)} rows from the spec, {len(unused)} on file'); continue
         for g in made:
-            same = [r for r in unused if (r['kind'], r['o'], r['m'], r['room']) == (g['kind'], g['o'], g['m'], g['room'])]
+            same = [r for r in unused if (r['kind'], r['o'], r['m'], r['room'], r.get('top')) == (g['kind'], g['o'], g['m'], g['room'], g.get('top'))]
             move = lambda r: max(abs(p - q) for p, q in zip(g['b'], r['b']))
             nearest = min(same, key=move, default=None)
             if nearest is None or move(nearest) > tol + 1e-9:

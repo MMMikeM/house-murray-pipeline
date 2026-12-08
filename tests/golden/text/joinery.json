@@ -353,14 +353,14 @@
     "rot": 0.0
    },
    {
-    "s": "Where a run meets the ceiling, the strip above the doors is marked \"to suit\": by the joiner or the builder, to your detail.",
+    "s": "Above every door top there is a strip or closure, to suit, measure on site: by the joiner or the builder, to your detail.",
     "x": 235.26,
     "y": 182.31,
     "size": 9.5,
     "rot": 0.0
    },
    {
-    "s": "Ceiling heights shown are approximate.",
+    "s": "No ceiling heights are given. The line at the top of an elevation only marks where the strip ends.",
     "x": 235.26,
     "y": 174.59,
     "size": 9.5,
@@ -408,323 +408,337 @@
   "texts": [
    {
     "s": "finished floor",
-    "x": 79.74,
-    "y": 120.44,
+    "x": 83.42,
+    "y": 116.99,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "600 x 1240",
-    "x": 114.45,
-    "y": 217.05,
+    "x": 116.8,
+    "y": 209.93,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 1240",
-    "x": 142.59,
-    "y": 217.05,
+    "x": 143.87,
+    "y": 209.93,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 715",
-    "x": 170.73,
-    "y": 229.32,
+    "x": 170.94,
+    "y": 221.73,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "500 x 760",
-    "x": 238.73,
-    "y": 142.01,
+    "x": 236.36,
+    "y": 137.75,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 600",
-    "x": 114.45,
-    "y": 173.86,
+    "x": 116.8,
+    "y": 168.38,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "500 x 715",
-    "x": 238.73,
-    "y": 229.32,
+    "x": 236.36,
+    "y": 221.73,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "900 x 380",
-    "x": 205.9,
-    "y": 133.08,
+    "x": 204.78,
+    "y": 129.15,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "900 x 380",
-    "x": 205.9,
-    "y": 150.95,
+    "x": 204.78,
+    "y": 146.34,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "450 x 715",
-    "x": 216.45,
-    "y": 229.32,
+    "x": 214.93,
+    "y": 221.73,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "450 x 715",
-    "x": 195.35,
-    "y": 229.32,
+    "x": 194.63,
+    "y": 221.73,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 380",
-    "x": 170.73,
-    "y": 133.08,
+    "x": 170.94,
+    "y": 129.15,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 380",
-    "x": 170.73,
-    "y": 150.95,
+    "x": 170.94,
+    "y": 146.34,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 380",
-    "x": 114.45,
-    "y": 133.08,
+    "x": 116.8,
+    "y": 129.15,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 380",
-    "x": 114.45,
-    "y": 150.95,
+    "x": 116.8,
+    "y": 146.34,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 380",
-    "x": 142.59,
-    "y": 133.08,
+    "x": 143.87,
+    "y": 129.15,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 380",
-    "x": 142.59,
-    "y": 150.95,
+    "x": 143.87,
+    "y": 146.34,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 555",
-    "x": 170.73,
-    "y": 199.49,
+    "x": 170.94,
+    "y": 193.04,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "500 x 555",
-    "x": 238.73,
-    "y": 199.49,
+    "x": 236.36,
+    "y": 193.04,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "450 x 380",
-    "x": 216.45,
-    "y": 203.57,
+    "x": 214.93,
+    "y": 196.96,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "450 x 380",
-    "x": 195.35,
-    "y": 203.57,
+    "x": 194.63,
+    "y": 196.96,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "OVEN",
-    "x": 143.53,
-    "y": 183.29,
+    "x": 144.78,
+    "y": 177.45,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "microwave\nbehind door",
-    "x": 114.45,
-    "y": 183.29,
+    "x": 116.8,
+    "y": 177.45,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "extractor above",
-    "x": 207.78,
-    "y": 166.4,
+    "x": 206.59,
+    "y": 161.21,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 114.45,
-    "y": 112.23,
+    "x": 116.8,
+    "y": 109.1,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 142.59,
-    "y": 112.23,
+    "x": 143.87,
+    "y": 109.1,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 170.73,
-    "y": 112.23,
+    "x": 170.94,
+    "y": 109.1,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "450",
-    "x": 195.35,
-    "y": 112.23,
+    "x": 194.63,
+    "y": 109.1,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "450",
-    "x": 216.45,
-    "y": 112.23,
+    "x": 214.93,
+    "y": 109.1,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "500",
-    "x": 238.73,
-    "y": 112.23,
+    "x": 236.36,
+    "y": 109.1,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "45",
-    "x": 251.49,
-    "y": 112.23,
+    "x": 248.64,
+    "y": 109.1,
     "size": 5.5,
     "rot": 0.0
    },
    {
     "s": "3 240",
     "x": 176.45,
-    "y": 103.32,
+    "y": 100.53,
     "size": 8.5,
     "rot": 0.0
    },
    {
     "s": "100",
-    "x": 262.84,
-    "y": 124.24,
+    "x": 259.55,
+    "y": 120.65,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "480",
-    "x": 262.84,
-    "y": 142.01,
+    "x": 259.55,
+    "y": 137.75,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "880",
-    "x": 262.84,
-    "y": 160.63,
+    "x": 259.55,
+    "y": 155.66,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "1 460",
-    "x": 262.84,
-    "y": 187.93,
+    "x": 259.55,
+    "y": 181.92,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "1 600",
-    "x": 262.84,
-    "y": 194.73,
+    "x": 259.55,
+    "y": 188.46,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "1 980",
-    "x": 262.84,
-    "y": 212.48,
+    "x": 259.55,
+    "y": 205.54,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "2 700",
-    "x": 262.84,
-    "y": 246.13,
+    "x": 259.55,
+    "y": 237.86,
     "size": 6.8,
     "rot": 0.0
    },
    {
+    "s": "ceiling",
+    "x": 259.55,
+    "y": 246.93,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "to suit,\nmeasure on site",
+    "x": 264.07,
+    "y": 242.4,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
     "s": "height above\nfinished floor",
-    "x": 262.84,
-    "y": 249.41,
+    "x": 259.55,
+    "y": 250.09,
     "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "2 700",
-    "x": 87.95,
-    "y": 182.82,
+    "x": 91.31,
+    "y": 177.0,
     "size": 8.5,
     "rot": 90.0
    },
    {
     "s": "ELEVATION  (you are facing west)",
-    "x": 88.65,
-    "y": 260.2,
+    "x": 91.99,
+    "y": 260.47,
     "size": 9.0,
     "rot": 0.0
    },
    {
     "s": "red dashed = units above 950",
-    "x": 252.52,
-    "y": 38.53,
+    "x": 249.63,
+    "y": 38.13,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "wall",
-    "x": 94.75,
-    "y": 71.12,
+    "x": 97.85,
+    "y": 69.49,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 87.95,
-    "y": 57.05,
+    "x": 91.31,
+    "y": 55.95,
     "size": 8.0,
     "rot": 90.0
    },
    {
     "s": "PLAN  (front of the unit at the bottom)",
-    "x": 100.38,
-    "y": 80.5,
+    "x": 103.27,
+    "y": 78.51,
     "size": 9.0,
     "rot": 0.0
    },
@@ -743,7 +757,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  3 240 long x 600 deep x 2 700 high",
+    "s": "Overall  3 240 long x 600 deep x 2 700 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -757,30 +771,30 @@
     "rot": 0.0
    },
    {
-    "s": "- Grey opening in the tall unit = built-in\n  oven niche.",
+    "s": "- Door tops at 2 700. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Integrated extractor, 900 wide, housed\n  under the oak wall units.",
+    "s": "- Grey opening in the tall unit = built-in\n  oven niche.",
     "x": 346.55,
-    "y": 196.82,
+    "y": 186.86,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Units finish under the suspended ceiling\n  at 2 700. Nothing above it is joinery.",
+    "s": "- Integrated extractor, 900 wide, housed\n  under the oak wall units.",
     "x": 346.55,
-    "y": 184.31,
+    "y": 174.35,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 171.8,
+    "y": 161.84,
     "size": 7.0,
     "rot": 0.0
    },
@@ -854,323 +868,337 @@
   "texts": [
    {
     "s": "finished floor",
-    "x": 49.95,
-    "y": 120.59,
+    "x": 54.75,
+    "y": 117.14,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "600 x 760",
-    "x": 141.31,
-    "y": 142.14,
+    "x": 142.64,
+    "y": 137.87,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 760",
-    "x": 211.59,
-    "y": 142.14,
+    "x": 210.25,
+    "y": 137.87,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 715",
-    "x": 239.7,
-    "y": 229.35,
+    "x": 237.3,
+    "y": 221.78,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 715",
-    "x": 113.2,
-    "y": 229.35,
+    "x": 115.6,
+    "y": 221.78,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 715",
-    "x": 141.31,
-    "y": 229.35,
+    "x": 142.64,
+    "y": 221.78,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 715",
-    "x": 211.59,
-    "y": 229.35,
+    "x": 210.25,
+    "y": 221.78,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "450 x 760",
-    "x": 186.99,
-    "y": 142.14,
+    "x": 186.59,
+    "y": 137.87,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "450 x 760",
-    "x": 165.91,
-    "y": 142.14,
+    "x": 166.31,
+    "y": 137.87,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "450 x 715",
-    "x": 186.99,
-    "y": 229.35,
+    "x": 186.59,
+    "y": 221.78,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "450 x 715",
-    "x": 165.91,
-    "y": 229.35,
+    "x": 166.31,
+    "y": 221.78,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 300",
-    "x": 239.7,
-    "y": 131.34,
+    "x": 237.3,
+    "y": 127.48,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 300",
-    "x": 113.2,
-    "y": 131.34,
+    "x": 115.6,
+    "y": 127.48,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 240",
-    "x": 239.7,
-    "y": 154.34,
+    "x": 237.3,
+    "y": 149.61,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "600 x 240",
-    "x": 113.2,
-    "y": 154.34,
+    "x": 115.6,
+    "y": 149.61,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "600 x 220",
-    "x": 239.7,
-    "y": 143.52,
+    "x": 237.3,
+    "y": 139.2,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "600 x 220",
-    "x": 113.2,
-    "y": 143.52,
+    "x": 115.6,
+    "y": 139.2,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "west run\nsee J-01",
-    "x": 84.15,
-    "y": 142.14,
+    "x": 87.65,
+    "y": 137.87,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "east run\nsee J-03",
-    "x": 268.75,
-    "y": 142.14,
+    "x": 265.24,
+    "y": 137.87,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "west run\nsee J-01",
-    "x": 84.15,
-    "y": 229.28,
+    "x": 87.65,
+    "y": 221.71,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "east run\nsee J-03",
-    "x": 268.75,
-    "y": 229.28,
+    "x": 265.24,
+    "y": 221.71,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "WINDOW",
     "x": 176.45,
-    "y": 190.86,
+    "y": 184.75,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "610",
-    "x": 84.85,
-    "y": 112.39,
+    "x": 88.33,
+    "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 113.2,
-    "y": 112.39,
+    "x": 115.6,
+    "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 141.31,
-    "y": 112.39,
+    "x": 142.64,
+    "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "450",
-    "x": 165.91,
-    "y": 112.39,
+    "x": 166.31,
+    "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "450",
-    "x": 186.99,
-    "y": 112.39,
+    "x": 186.59,
+    "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 211.59,
-    "y": 112.39,
+    "x": 210.25,
+    "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 239.7,
-    "y": 112.39,
+    "x": 237.3,
+    "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "610",
-    "x": 268.04,
-    "y": 112.39,
+    "x": 264.57,
+    "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "4 520",
     "x": 176.45,
-    "y": 103.48,
+    "y": 100.68,
     "size": 8.5,
     "rot": 0.0
    },
    {
     "s": "100",
-    "x": 292.64,
-    "y": 124.38,
+    "x": 288.23,
+    "y": 120.79,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "400",
-    "x": 292.64,
-    "y": 138.37,
+    "x": 288.23,
+    "y": 134.24,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "620",
-    "x": 292.64,
-    "y": 148.7,
+    "x": 288.23,
+    "y": 144.18,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "860",
-    "x": 292.64,
-    "y": 159.89,
+    "x": 288.23,
+    "y": 154.95,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "1 450",
-    "x": 292.64,
-    "y": 187.58,
+    "x": 288.23,
+    "y": 181.59,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "1 730",
-    "x": 292.64,
-    "y": 200.56,
+    "x": 288.23,
+    "y": 194.08,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "1 980",
-    "x": 292.64,
-    "y": 212.6,
+    "x": 288.23,
+    "y": 205.66,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "2 700",
-    "x": 292.64,
-    "y": 246.15,
+    "x": 288.23,
+    "y": 237.89,
     "size": 6.8,
     "rot": 0.0
    },
    {
+    "s": "ceiling",
+    "x": 288.23,
+    "y": 246.95,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "to suit,\nmeasure on site",
+    "x": 292.74,
+    "y": 242.42,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
     "s": "height above\nfinished floor",
-    "x": 292.64,
-    "y": 249.43,
+    "x": 288.23,
+    "y": 250.11,
     "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "2 700",
-    "x": 58.15,
-    "y": 182.9,
+    "x": 62.64,
+    "y": 177.06,
     "size": 8.5,
     "rot": 90.0
    },
    {
     "s": "ELEVATION  (you are facing north)",
-    "x": 58.85,
-    "y": 260.21,
+    "x": 63.31,
+    "y": 260.47,
     "size": 9.0,
     "rot": 0.0
    },
    {
     "s": "red dashed = units above 950",
-    "x": 282.33,
-    "y": 38.52,
+    "x": 278.32,
+    "y": 38.12,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "wall",
-    "x": 64.94,
-    "y": 71.31,
+    "x": 69.17,
+    "y": 69.68,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 58.15,
-    "y": 57.26,
+    "x": 62.64,
+    "y": 56.15,
     "size": 8.0,
     "rot": 90.0
    },
    {
     "s": "PLAN  (front of the unit at the bottom)",
-    "x": 70.56,
-    "y": 80.68,
+    "x": 74.58,
+    "y": 78.69,
     "size": 9.0,
     "rot": 0.0
    },
@@ -1189,7 +1217,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  4 520 long x 600 deep x 2 700 high",
+    "s": "Overall  4 520 long x 600 deep x 2 700 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -1203,23 +1231,23 @@
     "rot": 0.0
    },
    {
-    "s": "- Window sits below the wall units.",
+    "s": "- Door tops at 2 700. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Units finish under the suspended ceiling\n  at 2 700. Nothing above it is joinery.",
+    "s": "- Window sits below the wall units.",
     "x": 346.55,
-    "y": 201.8,
+    "y": 186.86,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 189.29,
+    "y": 179.33,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1286,232 +1314,246 @@
   "texts": [
    {
     "s": "finished floor",
-    "x": 93.73,
-    "y": 120.3,
+    "x": 96.88,
+    "y": 116.85,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "600 x 2600",
-    "x": 224.43,
-    "y": 185.08,
+    "x": 222.6,
+    "y": 179.17,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "900 x 720",
-    "x": 189.22,
-    "y": 229.23,
+    "x": 188.73,
+    "y": 221.64,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 715",
-    "x": 154.01,
-    "y": 229.28,
+    "x": 154.86,
+    "y": 221.69,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "500 x 760",
-    "x": 128.19,
-    "y": 141.89,
+    "x": 130.02,
+    "y": 137.62,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "500 x 715",
-    "x": 128.19,
-    "y": 229.28,
+    "x": 130.02,
+    "y": 221.69,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 300",
-    "x": 154.01,
-    "y": 131.07,
+    "x": 154.86,
+    "y": 127.22,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 240",
-    "x": 154.01,
-    "y": 154.12,
+    "x": 154.86,
+    "y": 149.39,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "600 x 220",
-    "x": 154.01,
-    "y": 143.28,
+    "x": 154.86,
+    "y": 138.96,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "600 x 555",
-    "x": 154.01,
-    "y": 199.42,
+    "x": 154.86,
+    "y": 192.97,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "500 x 555",
-    "x": 128.19,
-    "y": 199.42,
+    "x": 130.02,
+    "y": 192.97,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "FRIDGE-FREEZER\nspace, 900 clear",
-    "x": 188.8,
-    "y": 180.39,
+    "x": 188.33,
+    "y": 174.66,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "45",
-    "x": 115.42,
-    "y": 112.08,
+    "x": 117.74,
+    "y": 108.95,
     "size": 5.5,
     "rot": 0.0
    },
    {
     "s": "500",
-    "x": 128.19,
-    "y": 112.08,
+    "x": 130.02,
+    "y": 108.95,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 154.01,
-    "y": 112.08,
+    "x": 154.86,
+    "y": 108.95,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "900",
-    "x": 189.22,
-    "y": 112.08,
+    "x": 188.73,
+    "y": 108.95,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 224.43,
-    "y": 112.08,
+    "x": 222.6,
+    "y": 108.95,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "2 640",
     "x": 176.45,
-    "y": 103.16,
+    "y": 100.37,
     "size": 8.5,
     "rot": 0.0
    },
    {
     "s": "100",
-    "x": 248.84,
-    "y": 124.1,
+    "x": 246.09,
+    "y": 120.51,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "400",
-    "x": 248.84,
-    "y": 138.11,
+    "x": 246.09,
+    "y": 133.99,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "620",
-    "x": 248.84,
-    "y": 148.46,
+    "x": 246.09,
+    "y": 143.95,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "860",
-    "x": 248.84,
-    "y": 159.68,
+    "x": 246.09,
+    "y": 154.74,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "1 430",
-    "x": 248.84,
-    "y": 186.49,
+    "x": 246.09,
+    "y": 180.53,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "1 980",
-    "x": 248.84,
-    "y": 212.42,
+    "x": 246.09,
+    "y": 205.47,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "2 700",
-    "x": 248.84,
-    "y": 246.11,
+    "x": 246.09,
+    "y": 237.83,
     "size": 6.8,
     "rot": 0.0
    },
    {
+    "s": "ceiling",
+    "x": 246.09,
+    "y": 246.91,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "to suit,\nmeasure on site",
+    "x": 250.6,
+    "y": 242.37,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
     "s": "height above\nfinished floor",
-    "x": 248.84,
-    "y": 249.39,
+    "x": 246.09,
+    "y": 250.07,
     "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "2 700",
-    "x": 101.95,
-    "y": 182.73,
+    "x": 104.78,
+    "y": 176.91,
     "size": 8.5,
     "rot": 90.0
    },
    {
     "s": "ELEVATION  (you are facing east)",
-    "x": 102.65,
-    "y": 260.19,
+    "x": 105.46,
+    "y": 260.46,
     "size": 9.0,
     "rot": 0.0
    },
    {
     "s": "red dashed = units above 950",
-    "x": 238.51,
-    "y": 38.54,
+    "x": 236.15,
+    "y": 38.14,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "fridge-freezer",
-    "x": 188.8,
-    "y": 56.37,
+    "x": 188.33,
+    "y": 55.3,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "wall",
-    "x": 108.75,
-    "y": 70.93,
+    "x": 111.33,
+    "y": 69.3,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "610",
-    "x": 101.95,
-    "y": 56.61,
+    "x": 104.78,
+    "y": 55.53,
     "size": 8.0,
     "rot": 90.0
    },
    {
     "s": "PLAN  (front of the unit at the bottom)",
-    "x": 114.39,
-    "y": 80.32,
+    "x": 116.75,
+    "y": 78.34,
     "size": 9.0,
     "rot": 0.0
    },
@@ -1530,7 +1572,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  2 640 long x 610 deep x 2 700 high",
+    "s": "Overall  2 640 long x 610 deep x 2 700 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -1544,23 +1586,23 @@
     "rot": 0.0
    },
    {
-    "s": "- Open void between the two full-height\n  panels = fridge-freezer space, 900 clear.",
+    "s": "- Door tops at 2 700. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Units finish under the suspended ceiling\n  at 2 700. Nothing above it is joinery.",
+    "s": "- Open void between the two full-height\n  panels = fridge-freezer space, 900 clear.",
     "x": 346.55,
-    "y": 196.82,
+    "y": 186.86,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 184.31,
+    "y": 174.35,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1627,120 +1669,120 @@
   "texts": [
    {
     "s": "finished floor",
-    "x": 100.33,
-    "y": 184.19,
+    "x": 100.31,
+    "y": 184.23,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "740 x 300",
-    "x": 152.55,
-    "y": 198.96,
+    "x": 152.54,
+    "y": 199.01,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "740 x 300",
     "x": 200.35,
-    "y": 198.96,
+    "y": 199.01,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "740 x 240",
-    "x": 152.55,
-    "y": 230.57,
+    "x": 152.54,
+    "y": 230.63,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "740 x 240",
     "x": 200.35,
-    "y": 230.57,
+    "y": 230.63,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "740 x 220",
-    "x": 152.55,
-    "y": 215.7,
+    "x": 152.54,
+    "y": 215.75,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "740 x 220",
     "x": 200.35,
-    "y": 215.7,
+    "y": 215.75,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "1 490",
     "x": 176.45,
-    "y": 160.69,
+    "y": 160.73,
     "size": 8.5,
     "rot": 0.0
    },
    {
     "s": "100",
-    "x": 238.41,
-    "y": 189.4,
+    "x": 238.43,
+    "y": 189.45,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "400",
-    "x": 238.41,
-    "y": 208.62,
+    "x": 238.43,
+    "y": 208.67,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "620",
-    "x": 238.41,
-    "y": 222.82,
+    "x": 238.43,
+    "y": 222.87,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "860",
-    "x": 238.41,
-    "y": 238.27,
+    "x": 238.43,
+    "y": 238.26,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "height above\nfinished floor",
-    "x": 238.41,
-    "y": 242.77,
+    "x": 238.43,
+    "y": 242.76,
     "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "860",
-    "x": 111.59,
-    "y": 210.58,
+    "x": 111.57,
+    "y": 210.6,
     "size": 8.5,
     "rot": 90.0
    },
    {
     "s": "ELEVATION  (you are facing west)",
-    "x": 112.56,
-    "y": 257.58,
+    "x": 112.54,
+    "y": 257.57,
     "size": 9.0,
     "rot": 0.0
    },
    {
     "s": "1080",
-    "x": 111.59,
-    "y": 82.28,
+    "x": 111.57,
+    "y": 82.3,
     "size": 8.0,
     "rot": 90.0
    },
    {
     "s": "PLAN  (front of the unit at the bottom)",
-    "x": 128.65,
-    "y": 129.92,
+    "x": 128.64,
+    "y": 129.95,
     "size": 9.0,
     "rot": 0.0
    },
@@ -1911,7 +1953,7 @@
     "rot": 0.0
    },
    {
-    "s": "to suit",
+    "s": "to suit,\nmeasure on site",
     "x": 212.42,
     "y": 242.31,
     "size": 6.0,
@@ -1925,9 +1967,9 @@
     "rot": 0.0
    },
    {
-    "s": "floor to ceiling, about 2 900",
+    "s": "2 700",
     "x": 142.97,
-    "y": 181.27,
+    "y": 176.72,
     "size": 8.5,
     "rot": 90.0
    },
@@ -1981,7 +2023,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  950 long x 600 deep x floor to ceiling",
+    "s": "Overall  950 long x 600 deep x 2 700 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -2217,7 +2259,7 @@
     "rot": 0.0
    },
    {
-    "s": "strip to suit",
+    "s": "strip to suit,\nmeasure on site",
     "x": 254.05,
     "y": 244.58,
     "size": 6.0,
@@ -2231,9 +2273,9 @@
     "rot": 0.0
    },
    {
-    "s": "floor to ceiling, about 2 900",
+    "s": "2 800",
     "x": 109.48,
-    "y": 181.27,
+    "y": 179.0,
     "size": 8.5,
     "rot": 90.0
    },
@@ -2287,7 +2329,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  2 430 long x 600 deep x floor to ceiling",
+    "s": "Overall  2 430 long x 600 deep x 2 800 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -2315,7 +2357,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, closing to the\n  ceiling: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
+    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
     "x": 346.55,
     "y": 184.31,
     "size": 7.0,
@@ -2509,7 +2551,7 @@
     "rot": 0.0
    },
    {
-    "s": "to suit",
+    "s": "to suit,\nmeasure on site",
     "x": 263.44,
     "y": 241.6,
     "size": 6.0,
@@ -2523,9 +2565,9 @@
     "rot": 0.0
    },
    {
-    "s": "floor to ceiling, about 2 900",
+    "s": "2 700",
     "x": 92.01,
-    "y": 178.84,
+    "y": 174.19,
     "size": 8.5,
     "rot": 90.0
    },
@@ -2579,7 +2621,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  3 100 long x 450 deep x floor to ceiling",
+    "s": "Overall  3 100 long x 450 deep x 2 700 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -2669,155 +2711,169 @@
   "texts": [
    {
     "s": "finished floor",
-    "x": 125.2,
-    "y": 115.19,
+    "x": 127.21,
+    "y": 111.83,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "400 x 2300",
-    "x": 175.72,
-    "y": 174.94,
+    "x": 175.75,
+    "y": 169.23,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "400 x 2300",
-    "x": 195.15,
-    "y": 174.94,
+    "x": 194.42,
+    "y": 169.23,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "400 x 2300",
-    "x": 156.29,
-    "y": 174.94,
+    "x": 157.08,
+    "y": 169.23,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "400 x 300",
-    "x": 175.72,
-    "y": 238.09,
+    "x": 175.75,
+    "y": 229.9,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "400 x 300",
-    "x": 195.15,
-    "y": 238.09,
+    "x": 194.42,
+    "y": 229.9,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "400 x 300",
-    "x": 156.29,
-    "y": 238.09,
+    "x": 157.08,
+    "y": 229.9,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "400",
-    "x": 156.29,
-    "y": 106.69,
+    "x": 157.08,
+    "y": 103.66,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "400",
-    "x": 175.72,
-    "y": 106.69,
+    "x": 175.75,
+    "y": 103.66,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "400",
-    "x": 195.15,
-    "y": 106.69,
+    "x": 194.42,
+    "y": 103.66,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "30",
-    "x": 205.59,
-    "y": 106.69,
+    "x": 204.45,
+    "y": 103.66,
     "size": 5.5,
     "rot": 0.0
    },
    {
     "s": "1 230",
     "x": 176.45,
-    "y": 97.46,
+    "y": 94.79,
     "size": 8.5,
     "rot": 0.0
    },
    {
     "s": "100",
-    "x": 217.01,
-    "y": 119.15,
+    "x": 215.42,
+    "y": 115.63,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "2 400",
-    "x": 217.01,
-    "y": 230.8,
+    "x": 215.42,
+    "y": 222.9,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "2 700",
-    "x": 217.01,
-    "y": 245.37,
+    "x": 215.42,
+    "y": 236.83,
     "size": 6.8,
     "rot": 0.0
    },
    {
+    "s": "ceiling",
+    "x": 215.42,
+    "y": 246.23,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "to suit,\nmeasure on site",
+    "x": 220.08,
+    "y": 241.53,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
     "s": "height above\nfinished floor",
-    "x": 217.01,
-    "y": 248.77,
+    "x": 215.42,
+    "y": 249.5,
     "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "2 700",
-    "x": 133.7,
-    "y": 179.8,
+    "x": 135.38,
+    "y": 173.9,
     "size": 8.5,
     "rot": 90.0
    },
    {
     "s": "ELEVATION  (you are facing west)",
-    "x": 134.43,
-    "y": 259.95,
+    "x": 136.08,
+    "y": 260.23,
     "size": 9.0,
     "rot": 0.0
    },
    {
     "s": "red dashed = units above 950",
-    "x": 206.32,
-    "y": 38.89,
+    "x": 205.15,
+    "y": 38.47,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "wall",
-    "x": 140.74,
-    "y": 64.15,
+    "x": 142.15,
+    "y": 62.74,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "440",
-    "x": 133.7,
-    "y": 53.47,
+    "x": 135.38,
+    "y": 52.48,
     "size": 8.0,
     "rot": 90.0
    },
    {
     "s": "PLAN  (front of the unit at the bottom)",
-    "x": 146.57,
-    "y": 73.87,
+    "x": 147.75,
+    "y": 72.08,
     "size": 9.0,
     "rot": 0.0
    },
@@ -2836,7 +2892,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  1 230 long x 440 deep x 2 700 high",
+    "s": "Overall  1 230 long x 440 deep x 2 700 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -2850,30 +2906,30 @@
     "rot": 0.0
    },
    {
-    "s": "- 30 filler at the north (WC) wall.",
+    "s": "- Door tops at 2 700. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Back is stepped around the column: 290\n  deep for the first 605 at the left (south)\n  end, 440 deep for the rest.",
+    "s": "- 30 filler at the north (WC) wall.",
     "x": 346.55,
-    "y": 201.8,
+    "y": 186.86,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Units finish under the suspended ceiling\n  at 2 700. Nothing above it is joinery.",
+    "s": "- Back is stepped around the column: 290\n  deep for the first 605 at the left (south)\n  end, 440 deep for the rest.",
     "x": 346.55,
-    "y": 184.31,
+    "y": 179.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 171.8,
+    "y": 161.84,
     "size": 7.0,
     "rot": 0.0
    },
@@ -3079,7 +3135,7 @@
     "rot": 0.0
    },
    {
-    "s": "strip to suit",
+    "s": "strip to suit,\nmeasure on site",
     "x": 253.34,
     "y": 244.78,
     "size": 6.0,
@@ -3093,9 +3149,9 @@
     "rot": 0.0
    },
    {
-    "s": "floor to ceiling, about 2 900",
+    "s": "2 800",
     "x": 110.09,
-    "y": 182.05,
+    "y": 179.8,
     "size": 8.5,
     "rot": 90.0
    },
@@ -3142,7 +3198,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  2 430 long x 620 deep x floor to ceiling",
+    "s": "Overall  2 430 long x 620 deep x 2 800 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -3170,7 +3226,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, closing to the\n  ceiling: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
+    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
     "x": 346.55,
     "y": 184.31,
     "size": 7.0,
@@ -3364,7 +3420,7 @@
     "rot": 0.0
    },
    {
-    "s": "strip to suit",
+    "s": "strip to suit,\nmeasure on site",
     "x": 242.83,
     "y": 244.7,
     "size": 6.0,
@@ -3378,9 +3434,9 @@
     "rot": 0.0
    },
    {
-    "s": "floor to ceiling, about 2 900",
+    "s": "2 800",
     "x": 120.64,
-    "y": 181.72,
+    "y": 179.47,
     "size": 8.5,
     "rot": 90.0
    },
@@ -3427,7 +3483,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  1 950 long x 600 deep x floor to ceiling",
+    "s": "Overall  1 950 long x 600 deep x 2 800 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -3448,7 +3504,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, closing to the\n  ceiling: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
+    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
     "x": 346.55,
     "y": 191.84,
     "size": 7.0,
@@ -3642,7 +3698,7 @@
     "rot": 0.0
    },
    {
-    "s": "strip to suit",
+    "s": "strip to suit,\nmeasure on site",
     "x": 242.83,
     "y": 244.7,
     "size": 6.0,
@@ -3656,9 +3712,9 @@
     "rot": 0.0
    },
    {
-    "s": "floor to ceiling, about 2 900",
+    "s": "2 800",
     "x": 120.64,
-    "y": 181.72,
+    "y": 179.47,
     "size": 8.5,
     "rot": 90.0
    },
@@ -3705,7 +3761,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  1 950 long x 600 deep x floor to ceiling",
+    "s": "Overall  1 950 long x 600 deep x 2 800 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -3726,7 +3782,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, closing to the\n  ceiling: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
+    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
     "x": 346.55,
     "y": 191.84,
     "size": 7.0,
@@ -3955,7 +4011,7 @@
     "rot": 0.0
    },
    {
-    "s": "strip to suit",
+    "s": "strip to suit,\nmeasure on site",
     "x": 270.38,
     "y": 244.58,
     "size": 6.0,
@@ -3969,9 +4025,9 @@
     "rot": 0.0
    },
    {
-    "s": "floor to ceiling, about 2 900",
+    "s": "2 800",
     "x": 93.15,
-    "y": 181.27,
+    "y": 178.97,
     "size": 8.5,
     "rot": 90.0
    },
@@ -4032,7 +4088,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  3 150 long x 600 deep x floor to ceiling",
+    "s": "Overall  3 150 long x 600 deep x 2 800 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -4394,7 +4450,7 @@
     "rot": 0.0
    },
    {
-    "s": "strip to suit",
+    "s": "strip to suit,\nmeasure on site",
     "x": 270.38,
     "y": 244.58,
     "size": 6.0,
@@ -4408,9 +4464,9 @@
     "rot": 0.0
    },
    {
-    "s": "floor to ceiling, about 2 900",
+    "s": "2 800",
     "x": 93.15,
-    "y": 181.27,
+    "y": 178.97,
     "size": 8.5,
     "rot": 90.0
    },
@@ -4464,7 +4520,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  3 150 long x 600 deep x floor to ceiling",
+    "s": "Overall  3 150 long x 600 deep x 2 800 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -5075,155 +5131,169 @@
   "texts": [
    {
     "s": "finished floor",
-    "x": 104.87,
-    "y": 116.23,
+    "x": 108.38,
+    "y": 111.98,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "900 x 270",
-    "x": 148.5,
-    "y": 131.67,
+    "x": 149.87,
+    "y": 126.67,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "900 x 270",
-    "x": 148.5,
-    "y": 146.38,
+    "x": 149.87,
+    "y": 140.65,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "450 x 1855",
-    "x": 214.94,
-    "y": 165.62,
+    "x": 213.05,
+    "y": 158.95,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "450 x 695",
-    "x": 214.94,
-    "y": 228.13,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "385 x 755",
-    "x": 139.06,
-    "y": 193.69,
+    "s": "450 x 845",
+    "x": 213.05,
+    "y": 221.89,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "385 x 755",
-    "x": 157.94,
-    "y": 193.69,
+    "x": 140.9,
+    "y": 185.64,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "385 x 755",
+    "x": 158.85,
+    "y": 185.64,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "2 040",
     "x": 176.45,
-    "y": 98.33,
+    "y": 94.96,
     "size": 8.5,
     "rot": 0.0
    },
    {
     "s": "100",
-    "x": 237.24,
-    "y": 120.22,
+    "x": 234.26,
+    "y": 115.78,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "200",
-    "x": 237.24,
-    "y": 125.13,
+    "x": 234.26,
+    "y": 120.44,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "470",
-    "x": 237.24,
-    "y": 138.22,
+    "x": 234.26,
+    "y": 132.89,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "770",
-    "x": 237.24,
-    "y": 152.92,
+    "x": 234.26,
+    "y": 146.88,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "1 200",
-    "x": 237.24,
-    "y": 173.91,
+    "x": 234.26,
+    "y": 166.83,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "2 000",
-    "x": 237.24,
-    "y": 213.3,
+    "x": 234.26,
+    "y": 204.29,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "2 650",
-    "x": 237.24,
-    "y": 245.17,
+    "s": "2 800",
+    "x": 234.26,
+    "y": 241.52,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "height above\nfinished floor",
-    "x": 237.24,
-    "y": 248.6,
+    "s": "ceiling",
+    "x": 234.26,
+    "y": 247.89,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "strip to suit,\nmeasure on site",
+    "x": 247.31,
+    "y": 243.89,
     "size": 6.0,
     "rot": 0.0
    },
    {
-    "s": "2 650",
-    "x": 113.45,
-    "y": 180.21,
+    "s": "height above\nfinished floor",
+    "x": 234.26,
+    "y": 249.52,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "2 800",
+    "x": 116.54,
+    "y": 176.32,
     "size": 8.5,
     "rot": 90.0
    },
    {
     "s": "ELEVATION  (you are facing west)",
-    "x": 114.18,
-    "y": 259.88,
+    "x": 117.24,
+    "y": 260.24,
     "size": 9.0,
     "rot": 0.0
    },
    {
     "s": "red dashed = units above 950",
-    "x": 226.46,
-    "y": 38.99,
+    "x": 224.0,
+    "y": 38.46,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "wall",
-    "x": 120.56,
-    "y": 64.73,
+    "x": 123.3,
+    "y": 62.94,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "445",
-    "x": 113.45,
-    "y": 53.83,
+    "x": 116.54,
+    "y": 52.57,
     "size": 8.0,
     "rot": 90.0
    },
    {
     "s": "PLAN  (front of the unit at the bottom)",
-    "x": 126.44,
-    "y": 74.54,
+    "x": 128.89,
+    "y": 72.27,
     "size": 9.0,
     "rot": 0.0
    },
@@ -5242,7 +5312,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  2 040 long x 450 deep x 2 650 high",
+    "s": "Overall  2 040 long x 450 deep x 2 800 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -5471,7 +5541,7 @@
     "rot": 0.0
    },
    {
-    "s": "strip to suit",
+    "s": "strip to suit,\nmeasure on site",
     "x": 249.38,
     "y": 244.62,
     "size": 6.0,
@@ -5485,9 +5555,9 @@
     "rot": 0.0
    },
    {
-    "s": "floor to ceiling, about 2 900",
+    "s": "2 800",
     "x": 114.13,
-    "y": 181.43,
+    "y": 179.17,
     "size": 8.5,
     "rot": 90.0
    },
@@ -5541,7 +5611,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  2 230 long x 580 deep x floor to ceiling",
+    "s": "Overall  2 230 long x 580 deep x 2 800 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -5714,7 +5784,7 @@
     "rot": 0.0
    },
    {
-    "s": "strip to suit",
+    "s": "strip to suit,\nmeasure on site",
     "x": 240.71,
     "y": 245.04,
     "size": 6.0,
@@ -5728,9 +5798,9 @@
     "rot": 0.0
    },
    {
-    "s": "floor to ceiling, about 2 900",
+    "s": "2 800",
     "x": 122.6,
-    "y": 183.03,
+    "y": 180.81,
     "size": 8.5,
     "rot": 90.0
    },
@@ -5784,7 +5854,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  1 900 long x 700 deep x floor to ceiling",
+    "s": "Overall  1 900 long x 700 deep x 2 800 high\nStrip above to suit, measure on site",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
