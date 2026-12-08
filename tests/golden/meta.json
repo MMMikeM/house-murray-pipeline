@@ -1,18 +1,30 @@
 {
  "joinery": {
   "matplotlib": "3.11.2",
-  "freetype": "2.14.3"
+  "freetype": "2.14.3",
+  "hinting": "none",
+  "pymupdf": "2.2",
+  "pillow": "13.0.0"
  },
  "plans": {
   "matplotlib": "3.11.2",
-  "freetype": "2.14.3"
+  "freetype": "2.14.3",
+  "hinting": "none",
+  "pymupdf": "2.2",
+  "pillow": "13.0.0"
  },
  "ceiling": {
   "matplotlib": "3.11.2",
-  "freetype": "2.14.3"
+  "freetype": "2.14.3",
+  "hinting": "none",
+  "pymupdf": "2.2",
+  "pillow": "13.0.0"
  },
  "elevations": {
   "matplotlib": "3.11.2",
-  "freetype": "2.14.3"
+  "freetype": "2.14.3",
+  "hinting": "none",
+  "pymupdf": "2.2",
+  "pillow": "13.0.0"
  }
 }

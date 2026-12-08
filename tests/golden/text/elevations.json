@@ -1,0 +1,365 @@
+[
+ {
+  "sheet": "North elevation",
+  "texts": [
+   {
+    "s": "North elevation",
+    "x": 12.6,
+    "y": 34.15,
+    "size": 17.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Sheet A-201   First issue   07.12.2026   House Murray, Geroskipou, Paphos",
+    "x": 12.6,
+    "y": 26.72,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Red boxes are structural openings. Each tag gives width x height, then sill and head.",
+    "x": 268.87,
+    "y": 27.32,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Sill and head are measured from the finished floor of that storey.",
+    "x": 268.87,
+    "y": 22.57,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Stair head glazing on the roof is measured from the top of the roof slab.",
+    "x": 268.87,
+    "y": 17.82,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Blue dotted lines: opening edges, sills and heads that line up with each other.",
+    "x": 268.87,
+    "y": 13.06,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Rendered view is for intent only.",
+    "x": 268.87,
+    "y": 8.31,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Kitchen window\n3180 x 910\nsill 1070  head 1980",
+    "x": 237.8,
+    "y": 94.68,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "WC window\n1750 x 1200\nsill 1200  head 2400",
+    "x": 121.93,
+    "y": 97.18,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Stair glazing\n2500 x 2600\nsill 100  head 2700",
+    "x": 167.65,
+    "y": 75.99,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Stair glazing\n2500 x 2600\nsill 100  head 2700",
+    "x": 167.65,
+    "y": 139.56,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Stair head glazing\n2500 x 2200\nsill 50  head 2250",
+    "x": 167.65,
+    "y": 202.17,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Walk-in window\n1000 x 2600\nsill 100  head 2700",
+    "x": 216.8,
+    "y": 139.56,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "En-suite window\n1070 x 1330\nsill 1380  head 2700",
+    "x": 258.1,
+    "y": 164.12,
+    "size": 7.4,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "East elevation (street side, front door)",
+  "texts": [
+   {
+    "s": "East elevation (street side, front door)",
+    "x": 12.6,
+    "y": 34.15,
+    "size": 17.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Sheet A-202   First issue   07.12.2026   House Murray, Geroskipou, Paphos",
+    "x": 12.6,
+    "y": 26.72,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Red boxes are structural openings. Each tag gives width x height, then sill and head.",
+    "x": 268.87,
+    "y": 27.32,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Sill and head are measured from the finished floor of that storey.",
+    "x": 268.87,
+    "y": 22.57,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Stair head glazing on the roof is measured from the top of the roof slab.",
+    "x": 268.87,
+    "y": 17.82,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Blue dotted lines: opening edges, sills and heads that line up with each other.",
+    "x": 268.87,
+    "y": 13.06,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Rendered view is for intent only.",
+    "x": 268.87,
+    "y": 8.31,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Office window\n1400 x 1500\nsill 900  head 2400",
+    "x": 199.75,
+    "y": 80.86,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Front door\n900 x 2400\nfloor to 2400",
+    "x": 248.45,
+    "y": 61.11,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Guest room window\n700 x 1500\nsill 900  head 2400",
+    "x": 207.43,
+    "y": 153.26,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Laundry window\n1400 x 1500\nsill 900  head 2400",
+    "x": 253.94,
+    "y": 153.26,
+    "size": 7.4,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "South elevation (garden side)",
+  "texts": [
+   {
+    "s": "South elevation (garden side)",
+    "x": 12.6,
+    "y": 34.15,
+    "size": 17.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Sheet A-203   First issue   07.12.2026   House Murray, Geroskipou, Paphos",
+    "x": 12.6,
+    "y": 26.72,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Red boxes are structural openings. Each tag gives width x height, then sill and head.",
+    "x": 268.87,
+    "y": 27.32,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Sill and head are measured from the finished floor of that storey.",
+    "x": 268.87,
+    "y": 22.57,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Stair head glazing on the roof is measured from the top of the roof slab.",
+    "x": 268.87,
+    "y": 17.82,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Blue dotted lines: opening edges, sills and heads that line up with each other.",
+    "x": 268.87,
+    "y": 13.06,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Rendered view is for intent only.",
+    "x": 268.87,
+    "y": 8.31,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Dining slider\n2750 x 2400\nfloor to 2400",
+    "x": 113.36,
+    "y": 50.82,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Living slider\n4100 x 2400\nfloor to 2400",
+    "x": 202.97,
+    "y": 50.82,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Office garden door\n1300 x 2400\nfloor to 2400",
+    "x": 262.71,
+    "y": 50.82,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Office slider\n2500 x 2400\nfloor to 2400",
+    "x": 316.38,
+    "y": 50.82,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Master slider\n2750 x 2400\nfloor to 2400",
+    "x": 113.4,
+    "y": 117.66,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Kids' room slider\n2200 x 2400\nfloor to 2400",
+    "x": 183.73,
+    "y": 117.66,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Bathroom window\n800 x 2300\nsill 100  head 2400",
+    "x": 255.62,
+    "y": 119.68,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Guest room slider\n2500 x 2400\nfloor to 2400",
+    "x": 316.38,
+    "y": 117.66,
+    "size": 7.4,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "West elevation (carports and boundary wall not shown)",
+  "texts": [
+   {
+    "s": "West elevation (carports and boundary wall not shown)",
+    "x": 12.6,
+    "y": 34.15,
+    "size": 17.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Sheet A-204   First issue   07.12.2026   House Murray, Geroskipou, Paphos",
+    "x": 12.6,
+    "y": 26.72,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Red boxes are structural openings. Each tag gives width x height, then sill and head.",
+    "x": 268.87,
+    "y": 27.32,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Sill and head are measured from the finished floor of that storey.",
+    "x": 268.87,
+    "y": 22.57,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Stair head glazing on the roof is measured from the top of the roof slab.",
+    "x": 268.87,
+    "y": 17.82,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Blue dotted lines: opening edges, sills and heads that line up with each other.",
+    "x": 268.87,
+    "y": 13.06,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Rendered view is for intent only.",
+    "x": 268.87,
+    "y": 8.31,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Back door\n1000 x 2400\nfloor to 2400",
+    "x": 213.02,
+    "y": 61.11,
+    "size": 7.4,
+    "rot": 0.0
+   },
+   {
+    "s": "En-suite window\n600 x 1200\nsill 1200  head 2400",
+    "x": 174.95,
+    "y": 159.84,
+    "size": 7.4,
+    "rot": 0.0
+   }
+  ]
+ }
+]

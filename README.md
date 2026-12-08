@@ -21,7 +21,8 @@ The Blender file (C:\Users\Mike\Downloads\GH7_designer_v4_nw_kitchen.blend) also
 `pip install -r requirements.txt`, then `python tests/run_tests.py` from this folder (about 25 s). It rebuilds every sheet from `tests/fixtures/` (a frozen copy of the inputs) and compares with `tests/golden/`:
 - joinery boxes per group, every coordinate within 1 mm (the precise check; the generator must reproduce these)
 - joinery sheet summaries (overall sizes within 1 mm, row and front counts exactly)
-- every sheet as an image (J-01..J-18, A-101, A-102, ceiling plans, elevations); diffs go to `tests/_out/diff/` with changed pixels in red
+- every piece of text on every page: string, size and rotation exactly, position within 1 mm
+- every sheet as an image, as a loose layout check (J-01..J-18, A-101, A-102, ceiling plans, elevations); diffs go to `tests/_out/diff/` with changed pixels in red
 
 `python tests/run_tests.py joinery` (or `plans`, `ceiling`, `elevations`) runs one part. After an intended change, `--update` rewrites the golden files; commit them with the change. An unknown part name stops the run. Golden images need matplotlib 3.11.2 (pinned in `requirements.txt` with Pillow and pymupdf, Python 3.11+): other versions draw lettering slightly differently and fail every sheet. The runner warns when versions differ; installing the pin or running `--update` once on an unchanged checkout fixes it. The joinery box checks do not depend on it.
 

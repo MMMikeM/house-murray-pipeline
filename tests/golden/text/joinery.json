@@ -1,0 +1,6152 @@
+[
+ {
+  "sheet": "Joinery drawings",
+  "texts": [
+   {
+    "s": "Joinery drawings",
+    "x": 25.21,
+    "y": 267.23,
+    "size": 30.0,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026   |   design intent, not for manufacture",
+    "x": 25.21,
+    "y": 256.84,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "SHEETS",
+    "x": 25.21,
+    "y": 237.54,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KITCHEN AND MUDROOM",
+    "x": 25.21,
+    "y": 228.63,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "J-01",
+    "x": 25.21,
+    "y": 221.51,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Kitchen: west run with oven tower and pantry tall",
+    "x": 48.31,
+    "y": 221.51,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-02",
+    "x": 25.21,
+    "y": 214.38,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Kitchen: north run under the window",
+    "x": 48.31,
+    "y": 214.38,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-03",
+    "x": 25.21,
+    "y": 207.25,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Kitchen: east run with fridge housing",
+    "x": 48.31,
+    "y": 207.25,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-04",
+    "x": 25.21,
+    "y": 200.13,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Kitchen island",
+    "x": 48.31,
+    "y": 200.13,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-05",
+    "x": 25.21,
+    "y": 193.0,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Mudroom bench and coat niche",
+    "x": 48.31,
+    "y": 193.0,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "LIVING ROOM AND HALL",
+    "x": 25.21,
+    "y": 182.31,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "J-06",
+    "x": 25.21,
+    "y": 175.19,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Living room: west cabinet wall",
+    "x": 48.31,
+    "y": 175.19,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-07",
+    "x": 25.21,
+    "y": 168.06,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Living room: media wall",
+    "x": 48.31,
+    "y": 168.06,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-08",
+    "x": 25.21,
+    "y": 160.93,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Entrance hall tall cupboard",
+    "x": 48.31,
+    "y": 160.93,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "CUPBOARDS AND WARDROBES",
+    "x": 25.21,
+    "y": 150.24,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "J-09",
+    "x": 25.21,
+    "y": 143.12,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Office cupboards",
+    "x": 48.31,
+    "y": 143.12,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-10",
+    "x": 25.21,
+    "y": 135.99,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Guest room wardrobe",
+    "x": 48.31,
+    "y": 135.99,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-11",
+    "x": 25.21,
+    "y": 128.87,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Kids' room wardrobe",
+    "x": 48.31,
+    "y": 128.87,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-12",
+    "x": 25.21,
+    "y": 121.74,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Walk-in wardrobe: west run",
+    "x": 48.31,
+    "y": 121.74,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-13",
+    "x": 25.21,
+    "y": 114.61,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Walk-in wardrobe: east run",
+    "x": 48.31,
+    "y": 114.61,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "BATHROOMS",
+    "x": 25.21,
+    "y": 103.92,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "J-14",
+    "x": 25.21,
+    "y": 96.8,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Downstairs WC: vanity and mirror cabinet",
+    "x": 48.31,
+    "y": 96.8,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-15",
+    "x": 25.21,
+    "y": 89.67,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "En-suite: double vanity and mirror cabinets",
+    "x": 48.31,
+    "y": 89.67,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-16",
+    "x": 25.21,
+    "y": 82.55,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Family bathroom: vanity, mirror cabinet, tall unit",
+    "x": 48.31,
+    "y": 82.55,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "LAUNDRY",
+    "x": 25.21,
+    "y": 71.86,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "J-17",
+    "x": 25.21,
+    "y": 64.73,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Laundry: west run",
+    "x": 48.31,
+    "y": 64.73,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-18",
+    "x": 25.21,
+    "y": 57.6,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Laundry: north run and machine stack",
+    "x": 48.31,
+    "y": 57.6,
+    "size": 10.0,
+    "rot": 0.0
+   },
+   {
+    "s": "NOTES",
+    "x": 235.26,
+    "y": 237.54,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Each sheet covers one run: an elevation facing the run, with its plan below.",
+    "x": 235.26,
+    "y": 228.63,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on a front give its nominal module, width x height. Fronts are drawn with a 3 mm gap.",
+    "x": 235.26,
+    "y": 220.91,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
+    "s": "The row under the elevation gives module widths; the long line gives the overall length.",
+    "x": 235.26,
+    "y": 213.19,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Red dashed outlines on a plan are units above worktop height.",
+    "x": 235.26,
+    "y": 205.47,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Heights are measured from the finished floor of each room.",
+    "x": 235.26,
+    "y": 190.03,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Where a run meets the ceiling, the top strip is marked \"to suit\" and is cut to the ceiling as built.",
+    "x": 235.26,
+    "y": 182.31,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Ceiling heights shown are approximate.",
+    "x": 235.26,
+    "y": 174.59,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Wall-to-wall sizes will move a little once the rooms are plastered and tiled. Our intent is to keep",
+    "x": 235.26,
+    "y": 166.87,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
+    "s": "the module sizes and take up the difference in the end fillers. Happy to discuss alternatives.",
+    "x": 235.26,
+    "y": 159.15,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Plinths are recessed, 100 high; black in the kitchen.",
+    "x": 235.26,
+    "y": 143.71,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Appliances, basins, taps and worktop stone are shown for position only.",
+    "x": 235.26,
+    "y": 135.99,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Handles, hinges, drawer runners and internal fittings are open for your recommendation.",
+    "x": 235.26,
+    "y": 128.27,
+    "size": 9.5,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-01",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 80.03,
+    "y": 120.87,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 1240",
+    "x": 114.63,
+    "y": 217.2,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 1240",
+    "x": 142.69,
+    "y": 217.2,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 715",
+    "x": 170.74,
+    "y": 229.43,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "500 x 760",
+    "x": 238.55,
+    "y": 142.38,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 600",
+    "x": 114.63,
+    "y": 174.13,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 600",
+    "x": 142.69,
+    "y": 174.13,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "500 x 715",
+    "x": 238.55,
+    "y": 229.43,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "900 x 380",
+    "x": 205.81,
+    "y": 133.48,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "900 x 380",
+    "x": 205.81,
+    "y": 151.29,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x 715",
+    "x": 216.34,
+    "y": 229.43,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x 715",
+    "x": 195.29,
+    "y": 229.43,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 380",
+    "x": 170.74,
+    "y": 133.48,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 380",
+    "x": 170.74,
+    "y": 151.29,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 380",
+    "x": 114.63,
+    "y": 133.48,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 380",
+    "x": 114.63,
+    "y": 151.29,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 380",
+    "x": 142.69,
+    "y": 133.48,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 380",
+    "x": 142.69,
+    "y": 151.29,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 555",
+    "x": 170.74,
+    "y": 199.69,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "500 x 555",
+    "x": 238.55,
+    "y": 199.69,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x 380",
+    "x": 216.34,
+    "y": 203.76,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x 380",
+    "x": 195.29,
+    "y": 203.76,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "900 x 150",
+    "x": 205.81,
+    "y": 191.25,
+    "size": 5.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2045 x 530",
+    "x": 204.5,
+    "y": 175.35,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "OVEN",
+    "x": 143.62,
+    "y": 183.53,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "microwave\nbehind door",
+    "x": 114.63,
+    "y": 183.53,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "HOB below, extractor above",
+    "x": 207.68,
+    "y": 166.7,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 114.63,
+    "y": 112.69,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 142.69,
+    "y": 112.69,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 170.74,
+    "y": 112.69,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "450",
+    "x": 195.29,
+    "y": 112.69,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "450",
+    "x": 216.34,
+    "y": 112.69,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "500",
+    "x": 238.55,
+    "y": 112.69,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "45",
+    "x": 251.26,
+    "y": 112.69,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "3 240",
+    "x": 176.45,
+    "y": 103.81,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 262.58,
+    "y": 124.66,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 262.58,
+    "y": 142.38,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "880",
+    "x": 262.58,
+    "y": 160.95,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 400",
+    "x": 262.58,
+    "y": 185.4,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 460",
+    "x": 262.58,
+    "y": 188.16,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 600",
+    "x": 262.58,
+    "y": 194.88,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 980",
+    "x": 262.58,
+    "y": 212.64,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 700",
+    "x": 262.58,
+    "y": 246.19,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 262.58,
+    "y": 249.46,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "2 700",
+    "x": 88.21,
+    "y": 183.07,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing west)",
+    "x": 88.91,
+    "y": 260.22,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "red dashed = units above worktop height",
+    "x": 252.29,
+    "y": 38.5,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "hob cut-out 830 x 510",
+    "x": 207.68,
+    "y": 56.26,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 94.99,
+    "y": 71.69,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 88.21,
+    "y": 57.67,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 100.6,
+    "y": 81.05,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-01",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Kitchen: west run with oven\ntower and pantry tall",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  3 240 long x 600 deep x 2 700 high",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KITCHEN AND MUDROOM",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Black panel in the tall unit = built-in\n  oven position.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Steel strip under the oak wall units =\n  integrated extractor, 900 wide, over the\n  hob.",
+    "x": 346.55,
+    "y": 196.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Units finish under the suspended ceiling\n  at 2 700. Nothing above it is joinery.",
+    "x": 346.55,
+    "y": 179.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Depth shown = wall to door face. Worktop\n  oversails the doors by 20.",
+    "x": 346.55,
+    "y": 166.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Matt white fronts / panels",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Oak",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Stone worktop / upstand",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 116.38,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recessed plinth, black appliance or sink",
+    "x": 355.57,
+    "y": 108.72,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Steel",
+    "x": 355.57,
+    "y": 101.06,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-02",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 49.95,
+    "y": 120.59,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 760",
+    "x": 141.31,
+    "y": 142.14,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 760",
+    "x": 211.59,
+    "y": 142.14,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 715",
+    "x": 239.7,
+    "y": 229.35,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 715",
+    "x": 113.2,
+    "y": 229.35,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 715",
+    "x": 141.31,
+    "y": 229.35,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 715",
+    "x": 211.59,
+    "y": 229.35,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x 760",
+    "x": 186.99,
+    "y": 142.14,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x 760",
+    "x": 165.91,
+    "y": 142.14,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x 715",
+    "x": 186.99,
+    "y": 229.35,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x 715",
+    "x": 165.91,
+    "y": 229.35,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 300",
+    "x": 239.7,
+    "y": 131.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 300",
+    "x": 113.2,
+    "y": 131.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 240",
+    "x": 239.7,
+    "y": 154.34,
+    "size": 5.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 240",
+    "x": 113.2,
+    "y": 154.34,
+    "size": 5.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 220",
+    "x": 239.7,
+    "y": 143.52,
+    "size": 5.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 220",
+    "x": 113.2,
+    "y": 143.52,
+    "size": 5.8,
+    "rot": 0.0
+   },
+   {
+    "s": "4500 x 150",
+    "x": 176.92,
+    "y": 166.27,
+    "size": 5.8,
+    "rot": 0.0
+   },
+   {
+    "s": "655 x 380",
+    "x": 86.77,
+    "y": 178.68,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "655 x 380",
+    "x": 266.12,
+    "y": 178.68,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "west run\nsee J-01",
+    "x": 84.15,
+    "y": 142.14,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "east run\nsee J-03",
+    "x": 268.75,
+    "y": 142.14,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "west run\nsee J-01",
+    "x": 84.15,
+    "y": 229.28,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "east run\nsee J-03",
+    "x": 268.75,
+    "y": 229.28,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "WINDOW",
+    "x": 176.45,
+    "y": 190.86,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "610",
+    "x": 84.85,
+    "y": 112.39,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 113.2,
+    "y": 112.39,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 141.31,
+    "y": 112.39,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "450",
+    "x": 165.91,
+    "y": 112.39,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "450",
+    "x": 186.99,
+    "y": 112.39,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 211.59,
+    "y": 112.39,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 239.7,
+    "y": 112.39,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "610",
+    "x": 268.04,
+    "y": 112.39,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "4 520",
+    "x": 176.45,
+    "y": 103.48,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 292.64,
+    "y": 124.38,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "400",
+    "x": 292.64,
+    "y": 138.37,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "620",
+    "x": 292.64,
+    "y": 148.7,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "860",
+    "x": 292.64,
+    "y": 159.89,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "920",
+    "x": 292.64,
+    "y": 162.75,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 070",
+    "x": 292.64,
+    "y": 169.78,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 450",
+    "x": 292.64,
+    "y": 187.58,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 730",
+    "x": 292.64,
+    "y": 200.56,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 980",
+    "x": 292.64,
+    "y": 212.6,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 700",
+    "x": 292.64,
+    "y": 246.15,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 292.64,
+    "y": 249.43,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "2 700",
+    "x": 58.15,
+    "y": 182.9,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing north)",
+    "x": 58.85,
+    "y": 260.21,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "red dashed = units above worktop height",
+    "x": 282.33,
+    "y": 38.52,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "sink 760 x 450",
+    "x": 176.45,
+    "y": 54.91,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 64.94,
+    "y": 71.31,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 58.15,
+    "y": 57.26,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 70.56,
+    "y": 80.68,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-02",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Kitchen: north run under the\nwindow",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  4 520 long x 600 deep x 2 700 high",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KITCHEN AND MUDROOM",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Window sits between the upstand and the\n  wall units.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Sink cut-out 760 x 450 in the worktop,\n  centred on the two 450 doors.",
+    "x": 346.55,
+    "y": 196.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Units finish under the suspended ceiling\n  at 2 700. Nothing above it is joinery.",
+    "x": 346.55,
+    "y": 184.31,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Depth shown = wall to door face. Worktop\n  oversails the doors by 20.",
+    "x": 346.55,
+    "y": 171.8,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Matt white fronts / panels",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Oak",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Stone worktop / upstand",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 116.38,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recessed plinth, black appliance or sink",
+    "x": 355.57,
+    "y": 108.72,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-03",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 94.22,
+    "y": 121.16,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 2600",
+    "x": 224.14,
+    "y": 185.56,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "900 x 720",
+    "x": 189.14,
+    "y": 229.46,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 715",
+    "x": 154.14,
+    "y": 229.5,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "500 x 760",
+    "x": 128.47,
+    "y": 142.63,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "500 x 715",
+    "x": 128.47,
+    "y": 229.5,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 300",
+    "x": 154.14,
+    "y": 131.87,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 240",
+    "x": 154.14,
+    "y": 154.79,
+    "size": 5.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 220",
+    "x": 154.14,
+    "y": 144.01,
+    "size": 5.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 555",
+    "x": 154.14,
+    "y": 199.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "500 x 555",
+    "x": 128.47,
+    "y": 199.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "1125 x 530",
+    "x": 140.98,
+    "y": 175.53,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "FRIDGE-FREEZER\nspace, 900 clear",
+    "x": 188.72,
+    "y": 180.9,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "45",
+    "x": 115.78,
+    "y": 113.0,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "500",
+    "x": 128.47,
+    "y": 113.0,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 154.14,
+    "y": 113.0,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "900",
+    "x": 189.14,
+    "y": 113.0,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 224.14,
+    "y": 113.0,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 640",
+    "x": 176.45,
+    "y": 104.13,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 248.41,
+    "y": 124.94,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "400",
+    "x": 248.41,
+    "y": 138.87,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "620",
+    "x": 248.41,
+    "y": 149.16,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "860",
+    "x": 248.41,
+    "y": 160.32,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "920",
+    "x": 248.41,
+    "y": 163.16,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 430",
+    "x": 248.41,
+    "y": 186.96,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 980",
+    "x": 248.41,
+    "y": 212.74,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 700",
+    "x": 248.41,
+    "y": 246.23,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 248.41,
+    "y": 249.5,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "2 700",
+    "x": 102.39,
+    "y": 183.23,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing east)",
+    "x": 103.09,
+    "y": 260.23,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "red dashed = units above worktop height",
+    "x": 238.14,
+    "y": 38.47,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "fridge-freezer",
+    "x": 188.72,
+    "y": 56.21,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 109.15,
+    "y": 72.08,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "610",
+    "x": 102.39,
+    "y": 57.84,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 114.75,
+    "y": 81.41,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-03",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Kitchen: east run with fridge\nhousing",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  2 640 long x 610 deep x 2 700 high",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KITCHEN AND MUDROOM",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Open void between the two full-height\n  panels = fridge-freezer space, 900 clear.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Units finish under the suspended ceiling\n  at 2 700. Nothing above it is joinery.",
+    "x": 346.55,
+    "y": 196.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Depth shown = wall to door face. Worktop\n  oversails the doors by 20.",
+    "x": 346.55,
+    "y": 184.31,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Matt white fronts / panels",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Oak",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Stone worktop / upstand",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 116.38,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recessed plinth, black appliance or sink",
+    "x": 355.57,
+    "y": 108.72,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-04",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 100.28,
+    "y": 181.72,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "740 x 300",
+    "x": 152.93,
+    "y": 196.26,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "740 x 300",
+    "x": 199.97,
+    "y": 196.26,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "740 x 240",
+    "x": 152.93,
+    "y": 227.36,
+    "size": 5.8,
+    "rot": 0.0
+   },
+   {
+    "s": "740 x 240",
+    "x": 199.97,
+    "y": 227.36,
+    "size": 5.8,
+    "rot": 0.0
+   },
+   {
+    "s": "740 x 220",
+    "x": 152.93,
+    "y": 212.73,
+    "size": 5.8,
+    "rot": 0.0
+   },
+   {
+    "s": "740 x 220",
+    "x": 199.97,
+    "y": 212.73,
+    "size": 5.8,
+    "rot": 0.0
+   },
+   {
+    "s": "20",
+    "x": 128.78,
+    "y": 170.63,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "1485",
+    "x": 176.45,
+    "y": 170.63,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "20",
+    "x": 224.12,
+    "y": 170.63,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "1 520",
+    "x": 176.45,
+    "y": 158.6,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 238.68,
+    "y": 186.85,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "400",
+    "x": 238.68,
+    "y": 205.76,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "620",
+    "x": 238.68,
+    "y": 219.73,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "860",
+    "x": 238.68,
+    "y": 234.86,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "920",
+    "x": 238.68,
+    "y": 238.73,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 238.68,
+    "y": 243.16,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "920",
+    "x": 111.36,
+    "y": 209.59,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing west)",
+    "x": 112.31,
+    "y": 257.73,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "1080",
+    "x": 111.36,
+    "y": 81.42,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 128.15,
+    "y": 128.29,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-04",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Kitchen island",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  1 520 long x 1 080 deep x 920 high",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KITCHEN AND MUDROOM",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Drawer fronts both long sides (same on the\n  far side).",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Kickplate runs tight between the two stone\n  ends, set back 100 from the drawer fronts\n  on the long sides.",
+    "x": 346.55,
+    "y": 196.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Stone waterfall ends and top.",
+    "x": 346.55,
+    "y": 179.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Oak",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Stone worktop / upstand",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recessed plinth, black appliance or sink",
+    "x": 355.57,
+    "y": 116.38,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-05",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 135.05,
+    "y": 116.56,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "460 x 260",
+    "x": 166.72,
+    "y": 231.94,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "460 x 260",
+    "x": 187.53,
+    "y": 231.94,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "950 x 1940",
+    "x": 176.45,
+    "y": 180.36,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "950",
+    "x": 176.45,
+    "y": 100.05,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "120",
+    "x": 207.89,
+    "y": 121.09,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "420",
+    "x": 207.89,
+    "y": 134.66,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 440",
+    "x": 207.89,
+    "y": 226.06,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 700",
+    "x": 207.89,
+    "y": 237.76,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "ceiling",
+    "x": 207.89,
+    "y": 246.87,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "to suit",
+    "x": 212.42,
+    "y": 242.31,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 207.89,
+    "y": 250.04,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "floor to ceiling, about 2 900",
+    "x": 142.97,
+    "y": 181.27,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing north)",
+    "x": 143.65,
+    "y": 260.45,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "red dashed = units above worktop height",
+    "x": 197.94,
+    "y": 38.16,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 149.53,
+    "y": 68.93,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 142.97,
+    "y": 55.36,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 154.96,
+    "y": 77.98,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-05",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Mudroom bench and coat niche",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  950 long x 600 deep x floor to ceiling",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KITCHEN AND MUDROOM",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Coat hooks on the oak back panel.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- 30 filler at the west wall beside the\n  overhead doors.",
+    "x": 346.55,
+    "y": 201.8,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Matt white fronts / panels",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Oak",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recessed plinth, black appliance or sink",
+    "x": 355.57,
+    "y": 116.38,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-06",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 101.57,
+    "y": 116.56,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2700",
+    "x": 220.56,
+    "y": 181.27,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2700",
+    "x": 198.85,
+    "y": 181.27,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 1350",
+    "x": 133.69,
+    "y": 211.81,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 1350",
+    "x": 155.41,
+    "y": 211.81,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 1350",
+    "x": 177.13,
+    "y": 211.81,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 1050",
+    "x": 133.69,
+    "y": 143.94,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 1050",
+    "x": 155.41,
+    "y": 143.94,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 1050",
+    "x": 177.13,
+    "y": 143.94,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "1405 x 265",
+    "x": 155.41,
+    "y": 174.48,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "30",
+    "x": 122.15,
+    "y": 108.65,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 133.69,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 155.41,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 177.13,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 198.85,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 220.56,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 430",
+    "x": 176.45,
+    "y": 100.05,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 241.38,
+    "y": 120.25,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 170",
+    "x": 241.38,
+    "y": 168.51,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 450",
+    "x": 241.38,
+    "y": 181.27,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 800",
+    "x": 241.38,
+    "y": 242.28,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "ceiling",
+    "x": 241.38,
+    "y": 248.46,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "strip to suit",
+    "x": 254.05,
+    "y": 244.58,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 241.38,
+    "y": 250.04,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "floor to ceiling, about 2 900",
+    "x": 109.48,
+    "y": 181.27,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing west)",
+    "x": 110.16,
+    "y": 260.45,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "red dashed = units above worktop height",
+    "x": 231.42,
+    "y": 38.16,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 116.05,
+    "y": 68.93,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 109.48,
+    "y": 55.36,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 121.47,
+    "y": 77.98,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-06",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Living room: west cabinet wall",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  2 430 long x 600 deep x floor to ceiling",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "LIVING ROOM AND HALL",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Oak-lined open niche between the lower and\n  upper doors.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- 30 filler at the south wall; the north\n  door laps the end panel.",
+    "x": 346.55,
+    "y": 196.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, about 100 at a 2 900\n  ceiling: scribe it to the ceiling on site.\n  No door taller than 2 700.",
+    "x": 346.55,
+    "y": 184.31,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Matt white fronts / panels",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Oak",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recessed plinth, black appliance or sink",
+    "x": 355.57,
+    "y": 116.38,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-07",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 83.87,
+    "y": 112.32,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "2000 x 1180",
+    "x": 176.45,
+    "y": 172.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "1000 x 800",
+    "x": 199.71,
+    "y": 218.39,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "1000 x 800",
+    "x": 153.19,
+    "y": 218.39,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "1000 x 620",
+    "x": 199.71,
+    "y": 130.41,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "1000 x 620",
+    "x": 153.19,
+    "y": 130.41,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "550 x 620",
+    "x": 235.81,
+    "y": 130.46,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "550 x 620",
+    "x": 117.09,
+    "y": 130.46,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "550",
+    "x": 117.12,
+    "y": 104.17,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1000",
+    "x": 153.19,
+    "y": 104.17,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1000",
+    "x": 199.7,
+    "y": 104.17,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "550",
+    "x": 235.78,
+    "y": 104.17,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "3 100",
+    "x": 176.45,
+    "y": 95.33,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 258.79,
+    "y": 116.04,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "720",
+    "x": 258.79,
+    "y": 144.88,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 310",
+    "x": 258.79,
+    "y": 172.33,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 900",
+    "x": 258.79,
+    "y": 199.78,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 700",
+    "x": 258.79,
+    "y": 236.9,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "ceiling",
+    "x": 258.79,
+    "y": 246.3,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "to suit",
+    "x": 263.44,
+    "y": 241.6,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 258.79,
+    "y": 249.56,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "floor to ceiling, about 2 900",
+    "x": 92.01,
+    "y": 178.84,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing east)",
+    "x": 92.71,
+    "y": 260.26,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "red dashed = units above worktop height",
+    "x": 248.56,
+    "y": 38.44,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 98.76,
+    "y": 63.38,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "450",
+    "x": 92.01,
+    "y": 52.91,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 104.34,
+    "y": 72.68,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-07",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Living room: media wall",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  3 100 long x 450 deep x floor to ceiling",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "LIVING ROOM AND HALL",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Central recess for the TV. Open shelves\n  both ends with LED strips under.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Top band: cut-out for the AC linear supply\n  grille, 2 040 long x 140 high, centred on\n  the unit, 2 755 to 2 895 above the floor.\n  The supply duct runs inside the top of the\n  unit: keep the void clear.",
+    "x": 346.55,
+    "y": 196.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Matt white fronts / panels",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recessed plinth, black appliance or sink",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "LED strip",
+    "x": 355.57,
+    "y": 116.38,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-08",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 127.21,
+    "y": 111.83,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "400 x 2300",
+    "x": 175.75,
+    "y": 169.21,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "400 x 2300",
+    "x": 194.42,
+    "y": 169.21,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "400 x 2300",
+    "x": 157.08,
+    "y": 169.21,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "400 x 300",
+    "x": 175.75,
+    "y": 229.9,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "400 x 300",
+    "x": 194.42,
+    "y": 229.9,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "400 x 300",
+    "x": 157.08,
+    "y": 229.9,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "400",
+    "x": 157.08,
+    "y": 103.66,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "400",
+    "x": 175.75,
+    "y": 103.66,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "400",
+    "x": 194.42,
+    "y": 103.66,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "30",
+    "x": 204.45,
+    "y": 103.66,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "1 230",
+    "x": 176.45,
+    "y": 94.79,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 215.42,
+    "y": 115.61,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 400",
+    "x": 215.42,
+    "y": 222.88,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 700",
+    "x": 215.42,
+    "y": 236.85,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "ceiling",
+    "x": 215.42,
+    "y": 246.23,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "to suit",
+    "x": 220.08,
+    "y": 241.54,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 215.42,
+    "y": 249.5,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "floor to ceiling, about 2 900",
+    "x": 135.38,
+    "y": 178.56,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing west)",
+    "x": 136.08,
+    "y": 260.23,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "red dashed = units above worktop height",
+    "x": 205.15,
+    "y": 38.47,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 142.15,
+    "y": 62.74,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "440",
+    "x": 135.38,
+    "y": 52.48,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 147.75,
+    "y": 72.08,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-08",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Entrance hall tall cupboard",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  1 230 long x 440 deep x floor to ceiling",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "LIVING ROOM AND HALL",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Bulkhead above closes to the ceiling.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- 30 filler at the north (WC) wall.",
+    "x": 346.55,
+    "y": 201.8,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Back is stepped around the column: 290\n  deep for the first 575 at the left (south)\n  end, 440 deep for the rest.",
+    "x": 346.55,
+    "y": 194.27,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Matt white fronts / panels",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recessed plinth, black appliance or sink",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-09",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 102.25,
+    "y": 117.93,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2300",
+    "x": 132.73,
+    "y": 173.08,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2300",
+    "x": 154.25,
+    "y": 173.08,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2300",
+    "x": 175.78,
+    "y": 173.08,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2300",
+    "x": 197.3,
+    "y": 173.08,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2300",
+    "x": 218.82,
+    "y": 173.08,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 400",
+    "x": 132.73,
+    "y": 233.61,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 400",
+    "x": 154.25,
+    "y": 233.61,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 400",
+    "x": 175.78,
+    "y": 233.61,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 400",
+    "x": 197.3,
+    "y": 233.61,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 400",
+    "x": 218.82,
+    "y": 233.61,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 132.73,
+    "y": 110.08,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 154.25,
+    "y": 110.08,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 175.78,
+    "y": 110.08,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 197.3,
+    "y": 110.08,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 218.82,
+    "y": 110.08,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "30",
+    "x": 230.25,
+    "y": 110.08,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "2 430",
+    "x": 176.45,
+    "y": 101.56,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 240.79,
+    "y": 121.58,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 400",
+    "x": 240.79,
+    "y": 224.64,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 800",
+    "x": 240.79,
+    "y": 242.51,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "ceiling",
+    "x": 240.79,
+    "y": 248.63,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "strip to suit",
+    "x": 253.34,
+    "y": 244.78,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 240.79,
+    "y": 250.2,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "floor to ceiling, about 2 900",
+    "x": 110.09,
+    "y": 182.05,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing north)",
+    "x": 110.76,
+    "y": 260.51,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 116.59,
+    "y": 70.71,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "620",
+    "x": 110.09,
+    "y": 56.81,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 121.97,
+    "y": 79.68,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-09",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Office cupboards",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  2 430 long x 620 deep x floor to ceiling",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "CUPBOARDS AND WARDROBES",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Five 480 modules. Oak pulls: doors 1+2 and\n  3+4 as pairs, door 5 single.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- West end exposed: door laps the end panel.\n  East end: 30 filler to the wall.",
+    "x": 346.55,
+    "y": 196.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, about 100 at a 2 900\n  ceiling: scribe it to the ceiling on site.\n  No door taller than 2 700.",
+    "x": 346.55,
+    "y": 184.31,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Matt white fronts / panels",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Oak",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-10",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 112.77,
+    "y": 117.36,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2300",
+    "x": 143.37,
+    "y": 172.72,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2300",
+    "x": 164.97,
+    "y": 172.72,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2300",
+    "x": 186.58,
+    "y": 172.72,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2300",
+    "x": 208.18,
+    "y": 172.72,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 400",
+    "x": 143.37,
+    "y": 233.48,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 400",
+    "x": 164.97,
+    "y": 233.48,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 400",
+    "x": 186.58,
+    "y": 233.48,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 400",
+    "x": 208.18,
+    "y": 233.48,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 143.37,
+    "y": 109.49,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 164.97,
+    "y": 109.49,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 186.58,
+    "y": 109.49,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 208.18,
+    "y": 109.49,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "30",
+    "x": 219.65,
+    "y": 109.49,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "1 950",
+    "x": 176.45,
+    "y": 100.94,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 230.23,
+    "y": 121.03,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 400",
+    "x": 230.23,
+    "y": 224.48,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 800",
+    "x": 230.23,
+    "y": 242.41,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "ceiling",
+    "x": 230.23,
+    "y": 248.56,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "strip to suit",
+    "x": 242.83,
+    "y": 244.7,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 230.23,
+    "y": 250.13,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "floor to ceiling, about 2 900",
+    "x": 120.64,
+    "y": 181.72,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing north)",
+    "x": 121.32,
+    "y": 260.48,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 127.17,
+    "y": 69.97,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 120.64,
+    "y": 56.47,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 132.57,
+    "y": 78.97,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-10",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Guest room wardrobe",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  1 950 long x 600 deep x floor to ceiling",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "CUPBOARDS AND WARDROBES",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Four 480 doors with top boxes over. West\n  end exposed: door laps the end panel. East\n  end: 30 filler to the wall.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, about 100 at a 2 900\n  ceiling: scribe it to the ceiling on site.\n  No door taller than 2 700.",
+    "x": 346.55,
+    "y": 191.84,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Matt white fronts / panels",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Oak",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-11",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 112.77,
+    "y": 117.36,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2300",
+    "x": 208.18,
+    "y": 172.72,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2300",
+    "x": 186.58,
+    "y": 172.72,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2300",
+    "x": 143.37,
+    "y": 172.72,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 2300",
+    "x": 164.97,
+    "y": 172.72,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 400",
+    "x": 208.18,
+    "y": 233.48,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 400",
+    "x": 186.58,
+    "y": 233.48,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 400",
+    "x": 143.37,
+    "y": 233.48,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480 x 400",
+    "x": 164.97,
+    "y": 233.48,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 143.37,
+    "y": 109.49,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 164.97,
+    "y": 109.49,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 186.58,
+    "y": 109.49,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "480",
+    "x": 208.18,
+    "y": 109.49,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "30",
+    "x": 219.65,
+    "y": 109.49,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "1 950",
+    "x": 176.45,
+    "y": 100.94,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 230.23,
+    "y": 121.03,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 400",
+    "x": 230.23,
+    "y": 224.48,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 800",
+    "x": 230.23,
+    "y": 242.41,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "ceiling",
+    "x": 230.23,
+    "y": 248.56,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "strip to suit",
+    "x": 242.83,
+    "y": 244.7,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 230.23,
+    "y": 250.13,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "floor to ceiling, about 2 900",
+    "x": 120.64,
+    "y": 181.72,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing east)",
+    "x": 121.32,
+    "y": 260.48,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 127.17,
+    "y": 69.97,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 120.64,
+    "y": 56.47,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 132.57,
+    "y": 78.97,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-11",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Kids' room wardrobe",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  1 950 long x 600 deep x floor to ceiling",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "CUPBOARDS AND WARDROBES",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Four 480 doors with top boxes over. North\n  end exposed: door laps the end panel.\n  South end: 30 filler to the wall.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, about 100 at a 2 900\n  ceiling: scribe it to the ceiling on site.\n  No door taller than 2 700.",
+    "x": 346.55,
+    "y": 191.84,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Matt white fronts / panels",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Oak",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-12",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 85.23,
+    "y": 116.56,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 710",
+    "x": 164.75,
+    "y": 226.24,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 710",
+    "x": 211.36,
+    "y": 226.24,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 710",
+    "x": 234.66,
+    "y": 226.24,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 710",
+    "x": 118.15,
+    "y": 226.24,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 710",
+    "x": 141.45,
+    "y": 226.24,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 710",
+    "x": 188.05,
+    "y": 226.24,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "DOORWAY\nto en-suite\n(800 opening\nin the wall)",
+    "x": 176.4,
+    "y": 163.17,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "30",
+    "x": 105.82,
+    "y": 108.65,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "515",
+    "x": 118.15,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "515",
+    "x": 141.45,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "515",
+    "x": 164.75,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "515",
+    "x": 188.05,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "515",
+    "x": 211.36,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "515",
+    "x": 234.66,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "30",
+    "x": 247.03,
+    "y": 108.65,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "3 150",
+    "x": 176.45,
+    "y": 100.05,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 257.71,
+    "y": 120.18,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "400",
+    "x": 257.71,
+    "y": 133.76,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "700",
+    "x": 257.71,
+    "y": 147.33,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 090",
+    "x": 257.71,
+    "y": 210.13,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 690",
+    "x": 257.71,
+    "y": 237.28,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 800",
+    "x": 257.71,
+    "y": 242.28,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "ceiling",
+    "x": 257.71,
+    "y": 248.46,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "strip to suit",
+    "x": 270.38,
+    "y": 244.58,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 257.71,
+    "y": 250.04,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "floor to ceiling, about 2 900",
+    "x": 93.15,
+    "y": 181.27,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing west)",
+    "x": 93.83,
+    "y": 260.45,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "red dashed = units above worktop height",
+    "x": 247.76,
+    "y": 38.16,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "doorway",
+    "x": 176.4,
+    "y": 54.9,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 99.71,
+    "y": 68.93,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 93.15,
+    "y": 55.36,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 105.14,
+    "y": 77.98,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-12",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Walk-in wardrobe: west run",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  3 150 long x 600 deep x floor to ceiling",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "CUPBOARDS AND WARDROBES",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Three 1030 modules, 600 deep, with a 30\n  filler at each wall.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Oak carcass and back. Black rail 25 dia,\n  centre 1840 above the floor. LED strip\n  4000 K under each hat shelf.",
+    "x": 346.55,
+    "y": 196.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Low zone: open shoe shelves in both side\n  bays.",
+    "x": 346.55,
+    "y": 179.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Top boxes: matt white push-to-open doors\n  up to the 2 800 line. Their underside is\n  the en-suite door head.",
+    "x": 346.55,
+    "y": 166.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Middle bay is the en-suite doorway (800,\n  centred in the bay): only the top box\n  bridges it. Door opens into the en-suite.",
+    "x": 346.55,
+    "y": 149.32,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 131.83,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Matt white fronts / panels",
+    "x": 355.57,
+    "y": 120.6,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Oak",
+    "x": 355.57,
+    "y": 112.94,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 105.28,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recessed plinth, black appliance or sink",
+    "x": 355.57,
+    "y": 97.61,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "LED strip",
+    "x": 355.57,
+    "y": 89.95,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-13",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 85.23,
+    "y": 116.56,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 710",
+    "x": 188.14,
+    "y": 226.24,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 710",
+    "x": 141.54,
+    "y": 226.24,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 710",
+    "x": 118.24,
+    "y": 226.24,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 710",
+    "x": 234.75,
+    "y": 226.24,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 710",
+    "x": 211.45,
+    "y": 226.24,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 710",
+    "x": 164.84,
+    "y": 226.24,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 300",
+    "x": 188.14,
+    "y": 140.54,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 300",
+    "x": 141.54,
+    "y": 140.54,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 300",
+    "x": 118.24,
+    "y": 140.54,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 300",
+    "x": 188.14,
+    "y": 126.97,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 300",
+    "x": 141.54,
+    "y": 126.97,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 300",
+    "x": 118.24,
+    "y": 126.97,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 300",
+    "x": 234.75,
+    "y": 140.54,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 300",
+    "x": 211.45,
+    "y": 140.54,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 300",
+    "x": 164.84,
+    "y": 140.54,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 300",
+    "x": 234.75,
+    "y": 126.97,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 300",
+    "x": 211.45,
+    "y": 126.97,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "515 x 300",
+    "x": 164.84,
+    "y": 126.97,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "30",
+    "x": 105.87,
+    "y": 108.65,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "515",
+    "x": 118.24,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "515",
+    "x": 141.54,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "515",
+    "x": 164.84,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "515",
+    "x": 188.14,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "515",
+    "x": 211.45,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "515",
+    "x": 234.75,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "30",
+    "x": 247.08,
+    "y": 108.65,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "3 150",
+    "x": 176.45,
+    "y": 100.05,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 257.71,
+    "y": 120.18,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "400",
+    "x": 257.71,
+    "y": 133.76,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "700",
+    "x": 257.71,
+    "y": 147.33,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 090",
+    "x": 257.71,
+    "y": 210.13,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 690",
+    "x": 257.71,
+    "y": 237.28,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 800",
+    "x": 257.71,
+    "y": 242.28,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "ceiling",
+    "x": 257.71,
+    "y": 248.46,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "strip to suit",
+    "x": 270.38,
+    "y": 244.58,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 257.71,
+    "y": 250.04,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "floor to ceiling, about 2 900",
+    "x": 93.15,
+    "y": 181.27,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing east)",
+    "x": 93.83,
+    "y": 260.45,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "red dashed = units above worktop height",
+    "x": 247.76,
+    "y": 38.16,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 99.71,
+    "y": 68.93,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 93.15,
+    "y": 55.36,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 105.14,
+    "y": 77.98,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-13",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Walk-in wardrobe: east run",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  3 150 long x 600 deep x floor to ceiling",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "CUPBOARDS AND WARDROBES",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Three 1030 modules, 600 deep, with a 30\n  filler at each wall.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Oak carcass and back. Black rail 25 dia,\n  centre 1840 above the floor. LED strip\n  4000 K under each hat shelf.",
+    "x": 346.55,
+    "y": 196.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Low zone: twelve oak drawers with routed\n  finger pulls, four per bay.",
+    "x": 346.55,
+    "y": 179.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Top boxes: matt white push-to-open doors\n  up to the 2 800 line, same as the west\n  run.",
+    "x": 346.55,
+    "y": 166.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 149.32,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Matt white fronts / panels",
+    "x": 355.57,
+    "y": 138.09,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Oak",
+    "x": 355.57,
+    "y": 130.43,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 122.77,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recessed plinth, black appliance or sink",
+    "x": 355.57,
+    "y": 115.11,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "LED strip",
+    "x": 355.57,
+    "y": 107.45,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-14",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 129.44,
+    "y": 130.42,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "785 x 270",
+    "x": 176.51,
+    "y": 148.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "785 x 270",
+    "x": 176.51,
+    "y": 164.92,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "335 x 750",
+    "x": 186.2,
+    "y": 219.5,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "335 x 750",
+    "x": 167.26,
+    "y": 219.5,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "790",
+    "x": 176.45,
+    "y": 109.87,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "200",
+    "x": 211.07,
+    "y": 140.72,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "470",
+    "x": 211.07,
+    "y": 155.94,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "770",
+    "x": 211.07,
+    "y": 172.48,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 200",
+    "x": 211.07,
+    "y": 196.86,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 000",
+    "x": 211.07,
+    "y": 241.9,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 211.07,
+    "y": 245.84,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "2 000",
+    "x": 139.29,
+    "y": 185.59,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing west)",
+    "x": 140.13,
+    "y": 258.79,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "red dashed = units above worktop height",
+    "x": 198.69,
+    "y": 40.59,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 147.45,
+    "y": 71.5,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "445",
+    "x": 139.29,
+    "y": 58.97,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 154.21,
+    "y": 82.77,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-14",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Downstairs WC: vanity and\nmirror cabinet",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  790 long x 450 deep x 2 000 high",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "BATHROOMS",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Wall-hung vanity, LED strip under.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Vanity underside 200 above the finished\n  floor.",
+    "x": 346.55,
+    "y": 201.8,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Mirror cabinet from 1 200 to 2 000 above\n  the finished floor.",
+    "x": 346.55,
+    "y": 189.29,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Basin and tap are not part of the joinery.",
+    "x": 346.55,
+    "y": 176.77,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Oak",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Stone worktop / upstand",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Mirror",
+    "x": 355.57,
+    "y": 116.38,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "LED strip",
+    "x": 355.57,
+    "y": 108.72,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-15",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 99.87,
+    "y": 130.42,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "885 x 270",
+    "x": 203.25,
+    "y": 148.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "885 x 270",
+    "x": 153.39,
+    "y": 148.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "885 x 270",
+    "x": 203.25,
+    "y": 164.92,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "885 x 270",
+    "x": 153.39,
+    "y": 164.92,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "355 x 755",
+    "x": 142.89,
+    "y": 219.41,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "355 x 755",
+    "x": 163.07,
+    "y": 219.41,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "355 x 755",
+    "x": 193.56,
+    "y": 219.41,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "355 x 755",
+    "x": 213.75,
+    "y": 219.41,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "1 840",
+    "x": 176.45,
+    "y": 109.87,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "200",
+    "x": 240.64,
+    "y": 140.72,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "470",
+    "x": 240.64,
+    "y": 155.94,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "770",
+    "x": 240.64,
+    "y": 172.48,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 200",
+    "x": 240.64,
+    "y": 196.86,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 000",
+    "x": 240.64,
+    "y": 241.9,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 240.64,
+    "y": 245.84,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "2 000",
+    "x": 109.72,
+    "y": 185.59,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing west)",
+    "x": 110.56,
+    "y": 258.79,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "red dashed = units above worktop height",
+    "x": 228.26,
+    "y": 40.59,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 117.88,
+    "y": 71.5,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "445",
+    "x": 109.72,
+    "y": 58.97,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 124.64,
+    "y": 82.77,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-15",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "En-suite: double vanity and\nmirror cabinets",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  1 840 long x 450 deep x 2 000 high",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "BATHROOMS",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Wall-hung vanity, LED strip under.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Two mirror cabinets with side light bars,\n  from 1 200 to 2 000 above the finished\n  floor.",
+    "x": 346.55,
+    "y": 201.8,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Vanity underside 200 above the finished\n  floor.",
+    "x": 346.55,
+    "y": 184.31,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Basins and taps are not part of the\n  joinery.",
+    "x": 346.55,
+    "y": 171.8,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Oak",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Stone worktop / upstand",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Steel",
+    "x": 355.57,
+    "y": 116.38,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Mirror",
+    "x": 355.57,
+    "y": 108.72,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "LED strip",
+    "x": 355.57,
+    "y": 101.06,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-16",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 105.54,
+    "y": 116.94,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "900 x 275",
+    "x": 149.03,
+    "y": 132.47,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "900 x 270",
+    "x": 149.03,
+    "y": 146.8,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x 1855",
+    "x": 214.95,
+    "y": 166.2,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x 690",
+    "x": 214.95,
+    "y": 228.4,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "385 x 755",
+    "x": 139.46,
+    "y": 193.99,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "385 x 755",
+    "x": 158.4,
+    "y": 193.99,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "2 030",
+    "x": 176.45,
+    "y": 99.15,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 236.63,
+    "y": 120.99,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "200",
+    "x": 236.63,
+    "y": 125.86,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "470",
+    "x": 236.63,
+    "y": 139.07,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "770",
+    "x": 236.63,
+    "y": 153.35,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 200",
+    "x": 236.63,
+    "y": 174.46,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 000",
+    "x": 236.63,
+    "y": 213.46,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 650",
+    "x": 236.63,
+    "y": 245.3,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 236.63,
+    "y": 248.71,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "2 650",
+    "x": 114.07,
+    "y": 180.63,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing west)",
+    "x": 114.81,
+    "y": 259.92,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "red dashed = units above worktop height",
+    "x": 225.9,
+    "y": 38.93,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 121.14,
+    "y": 65.73,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "446",
+    "x": 114.07,
+    "y": 54.87,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 126.99,
+    "y": 75.48,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-16",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Family bathroom: vanity,\nmirror cabinet, tall unit",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  2 030 long x 450 deep x 2 650 high",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "BATHROOMS",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Wall-hung vanity.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Mirror cabinet from 1 200 to 2 000 above\n  the finished floor.",
+    "x": 346.55,
+    "y": 201.8,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Tall unit on a plinth.",
+    "x": 346.55,
+    "y": 189.29,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Vanity underside 200 above the finished\n  floor.",
+    "x": 346.55,
+    "y": 181.75,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Basin and tap are not part of the joinery.",
+    "x": 346.55,
+    "y": 169.24,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Oak",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Stone worktop / upstand",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Mirror",
+    "x": 355.57,
+    "y": 116.38,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "LED strip",
+    "x": 355.57,
+    "y": 108.72,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-17",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 106.23,
+    "y": 116.85,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x 2695",
+    "x": 182.91,
+    "y": 181.43,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "495 x 765",
+    "x": 138.76,
+    "y": 137.85,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "495 x 765",
+    "x": 161.3,
+    "y": 137.85,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "495 x 1295",
+    "x": 138.76,
+    "y": 213.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "495 x 1295",
+    "x": 161.3,
+    "y": 213.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "blind corner behind\nthe north run\n(see J-18)",
+    "x": 211.0,
+    "y": 174.66,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "30",
+    "x": 126.81,
+    "y": 108.95,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "500",
+    "x": 138.77,
+    "y": 108.95,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "500",
+    "x": 161.31,
+    "y": 108.95,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "455",
+    "x": 182.86,
+    "y": 108.95,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "745",
+    "x": 209.97,
+    "y": 108.95,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 230",
+    "x": 176.45,
+    "y": 100.37,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 236.74,
+    "y": 120.6,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "900",
+    "x": 236.74,
+    "y": 156.59,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 500",
+    "x": 236.74,
+    "y": 183.82,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 800",
+    "x": 236.74,
+    "y": 242.26,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "ceiling",
+    "x": 236.74,
+    "y": 248.49,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "strip to suit",
+    "x": 249.38,
+    "y": 244.59,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 236.74,
+    "y": 250.07,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "floor to ceiling, about 2 900",
+    "x": 114.13,
+    "y": 181.43,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing west)",
+    "x": 114.81,
+    "y": 260.46,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "red dashed = units above worktop height",
+    "x": 226.8,
+    "y": 38.14,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "prep bowl",
+    "x": 150.03,
+    "y": 60.72,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 120.68,
+    "y": 69.3,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "580",
+    "x": 114.13,
+    "y": 56.21,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 126.1,
+    "y": 78.34,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-17",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Laundry: west run",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  2 230 long x 580 deep x floor to ceiling",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "LAUNDRY",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Matt white fronts / panels",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Stone worktop / upstand",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Steel",
+    "x": 355.57,
+    "y": 116.38,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "J-18",
+  "texts": [
+   {
+    "s": "finished floor",
+    "x": 114.85,
+    "y": 119.66,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "370 x 370",
+    "x": 202.99,
+    "y": 175.05,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "370 x 370",
+    "x": 202.99,
+    "y": 136.5,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "570 x 2695",
+    "x": 174.81,
+    "y": 183.03,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "350 x 945",
+    "x": 195.26,
+    "y": 221.81,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "350 x 945",
+    "x": 210.82,
+    "y": 221.81,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "west run\ntall unit\n(see J-17)",
+    "x": 147.64,
+    "y": 176.38,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "washer below, dryer above",
+    "x": 203.48,
+    "y": 163.97,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "625",
+    "x": 148.23,
+    "y": 111.9,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "575",
+    "x": 174.81,
+    "y": 111.9,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "350",
+    "x": 195.27,
+    "y": 111.9,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "350",
+    "x": 210.8,
+    "y": 111.9,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 900",
+    "x": 176.45,
+    "y": 103.48,
+    "size": 8.5,
+    "rot": 0.0
+   },
+   {
+    "s": "100",
+    "x": 228.3,
+    "y": 123.34,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "220",
+    "x": 228.3,
+    "y": 128.3,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "580",
+    "x": 228.3,
+    "y": 144.7,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 090",
+    "x": 228.3,
+    "y": 166.85,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 460",
+    "x": 228.3,
+    "y": 183.25,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 850",
+    "x": 228.3,
+    "y": 200.89,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "2 800",
+    "x": 228.3,
+    "y": 242.73,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "ceiling",
+    "x": 228.3,
+    "y": 248.84,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "strip to suit",
+    "x": 240.71,
+    "y": 245.01,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "height above\nfinished floor",
+    "x": 228.3,
+    "y": 250.39,
+    "size": 6.0,
+    "rot": 0.0
+   },
+   {
+    "s": "floor to ceiling, about 2 900",
+    "x": 122.6,
+    "y": 183.03,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
+    "s": "ELEVATION  (you are facing north)",
+    "x": 123.27,
+    "y": 260.59,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "red dashed = units above worktop height",
+    "x": 218.55,
+    "y": 37.96,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "wall",
+    "x": 129.03,
+    "y": 72.97,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "704",
+    "x": 122.6,
+    "y": 57.37,
+    "size": 8.0,
+    "rot": 90.0
+   },
+   {
+    "s": "PLAN  (front of the unit at the bottom)",
+    "x": 134.35,
+    "y": 81.83,
+    "size": 9.0,
+    "rot": 0.0
+   },
+   {
+    "s": "J-18",
+    "x": 346.55,
+    "y": 262.96,
+    "size": 22.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Laundry: north run and machine\nstack",
+    "x": 346.55,
+    "y": 246.36,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Overall  1 900 long x 700 deep x floor to ceiling",
+    "x": 346.55,
+    "y": 222.1,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "LAUNDRY",
+    "x": 346.55,
+    "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Washer and dryer stacked, cupboard over.",
+    "x": 346.55,
+    "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 150.6,
+    "size": 8.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Matt white fronts / panels",
+    "x": 355.57,
+    "y": 139.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recessed plinth, black appliance or sink",
+    "x": 355.57,
+    "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
+    "x": 346.55,
+    "y": 68.89,
+    "size": 7.2,
+    "rot": 0.0
+   },
+   {
+    "s": "Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.",
+    "x": 346.55,
+    "y": 39.52,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "House Murray, Geroskipou   |   07.12.2026",
+    "x": 346.55,
+    "y": 22.41,
+    "size": 7.0,
+    "rot": 0.0
+   }
+  ]
+ }
+]

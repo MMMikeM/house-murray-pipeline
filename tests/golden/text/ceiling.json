@@ -1,0 +1,782 @@
+[
+ {
+  "sheet": "House Murray",
+  "texts": [
+   {
+    "s": "House Murray",
+    "x": 12.0,
+    "y": 36.0,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Geroskipou, Paphos",
+    "x": 12.0,
+    "y": 30.0,
+    "size": 7.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Ground floor: ceilings, beams and lights",
+    "x": 12.0,
+    "y": 23.0,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Sheet A-301   First issue   Scale 1:50 at A3   07.12.2026",
+    "x": 12.0,
+    "y": 16.0,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Reflected ceiling plan: the ceiling drawn as if seen in a mirror on the floor. North is up, same as the floor plans.",
+    "x": 150.0,
+    "y": 37.4,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Red dashed = cast beam hanging below the slab. Beam soffit is about 2 700 above the finished floor and is the datum for this sheet.",
+    "x": 150.0,
+    "y": 34.25,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Dropped ceilings and bulkheads are set out from the beam soffit as built rather than the floor, so heights above floor are approximate.",
+    "x": 150.0,
+    "y": 31.1,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Red dotted = beam within the slab depth (nothing shows below). Blue dashed line = recessed curtain track.",
+    "x": 150.0,
+    "y": 27.95,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Orange = light fitting, indicative position. All lamps 4000 K.",
+    "x": 150.0,
+    "y": 24.8,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Entrance: opal globe pendant 300, underside about 2 150, kept clear of the front door swing. Hall: ceiling disc, clear of the AC unit above. Back door wall lights are on the west elevation. Carport (off the sheet): two recessed LED lines in the soffit, full length, about 550 in from each side.",
+    "x": 150.0,
+    "y": 21.65,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Bulkheads over tall joinery are on the joinery drawings.",
+    "x": 150.0,
+    "y": 18.5,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Teal = air conditioning: ducted indoor unit above the hall ceiling, return grille in the hall ceiling, supply duct inside the media wall, linear supply grille on its living-room face. Positions indicative.",
+    "x": 150.0,
+    "y": 15.35,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "KITCHEN dropped ceiling\n2 700 above floor\nflush with beam soffit; LED slot set in",
+    "x": 90.6,
+    "y": 191.1,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "BULKHEAD around beam\n2 700 above floor\nflush with beam soffit",
+    "x": 149.0,
+    "y": 147.5,
+    "size": 4.6,
+    "rot": 90.0
+   },
+   {
+    "s": "LIVING ceiling\n2 950 above floor\n250 above beam soffit",
+    "x": 160.6,
+    "y": 107.1,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "MEDIA WALL\n3 000 above floor\njoinery closes to the slab; AC supply duct runs inside its top",
+    "x": 236.5,
+    "y": 136.5,
+    "size": 4.6,
+    "rot": 90.0
+   },
+   {
+    "s": "HALL and ENTRANCE dropped ceiling\n2 700 above floor\nflush with beam soffit",
+    "x": 241.0,
+    "y": 204.3,
+    "size": 4.6,
+    "rot": 90.0
+   },
+   {
+    "s": "WC ceiling\n2 700 above floor\nflush with beam soffit",
+    "x": 238.6,
+    "y": 218.1,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "PORCH canopy (outside)\n2 990 above floor\ndark soffit",
+    "x": 289.0,
+    "y": 218.05,
+    "size": 4.6,
+    "rot": 90.0
+   },
+   {
+    "s": "OFFICE lowered ceiling, plain painted\n2 800 above floor\n100 above beam soffit; curtain tracks recessed, divider slot runs wall to wall",
+    "x": 278.6,
+    "y": 113.1,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "DINING: underside of slab,\nno false ceiling",
+    "x": 105.0,
+    "y": 144.5,
+    "size": 5.6,
+    "rot": 0.0
+   },
+   {
+    "s": "STAIR VOID",
+    "x": 203.0,
+    "y": 226.5,
+    "size": 5.6,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ11",
+    "x": 67.5,
+    "y": 154.5,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "Δ8",
+    "x": 104.5,
+    "y": 103.0,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ12",
+    "x": 86.5,
+    "y": 221.05,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "Δ4",
+    "x": 133.0,
+    "y": 192.0,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ1",
+    "x": 133.0,
+    "y": 257.1,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ13",
+    "x": 144.6,
+    "y": 147.5,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "Δ9",
+    "x": 215.5,
+    "y": 103.0,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ14",
+    "x": 179.5,
+    "y": 228.05,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "Δ5",
+    "x": 207.0,
+    "y": 192.0,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ2",
+    "x": 207.0,
+    "y": 262.1,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ16",
+    "x": 234.5,
+    "y": 219.0,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "Δ6",
+    "x": 254.5,
+    "y": 192.0,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ3",
+    "x": 254.5,
+    "y": 239.05,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ18",
+    "x": 274.5,
+    "y": 212.05,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "Δ10",
+    "x": 312.0,
+    "y": 103.0,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ7",
+    "x": 315.5,
+    "y": 192.0,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ19",
+    "x": 346.5,
+    "y": 147.5,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "ΑΔ15 (in slab)",
+    "x": 209.3,
+    "y": 147.5,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "ΑΔ17 (in slab)",
+    "x": 279.5,
+    "y": 147.5,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "LED slot",
+    "x": 107.9,
+    "y": 234.7,
+    "size": 4.6,
+    "rot": 0.0
+   },
+   {
+    "s": "island linear pendant 1000",
+    "x": 136.2,
+    "y": 204.76,
+    "size": 4.6,
+    "rot": 90.0
+   },
+   {
+    "s": "AC unit above",
+    "x": 250.0,
+    "y": 170.3,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "return grille",
+    "x": 257.0,
+    "y": 184.5,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "AC linear supply grille",
+    "x": 230.8,
+    "y": 136.5,
+    "size": 4.2,
+    "rot": 90.0
+   },
+   {
+    "s": "globe pendant 300",
+    "x": 254.0,
+    "y": 199.1,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "pendant",
+    "x": 114.4,
+    "y": 131.7,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "pendant",
+    "x": 132.4,
+    "y": 131.7,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "downlight",
+    "x": 281.0,
+    "y": 202.7,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "downlight",
+    "x": 281.0,
+    "y": 230.1,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 600",
+    "x": 205.8,
+    "y": 136.3,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 480",
+    "x": 263.2,
+    "y": 128.9,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "pendant",
+    "x": 307.4,
+    "y": 119.5,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 300",
+    "x": 264.0,
+    "y": 174.1,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 300",
+    "x": 253.0,
+    "y": 222.1,
+    "size": 4.2,
+    "rot": 0.0
+   }
+  ]
+ },
+ {
+  "sheet": "House Murray",
+  "texts": [
+   {
+    "s": "House Murray",
+    "x": 12.0,
+    "y": 36.0,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Geroskipou, Paphos",
+    "x": 12.0,
+    "y": 30.0,
+    "size": 7.5,
+    "rot": 0.0
+   },
+   {
+    "s": "First floor: ceilings, beams and lights",
+    "x": 12.0,
+    "y": 23.0,
+    "size": 11.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Sheet A-302   First issue   Scale 1:50 at A3   07.12.2026",
+    "x": 12.0,
+    "y": 16.0,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Reflected ceiling plan: the ceiling drawn as if seen in a mirror on the floor. North is up, same as the floor plans.",
+    "x": 150.0,
+    "y": 37.4,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Red dashed = cast beam hanging below the slab. Beam soffit is about 2 690 above the finished floor and is the datum for this sheet.",
+    "x": 150.0,
+    "y": 34.25,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Dropped ceilings and bulkheads are set out from the beam soffit as built rather than the floor, so heights above floor are approximate.",
+    "x": 150.0,
+    "y": 31.1,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Red dotted = beam within the slab depth (nothing shows below). Blue dashed line = recessed curtain track.",
+    "x": 150.0,
+    "y": 27.95,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Orange = light fitting, indicative position. All lamps 4000 K.",
+    "x": 150.0,
+    "y": 24.8,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Balcony uplight: 24 V outdoor LED strip (sealed, about 4.8 W/m, 4000 K, dimmable) in a white aluminium pelmet about 60 deep with a drip edge, 300 below the soffit.",
+    "x": 150.0,
+    "y": 21.65,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Strip in a 60 deg lensed channel (e.g. ACA-P2LAU) tilted about 55 deg off vertical towards the balustrade, so it lights the soffit and not the wall.",
+    "x": 150.0,
+    "y": 18.5,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Pelmet fixings and cable conduit go in before the insulation and render; drivers indoors, fed from the middle or both ends. Walk-in LED strips are on the joinery drawings (J-12, J-13).",
+    "x": 150.0,
+    "y": 15.35,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Bulkheads over tall joinery are on the joinery drawings.",
+    "x": 150.0,
+    "y": 12.2,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "EN-SUITE ceiling\n2 780 above floor\n90 above beam soffit",
+    "x": 90.6,
+    "y": 196.1,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "FAMILY BATHROOM ceiling\n2 650 above floor\n40 below beam soffit",
+    "x": 231.6,
+    "y": 107.1,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "PASSAGE ceiling\n2 690 above floor\nflush with beam soffit",
+    "x": 148.6,
+    "y": 169.1,
+    "size": 5.4,
+    "rot": 0.0
+   },
+   {
+    "s": "BULKHEAD over wardrobe\n2 690 above floor\nto suit, down to top of joinery",
+    "x": 138.0,
+    "y": 223.0,
+    "size": 4.6,
+    "rot": 90.0
+   },
+   {
+    "s": "BULKHEAD over wardrobe\n2 690 above floor\nto suit, down to top of joinery",
+    "x": 172.5,
+    "y": 223.0,
+    "size": 4.6,
+    "rot": 90.0
+   },
+   {
+    "s": "BEDROOMS, WALK-IN, LAUNDRY:\nunderside of slab, no false ceiling",
+    "x": 103.0,
+    "y": 124.5,
+    "size": 5.6,
+    "rot": 0.0
+   },
+   {
+    "s": "STAIR VOID",
+    "x": 203.0,
+    "y": 206.5,
+    "size": 5.6,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ11",
+    "x": 67.5,
+    "y": 154.5,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "Δ8",
+    "x": 104.5,
+    "y": 103.0,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ12",
+    "x": 86.5,
+    "y": 221.05,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "Δ4",
+    "x": 133.0,
+    "y": 192.0,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ1",
+    "x": 133.0,
+    "y": 257.1,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ13",
+    "x": 144.6,
+    "y": 147.5,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "Δ9",
+    "x": 215.5,
+    "y": 103.0,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ14",
+    "x": 179.5,
+    "y": 228.05,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "Δ5",
+    "x": 207.0,
+    "y": 192.0,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ2",
+    "x": 207.0,
+    "y": 262.1,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ16",
+    "x": 234.5,
+    "y": 219.0,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "Δ6",
+    "x": 254.5,
+    "y": 192.0,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ3",
+    "x": 254.5,
+    "y": 239.05,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ18",
+    "x": 274.5,
+    "y": 212.05,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "Δ10",
+    "x": 312.0,
+    "y": 103.0,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ7",
+    "x": 315.5,
+    "y": 192.0,
+    "size": 4.4,
+    "rot": 0.0
+   },
+   {
+    "s": "Δ19",
+    "x": 346.5,
+    "y": 147.5,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "ΑΔ15 (in slab)",
+    "x": 209.3,
+    "y": 147.5,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "Δ17",
+    "x": 274.5,
+    "y": 147.5,
+    "size": 4.4,
+    "rot": 90.0
+   },
+   {
+    "s": "balcony uplight: LED strip in a pelmet on the wall, 300 below the soffit",
+    "x": 72.6,
+    "y": 98.1,
+    "size": 4.6,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 300",
+    "x": 109.4,
+    "y": 207.5,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 300",
+    "x": 109.4,
+    "y": 239.1,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 300",
+    "x": 256.0,
+    "y": 140.9,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 300",
+    "x": 256.0,
+    "y": 111.1,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 480",
+    "x": 314.0,
+    "y": 136.1,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 380",
+    "x": 253.0,
+    "y": 209.7,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 330",
+    "x": 163.0,
+    "y": 173.8,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 330",
+    "x": 212.0,
+    "y": 173.8,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 330",
+    "x": 261.0,
+    "y": 173.8,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 380",
+    "x": 156.0,
+    "y": 218.7,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "pendant",
+    "x": 186.0,
+    "y": 127.5,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "pendant",
+    "x": 96.0,
+    "y": 147.1,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "picture light",
+    "x": 73.0,
+    "y": 151.1,
+    "size": 4.2,
+    "rot": 0.0
+   },
+   {
+    "s": "disc 400, stair head (roof)",
+    "x": 207.0,
+    "y": 227.1,
+    "size": 4.2,
+    "rot": 0.0
+   }
+  ]
+ }
+]

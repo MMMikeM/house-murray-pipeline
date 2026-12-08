@@ -3,7 +3,8 @@
 Rebuilds every sheet from the frozen inputs in tests/fixtures and compares the result with tests/golden:
   - joinery rows per group (the boxes the joinery sheets draw), within 1 mm
   - joinery sheet summaries (overall width, depth and height within 1 mm; row and front counts exactly)
-  - every sheet as an image: J-01..J-18, A-101, A-102, the ceiling plans and the elevations
+  - every piece of text on every page: the string, size and rotation exactly, the position within 1 mm on the sheet
+  - every sheet as an image, as a loose layout check: J-01..J-18, A-101, A-102, the ceiling plans and the elevations
 
 Usage:
   python tests/run_tests.py            run and compare; writes diff images to tests/_out/diff/
@@ -22,11 +23,14 @@ SHEETS = os.path.join(ROOT, 'sheets')
 FIX = os.path.join(HERE, 'fixtures', 'renders')
 GOLD = os.path.join(HERE, 'golden')
 OUT = os.path.join(HERE, '_out')
+TEXT_HOOK = os.path.join(HERE, 'hooks', 'with_text_dump.py')
 DPI = 60                 # raster resolution for PDF pages
 TOL_ROW = 0.001          # metres, per box coordinate
 FLOAT_NOISE = 1e-9
 PIX_LEVEL = 24           # a pixel counts as changed when any channel moves more than this (0-255)
 PIX_SHARE = 0.002        # an image fails when more than this share of its pixels changed
+TOL_TEXT = 1.0           # mm on the sheet, per text position
+MAX_TEXT_ERRORS = 8      # per page
 
 env = dict(os.environ, HOUSE_RENDERS=FIX, MPLBACKEND='Agg', PYTHONHASHSEED='0')
 
@@ -36,6 +40,12 @@ def run(args):
     if p.returncode:
         raise SystemExit(f'FAILED: {" ".join(args)}\n{p.stdout[-2000:]}\n{p.stderr[-4000:]}')
     return p.stdout
+
+
+def run_sheets(part, args, dst):
+    """Runs a sheet script through the text hook; returns its stdout and the text of every page it saved."""
+    dump = os.path.join(dst, f'{part}.text.json')
+    return run([TEXT_HOOK, dump, *args]), json.load(open(dump))
 
 
 # A part owns the golden images that start with its prefix.
@@ -61,7 +71,7 @@ def shrink(src, dst, width=1200):
 
 def build_joinery(dst):
     o = os.path.join(dst, 'joinery'); os.makedirs(o, exist_ok=True)
-    log = run(['joinery_sheets.py', o])
+    log, text = run_sheets('joinery', ['joinery_sheets.py', o], dst)
     summary = {}
     for ln in log.splitlines():
         ln = ln.strip()
@@ -72,30 +82,30 @@ def build_joinery(dst):
         if f.startswith(IMAGE_PREFIX['joinery']) and f.endswith('.png'):
             shrink(os.path.join(o, f), os.path.join(dst, f)); imgs[f] = os.path.join(dst, f)
     rows = json.load(open(os.path.join(SHEETS, 'joinery_patched.json')))
-    return imgs, {'summary': summary, 'rows': rows}
+    return imgs, {'summary': summary, 'rows': rows, 'text': text}
 
 
 def build_plans(dst):
     o = os.path.join(dst, 'plans'); os.makedirs(o, exist_ok=True)
-    run(['build_sheets2.py', o])
+    _, text = run_sheets('plans', ['build_sheets2.py', o], dst)
     imgs = {}
     for f in ('A-101 Ground floor plan.png', 'A-102 First floor plan.png'):
         n = f.split(' ')[0] + '.png'; shrink(os.path.join(o, f), os.path.join(dst, n)); imgs[n] = os.path.join(dst, n)
-    return imgs, {}
+    return imgs, {'text': text}
 
 
 def build_ceiling(dst):
     o = os.path.join(dst, 'ceiling'); os.makedirs(o, exist_ok=True)
-    run(['rcp_sheets.py', o])
+    _, text = run_sheets('ceiling', ['rcp_sheets.py', o], dst)
     pdf = [f for f in os.listdir(o) if f.endswith('.pdf')][0]
-    return {n: os.path.join(dst, n) for n in pdf_pages(os.path.join(o, pdf), IMAGE_PREFIX['ceiling'], dst)}, {}
+    return {n: os.path.join(dst, n) for n in pdf_pages(os.path.join(o, pdf), IMAGE_PREFIX['ceiling'], dst)}, {'text': text}
 
 
 def build_elevations(dst):
     o = os.path.join(dst, 'elevations'); os.makedirs(o, exist_ok=True)
     pdf = os.path.join(o, 'Elevations.pdf')
-    run(['elev_sheets.py', os.path.join(FIX, 'V4 Site', 'Contractor set'), pdf])
-    return {n: os.path.join(dst, n) for n in pdf_pages(pdf, IMAGE_PREFIX['elevations'], dst)}, {}
+    _, text = run_sheets('elevations', ['elev_sheets.py', os.path.join(FIX, 'V4 Site', 'Contractor set'), pdf], dst)
+    return {n: os.path.join(dst, n) for n in pdf_pages(pdf, IMAGE_PREFIX['elevations'], dst)}, {'text': text}
 
 
 PARTS = {'joinery': build_joinery, 'plans': build_plans, 'ceiling': build_ceiling, 'elevations': build_elevations}
@@ -138,6 +148,34 @@ def compare_summaries(golden, current):
     return errs
 
 
+def compare_text(golden, current):
+    """Per page: the same strings at the same size and rotation, each within TOL_TEXT of where it was."""
+    if not current: return ['the text hook recorded no pages']
+    if len(golden) != len(current): return [f'{len(golden)} pages expected, {len(current)} now']
+    errs = []
+    for i, (a, b) in enumerate(zip(golden, current)):
+        page = a['sheet'] or f'page {i + 1}'
+        if a['sheet'] != b['sheet']: errs.append(f'{page}: sheet is now {b["sheet"]}')
+        unused = list(b['texts'])
+        page_errs = []
+        for t in a['texts']:
+            same = [c for c in unused if (c['s'], c['size'], c['rot']) == (t['s'], t['size'], t['rot'])]
+            nearest = min(same, key=lambda c: text_move(t, c), default=None)
+            if nearest is None:
+                page_errs.append(f'{page}: missing {t["s"]!r}'); continue
+            unused.remove(nearest)
+            if text_move(t, nearest) > TOL_TEXT:
+                page_errs.append(f'{page}: {t["s"]!r} moved {text_move(t, nearest):.1f} mm')
+        page_errs += [f'{page}: new {c["s"]!r}' for c in unused]
+        errs += page_errs[:MAX_TEXT_ERRORS]
+        if len(page_errs) > MAX_TEXT_ERRORS: errs.append(f'{page}: and {len(page_errs) - MAX_TEXT_ERRORS} more')
+    return errs
+
+
+def text_move(text, other):
+    return max(abs(text['x'] - other['x']), abs(text['y'] - other['y']))
+
+
 def compare_image(gold, cur, diff_dir):
     a = np.asarray(Image.open(gold).convert('RGB')).astype(int)
     b = np.asarray(Image.open(cur).convert('RGB')).astype(int)
@@ -163,17 +201,18 @@ def render_env():
 
 
 def env_warning(gold_env, here_env, parts):
-    """Golden images only match on the versions that made them. A version the golden record lacks is unknown, not different."""
+    """Golden images only match on the versions and settings that made them."""
     differs = {}
     for p in parts:
-        for lib, made_with in gold_env.get(p, {}).items():
-            if here_env.get(lib) != made_with:
-                differs.setdefault(f'{lib} {made_with} (here {here_env.get(lib)})', []).append(p)
+        for lib, here in here_env.items():
+            made_with = gold_env.get(p, {}).get(lib)
+            if here != made_with:
+                differs.setdefault(f'{lib} {made_with} (here {here})', []).append(p)
     if not differs: return None
     return ('Golden images were made with other versions: ' + '; '.join(f'{d} for {", ".join(ps)}' for d, ps in differs.items()) +
             '. Text renders differently, so image checks will fail on lettering alone. Install the pinned versions '
             '(pip install -r requirements.txt), or run --update once on an unchanged checkout to make golden images for this machine. '
-            'The joinery box and summary checks are unaffected.')
+            'The joinery row, summary and text checks are unaffected.')
 
 
 def stale(folder, produced, prefix=''):
@@ -185,10 +224,16 @@ def remove_stale(folder, produced, prefix=''):
     for f in stale(folder, produced, prefix): os.remove(os.path.join(folder, f))
 
 
+def text_file(part):
+    return os.path.join(GOLD, 'text', f'{part}.json')
+
+
 def update_golden(part, imgs, data):
     gimg = os.path.join(GOLD, 'images'); os.makedirs(gimg, exist_ok=True)
     for n, path in imgs.items(): shutil.copy(path, os.path.join(gimg, n))
     remove_stale(gimg, set(imgs), IMAGE_PREFIX[part])
+    os.makedirs(os.path.join(GOLD, 'text'), exist_ok=True)
+    json.dump(data['text'], open(text_file(part), 'w'), indent=1, ensure_ascii=False)
     if data.get('rows') is not None:
         gj = os.path.join(GOLD, 'joinery_rows'); os.makedirs(gj, exist_ok=True)
         files = {g.replace(' ', '_') + '.json': rows for g, rows in data['rows'].items()}
@@ -205,6 +250,8 @@ def check(part, imgs, data, diff_dir):
         msg = 'no golden image' if not os.path.exists(g) else compare_image(g, path, diff_dir)
         if msg: fails.append(f'{part} {n}: {msg}')
     fails += [f'{part} {n}: sheet no longer produced' for n in stale(gimg, imgs, IMAGE_PREFIX[part])]
+    golden_text = json.load(open(text_file(part))) if os.path.exists(text_file(part)) else []
+    fails += [f'{part} text: {e}' for e in (compare_text(golden_text, data['text']) if golden_text else ['no golden text'])]
     if data.get('rows') is not None:
         gj = os.path.join(GOLD, 'joinery_rows')
         golden = {f[:-5].replace('_', ' '): json.load(open(os.path.join(gj, f))) for f in os.listdir(gj) if f.endswith('.json')}
