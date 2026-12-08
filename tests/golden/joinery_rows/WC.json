@@ -323,20 +323,6 @@
   "r12": 1
  },
  {
-  "o": "WC Vanity Carcass (old)",
-  "b": [
-   -0.4132,
-   -0.2,
-   -0.18,
-   0.3732,
-   0.2,
-   0.18
-  ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
- },
- {
   "o": "WC Vanity Drawer 1",
   "b": [
    8.8758,
@@ -367,20 +353,6 @@
   "r12": 1
  },
  {
-  "o": "WC Vanity Front 1 (old)",
-  "b": [
-   -0.4092,
-   -0.01,
-   -0.1605,
-   0.3692,
-   0.01,
-   0.1605
-  ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
- },
- {
   "o": "WC Vanity Groove 1",
   "b": [
    8.8565,
@@ -409,19 +381,5 @@
   "nf": 6,
   "hid": false,
   "r12": 1
- },
- {
-  "o": "WC Vanity Pull Shadow (old)",
-  "b": [
-   -0.3997,
-   -0.015,
-   -0.015,
-   0.3597,
-   0.015,
-   0.015
-  ],
-  "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false
  }
 ]
