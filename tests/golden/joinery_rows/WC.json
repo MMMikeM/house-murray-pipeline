@@ -1,0 +1,457 @@
+[
+ {
+  "o": "V4 WC Shelf",
+  "b": [
+   10.15,
+   5.8,
+   1.175,
+   10.35,
+   6.74,
+   1.2
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "V4 WC Shelf",
+  "b": [
+   8.46,
+   6.74,
+   1.175,
+   10.35,
+   6.8,
+   1.2
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "V4 WC Shelf",
+  "b": [
+   8.675,
+   6.8,
+   1.175,
+   10.275,
+   6.93,
+   1.2
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror",
+  "b": [
+   -0.24,
+   -0.003,
+   -0.24,
+   0.24,
+   0.003,
+   0.24
+  ],
+  "m": "Mirror",
+  "nf": 98,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Backer",
+  "b": [
+   -0.08,
+   -0.01,
+   -0.08,
+   0.08,
+   0.01,
+   0.08
+  ],
+  "m": "Gap Shadow",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.45,
+   6.702,
+   1.2164,
+   8.6,
+   6.71,
+   2.012
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.45,
+   5.92,
+   1.2164,
+   8.6,
+   5.938,
+   2.012
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.45,
+   5.938,
+   1.9921,
+   8.6,
+   6.702,
+   2.012
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.45,
+   5.938,
+   1.2164,
+   8.6,
+   6.702,
+   1.2363
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.45,
+   5.938,
+   1.2363,
+   8.458,
+   6.702,
+   1.9921
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.588,
+   6.657,
+   1.2363,
+   8.6,
+   6.702,
+   1.9921
+  ],
+  "m": "LED Diffuser Opal",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.458,
+   6.657,
+   1.2363,
+   8.588,
+   6.702,
+   1.9921
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.588,
+   5.938,
+   1.2363,
+   8.6,
+   5.983,
+   1.9921
+  ],
+  "m": "LED Diffuser Opal",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.458,
+   5.938,
+   1.2363,
+   8.588,
+   5.983,
+   1.9921
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.58,
+   6.3215,
+   1.2385,
+   8.598,
+   6.655,
+   1.9899
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.598,
+   6.3225,
+   1.2396,
+   8.6,
+   6.654,
+   1.9888
+  ],
+  "m": "Mirror",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.58,
+   5.985,
+   1.2385,
+   8.598,
+   6.3185,
+   1.9899
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.598,
+   5.986,
+   1.2396,
+   8.6,
+   6.3175,
+   1.9888
+  ],
+  "m": "Mirror",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.46,
+   5.985,
+   1.4816,
+   8.575,
+   6.655,
+   1.4926
+  ],
+  "m": "Glass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.46,
+   5.985,
+   1.7468,
+   8.575,
+   6.655,
+   1.7579
+  ],
+  "m": "Glass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Cabinet",
+  "b": [
+   8.55,
+   5.955,
+   1.212,
+   8.58,
+   6.685,
+   1.2164
+  ],
+  "m": "LED Diffuser Opal",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Mirror Rim",
+  "b": [
+   -0.251,
+   -0.251,
+   -0.007,
+   0.251,
+   0.251,
+   0.007
+  ],
+  "m": "Brushed Steel",
+  "nf": 576,
+  "hid": false
+ },
+ {
+  "o": "WC Vanity Carcass",
+  "b": [
+   8.45,
+   5.9209,
+   0.21200000000000002,
+   8.8758,
+   6.71,
+   0.7587
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "WC Vanity Carcass (old)",
+  "b": [
+   -0.4132,
+   -0.2,
+   -0.18,
+   0.3732,
+   0.2,
+   0.18
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Vanity Drawer 1",
+  "b": [
+   8.8758,
+   5.9236,
+   0.21500000000000002,
+   8.8952,
+   6.7087,
+   0.4853
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "WC Vanity Drawer 2",
+  "b": [
+   8.8758,
+   5.9236,
+   0.5106999999999999,
+   8.8952,
+   6.7087,
+   0.779
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "WC Vanity Front 1 (old)",
+  "b": [
+   -0.4092,
+   -0.01,
+   -0.1605,
+   0.3692,
+   0.01,
+   0.1605
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Vanity Groove 1",
+  "b": [
+   8.8565,
+   5.9325,
+   0.4853,
+   8.8758,
+   6.6998,
+   0.5075
+  ],
+  "m": "Gap Shadow",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "WC Vanity Groove 2",
+  "b": [
+   8.8565,
+   5.9325,
+   0.779,
+   8.8758,
+   6.6998,
+   0.801
+  ],
+  "m": "Gap Shadow",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "WC Vanity Pull Shadow (old)",
+  "b": [
+   -0.3997,
+   -0.015,
+   -0.015,
+   0.3597,
+   0.015,
+   0.015
+  ],
+  "m": "Gap Shadow",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "WC Vanity Top",
+  "b": [
+   -0.295,
+   -0.215,
+   -0.002999999999999999,
+   0.295,
+   0.215,
+   0.027
+  ],
+  "m": "Travertine",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "WC Granite Top",
+  "b": [
+   8.45,
+   5.921,
+   0.772,
+   8.919,
+   6.71,
+   0.884
+  ],
+  "m": "Calacatta Marble",
+  "nf": 6,
+  "hid": false,
+  "nolabel": true
+ }
+]

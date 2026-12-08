@@ -1,0 +1,6 @@
+matplotlib==3.11.2
+shapely
+ezdxf
+Pillow
+numpy
+pymupdf

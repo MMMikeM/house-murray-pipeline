@@ -1,0 +1,1292 @@
+[
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   4.578,
+   3.312,
+   3.93,
+   4.598,
+   6.0
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "upright"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   5.588,
+   3.312,
+   3.93,
+   5.608,
+   6.0
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "upright"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   6.638,
+   3.312,
+   3.93,
+   6.658,
+   6.0
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "upright"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   7.648,
+   3.312,
+   3.93,
+   7.668,
+   6.0
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "upright"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   4.578,
+   5.98,
+   3.93,
+   7.668,
+   6.0
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "top"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   4.598,
+   3.312,
+   3.89,
+   5.588,
+   3.392
+  ],
+  "m": "Gap Shadow",
+  "nf": 6,
+  "hid": false,
+  "tag": "plinth"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   4.598,
+   3.392,
+   3.93,
+   5.588,
+   3.412
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "bottom"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   4.598,
+   3.992,
+   3.93,
+   5.588,
+   4.012
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "shelf"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   4.598,
+   5.38,
+   3.93,
+   5.588,
+   5.4
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "hat shelf"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   4.598,
+   3.412,
+   3.36,
+   5.588,
+   5.98
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "back"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.885,
+   4.618,
+   5.372,
+   3.897,
+   5.568,
+   5.38
+  ],
+  "m": "LED Diffuser Opal Low",
+  "nf": 6,
+  "hid": false,
+  "tag": "led"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.6315,
+   4.598,
+   5.1375,
+   3.6565,
+   5.588,
+   5.1625
+  ],
+  "m": "Black Steel",
+  "nf": 6,
+  "hid": false,
+  "tag": "rail"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   4.598,
+   3.692,
+   3.93,
+   5.588,
+   3.712
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "shelf"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.93,
+   4.5795,
+   5.4015,
+   3.95,
+   5.0915,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "door"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.93,
+   5.0945,
+   5.4015,
+   3.95,
+   5.6065,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "door"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   5.608,
+   5.4,
+   3.93,
+   6.638,
+   5.42
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "bridge"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   5.608,
+   5.42,
+   3.36,
+   6.638,
+   5.98
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "back"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.93,
+   5.6095,
+   5.4015,
+   3.95,
+   6.1215,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "door"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.93,
+   6.1245,
+   5.4015,
+   3.95,
+   6.6365,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "door"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   6.658,
+   3.312,
+   3.89,
+   7.648,
+   3.392
+  ],
+  "m": "Gap Shadow",
+  "nf": 6,
+  "hid": false,
+  "tag": "plinth"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   6.658,
+   3.392,
+   3.93,
+   7.648,
+   3.412
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "bottom"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   6.658,
+   3.992,
+   3.93,
+   7.648,
+   4.012
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "shelf"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   6.658,
+   5.38,
+   3.93,
+   7.648,
+   5.4
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "hat shelf"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   6.658,
+   3.412,
+   3.36,
+   7.648,
+   5.98
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "back"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.885,
+   6.678,
+   5.372,
+   3.897,
+   7.628,
+   5.38
+  ],
+  "m": "LED Diffuser Opal Low",
+  "nf": 6,
+  "hid": false,
+  "tag": "led"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.6315,
+   6.658,
+   5.1375,
+   3.6565,
+   7.648,
+   5.1625
+  ],
+  "m": "Black Steel",
+  "nf": 6,
+  "hid": false,
+  "tag": "rail"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   6.658,
+   3.692,
+   3.93,
+   7.648,
+   3.712
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "shelf"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.93,
+   6.6395,
+   5.4015,
+   3.95,
+   7.1515,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "door"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.93,
+   7.1545,
+   5.4015,
+   3.95,
+   7.6665,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "door"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.93,
+   4.548,
+   3.312,
+   3.95,
+   4.5765,
+   5.4
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "filler"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.93,
+   4.548,
+   5.4015,
+   3.95,
+   4.5765,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "filler"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.93,
+   7.6695,
+   3.312,
+   3.95,
+   7.7,
+   5.4
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "filler"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.93,
+   7.6695,
+   5.4015,
+   3.95,
+   7.7,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "filler"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   3.35,
+   4.548,
+   6.004,
+   3.93,
+   7.7,
+   6.3
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "bulkhead"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   4.578,
+   3.312,
+   5.75,
+   4.598,
+   6.0
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "upright"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   5.598,
+   3.312,
+   5.75,
+   5.618,
+   6.0
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "upright"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   6.628,
+   3.312,
+   5.75,
+   6.648,
+   6.0
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "upright"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   7.648,
+   3.312,
+   5.75,
+   7.668,
+   6.0
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "upright"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   4.578,
+   5.98,
+   5.75,
+   7.668,
+   6.0
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "top"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.21,
+   4.598,
+   3.312,
+   5.75,
+   5.598,
+   3.392
+  ],
+  "m": "Gap Shadow",
+  "nf": 6,
+  "hid": false,
+  "tag": "plinth"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   4.598,
+   3.392,
+   5.75,
+   5.598,
+   3.412
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "bottom"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   4.598,
+   3.992,
+   5.75,
+   5.598,
+   4.012
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "shelf"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   4.598,
+   5.38,
+   5.75,
+   5.598,
+   5.4
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "hat shelf"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.74,
+   4.598,
+   3.412,
+   5.75,
+   5.598,
+   5.98
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "back"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.203,
+   4.618,
+   5.372,
+   5.215,
+   5.578,
+   5.38
+  ],
+  "m": "LED Diffuser Opal Low",
+  "nf": 6,
+  "hid": false,
+  "tag": "led"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.4485,
+   4.598,
+   5.1375,
+   5.4735,
+   5.598,
+   5.1625
+  ],
+  "m": "Black Steel",
+  "nf": 6,
+  "hid": false,
+  "tag": "rail"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   5.083,
+   3.412,
+   5.75,
+   5.103,
+   3.992
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "divider"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   4.5795,
+   3.4135,
+   5.17,
+   5.0915,
+   3.7105
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "drawer"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   4.5795,
+   3.7135,
+   5.17,
+   5.0915,
+   4.0105
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "drawer"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   5.0945,
+   3.4135,
+   5.17,
+   5.6065,
+   3.7105
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "drawer"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   5.0945,
+   3.7135,
+   5.17,
+   5.6065,
+   4.0105
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "drawer"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   4.5795,
+   5.4015,
+   5.17,
+   5.0915,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "door"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   5.0945,
+   5.4015,
+   5.17,
+   5.6065,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "door"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.21,
+   5.618,
+   3.312,
+   5.75,
+   6.628,
+   3.392
+  ],
+  "m": "Gap Shadow",
+  "nf": 6,
+  "hid": false,
+  "tag": "plinth"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   5.618,
+   3.392,
+   5.75,
+   6.628,
+   3.412
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "bottom"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   5.618,
+   3.992,
+   5.75,
+   6.628,
+   4.012
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "shelf"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   5.618,
+   5.38,
+   5.75,
+   6.628,
+   5.4
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "hat shelf"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.74,
+   5.618,
+   3.412,
+   5.75,
+   6.628,
+   5.98
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "back"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.203,
+   5.638,
+   5.372,
+   5.215,
+   6.608,
+   5.38
+  ],
+  "m": "LED Diffuser Opal Low",
+  "nf": 6,
+  "hid": false,
+  "tag": "led"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.4485,
+   5.618,
+   5.1375,
+   5.4735,
+   6.628,
+   5.1625
+  ],
+  "m": "Black Steel",
+  "nf": 6,
+  "hid": false,
+  "tag": "rail"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   6.113,
+   3.412,
+   5.75,
+   6.133,
+   3.992
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "divider"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   5.6095,
+   3.4135,
+   5.17,
+   6.1215,
+   3.7105
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "drawer"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   5.6095,
+   3.7135,
+   5.17,
+   6.1215,
+   4.0105
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "drawer"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   6.1245,
+   3.4135,
+   5.17,
+   6.6365,
+   3.7105
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "drawer"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   6.1245,
+   3.7135,
+   5.17,
+   6.6365,
+   4.0105
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "drawer"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   5.6095,
+   5.4015,
+   5.17,
+   6.1215,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "door"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   6.1245,
+   5.4015,
+   5.17,
+   6.6365,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "door"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.21,
+   6.648,
+   3.312,
+   5.75,
+   7.648,
+   3.392
+  ],
+  "m": "Gap Shadow",
+  "nf": 6,
+  "hid": false,
+  "tag": "plinth"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   6.648,
+   3.392,
+   5.75,
+   7.648,
+   3.412
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "bottom"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   6.648,
+   3.992,
+   5.75,
+   7.648,
+   4.012
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "shelf"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   6.648,
+   5.38,
+   5.75,
+   7.648,
+   5.4
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "hat shelf"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.74,
+   6.648,
+   3.412,
+   5.75,
+   7.648,
+   5.98
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "back"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.203,
+   6.668,
+   5.372,
+   5.215,
+   7.628,
+   5.38
+  ],
+  "m": "LED Diffuser Opal Low",
+  "nf": 6,
+  "hid": false,
+  "tag": "led"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.4485,
+   6.648,
+   5.1375,
+   5.4735,
+   7.648,
+   5.1625
+  ],
+  "m": "Black Steel",
+  "nf": 6,
+  "hid": false,
+  "tag": "rail"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   7.143,
+   3.412,
+   5.75,
+   7.163,
+   3.992
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "divider"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   6.6395,
+   3.4135,
+   5.17,
+   7.1515,
+   3.7105
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "drawer"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   6.6395,
+   3.7135,
+   5.17,
+   7.1515,
+   4.0105
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "drawer"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   7.1545,
+   3.4135,
+   5.17,
+   7.6665,
+   3.7105
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "drawer"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   7.1545,
+   3.7135,
+   5.17,
+   7.6665,
+   4.0105
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "drawer"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   6.6395,
+   5.4015,
+   5.17,
+   7.1515,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "door"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   7.1545,
+   5.4015,
+   5.17,
+   7.6665,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "door"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   4.548,
+   3.312,
+   5.17,
+   4.5765,
+   5.4
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "filler"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   4.548,
+   5.4015,
+   5.17,
+   4.5765,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "filler"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   7.6695,
+   3.312,
+   5.17,
+   7.7,
+   5.4
+  ],
+  "m": "Oak",
+  "nf": 6,
+  "hid": false,
+  "tag": "filler"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.15,
+   7.6695,
+   5.4015,
+   5.17,
+   7.7,
+   6.1105
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "filler"
+ },
+ {
+  "o": "V4 Walk-in Joinery",
+  "b": [
+   5.17,
+   4.548,
+   6.004,
+   5.6,
+   7.7,
+   6.3
+  ],
+  "m": "Matt White Joinery",
+  "nf": 6,
+  "hid": false,
+  "tag": "bulkhead"
+ }
+]

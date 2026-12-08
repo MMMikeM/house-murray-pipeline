@@ -13,7 +13,16 @@ The Blender file (C:\Users\Mike\Downloads\GH7_designer_v4_nw_kitchen.blend) also
 - `generators/` - kitchen (`v5_kitchen_runs`) and walk-in (`v4_walkin`) generators, same as the text blocks in the .blend.
 - `device_tools/` - `booklet_pil.py <imgdir> <out.pdf>` (render booklet), `contact.py <dir> <out.jpg> ids...` (contact sheets).
 - `blender/` - every text block from the .blend. Key ones: `v4_contractor_set.py` (SHOTS list, `run(ids, out_dir, pct, spp, tl)`), `v4_section_export.py` (plan cuts), `v4_window_system.py` (all windows from the WINDOWS spec), `v4_clean_faces.py` (restore_sources / clean_all for wall edits), `v4_porch_looks.py` (exterior and dusk looks), `house_tools.py`, `house_cameras.py`.
+- `tests/` - regression tests: frozen inputs, golden outputs and `run_tests.py`. See below and `tests/README.md`.
 - `NOTES.md` - running log of every decision and model change, with object names and numbers.
+
+## Tests
+`pip install -r requirements.txt`, then `python tests/run_tests.py` from this folder (about 25 s). It rebuilds every sheet from `tests/fixtures/` (a frozen copy of the inputs) and compares with `tests/golden/`:
+- joinery boxes per group, every coordinate within 1 mm (the precise check; the generator must reproduce these)
+- joinery sheet summaries (overall sizes, row and front counts)
+- every sheet as an image (J-01..J-18, A-101, A-102, ceiling plans, elevations); diffs go to `tests/_out/diff/` with changed pixels in red
+
+`python tests/run_tests.py joinery` (or `plans`, `ceiling`, `elevations`) runs one part. After an intended change, `--update` rewrites the golden files; commit them with the change. Golden images need matplotlib 3.11.2 (pinned in `requirements.txt`, Python 3.11+): other versions draw lettering slightly differently and fail every sheet. The runner warns when versions differ; installing the pin or running `--update` once on an unchanged checkout fixes it. The joinery box checks do not depend on it.
 
 ## Known rough edges
 - Joinery is mostly hand-edited meshes; `joinery_patched.json` is an export, not a spec. Plan: one JSON spec per run feeding one generator that builds the Blender geometry and writes the drawing rows.

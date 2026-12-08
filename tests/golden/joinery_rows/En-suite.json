@@ -1,0 +1,688 @@
+[
+ {
+  "o": "ES Bench Base",
+  "b": [
+   1.2,
+   4.5,
+   3.312,
+   1.4895,
+   5.604,
+   3.732
+  ],
+  "m": "Tile Glazed Ink 7.5x30",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES Bench Top",
+  "b": [
+   1.2,
+   4.485,
+   3.732,
+   1.5,
+   5.604,
+   3.762
+  ],
+  "m": "Travertine",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Back",
+  "b": [
+   1.2,
+   5.961,
+   4.5331,
+   1.208,
+   6.765,
+   5.292
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Bottom",
+  "b": [
+   1.2,
+   5.943,
+   4.5131,
+   1.35,
+   6.783,
+   4.5331
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Door 1",
+  "b": [
+   1.33,
+   6.006,
+   4.5353,
+   1.348,
+   6.3615,
+   5.2899
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Door 2",
+  "b": [
+   1.33,
+   6.3645,
+   4.5353,
+   1.348,
+   6.72,
+   5.2899
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Door Mirror 1",
+  "b": [
+   1.348,
+   6.007,
+   4.5364,
+   1.35,
+   6.3605,
+   5.2887
+  ],
+  "m": "Mirror",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Door Mirror 2",
+  "b": [
+   1.348,
+   6.3655,
+   4.5364,
+   1.35,
+   6.719,
+   5.2887
+  ],
+  "m": "Mirror",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Light Bar Back L",
+  "b": [
+   1.205,
+   5.961,
+   4.5331,
+   1.338,
+   6.006,
+   5.292
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Light Bar Back R",
+  "b": [
+   1.205,
+   6.72,
+   4.5331,
+   1.338,
+   6.765,
+   5.292
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Light Bar L",
+  "b": [
+   1.338,
+   5.961,
+   4.5331,
+   1.35,
+   6.006,
+   5.292
+  ],
+  "m": "LED Diffuser Opal",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Light Bar R",
+  "b": [
+   1.338,
+   6.72,
+   4.5331,
+   1.35,
+   6.765,
+   5.292
+  ],
+  "m": "LED Diffuser Opal",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Shelf 1",
+  "b": [
+   1.21,
+   6.006,
+   4.7794,
+   1.325,
+   6.72,
+   4.7861
+  ],
+  "m": "Glass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Shelf 2",
+  "b": [
+   1.21,
+   6.006,
+   5.0457,
+   1.325,
+   6.72,
+   5.0524
+  ],
+  "m": "Glass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Side L",
+  "b": [
+   1.2,
+   5.943,
+   4.5131,
+   1.35,
+   5.961,
+   5.312
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Side R",
+  "b": [
+   1.2,
+   6.765,
+   4.5131,
+   1.35,
+   6.783,
+   5.312
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Top",
+  "b": [
+   1.2,
+   5.943,
+   5.292,
+   1.35,
+   6.783,
+   5.312
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES L Cabinet Under Light Strip",
+  "b": [
+   1.3,
+   6.003,
+   4.512,
+   1.33,
+   6.723,
+   4.5153
+  ],
+  "m": "LED Diffuser Opal",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Back",
+  "b": [
+   1.2,
+   6.861,
+   4.5331,
+   1.208,
+   7.665,
+   5.292
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Bottom",
+  "b": [
+   1.2,
+   6.843,
+   4.5131,
+   1.35,
+   7.683,
+   4.5331
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Door 1",
+  "b": [
+   1.33,
+   6.906,
+   4.5353,
+   1.348,
+   7.2615,
+   5.2899
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Door 2",
+  "b": [
+   1.33,
+   7.2645,
+   4.5353,
+   1.348,
+   7.62,
+   5.2899
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Door Mirror 1",
+  "b": [
+   1.348,
+   6.907,
+   4.5364,
+   1.35,
+   7.2605,
+   5.2887
+  ],
+  "m": "Mirror",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Door Mirror 2",
+  "b": [
+   1.348,
+   7.2655,
+   4.5364,
+   1.35,
+   7.619,
+   5.2887
+  ],
+  "m": "Mirror",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Light Bar Back L",
+  "b": [
+   1.205,
+   6.861,
+   4.5331,
+   1.338,
+   6.906,
+   5.292
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Light Bar Back R",
+  "b": [
+   1.205,
+   7.62,
+   4.5331,
+   1.338,
+   7.665,
+   5.292
+  ],
+  "m": "White Matt Carcass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Light Bar L",
+  "b": [
+   1.338,
+   6.861,
+   4.5331,
+   1.35,
+   6.906,
+   5.292
+  ],
+  "m": "LED Diffuser Opal",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Light Bar R",
+  "b": [
+   1.338,
+   7.62,
+   4.5331,
+   1.35,
+   7.665,
+   5.292
+  ],
+  "m": "LED Diffuser Opal",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Shelf 1",
+  "b": [
+   1.21,
+   6.906,
+   4.7794,
+   1.325,
+   7.62,
+   4.7861
+  ],
+  "m": "Glass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Shelf 2",
+  "b": [
+   1.21,
+   6.906,
+   5.0457,
+   1.325,
+   7.62,
+   5.0524
+  ],
+  "m": "Glass",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Side L",
+  "b": [
+   1.2,
+   6.843,
+   4.5131,
+   1.35,
+   6.861,
+   5.312
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Side R",
+  "b": [
+   1.2,
+   7.665,
+   4.5131,
+   1.35,
+   7.683,
+   5.312
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Top",
+  "b": [
+   1.2,
+   6.843,
+   5.292,
+   1.35,
+   7.683,
+   5.312
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES R Cabinet Under Light Strip",
+  "b": [
+   1.3,
+   6.903,
+   4.512,
+   1.33,
+   7.623,
+   4.5153
+  ],
+  "m": "LED Diffuser Opal",
+  "nf": 6,
+  "hid": false
+ },
+ {
+  "o": "ES Vanity Carcass",
+  "b": [
+   1.2,
+   5.926,
+   3.512,
+   1.6258,
+   7.7,
+   4.0587
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "ES Vanity Drawer 11",
+  "b": [
+   1.6258,
+   5.929,
+   3.515,
+   1.6452,
+   6.8115,
+   3.7853
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "ES Vanity Drawer 12",
+  "b": [
+   1.6258,
+   5.929,
+   3.8107,
+   1.6452,
+   6.8115,
+   4.079
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "ES Vanity Drawer 21",
+  "b": [
+   1.6258,
+   6.8145,
+   3.515,
+   1.6452,
+   7.697,
+   3.7853
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "ES Vanity Drawer 22",
+  "b": [
+   1.6258,
+   6.8145,
+   3.8107,
+   1.6452,
+   7.697,
+   4.079
+  ],
+  "m": "Oak Furniture HQ",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "ES Vanity Groove 11",
+  "b": [
+   1.6065,
+   5.939,
+   3.7853,
+   1.6258,
+   6.8015,
+   3.8075
+  ],
+  "m": "Gap Shadow",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "ES Vanity Groove 12",
+  "b": [
+   1.6065,
+   5.939,
+   4.079,
+   1.6258,
+   6.8015,
+   4.101
+  ],
+  "m": "Gap Shadow",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "ES Vanity Groove 21",
+  "b": [
+   1.6065,
+   6.8245,
+   3.7853,
+   1.6258,
+   7.687,
+   3.8075
+  ],
+  "m": "Gap Shadow",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "ES Vanity Groove 22",
+  "b": [
+   1.6065,
+   6.8245,
+   4.079,
+   1.6258,
+   7.687,
+   4.101
+  ],
+  "m": "Gap Shadow",
+  "nf": 6,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "ES Vanity Hand Towel",
+  "b": [
+   1.265,
+   5.8596,
+   3.724,
+   1.585,
+   5.9024,
+   4.039999999999999
+  ],
+  "m": "Linen Ochre",
+  "nf": 544,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "ES Vanity Towel Bar 2",
+  "b": [
+   1.235,
+   5.873,
+   4.015999999999999,
+   1.615,
+   5.889,
+   4.031999999999999
+  ],
+  "m": "Brushed Steel",
+  "nf": 18,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "ES Vanity Towel Bar Bracket 1",
+  "b": [
+   1.247,
+   5.881,
+   4.015999999999999,
+   1.263,
+   5.941,
+   4.031999999999999
+  ],
+  "m": "Brushed Steel",
+  "nf": 18,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "ES Vanity Towel Bar Bracket 2",
+  "b": [
+   1.587,
+   5.881,
+   4.015999999999999,
+   1.603,
+   5.941,
+   4.031999999999999
+  ],
+  "m": "Brushed Steel",
+  "nf": 18,
+  "hid": false,
+  "r12": 1
+ },
+ {
+  "o": "ES Granite Top",
+  "b": [
+   1.2,
+   5.927,
+   4.072,
+   1.669,
+   7.7,
+   4.184
+  ],
+  "m": "Calacatta Marble",
+  "nf": 6,
+  "hid": false,
+  "nolabel": true
+ }
+]

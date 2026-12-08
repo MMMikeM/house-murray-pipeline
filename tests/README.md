@@ -1,0 +1,21 @@
+# Tests
+
+`python tests/run_tests.py` rebuilds every sheet from the frozen inputs in `fixtures/` and compares with `golden/`. About 25 seconds.
+
+## What is checked
+- **Joinery boxes** (`golden/joinery_rows/<group>.json`): every box the joinery sheets draw, per group, matched by object name and material, every coordinate within 1 mm. This is the precise check, and the target for the JSON-spec generator: it must reproduce these rows.
+- **Joinery summaries** (`golden/joinery_summary.json`): overall width, depth, height, row count and front count per sheet.
+- **Sheet images** (`golden/images/`): J-01..J-18, A-101, A-102, the two ceiling plan sheets and the four elevation sheets. An image fails when more than 0.2% of its pixels change; diffs are written to `tests/_out/diff/` with changed pixels in red. These catch layout, label and linework changes; moves of a few millimetres are below a pixel at sheet scale, which is why the box check exists.
+
+## Inputs (`fixtures/renders/`, a frozen copy of the renders folder as of 8 Dec 2026)
+- `archive/_previews/cut2_gf.json`, `cut2_ff.json` - plan section cuts from Blender
+- `archive/_previews/extras.json`, `laundry_low.json` - joinery and fittings outlines for the plans
+- `archive/_previews/rcp.json` - beams, ceilings and lights for the ceiling plans
+- `V4 Site/Ground floor - plan.jpg`, `First floor - plan.jpg` - plan underlay renders
+- `V4 Site/Contractor set/e_n.jpg` .. `e_w.jpg` - elevation renders
+The joinery input is `sheets/joinery_patched.json` itself (until the generator replaces it).
+
+## Updating
+When a change is intended, run `python tests/run_tests.py --update` and commit the new golden files with the change, so the diff shows what moved. `python tests/run_tests.py joinery` (or `plans`, `ceiling`, `elevations`) runs one part.
+
+Golden images were made with matplotlib 3.11.2 (FreeType 2.14.3); `golden/meta.json` records this. Text rasterises differently on other matplotlib builds (3.10 fails every sheet by 1.5 to 3% on lettering alone, with identical linework), so `requirements.txt` pins 3.11.2, which needs Python 3.11 or later. If the runner warns about a version mismatch, either install the pinned version or run `--update` once on an unchanged checkout to make golden images for that machine. The joinery box and summary checks do not depend on any of this.
