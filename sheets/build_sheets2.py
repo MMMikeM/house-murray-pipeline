@@ -5,6 +5,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
+from levels import FINISHED_FLOOR
 import matplotlib.patheffects as pe
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import FancyArrowPatch, Rectangle, PathPatch, Arc
@@ -243,8 +244,8 @@ def prepare(sheet):
                 if not any(db.contains(p) for db in drops)] + [box(*b) for b in sheet.get('add', [])]
     high = []
     if tag == 'ff':
-        # en-suite north window (WINDOWS 'En-suite N' in the model): 1.872-2.94, sill 4.675; first floor openings are set out from 3.30
-        high.append((box(1.872, 7.70, 2.94, 7.95), 4.675 - 3.3))
+        # en-suite north window (WINDOWS 'En-suite N' in the model): 1.872-2.94, sill 4.675; sill is printed above the finished floor
+        high.append((box(1.872, 7.70, 2.94, 7.95), 4.675 - FINISHED_FLOOR['FF']))
     pocket = None
     if tag == 'gf':
         fr, lf = EX['pocket']['V4 WC Pocket Door'], EX['pocket']['V4 WC Pocket Door Leaf']

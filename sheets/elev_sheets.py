@@ -5,6 +5,7 @@ import sys, os
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, matplotlib.patheffects as pe
 import house_font  # noqa: F401  pins Inter
+from levels import FINISHED_FLOOR
 from matplotlib.patches import Rectangle
 from matplotlib.backends.backend_pdf import PdfPages
 from PIL import Image
@@ -17,14 +18,15 @@ CAMS = {
     'S': dict(img='e_s', c=(7.1, -8.0, 5.85), s=19.5, u=lambda x, y: (x - 7.1), title='South elevation (garden side)', no='A-203'),
     'W': dict(img='e_w', c=(-8.0, 3.4, 4.925), s=18.0, u=lambda x, y: -(y - 3.4), title='West elevation (carports and boundary wall not shown)', no='A-204'),
 }
-GF, FF, RF = 0.0, 3.3, 6.6
+GF, FF = FINISHED_FLOOR['GF'], FINISHED_FLOOR['FF']
+ROOF_SLAB_TOP = 6.6
 # (name, facade, a0, a1, z0, z1, storey datum, kind)
 OPEN = [
     ('Kitchen window', 'N', 1.872, 5.048, 1.07, 1.98, GF, 'w'),
     ('WC window', 'N', 8.60, 10.35, 1.2, 2.4, GF, 'w'),
     ('Stair glazing', 'N', 5.853, 8.35, 0.1, 2.7, GF, 'w'),
     ('Stair glazing', 'N', 5.853, 8.35, 3.4, 6.0, FF, 'w'),
-    ('Stair head glazing', 'N', 5.853, 8.35, 6.65, 8.85, RF, 'w'),
+    ('Stair head glazing', 'N', 5.853, 8.35, 6.65, 8.85, ROOF_SLAB_TOP, 'w'),
     ('Walk-in window', 'N', 4.052, 5.048, 3.4, 6.0, FF, 'w'),
     ('En-suite window', 'N', 1.872, 2.94, 4.675, 6.0, FF, 'w'),
     ('Office window', 'E', 2.23, 3.63, 0.9, 2.4, GF, 'w'),
@@ -102,7 +104,7 @@ def sheet(pdf, f, imgdir):
         ax.add_patch(Rectangle((ua, z0), ub - ua, z1 - z0, fc='none', ec='#d0021b', lw=0.9))
         w, h = r10(a1 - a0), r10(z1 - z0)
         sill, head = r10(z0 - dat), r10(z1 - dat)
-        l2 = f'floor to {head}' if sill == 0 else f'sill {sill}  head {head}'
+        l2 = f'floor to {head}' if sill <= 0 else f'sill {sill}  head {head}'
         ax.text((ua + ub) / 2, z0 - 0.08, f'{name}\n{w} x {h}\n{l2}', ha='center', va='top', fontsize=7.4, color='#111', linespacing=1.25,
                 bbox=dict(boxstyle='round,pad=0.25', fc='white', ec='#d0021b', lw=0.6, alpha=0.93), zorder=5)
     fig.text(0.03, 0.115, cam['title'], fontsize=17, weight='bold')

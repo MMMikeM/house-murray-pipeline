@@ -5,6 +5,7 @@ sys.argv = [sys.argv[0], sys.argv[1] if len(sys.argv) > 1 else 'outR']
 import build_sheets2 as B
 import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
+from levels import FINISHED_FLOOR
 from matplotlib.patches import Rectangle, Circle
 from matplotlib.backends.backend_pdf import PdfPages
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
@@ -14,7 +15,7 @@ MM = 1 / 25.4; W, H = 420, 297
 BEAM = '#b3261e'; LIGHT = '#e08a00'
 r10 = lambda v: f'{int(round(v * 100) * 10):,}'.replace(',', ' ')
 # (label, box x0 y0 x1 y1, level above that storey's floor, hatch colour, note)
-GF = dict(no='A-301', title='Ground floor: ceilings, beams and lights', ffl=0.0, soffit=2.70, slab=3.0, tag='GF',
+GF = dict(no='A-301', title='Ground floor: ceilings, beams and lights', ffl=FINISHED_FLOOR['GF'], soffit=2.70, slab=3.0, tag='GF',
   zones=[('KITCHEN dropped ceiling', (1.2, 4.45, 5.6, 7.08), 2.70, '#cfe0f5', 'flush with beam soffit; LED slot set in'),
          ('BULKHEAD around beam', (3.7, 0.25, 4.7, 4.45), 2.70, '#cfe0f5', 'flush with beam soffit'),
          ('LIVING ceiling', (4.7, 0.25, 8.35, 4.45), 2.95, '#e6f2d9', '250 above beam soffit'),
@@ -29,7 +30,7 @@ GF = dict(no='A-301', title='Ground floor: ceilings, beams and lights', ffl=0.0,
   lights=[(9.45, 5.15, 0.15, 'globe pendant 300'), (2.47, 1.83, 0.20, 'pendant'), (3.37, 1.83, 0.20, 'pendant'), (10.80, 5.25, 0.07, 'downlight'), (10.80, 6.62, 0.07, 'downlight'), (7.04, 2.16, 0.30, 'disc 600'), (9.91, 1.73, 0.24, 'disc 480'), (12.12, 1.3, 0.28, 'pendant'), (9.95, 3.90, 0.15, 'disc 300'), (9.4, 6.3, 0.15, 'disc 300')],
   missing='Entrance: opal globe pendant 300, underside about 2 150, kept clear of the front door swing. Hall: ceiling disc, clear of the AC unit above. Back door wall lights are on the west elevation. Carport (off the sheet): two recessed LED lines in the soffit, full length, about 550 in from each side.',
   plain=[(2.0, 2.2, 'DINING: underside of slab,\nno false ceiling'), (6.9, 6.3, 'STAIR VOID')])
-FF = dict(no='A-302', title='First floor: ceilings, beams and lights', ffl=3.312, soffit=2.69, slab=2.99, tag='Roof',
+FF = dict(no='A-302', title='First floor: ceilings, beams and lights', ffl=FINISHED_FLOOR['FF'], soffit=2.69, slab=2.99, tag='Roof',
   zones=[('EN-SUITE ceiling', (1.2, 4.7, 3.25, 7.7), 2.78, '#e6f2d9', '90 above beam soffit'),
          ('FAMILY BATHROOM ceiling', (8.25, 0.25, 10.85, 3.25), 2.65, '#f5e6cf', '40 below beam soffit'),
          ('PASSAGE ceiling', (4.1, 3.35, 10.35, 4.45), 2.69, '#cfe0f5', 'flush with beam soffit'),

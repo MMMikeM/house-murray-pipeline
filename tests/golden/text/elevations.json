@@ -73,7 +73,7 @@
     "rot": 0.0
    },
    {
-    "s": "Stair glazing\n2500 x 2600\nsill 100  head 2700",
+    "s": "Stair glazing\n2500 x 2600\nsill 90  head 2690",
     "x": 167.65,
     "y": 139.56,
     "size": 7.4,
@@ -87,14 +87,14 @@
     "rot": 0.0
    },
    {
-    "s": "Walk-in window\n1000 x 2600\nsill 100  head 2700",
+    "s": "Walk-in window\n1000 x 2600\nsill 90  head 2690",
     "x": 216.8,
     "y": 139.56,
     "size": 7.4,
     "rot": 0.0
    },
    {
-    "s": "En-suite window\n1070 x 1330\nsill 1380  head 2700",
+    "s": "En-suite window\n1070 x 1330\nsill 1360  head 2690",
     "x": 258.1,
     "y": 164.12,
     "size": 7.4,
@@ -169,14 +169,14 @@
     "rot": 0.0
    },
    {
-    "s": "Guest room window\n700 x 1500\nsill 900  head 2400",
+    "s": "Guest room window\n700 x 1500\nsill 890  head 2390",
     "x": 207.43,
     "y": 153.26,
     "size": 7.4,
     "rot": 0.0
    },
    {
-    "s": "Laundry window\n1400 x 1500\nsill 900  head 2400",
+    "s": "Laundry window\n1400 x 1500\nsill 890  head 2390",
     "x": 253.94,
     "y": 153.26,
     "size": 7.4,
@@ -265,28 +265,28 @@
     "rot": 0.0
    },
    {
-    "s": "Master slider\n2750 x 2400\nfloor to 2400",
+    "s": "Master slider\n2750 x 2400\nfloor to 2390",
     "x": 113.4,
     "y": 117.66,
     "size": 7.4,
     "rot": 0.0
    },
    {
-    "s": "Kids' room slider\n2200 x 2400\nfloor to 2400",
+    "s": "Kids' room slider\n2200 x 2400\nfloor to 2390",
     "x": 183.73,
     "y": 117.66,
     "size": 7.4,
     "rot": 0.0
    },
    {
-    "s": "Bathroom window\n800 x 2300\nsill 100  head 2400",
+    "s": "Bathroom window\n800 x 2300\nsill 90  head 2390",
     "x": 255.62,
     "y": 119.68,
     "size": 7.4,
     "rot": 0.0
    },
    {
-    "s": "Guest room slider\n2500 x 2400\nfloor to 2400",
+    "s": "Guest room slider\n2500 x 2400\nfloor to 2390",
     "x": 316.38,
     "y": 117.66,
     "size": 7.4,
@@ -354,7 +354,7 @@
     "rot": 0.0
    },
    {
-    "s": "En-suite window\n600 x 1200\nsill 1200  head 2400",
+    "s": "En-suite window\n600 x 1200\nsill 1190  head 2390",
     "x": 174.95,
     "y": 159.84,
     "size": 7.4,

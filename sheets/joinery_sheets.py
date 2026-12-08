@@ -6,12 +6,13 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
+from levels import FINISHED_FLOOR
 from matplotlib.patches import Rectangle
 from matplotlib.backends.backend_pdf import PdfPages
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'joinery_patched.json')
 DATE = '07.12.2026'
-FFL = {0: 0.0, 1: 3.312}
+FFL = {0: FINISHED_FLOOR['GF'], 1: FINISHED_FLOOR['FF']}
 
 COL = {
     'Matt White Joinery': '#ffffff', 'White Matt Carcass': '#f3f3f1', 'Render White': '#ececec',
