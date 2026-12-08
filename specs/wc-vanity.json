@@ -1,0 +1,42 @@
+{
+ "run": "wc-vanity",
+ "type": "vanity",
+ "room": "WC",
+ "storey": "GF",
+ "front_line": {
+  "from": [
+   8895,
+   5920
+  ],
+  "to": [
+   8895,
+   6710
+  ]
+ },
+ "ends": {
+  "left": "free",
+  "right": "free"
+ },
+ "drawer_columns": [
+  790
+ ],
+ "mirror_cabinets": [
+  {
+   "from": 0,
+   "to": 790,
+   "doors": 2
+  }
+ ],
+ "finish": {
+  "fronts": "solid oak",
+  "carcass": "solid oak",
+  "cabinet": "solid oak",
+  "cabinet_inside": "white carcass board"
+ },
+ "object_names": {
+  "carcass": "WC Vanity Carcass",
+  "drawer": "WC Vanity Drawer {n}",
+  "groove": "WC Vanity Groove {n}",
+  "cabinet": "WC Mirror Cabinet"
+ }
+}

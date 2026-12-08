@@ -1,5 +1,6 @@
 {
  "run": "hall-cupboard",
+ "type": "tiered",
  "room": "Hall",
  "storey": "GF",
  "front_line": {

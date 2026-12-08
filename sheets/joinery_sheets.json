@@ -433,7 +433,8 @@
    "ceiling": "family bathroom",
    "title": "Family bathroom: vanity, mirror cabinet, tall unit",
    "runs": [
-    "family-bath"
+    "family-bath",
+    "family-bath-tall"
    ],
    "facing": "W",
    "clip": {

@@ -1,0 +1,61 @@
+{
+ "run": "family-bath-tall",
+ "type": "tiered",
+ "room": "Family bath",
+ "storey": "FF",
+ "front_line": {
+  "from": [
+   8550,
+   2790
+  ],
+  "to": [
+   8550,
+   3250
+  ]
+ },
+ "depth": 290,
+ "ends": {
+  "left": "panel",
+  "right": "filler"
+ },
+ "modules": [
+  {
+   "width": 450,
+   "units": [
+    {
+     "face": "doors",
+     "bottom": 100,
+     "top": 1955,
+     "name": "FB Tall Unit Door Low 1"
+    },
+    {
+     "face": "doors",
+     "bottom": 1955,
+     "top": 2650,
+     "name": "FB Tall Unit Door High 1"
+    }
+   ]
+  }
+ ],
+ "finish": {
+  "fronts": "solid oak",
+  "filler": "solid oak",
+  "end_panel": "solid oak",
+  "carcass": "solid oak",
+  "strip": "wall colour"
+ },
+ "exceptions": [
+  {
+   "rule": "filler",
+   "reason": "the 450 unit leaves 10 to the north wall, not a 30 filler: waiting on Mike"
+  }
+ ],
+ "object_names": {
+  "door": "FB Tall Unit Door",
+  "carcass": "FB Tall Unit Carcass",
+  "end_panel": "FB Tall Unit Carcass",
+  "plinth": "FB Tall Unit Plinth",
+  "filler": "FB Tall Unit Filler",
+  "strip": "FB Tall Unit Strip"
+ }
+}

@@ -1,5 +1,6 @@
 {
  "run": "kids-wardrobe",
+ "type": "wardrobe",
  "room": "Kids wardrobe",
  "storey": "FF",
  "front_line": {

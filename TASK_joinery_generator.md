@@ -7,7 +7,7 @@ Goal: one JSON spec per joinery run feeds one generator that (a) builds the run 
 - **Sheet**: one drawing. It lists the runs it draws and, separately, the runs it shows only for context. Sheet ids are slugs; the printed J number is the sheet's place in `sections` in `sheets/joinery_sheets.json`.
 - **Module**: one column of a run. Its face type is `doors`, `drawers`, `open` or `appliance opening`.
 - **Front**: one panel (a door or a drawer front). The size printed on it is its **nominal size**: the front plus its 3 mm gap.
-- **Kind** of a row: `carcass`, `front`, `filler`, `panel`, `plinth`, `strip`, `shadow`, `opening`, plus `fitting` for pulls, rails, hooks, towel bars and LED strips. `shadow` is anything drawn as a dark void: a shadow gap, a recessed plinth space, or the inside of a carcass where no front covers it. `opening` is a void left for an appliance. For rows that no spec generates yet, the kind was assigned by rule from the old material and tag, so `panel` and `carcass` are approximate there.
+- **Kind** of a row: `carcass`, `front`, `filler`, `panel`, `plinth`, `strip`, `shadow`, `opening`, plus `fitting` for the closed list under Scope. `shadow` is anything drawn as a dark void: a shadow gap, a recessed plinth space, or the inside of a carcass where no front covers it. `opening` is a void left for an appliance. For rows that no spec generates yet, the kind was assigned by rule from the old material and tag, so `panel` and `carcass` are approximate there.
 - **Finish**: what a spec names (`matt white lacquer`, `solid oak`). `RENDER_MATERIAL` in `generators/joinery_rows.py` maps a finish to the Blender material.
 
 ## Approach
@@ -20,7 +20,9 @@ Fittings are a closed list: pulls, hanging rails, LED profiles built into the jo
 
 ## Spec (per run, `specs/<run>.json`)
 Millimetres; heights above the finished floor of the storey (`sheets/levels.py`). A spec records intended values, never a copy of a model inconsistency.
-`front_line` (the face of the doors, left to right as you face the run), `depth` to the wall, `back_steps` where the run is shallower over part of its length (`from`, `to`, `depth`, `reason`), `ends` (panel / filler / corner), `blind_corner`, `modules` (width, then either hinge side and top door height, or `units`: face `doors` or `open`, hinge, bottom, top, an optional shallower depth, and a `lining` finish for an open niche), `openings` for appliances, `finish` (including `plinth` for a solid plinth; without it the plinth is a shadow recess), `exceptions`, and `object_names`, which keeps the model's object names until they are renamed once after the port.
+`type` (`wardrobe`, `tiered` or `vanity`: which builder in `generators/joinery_rows.py` reads it), `front_line` (the face of the doors, left to right as you face the run), `depth` to the wall, `back_steps` where the run is shallower over part of its length (`from`, `to`, `depth`, `reason`), `ends` (panel / filler / corner), `blind_corner`, `modules` (width, then either hinge side and top door height, or `units`: face `doors` or `open`, hinge, bottom, top, an optional shallower depth, and a `lining` finish for an open niche), `openings` for appliances, `finish` (including `plinth` for a solid plinth; without it the plinth is a shadow recess), `exceptions`, and `object_names`, which keeps the model's object names until they are renamed once after the port.
+
+A `vanity` spec has no heights at all: `drawer_columns` (widths), `ends` (`free`, `panel` or `filler`) and `mirror_cabinets` (spans along the run, with a door count). The vanity type holds the design every bathroom shares: underside 200, two 270 drawers each with a 30 handle groove above, a 150 deep oak mirror cabinet from 1 200 to 2 000 with 755 mirror doors and an LED bar of at least 45 each side.
 
 The ceiling is not in the spec. Each sheet in `sheets/joinery_sheets.json` names its ceiling-plan zone (`ceiling`), and `CEILING` in `sheets/levels.py` gives its height: the joinery runs up to it. Zones, not rooms, because a room can sit under two ceilings (the walk-in's bulkheads are not its ceiling; the living west wall is under the dining slab).
 
@@ -30,7 +32,7 @@ The ceiling is not in the spec. Each sheet in `sheets/joinery_sheets.json` names
 - exposed end: the last door laps the end panel
 - internal corner: blind corner unit and a 45 strip on each run
 - hinged doors no wider than 500
-- door tops at 2 800, or at the ceiling where it is lower (no strip then); no door taller than 2 700
+- door tops at 2 800, or at the ceiling where it is lower (no strip then); no door taller than 2 700. Checked on columns that reach above 2 600; vanities and mirror cabinets are not full height
 - strip above set back 20, wall colour
 - plinth 100
 - nominal sizes on a 5 mm step
@@ -48,7 +50,7 @@ Read from the frozen rows and the sheet notes. Ported runs are struck from the l
 | Black recessed plinth (`finish.plinth: black`; built) | kitchen west, north, east, island; mudroom bench; media wall |
 | Door top at the ceiling where it is below 2 800 (`CEILING` in `sheets/levels.py`; built) | kitchen west, north, east (2 700) |
 | Filler at one wall, end panel lapped by the last door at the other (built) | kitchen runs |
-| Drawer stacks (2 and 3 high) | kitchen west, north, east, island; walk-in east; all three vanities |
+| Drawer stacks (2 and 3 high) | kitchen west, north, east, island; walk-in east |
 | Appliance opening: oven niche, fridge space between full-height panels, washer and dryer niche, extractor housing | kitchen west, kitchen east, laundry north |
 | Wall units in two tiers (oak below, white top boxes), shallower than the base units | kitchen west, north, east; laundry west |
 | Internal corner: blind corner unit and 45 strip | kitchen west/north, north/east; laundry west/north |
@@ -57,9 +59,6 @@ Read from the frozen rows and the sheet notes. Ported runs are struck from the l
 | Recess (TV), open shelves with LED strips, top band with a grille cut-out | media wall |
 | Open oak modules: hat shelf, hanging rail, shoe shelves, LED profile | walk-in west and east |
 | Top box bridging a doorway | walk-in west |
-| Wall-hung unit (no plinth), underside 200 above the floor | all three vanities |
-| Mirror cabinet with side light bars and an under light | all three vanities |
-| Tall unit on a plinth beside a vanity | family bath |
 | A sheet that shows a neighbouring run as context | kitchen north, kitchen west, laundry west and north |
 
 ## Found by eye on the sheets
@@ -67,10 +66,6 @@ Read from the frozen rows and the sheet notes. Ported runs are struck from the l
 From the visual review of all 18 sheets at `2cfe8d2`. No check finds these; each is on `specs/known_defects.json` with `"source": "review"` and is fixed when its run is ported.
 
 - **mudroom-bench**, panel labelled as a front: the oak back panel prints 950 x 1940 like a front: it is a panel and gets no size label.
-- **wc-vanity**, mirror cabinet doors: doors print 750 high; en-suite and family bath print 755: one design, one value (1 200 to 2 000).
-- **en-suite-vanity**, mirror cabinet doors: doors print 755 high; the WC prints 750: one design, one value (1 200 to 2 000).
-- **family-bath**, mirror cabinet doors: doors print 755 high; the WC prints 750: one design, one value (1 200 to 2 000).
-- **family-bath**, drawer heights: vanity drawers are 270 + 275; the WC and en-suite are 270 + 270: make them match.
 - **kitchen-west**, appliance opening: the oven niche carries no size: the data only held the oven itself.
 - **kitchen-west**, steel bar: the steel bar on the microwave door is kept as a pull until Mike says whether kitchen fronts have handles.
 - **open decision**, plinth finish: black in some runs, a grey shadow recess in others: waiting on Mike.
@@ -83,7 +78,10 @@ From the visual review of all 18 sheets at `2cfe8d2`. No check finds these; each
 - **kitchen-west**, steel bar on the microwave door: a pull, or do kitchen fronts have no handles?
 - **wc-vanity**, oak shelf: does the joiner supply it? Its rows stay unassigned until then.
 - **Door width rule**: doors over 900 high no wider than 500, doors up to 900 high up to 600. Not applied until confirmed.
-- **office-cupboards**, ceiling: the ceiling plan has the office's lowered ceiling at 2 800 over the cupboards, but the cupboards and the strip above them run to the slab at 3 000. The sheet keeps the slab (`ceiling` zone `ground floor slab`) until this is settled.
+- **office-cupboards**, ceiling: the ceiling plan has the office's lowered ceiling at 2 800 over the cupboards, but the cupboards and the strip above them run to the slab (about 2 900). The sheet keeps the slab (`ceiling` zone `ground floor slab`) until this is settled.
+- **living**, ceiling: the ceiling plan prints the living room ceiling at 2 950, above the slab at about 2 900 beside it (`CEILING` in `sheets/levels.py`).
+- **en-suite-vanity**, filler: the two 885 drawer columns leave 4 to the north wall, not a 30 filler. An exception in the spec until Mike decides.
+- **family-bath-tall**, filler: the 450 tall unit leaves 10 to the north wall, not a 30 filler. An exception in the spec until Mike decides.
 - **mudroom-bench**, ceiling: the ceiling plan has no zone for the mudroom, so its door tops (2 700) are checked against 2 800 and its door-top break stays.
 
 ## Frozen runs against the house rules
@@ -106,21 +104,15 @@ Every break below is on the known-defects list (`specs/known_defects.json`).
 | kitchen-island | 2 resolves on port | - | - | - | - | - | 6 resolves on port | 8 |
 | mudroom-bench | - | - | 1 class. | 1 decision | 2 decision | 1 class. | 2 class. | 7 |
 | media-wall | 8 resolves on port | - | 2 decision | 1 decision | - | 1 resolves on port | 2 resolves on port | 14 |
-| wc-vanity | 1 resolves on port | - | - | - | - | - | 4 resolves on port, 2 class. | 7 |
 | walk-in-west | - | 2 resolves on port | 6 decision | - | 1 decision | 1 class. | 6 resolves on port | 16 |
 | walk-in-east | - | 2 resolves on port | 6 decision | - | 1 decision | - | 6 resolves on port | 15 |
-| en-suite-vanity | 2 resolves on port | - | - | - | - | - | 4 resolves on port, 4 class. | 10 |
-| family-bath | 2 resolves on port | - | - | 1 resolves on port | - | 1 resolves on port | 3 resolves on port, 2 class. | 9 |
-| **All** | 23 | 12 | 26 | 3 | 4 | 4 | 53 | 33 decision, 79 resolves on port, 13 class. |
+| **All** | 18 | 12 | 26 | 2 | 4 | 3 | 34 | 33 decision, 61 resolves on port, 5 class. |
 
 Classification breaks:
-- en-suite-vanity, nominal size: a mirror cabinet back read as a front.
-- family-bath, nominal size: a mirror cabinet back read as a front.
 - mudroom-bench, door width: the oak back panel read as a front.
 - mudroom-bench, nominal size: the oak back panel read as a front.
 - mudroom-bench, plinth: the oak back panel read as a front.
 - walk-in-west, plinth: the open modules have no low fronts, so a top door was read as the lowest front.
-- wc-vanity, nominal size: a mirror cabinet back read as a front.
 
 Read these with care: a "door" is any front taller than it is wide, so the 551 wide media wall fronts and the 600 wide kitchen fronts may be flaps or appliance doors.
 
@@ -212,16 +204,6 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 - plinth (resolves on port): the lowest front starts 98.5 above the floor: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
 - door top (decision): the highest front tops out at 2699.5, not 2800.0: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]
 
-**wc-vanity**: 7 breaks
-
-- gaps (resolves on port): 5.0 between two fronts: `WC Mirror Cabinet` [8.598, 6.3225, 1.2396, 8.6, 6.654, 1.9888]; `WC Mirror Cabinet` [8.598, 5.986, 1.2396, 8.6, 6.3175, 1.9888]
-- nominal size (class.): a front with a nominal size of 767.0: `WC Mirror Cabinet` [8.45, 5.938, 1.2363, 8.458, 6.702, 1.9921]
-- nominal size (class.): a front with a nominal size of 758.8: `WC Mirror Cabinet` [8.45, 5.938, 1.2363, 8.458, 6.702, 1.9921]
-- nominal size (resolves on port): a front with a nominal size of 788.1: `WC Vanity Drawer 1` [8.8758, 5.9236, 0.21500000000000002, 8.8952, 6.7087, 0.4853]
-- nominal size (resolves on port): a front with a nominal size of 273.3: `WC Vanity Drawer 1` [8.8758, 5.9236, 0.21500000000000002, 8.8952, 6.7087, 0.4853]
-- nominal size (resolves on port): a front with a nominal size of 788.1: `WC Vanity Drawer 2` [8.8758, 5.9236, 0.5106999999999999, 8.8952, 6.7087, 0.779]
-- nominal size (resolves on port): a front with a nominal size of 271.3: `WC Vanity Drawer 2` [8.8758, 5.9236, 0.5106999999999999, 8.8952, 6.7087, 0.779]
-
 **walk-in-west**: 16 breaks
 
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 4.5795, 5.4015, 3.95, 5.0915, 6.1105]
@@ -259,31 +241,6 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 - filler (resolves on port): a filler 30.5 wide: `V4 Walk-in Joinery` [5.15, 7.6695, 5.4015, 5.17, 7.7, 6.1105]
 - strip (decision): the strip above is Matt White Joinery: `V4 Walk-in Joinery` [5.17, 4.548, 6.004, 5.6, 7.7, 6.3]
 
-**en-suite-vanity**: 10 breaks
-
-- gaps (resolves on port): 5.0 between two fronts: `ES L Cabinet Door Mirror 1` [1.348, 6.007, 4.5364, 1.35, 6.3605, 5.2887]; `ES L Cabinet Door Mirror 2` [1.348, 6.3655, 4.5364, 1.35, 6.719, 5.2887]
-- gaps (resolves on port): 5.0 between two fronts: `ES R Cabinet Door Mirror 1` [1.348, 6.907, 4.5364, 1.35, 7.2605, 5.2887]; `ES R Cabinet Door Mirror 2` [1.348, 7.2655, 4.5364, 1.35, 7.619, 5.2887]
-- nominal size (class.): a front with a nominal size of 807.0: `ES L Cabinet Back` [1.2, 5.961, 4.5331, 1.208, 6.765, 5.292]
-- nominal size (class.): a front with a nominal size of 761.9: `ES L Cabinet Back` [1.2, 5.961, 4.5331, 1.208, 6.765, 5.292]
-- nominal size (class.): a front with a nominal size of 807.0: `ES R Cabinet Back` [1.2, 6.861, 4.5331, 1.208, 7.665, 5.292]
-- nominal size (class.): a front with a nominal size of 761.9: `ES R Cabinet Back` [1.2, 6.861, 4.5331, 1.208, 7.665, 5.292]
-- nominal size (resolves on port): a front with a nominal size of 273.3: `ES Vanity Drawer 11` [1.6258, 5.929, 3.515, 1.6452, 6.8115, 3.7853]
-- nominal size (resolves on port): a front with a nominal size of 271.3: `ES Vanity Drawer 12` [1.6258, 5.929, 3.8107, 1.6452, 6.8115, 4.079]
-- nominal size (resolves on port): a front with a nominal size of 273.3: `ES Vanity Drawer 21` [1.6258, 6.8145, 3.515, 1.6452, 7.697, 3.7853]
-- nominal size (resolves on port): a front with a nominal size of 271.3: `ES Vanity Drawer 22` [1.6258, 6.8145, 3.8107, 1.6452, 7.697, 4.079]
-
-**family-bath**: 9 breaks
-
-- gaps (resolves on port): 5.0 between two fronts: `FB Cabinet Door Mirror 1` [8.408, 1.6625, 4.5364, 8.41, 2.046, 5.2887]; `FB Cabinet Door Mirror 2` [8.408, 1.274, 4.5364, 8.41, 1.6575, 5.2887]
-- gaps (resolves on port): 4.0 between two fronts: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]; `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
-- nominal size (class.): a front with a nominal size of 867.0: `FB Cabinet Back` [8.26, 1.228, 4.5331, 8.268, 2.092, 5.292]
-- nominal size (class.): a front with a nominal size of 761.9: `FB Cabinet Back` [8.26, 1.228, 4.5331, 8.268, 2.092, 5.292]
-- nominal size (resolves on port): a front with a nominal size of 692.0: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]
-- nominal size (resolves on port): a front with a nominal size of 1858.0: `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
-- nominal size (resolves on port): a front with a nominal size of 272.0: `FB Vanity Drawer 1` [8.686, 1.214, 3.81, 8.705, 2.11, 4.079]
-- plinth (resolves on port): the lowest front starts 101.5 above the floor: `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
-- door top (resolves on port): the highest front tops out at 2652.5, not 2650.0: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]
-
 ## Output
 - Rows in `sheets/joinery_patched.json`: `run`, `room`, `kind`, `o` (object name), `m` (render material), `b` = [xmin, ymin, zmin, xmax, ymax, zmax] in model metres. `python generators/joinery_rows.py` rewrites the rows of every run that has a spec.
 - Blender objects per run (carcass, fronts, plinth, fillers, strips, handles), oak fronts keeping their grain direction / world UVs (see `blender/dv2_helpers.py` boxes_obj, worlduv). Not written yet.
@@ -296,6 +253,7 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 ## Plan
 1. Done: guest wardrobe, kids' wardrobe, office cupboards (full-height doors with top boxes, end panel one side, filler at the wall); laundry west and north (tiers of base, wall and tall units, corner strips, a blind corner, an appliance opening).
 2. Done: living west wall (open oak-lined niche across three modules, end panel at the right, black plinth). Hall cupboard (door tops at the 2 700 hall ceiling with no strip, back stepped around the column with `back_steps`).
-3. Next, the complex runs: kitchen west, north, east and island (start from `generators/v5_kitchen_runs_new.py`), walk-in west and east (`generators/v4_walkin_new.py`), the three vanities, the media wall, the mudroom bench.
-4. Write the Blender builder from the same specs. Only replace a hand-made mesh once its run is ported; re-render the views that show it (shot ids in `blender/v4_contractor_set.py`).
-5. Rename the model's object names once, in one commit that also updates the goldens.
+3. Done: the three vanities as one `vanity` type (heights, drawers, handle grooves and mirror cabinets are the type's; a spec gives widths, ends and cabinet spans), and the family bath tall unit as its own run, `family-bath-tall`, on the same sheet. The mirror cabinets' glass shelves are not generated: internal fittings are open for the joiner's recommendation.
+4. Next: the mudroom once its ceiling is settled; then the complex runs: kitchen west, north, east and island (start from `generators/v5_kitchen_runs_new.py`), walk-in west and east (`generators/v4_walkin_new.py`), the three vanities, the media wall, the mudroom bench.
+5. Write the Blender builder from the same specs. Only replace a hand-made mesh once its run is ported; re-render the views that show it (shot ids in `blender/v4_contractor_set.py`).
+6. Rename the model's object names once, in one commit that also updates the goldens.

@@ -1,0 +1,60 @@
+{
+ "run": "en-suite-vanity",
+ "type": "vanity",
+ "room": "En-suite",
+ "storey": "FF",
+ "front_line": {
+  "from": [
+   1645,
+   5926
+  ],
+  "to": [
+   1645,
+   7700
+  ]
+ },
+ "ends": {
+  "left": "free",
+  "right": "filler"
+ },
+ "drawer_columns": [
+  885,
+  885
+ ],
+ "mirror_cabinets": [
+  {
+   "from": 17,
+   "to": 857,
+   "doors": 2
+  },
+  {
+   "from": 917,
+   "to": 1757,
+   "doors": 2
+  }
+ ],
+ "finish": {
+  "fronts": "solid oak",
+  "carcass": "solid oak",
+  "cabinet": "solid oak",
+  "cabinet_inside": "white carcass board"
+ },
+ "exceptions": [
+  {
+   "rule": "filler",
+   "reason": "the two 885 drawer columns leave 4 to the north wall, not a 30 filler: waiting on Mike"
+  }
+ ],
+ "object_names": {
+  "carcass": "ES Vanity Carcass",
+  "drawer": "ES Vanity Drawer {column}{n}",
+  "groove": "ES Vanity Groove {column}{n}",
+  "filler": "ES Vanity Filler",
+  "cabinet": "ES {cabinet} Cabinet {part}",
+  "cabinets": [
+   "L",
+   "R"
+  ],
+  "under_light": "Under Light Strip"
+ }
+}

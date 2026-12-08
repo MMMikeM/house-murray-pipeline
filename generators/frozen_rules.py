@@ -16,7 +16,6 @@ TOL = 0.001
 # A break this close to its rule is left alone in the frozen rows: it resolves when the run is generated.
 RESOLVES_ON_PORT = 0.003
 SAME_PLANE = 0.003
-FULL_HEIGHT = 2.6           # a run this tall is meant to reach the 2 800 door line
 # as joinery_sheets.PROJ: the horizontal and the depth of a box for each facing
 ACROSS = {'N': lambda b: (b[0], b[3]), 'S': lambda b: (-b[3], -b[0]), 'W': lambda b: (b[1], b[4]), 'E': lambda b: (-b[4], -b[1])}
 AWAY = {'N': lambda b: (b[1], b[4]), 'S': lambda b: (-b[4], -b[1]), 'W': lambda b: (-b[3], -b[0]), 'E': lambda b: (b[0], b[3])}
@@ -60,7 +59,7 @@ def frozen_breaks(run, rows, sheet):
         low = min(fronts, key=lambda p: p['z'][0])
         if abs(low['z'][0] - G.GAP / 2 - G.PLINTH) > TOL:
             out.append(('plinth', f"the lowest front starts {mm(low['z'][0] - G.GAP / 2)} above the floor", [low['r']], abs(low['z'][0] - G.GAP / 2 - G.PLINTH)))
-    if fronts and height > FULL_HEIGHT:
+    if fronts and height > G.FULL_HEIGHT:
         high = max(fronts, key=lambda p: p['z'][1])
         if abs(high['z'][1] + G.GAP / 2 - door_top) > TOL:
             out.append(('door top', f"the highest front tops out at {mm(high['z'][1] + G.GAP / 2)}, not {mm(door_top)}", [high['r']], abs(high['z'][1] + G.GAP / 2 - door_top)))

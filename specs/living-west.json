@@ -1,5 +1,6 @@
 {
  "run": "living-west",
+ "type": "tiered",
  "room": "Living west wall",
  "storey": "GF",
  "front_line": {

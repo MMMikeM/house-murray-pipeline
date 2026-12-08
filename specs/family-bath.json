@@ -1,0 +1,46 @@
+{
+ "run": "family-bath",
+ "type": "vanity",
+ "room": "Family bath",
+ "storey": "FF",
+ "front_line": {
+  "from": [
+   8705,
+   1210
+  ],
+  "to": [
+   8705,
+   2110
+  ]
+ },
+ "ends": {
+  "left": "free",
+  "right": "panel"
+ },
+ "drawer_columns": [
+  900
+ ],
+ "mirror_cabinets": [
+  {
+   "from": 0,
+   "to": 900,
+   "doors": 2
+  }
+ ],
+ "finish": {
+  "fronts": "solid oak",
+  "carcass": "solid oak",
+  "cabinet": "solid oak",
+  "cabinet_inside": "white carcass board"
+ },
+ "object_names": {
+  "carcass": "FB Vanity Carcass",
+  "drawer": "FB Vanity Drawer {n}",
+  "number_drawers_from": "top",
+  "groove": "FB Vanity Groove {n}",
+  "end_panel": "FB Vanity End Panel",
+  "cabinet": "FB Cabinet {part}",
+  "sides_named_from": "right",
+  "under_light": "Under Light 1"
+ }
+}

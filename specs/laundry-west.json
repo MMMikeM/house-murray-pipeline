@@ -1,5 +1,6 @@
 {
  "run": "laundry-west",
+ "type": "tiered",
  "room": "Laundry",
  "storey": "FF",
  "front_line": {

@@ -1,5 +1,6 @@
 {
  "run": "office-cupboards",
+ "type": "wardrobe",
  "room": "Office",
  "storey": "GF",
  "front_line": {

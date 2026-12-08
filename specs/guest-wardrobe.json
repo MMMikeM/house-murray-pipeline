@@ -1,5 +1,6 @@
 {
  "run": "guest-wardrobe",
+ "type": "wardrobe",
  "room": "Guest wardrobe",
  "storey": "FF",
  "front_line": {

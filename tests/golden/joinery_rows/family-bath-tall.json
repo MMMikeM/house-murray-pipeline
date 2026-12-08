@@ -1,0 +1,107 @@
+[
+ {
+  "run": "family-bath-tall",
+  "room": "Family bath",
+  "kind": "shadow",
+  "o": "FB Tall Unit Plinth",
+  "m": "Gap Shadow",
+  "b": [
+   8.48,
+   2.81,
+   3.3,
+   8.5,
+   3.24,
+   3.412
+  ]
+ },
+ {
+  "run": "family-bath-tall",
+  "room": "Family bath",
+  "kind": "front",
+  "o": "FB Tall Unit Door Low 1",
+  "m": "Oak Furniture HQ",
+  "b": [
+   8.531,
+   2.7915,
+   3.4135,
+   8.55,
+   3.2385,
+   5.2655
+  ]
+ },
+ {
+  "run": "family-bath-tall",
+  "room": "Family bath",
+  "kind": "carcass",
+  "o": "FB Tall Unit Carcass",
+  "m": "Oak Furniture HQ",
+  "b": [
+   8.26,
+   2.81,
+   3.412,
+   8.531,
+   3.24,
+   5.267
+  ]
+ },
+ {
+  "run": "family-bath-tall",
+  "room": "Family bath",
+  "kind": "front",
+  "o": "FB Tall Unit Door High 1",
+  "m": "Oak Furniture HQ",
+  "b": [
+   8.531,
+   2.7915,
+   5.2685,
+   8.55,
+   3.2385,
+   5.9605
+  ]
+ },
+ {
+  "run": "family-bath-tall",
+  "room": "Family bath",
+  "kind": "carcass",
+  "o": "FB Tall Unit Carcass",
+  "m": "Oak Furniture HQ",
+  "b": [
+   8.26,
+   2.81,
+   5.267,
+   8.531,
+   3.24,
+   5.962
+  ]
+ },
+ {
+  "run": "family-bath-tall",
+  "room": "Family bath",
+  "kind": "panel",
+  "o": "FB Tall Unit Carcass",
+  "m": "Oak Furniture HQ",
+  "b": [
+   8.26,
+   2.79,
+   3.3,
+   8.531,
+   2.81,
+   5.959
+  ]
+ },
+ {
+  "run": "family-bath-tall",
+  "room": "Family bath",
+  "kind": "filler",
+  "o": "FB Tall Unit Filler",
+  "m": "Oak Furniture HQ",
+  "b": [
+   8.531,
+   3.2415,
+   3.4135,
+   8.55,
+   3.25,
+   5.9605
+  ]
+ }
+]
