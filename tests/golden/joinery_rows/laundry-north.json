@@ -133,20 +133,5 @@
    6.8,
    6.3
   ]
- },
- {
-  "run": "laundry-north",
-  "room": "Laundry",
-  "kind": "opening",
-  "o": "V4 Laundry Fit Machine Niche",
-  "m": "Gap Shadow",
-  "b": [
-   9.65,
-   6.12,
-   3.312,
-   10.35,
-   6.8,
-   5.162
-  ]
  }
 ]

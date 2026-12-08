@@ -613,50 +613,5 @@
    7.687,
    4.101
   ]
- },
- {
-  "run": "en-suite-vanity",
-  "room": "En-suite",
-  "kind": "fitting",
-  "o": "ES Vanity Towel Bar 2",
-  "m": "Brushed Steel",
-  "b": [
-   1.235,
-   5.873,
-   4.015999999999999,
-   1.615,
-   5.889,
-   4.031999999999999
-  ]
- },
- {
-  "run": "en-suite-vanity",
-  "room": "En-suite",
-  "kind": "fitting",
-  "o": "ES Vanity Towel Bar Bracket 1",
-  "m": "Brushed Steel",
-  "b": [
-   1.247,
-   5.881,
-   4.015999999999999,
-   1.263,
-   5.941,
-   4.031999999999999
-  ]
- },
- {
-  "run": "en-suite-vanity",
-  "room": "En-suite",
-  "kind": "fitting",
-  "o": "ES Vanity Towel Bar Bracket 2",
-  "m": "Brushed Steel",
-  "b": [
-   1.587,
-   5.881,
-   4.015999999999999,
-   1.603,
-   5.941,
-   4.031999999999999
-  ]
  }
 ]

@@ -5,7 +5,7 @@
   "W": 1.774,
   "fronts": 10,
   "id": "en-suite-vanity",
-  "n": 44
+  "n": 41
  },
  "family-bath": {
   "D": 0.446,
@@ -77,7 +77,7 @@
   "W": 1.9,
   "fronts": 3,
   "id": "laundry-north",
-  "n": 14
+  "n": 13
  },
  "laundry-west": {
   "D": 0.58,
