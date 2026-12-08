@@ -1,6 +1,10 @@
 [
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "front",
   "o": "WR Bedroom 1 Door 1",
+  "m": "Matt White Joinery",
   "b": [
    12.0025,
    3.846,
@@ -8,11 +12,14 @@
    12.4795,
    3.865,
    5.7105
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "front",
   "o": "WR Bedroom 1 Top Door 1",
+  "m": "Matt White Joinery",
   "b": [
    12.0025,
    3.846,
@@ -20,11 +27,14 @@
    12.4795,
    3.865,
    6.1105
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "front",
   "o": "WR Bedroom 1 Door 2",
+  "m": "Matt White Joinery",
   "b": [
    12.4825,
    3.846,
@@ -32,11 +42,14 @@
    12.9595,
    3.865,
    5.7105
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "front",
   "o": "WR Bedroom 1 Top Door 2",
+  "m": "Matt White Joinery",
   "b": [
    12.4825,
    3.846,
@@ -44,11 +57,14 @@
    12.9595,
    3.865,
    6.1105
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "front",
   "o": "WR Bedroom 1 Door 3",
+  "m": "Matt White Joinery",
   "b": [
    12.9625,
    3.846,
@@ -56,11 +72,14 @@
    13.4395,
    3.865,
    5.7105
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "front",
   "o": "WR Bedroom 1 Top Door 3",
+  "m": "Matt White Joinery",
   "b": [
    12.9625,
    3.846,
@@ -68,11 +87,14 @@
    13.4395,
    3.865,
    6.1105
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "front",
   "o": "WR Bedroom 1 Door 4",
+  "m": "Matt White Joinery",
   "b": [
    13.4425,
    3.846,
@@ -80,11 +102,14 @@
    13.9195,
    3.865,
    5.7105
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "front",
   "o": "WR Bedroom 1 Top Door 4",
+  "m": "Matt White Joinery",
   "b": [
    13.4425,
    3.846,
@@ -92,11 +117,14 @@
    13.9195,
    3.865,
    6.1105
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "fitting",
   "o": "WR Bedroom 1 Pull 1",
+  "m": "Oak Furniture HQ",
   "b": [
    12.4375,
    3.818,
@@ -104,11 +132,14 @@
    12.4625,
    3.846,
    4.51
-  ],
-  "m": "Oak Furniture HQ"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "fitting",
   "o": "WR Bedroom 1 Pull 2",
+  "m": "Oak Furniture HQ",
   "b": [
    12.4995,
    3.818,
@@ -116,11 +147,14 @@
    12.5245,
    3.846,
    4.51
-  ],
-  "m": "Oak Furniture HQ"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "fitting",
   "o": "WR Bedroom 1 Pull 3",
+  "m": "Oak Furniture HQ",
   "b": [
    13.3975,
    3.818,
@@ -128,11 +162,14 @@
    13.4225,
    3.846,
    4.51
-  ],
-  "m": "Oak Furniture HQ"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "fitting",
   "o": "WR Bedroom 1 Pull 4",
+  "m": "Oak Furniture HQ",
   "b": [
    13.4595,
    3.818,
@@ -140,11 +177,14 @@
    13.4845,
    3.846,
    4.51
-  ],
-  "m": "Oak Furniture HQ"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "carcass",
   "o": "WR Bedroom 1 Carcass",
+  "m": "White Matt Carcass",
   "b": [
    12.02,
    3.865,
@@ -152,11 +192,14 @@
    13.951,
    4.446,
    6.3
-  ],
-  "m": "White Matt Carcass"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "panel",
   "o": "WR Bedroom 1 End Panel",
+  "m": "Matt White Joinery",
   "b": [
    12.001,
    3.865,
@@ -164,11 +207,14 @@
    12.02,
    4.446,
    6.297
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "shadow",
   "o": "WR Bedroom 1 Plinth",
+  "m": "Gap Shadow",
   "b": [
    12.02,
    3.896,
@@ -176,11 +222,14 @@
    13.951,
    3.916,
    3.412
-  ],
-  "m": "Gap Shadow"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "filler",
   "o": "WR Bedroom 1 Filler",
+  "m": "Matt White Joinery",
   "b": [
    13.9225,
    3.846,
@@ -188,12 +237,14 @@
    13.951,
    3.865,
    6.1105
-  ],
-  "m": "Matt White Joinery",
-  "tag": "filler"
+  ]
  },
  {
+  "run": "guest-wardrobe",
+  "room": "Guest wardrobe",
+  "kind": "strip",
   "o": "WR Bedroom 1 Top Strip",
+  "m": "Render White",
   "b": [
    12.001,
    3.863,
@@ -201,8 +252,6 @@
    13.951,
    3.865,
    6.3
-  ],
-  "m": "Render White",
-  "tag": "bulkhead"
+  ]
  }
 ]

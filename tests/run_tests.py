@@ -1,10 +1,11 @@
 """Regression tests for the drawing scripts in sheets/.
 
 Rebuilds every sheet from the frozen inputs in tests/fixtures and compares the result with tests/golden:
-  - joinery rows per group (the boxes the joinery sheets draw), within 1 mm
+  - joinery rows per run (the boxes the joinery sheets draw): matched on kind, every coordinate within 1 mm
+  - every joinery row belongs to a run that a joinery sheet draws
   - joinery sheet summaries (overall width, depth and height within 1 mm; row and front counts exactly)
   - every piece of text on every page: the string, size and rotation exactly, the position within 1 mm on the sheet
-  - every sheet as an image, as a loose layout check: J-01..J-18, A-101, A-102, the ceiling plans and the elevations
+  - every sheet as an image, as a loose layout check: the joinery sheets, A-101, A-102, the ceiling plans and the elevations
 
 Usage:
   python tests/run_tests.py            run and compare; writes diff images to tests/_out/diff/
@@ -49,6 +50,7 @@ def run_sheets(part, args, dst):
 
 
 # A part owns the golden images that start with its prefix.
+UNASSIGNED = 'unassigned'
 IMAGE_PREFIX = {'joinery': 'J-', 'plans': 'A-', 'ceiling': 'RCP-', 'elevations': 'ELEV-'}
 
 
@@ -75,14 +77,24 @@ def build_joinery(dst):
     summary = {}
     for ln in log.splitlines():
         ln = ln.strip()
-        if ln.startswith('{') and "'no'" in ln:
-            d = ast.literal_eval(ln); summary[d['no']] = d
+        if ln.startswith('{') and "'id'" in ln:
+            d = ast.literal_eval(ln); summary[d['id']] = d
     imgs = {}
     for f in sorted(os.listdir(o)):
-        if f.startswith(IMAGE_PREFIX['joinery']) and f.endswith('.png'):
-            shrink(os.path.join(o, f), os.path.join(dst, f)); imgs[f] = os.path.join(dst, f)
-    rows = json.load(open(os.path.join(SHEETS, 'joinery_patched.json')))
-    return imgs, {'summary': summary, 'rows': rows, 'text': text}
+        if f.endswith('.png'):
+            n = IMAGE_PREFIX['joinery'] + f
+            shrink(os.path.join(o, f), os.path.join(dst, n)); imgs[n] = os.path.join(dst, n)
+    joinery = json.load(open(os.path.join(SHEETS, 'joinery_patched.json')))
+    rows = {UNASSIGNED: joinery['unassigned']}
+    for r in joinery['rows']: rows.setdefault(r['run'], []).append(r)
+    return imgs, {'summary': summary, 'rows': rows, 'text': text, 'undrawn': undrawn_runs(joinery['rows'])}
+
+
+def undrawn_runs(rows):
+    """Runs that have rows but that no joinery sheet lists as its own."""
+    sheets = json.load(open(os.path.join(SHEETS, 'joinery_sheets.json')))['sheets']
+    drawn = {run for sh in sheets for run in sh['runs']}
+    return sorted({r['run'] for r in rows} - drawn)
 
 
 def build_plans(dst):
@@ -116,20 +128,20 @@ def max_move(row, other):
 
 
 def compare_rows(golden, current):
-    """Per group: every golden box has its own current box with the same object name and material, every coordinate within TOL_ROW."""
+    """Per run: every golden box has its own current box of the same kind, every coordinate within TOL_ROW."""
     errs = []
     for g in sorted(set(golden) | set(current)):
         a, b = golden.get(g), current.get(g)
         if a is None or b is None:
-            errs.append(f'group {g}: {"missing" if b is None else "new"}'); continue
+            errs.append(f'run {g}: {"missing" if b is None else "new"}'); continue
         if len(a) != len(b):
-            errs.append(f'group {g}: {len(a)} rows expected, {len(b)} now'); continue
+            errs.append(f'run {g}: {len(a)} rows expected, {len(b)} now'); continue
         unused = list(b)
         for r in a:
-            box = f'group {g}: {r["o"]} {r["b"]} {r["m"]}'
-            nearest = min((c for c in unused if c['o'] == r['o'] and c['m'] == r['m']), key=lambda c: max_move(r, c), default=None)
+            box = f'run {g}: {r.get("kind")} {r["b"]} ({r["o"]})'
+            nearest = min((c for c in unused if c.get('kind') == r.get('kind')), key=lambda c: max_move(r, c), default=None)
             if nearest is None:
-                errs.append(f'{box} has no box left with that name and material'); break
+                errs.append(f'{box} has no box of that kind left'); break
             moved = max_move(r, nearest)
             if moved > TOL_ROW + FLOAT_NOISE:
                 errs.append(f'{box} -> nearest {nearest["b"]} (max move {moved * 1000:.1f} mm)'); break
@@ -236,7 +248,7 @@ def update_golden(part, imgs, data):
     json.dump(data['text'], open(text_file(part), 'w'), indent=1, ensure_ascii=False)
     if data.get('rows') is not None:
         gj = os.path.join(GOLD, 'joinery_rows'); os.makedirs(gj, exist_ok=True)
-        files = {g.replace(' ', '_') + '.json': rows for g, rows in data['rows'].items()}
+        files = {run + '.json': rows for run, rows in data['rows'].items()}
         for f, rows in files.items(): json.dump(rows, open(os.path.join(gj, f), 'w'), indent=1)
         remove_stale(gj, set(files))
         json.dump(data['summary'], open(os.path.join(GOLD, 'joinery_summary.json'), 'w'), indent=1, sort_keys=True)
@@ -254,10 +266,11 @@ def check(part, imgs, data, diff_dir):
     fails += [f'{part} text: {e}' for e in (compare_text(golden_text, data['text']) if golden_text else ['no golden text'])]
     if data.get('rows') is not None:
         gj = os.path.join(GOLD, 'joinery_rows')
-        golden = {f[:-5].replace('_', ' '): json.load(open(os.path.join(gj, f))) for f in os.listdir(gj) if f.endswith('.json')}
+        golden = {f[:-5]: json.load(open(os.path.join(gj, f))) for f in os.listdir(gj) if f.endswith('.json')}
         fails += [f'joinery rows: {e}' for e in compare_rows(golden, data['rows'])]
         gs = json.load(open(os.path.join(GOLD, 'joinery_summary.json')))
         fails += [f'joinery summary {e}' for e in compare_summaries(gs, data['summary'])]
+        fails += [f'joinery run {run}: has rows but no sheet draws it' for run in data['undrawn']]
     return fails
 
 

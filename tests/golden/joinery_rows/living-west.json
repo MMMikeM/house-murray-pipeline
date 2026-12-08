@@ -1,6 +1,10 @@
 [
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "plinth",
   "o": "V4 West Cabinet Wall",
+  "m": "Black Glass",
   "b": [
    0.25,
    0.25,
@@ -8,11 +12,14 @@
    0.79,
    2.62,
    0.1
-  ],
-  "m": "Black Glass"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "opening",
   "o": "V4 West Cabinet Wall",
+  "m": "Gap Shadow",
   "b": [
    0.25,
    0.25,
@@ -20,11 +27,14 @@
    0.83,
    1.72,
    1.15
-  ],
-  "m": "Gap Shadow"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "opening",
   "o": "V4 West Cabinet Wall",
+  "m": "Gap Shadow",
   "b": [
    0.25,
    0.25,
@@ -32,11 +42,14 @@
    0.83,
    1.72,
    2.8
-  ],
-  "m": "Gap Shadow"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "opening",
   "o": "V4 West Cabinet Wall",
+  "m": "Gap Shadow",
   "b": [
    0.25,
    1.72,
@@ -44,11 +57,14 @@
    0.83,
    2.66,
    2.8
-  ],
-  "m": "Gap Shadow"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "strip",
   "o": "V4 West Cabinet Wall",
+  "m": "Render White",
   "b": [
    0.25,
    0.25,
@@ -56,12 +72,14 @@
    0.83,
    2.68,
    3.0
-  ],
-  "m": "Render White",
-  "tag": "bulkhead"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "front",
   "o": "V4 West Cabinet Wall",
+  "m": "Matt White Joinery",
   "b": [
    0.83,
    0.2815,
@@ -69,11 +87,14 @@
    0.85,
    0.7585,
    1.1485
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "front",
   "o": "V4 West Cabinet Wall",
+  "m": "Matt White Joinery",
   "b": [
    0.83,
    0.2815,
@@ -81,11 +102,14 @@
    0.85,
    0.7585,
    2.7985
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "front",
   "o": "V4 West Cabinet Wall",
+  "m": "Matt White Joinery",
   "b": [
    0.83,
    0.7615,
@@ -93,11 +117,14 @@
    0.85,
    1.2385,
    1.1485
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "front",
   "o": "V4 West Cabinet Wall",
+  "m": "Matt White Joinery",
   "b": [
    0.83,
    0.7615,
@@ -105,11 +132,14 @@
    0.85,
    1.2385,
    2.7985
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "front",
   "o": "V4 West Cabinet Wall",
+  "m": "Matt White Joinery",
   "b": [
    0.83,
    1.2415,
@@ -117,11 +147,14 @@
    0.85,
    1.7185,
    1.1485
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "front",
   "o": "V4 West Cabinet Wall",
+  "m": "Matt White Joinery",
   "b": [
    0.83,
    1.2415,
@@ -129,11 +162,14 @@
    0.85,
    1.7185,
    2.7985
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "front",
   "o": "V4 West Cabinet Wall",
+  "m": "Matt White Joinery",
   "b": [
    0.83,
    1.7215,
@@ -141,11 +177,14 @@
    0.85,
    2.1985,
    2.7985
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "front",
   "o": "V4 West Cabinet Wall",
+  "m": "Matt White Joinery",
   "b": [
    0.83,
    2.2015,
@@ -153,11 +192,14 @@
    0.85,
    2.6785,
    2.7985
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "panel",
   "o": "V4 West Cabinet Wall",
+  "m": "Oak",
   "b": [
    0.25,
    0.28,
@@ -165,11 +207,14 @@
    0.85,
    1.72,
    1.168
-  ],
-  "m": "Oak"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "panel",
   "o": "V4 West Cabinet Wall",
+  "m": "Oak",
   "b": [
    0.25,
    0.28,
@@ -177,11 +222,14 @@
    0.85,
    1.72,
    1.45
-  ],
-  "m": "Oak"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "panel",
   "o": "V4 West Cabinet Wall",
+  "m": "Oak",
   "b": [
    0.25,
    0.28,
@@ -189,11 +237,14 @@
    0.85,
    0.298,
    1.432
-  ],
-  "m": "Oak"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "panel",
   "o": "V4 West Cabinet Wall",
+  "m": "Oak",
   "b": [
    0.25,
    1.702,
@@ -201,11 +252,14 @@
    0.85,
    1.72,
    1.432
-  ],
-  "m": "Oak"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "front",
   "o": "V4 West Cabinet Wall",
+  "m": "Oak",
   "b": [
    0.25,
    0.298,
@@ -213,11 +267,14 @@
    0.268,
    1.702,
    1.432
-  ],
-  "m": "Oak"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "panel",
   "o": "V4 West Cabinet Wall",
+  "m": "Oak",
   "b": [
    0.268,
    0.751,
@@ -225,11 +282,14 @@
    0.85,
    0.769,
    1.432
-  ],
-  "m": "Oak"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "panel",
   "o": "V4 West Cabinet Wall",
+  "m": "Oak",
   "b": [
    0.268,
    1.231,
@@ -237,11 +297,14 @@
    0.85,
    1.249,
    1.432
-  ],
-  "m": "Oak"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "panel",
   "o": "V4 West Cabinet Wall",
+  "m": "Matt White Joinery",
   "b": [
    0.25,
    2.66,
@@ -249,11 +312,14 @@
    0.83,
    2.68,
    2.8
-  ],
-  "m": "Matt White Joinery"
+  ]
  },
  {
+  "run": "living-west",
+  "room": "Living west wall",
+  "kind": "filler",
   "o": "V4 West Cabinet Wall",
+  "m": "Matt White Joinery",
   "b": [
    0.83,
    0.25,
@@ -261,8 +327,6 @@
    0.85,
    0.2785,
    2.7985
-  ],
-  "m": "Matt White Joinery",
-  "tag": "filler"
+  ]
  }
 ]

@@ -1,7 +1,7 @@
-"""Joinery design-intent sheets from the joinery rows in joinery_patched.json.
-usage: python3 joinery_sheets.py outdir
+"""Joinery design-intent sheets: the rows in joinery_patched.json, drawn as the sheets listed in joinery_sheets.json.
+usage: python3 joinery_sheets.py outdir [sheet id ...]
 """
-import json, sys, os
+import json, sys, os, re, textwrap
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -10,9 +10,11 @@ from levels import FINISHED_FLOOR
 from matplotlib.patches import Rectangle
 from matplotlib.backends.backend_pdf import PdfPages
 
-SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'joinery_patched.json')
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROWS_FILE = os.path.join(HERE, 'joinery_patched.json')
+SHEETS_FILE = os.path.join(HERE, 'joinery_sheets.json')
 DATE = '07.12.2026'
-FFL = {0: FINISHED_FLOOR['GF'], 1: FINISHED_FLOOR['FF']}
+NOT_SOLID = ('shadow', 'opening')
 
 COL = {
     'Matt White Joinery': '#ffffff', 'White Matt Carcass': '#f3f3f1', 'Render White': '#ececec',
@@ -33,56 +35,16 @@ PROJ = {
     'W': (lambda b: (b[1], b[4]), lambda b: (-b[3], -b[0])),
     'E': (lambda b: (-b[4], -b[1]), lambda b: (b[0], b[3])),
 }
-FREESTANDING = {'J-04'}
-NOCHAIN = {'J-10', 'J-15', 'J-16'}
-SKIP = {'J-10': ('V4 WC Shelf',)}
 FACING = {'N': 'north', 'S': 'south', 'W': 'west', 'E': 'east'}
 
 
-def box(xmin=-99, xmax=99, ymin=-99, ymax=99, zmin=-99, zmax=99):
+def clip_to(xmin=-99, xmax=99, ymin=-99, ymax=99, zmin=-99, zmax=99):
     lo, hi = (xmin, ymin, zmin), (xmax, ymax, zmax)
 
     def clip(b):
         c = [max(b[i], lo[i]) for i in range(3)] + [min(b[i + 3], hi[i]) for i in range(3)]
         return c if all(c[i + 3] - c[i] > 2e-3 or (b[i + 3] - b[i] <= 2e-3 and lo[i] <= b[i] <= hi[i]) for i in range(3)) else None
     return clip
-
-
-# (sheet no, title, groups, view, filter, storey, notes)
-VIEWS = [
-    ('J-01', 'Kitchen: west run with oven tower and pantry tall', ['Kitchen', 'Mudroom'], 'W', box(xmin=1.2, xmax=1.83, ymin=3.85, ymax=7.094), 0,
-     ['Grey opening in the tall unit = built-in oven niche.', 'Integrated extractor, 900 wide, housed under the oak wall units.'], [(0.92, 1.36, 'OVEN'), (0.3, 1.36, 'microwave\nbehind door'), (2.29, 1.0, 'extractor above')], ()),
-    ('J-02', 'Kitchen: north run under the window', ['Kitchen'], 'N', box(ymin=7.075, xmin=1.2, xmax=5.72), 0,
-     ['Window sits below the wall units.'], [(0.29, 0.48, 'west run\nsee J-01'), (4.23, 0.48, 'east run\nsee J-03'), (0.29, 2.34, 'west run\nsee J-01'), (4.23, 2.34, 'east run\nsee J-03'), (2.26, 1.52, 'WINDOW')], ()),
-    ('J-03', 'Kitchen: east run with fridge housing', ['Kitchen'], 'E', box(xmin=5.09, xmax=5.73, ymin=4.45, ymax=7.094), 0,
-     ['Open void between the two full-height panels = fridge-freezer space, 900 clear.'], [(1.585, 1.3, 'FRIDGE-FREEZER\nspace, 900 clear')], [(1.585, 0.3, 'fridge-freezer')]),
-    ('J-04', 'Kitchen island', ['Kitchen'], 'W', box(xmin=2.9, xmax=4.01, ymin=4.44, ymax=5.98, zmax=1.0), 0,
-     ['Drawer fronts both long sides (same on the far side).', 'Kickplate runs the full length of the unit, set back 100 from the drawer fronts on the long sides.']),
-    ('J-05', 'Mudroom bench and coat niche', ['Mudroom'], 'N', box(xmax=1.2), 0, ['Coat hooks on the oak back panel.', '30 filler at the west wall beside the overhead doors.']),
-    ('J-06', 'Entrance hall tall cupboard', ['Hall'], 'W', box(), 0, ['Strip above the doors closes to the ceiling, wall colour: by the joiner or the builder, to your detail.', '30 filler at the north (WC) wall.', 'Back is stepped around the column: 290 deep for the first 575 at the left (south) end, 440 deep for the rest.']),
-    ('J-07', 'Living room: west cabinet wall', ['Living west wall'], 'W', box(), 0, ['Oak-lined open niche between the lower and upper doors.', '30 filler at the south wall; the north door laps the end panel.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, closing to the ceiling: by the joiner or the builder, to your detail. No door taller than 2 700.']),
-    ('J-08', 'Living room: media wall', ['Media wall'], 'E', box(), 0, ['Central recess for the TV. Open shelves both ends with LED strips under.', 'Top band: cut-out for the AC linear supply grille, 2 040 long x 140 high, centred on the unit, 2 755 to 2 895 above the floor. The supply duct runs inside the top of the unit: keep the void clear.']),
-    ('J-09', 'Office cupboards', ['Office'], 'N', box(xmin=11.4, ymin=3.7, ymax=4.5), 0, ['Five 480 modules. Oak pulls: doors 1+2 and 3+4 as pairs, door 5 single.', 'West end exposed: door laps the end panel. East end: 30 filler to the wall.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, closing to the ceiling: by the joiner or the builder, to your detail. No door taller than 2 700.']),
-    ('J-10', 'Downstairs WC: vanity and mirror cabinet', ['WC'], 'W', box(xmin=8.3, xmax=9.0, ymin=5.7, ymax=7.0), 0, ['Wall-hung vanity, LED strip under.', 'Vanity underside 200 above the finished floor.', 'Mirror cabinet from 1 200 to 2 000 above the finished floor.']),
-    ('J-11', 'Laundry: west run', ['Laundry'], 'W', box(xmax=9.06), 1, [], [(1.88, 1.3, 'blind corner behind\nthe north run\n(see J-12)')], ()),
-    ('J-12', 'Laundry: north run and machine stack', ['Laundry'], 'N', box(ymin=6.09), 1, ['Washer and dryer stacked, cupboard over.'], [(0.3, 1.3, 'west run\ntall unit\n(see J-11)'), (1.56, 1.02, 'washer below, dryer above')], ()),
-    ('J-13', 'Walk-in wardrobe: west run', ['Walk-in'], 'W', box(xmax=4.0), 1,
-     ['Three 1030 modules, 600 deep, with a 30 filler at each wall.',
-      'Oak carcass and back. Black rail 25 dia, centre 1840 above the floor. LED strip 4000 K under each hat shelf.',
-      'Low zone: open shoe shelves in both side bays.',
-      'Top boxes: matt white push-to-open doors up to the 2 800 line. Their underside is the en-suite door head.',
-      'Middle bay is the en-suite doorway (800, centred in the bay): only the top box bridges it. Door opens into the en-suite.'],
-     [(1.575, 1.05, 'DOORWAY\nto en-suite\n(800 opening\nin the wall)')], [(1.575, 0.29, 'doorway')]),
-    ('J-14', 'Walk-in wardrobe: east run', ['Walk-in'], 'E', box(xmin=5.1), 1,
-     ['Three 1030 modules, 600 deep, with a 30 filler at each wall.',
-      'Oak carcass and back. Black rail 25 dia, centre 1840 above the floor. LED strip 4000 K under each hat shelf.',
-      'Low zone: twelve oak drawers with routed finger pulls, four per bay.',
-      'Top boxes: matt white push-to-open doors up to the 2 800 line, same as the west run.']),
-    ('J-15', 'En-suite: double vanity and mirror cabinets', ['En-suite'], 'W', box(xmin=1.1, xmax=1.7, ymin=5.8, ymax=7.8), 1, ['Wall-hung vanity, LED strip under.', 'Two mirror cabinets with side light bars, from 1 200 to 2 000 above the finished floor.', 'Vanity underside 200 above the finished floor.']),
-    ('J-16', 'Family bathroom: vanity, mirror cabinet, tall unit', ['Family bath'], 'W', box(xmin=8.2, xmax=8.8, ymin=1.1, ymax=3.3), 1, ['Wall-hung vanity.', 'Mirror cabinet from 1 200 to 2 000 above the finished floor.', 'Tall unit on a plinth.', 'Vanity underside 200 above the finished floor.']),
-    ('J-17', 'Guest room wardrobe', ['Guest wardrobe'], 'N', box(), 1, ['Four 480 doors with top boxes over. West end exposed: door laps the end panel. East end: 30 filler to the wall.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, closing to the ceiling: by the joiner or the builder, to your detail. No door taller than 2 700.']),
-    ('J-18', "Kids' room wardrobe", ['Kids wardrobe'], 'E', box(), 1, ['Four 480 doors with top boxes over. North end exposed: door laps the end panel. South end: 30 filler to the wall.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, closing to the ceiling: by the joiner or the builder, to your detail. No door taller than 2 700.']),
-]
 
 
 def merge(vals, tol=0.012):
@@ -102,16 +64,20 @@ def nom(v_mm):
     return v if v % 5 == 0 else int(round((v + 3) / 5.0) * 5)
 
 
-GROUPS = [('Kitchen and mudroom', ['J-01', 'J-02', 'J-03', 'J-04', 'J-05']),
-          ('Living room and hall', ['J-07', 'J-08', 'J-06']),
-          ('Cupboards and wardrobes', ['J-09', 'J-17', 'J-18', 'J-13', 'J-14']),
-          ('Bathrooms', ['J-10', 'J-15', 'J-16']),
-          ('Laundry', ['J-11', 'J-12'])]
-# sheets keep their internal id (used by the special cases below); NEW is the number printed on the sheet
-NEW = {old: 'J-%02d' % (i + 1) for i, old in enumerate([o for _, g_ in GROUPS for o in g_])}
-GROUP_OF = {old: name for name, g_ in GROUPS for old in g_}
-import re as _re
-renum = lambda t: _re.sub(r'J-\d\d', lambda m: NEW.get(m.group(0), m.group(0)), t)
+def load_sheets():
+    """The sheets by id, the printed J number of each (its place in the sections), and the section each is listed under."""
+    spec = json.load(open(SHEETS_FILE))
+    ordered = [(section['name'], sheet_id) for section in spec['sections'] for sheet_id in section['sheets']]
+    printed = {sheet_id: 'J-%02d' % (i + 1) for i, (_, sheet_id) in enumerate(ordered)}
+    return {sh['id']: sh for sh in spec['sheets']}, printed, dict((sheet_id, name) for name, sheet_id in ordered), spec['sections']
+
+
+SHEETS, PRINTED, SECTION_OF, SECTIONS = load_sheets()
+
+
+def with_sheet_numbers(text):
+    """'see {kitchen-west}' -> 'see J-01'."""
+    return re.sub(r'\{([a-z-]+)\}', lambda m: PRINTED[m.group(1)], text)
 
 
 def chain_nom(v):
@@ -141,23 +107,24 @@ def dim_v(ax, a, b, x, txt=None, fs=7.5, tick=0.02, side='left'):
             va='center', fontsize=fs, rotation=90)
 
 
-def sheet(pdf, outdir, no, title, groups, view, flt, storey, notes, data, ann_e=(), ann_p=()):
+def sheet(pdf, outdir, sh, rows):
+    title, view, notes = sh['title'], sh['facing'], list(sh['notes'])
+    clip, top = clip_to(**sh['clip']), sh.get('under_ceiling')
+    shown = sh['runs'] + sh.get('context', [])
     ph, pd_ = PROJ[view]
     R = []
-    for x in (x for g in groups for x in data[g]):
-        b = flt(x['b'])
-        if b is None or x['o'] in SKIP.get(no, ()):
+    for x in rows:
+        b = clip(x['b']) if x['run'] in shown else None
+        if b is None:
             continue
-        if no in ('J-01', 'J-02', 'J-03') and b[2] >= 2.69:   # above the suspended ceiling: not joinery
-            continue
-        if no in ('J-01', 'J-02', 'J-03') and b[5] > 2.7:
-            b = list(b); b[5] = 2.7
+        if top and b[5] > top:
+            b = list(b); b[5] = top
         h0, h1 = ph(b)
         d0, d1 = pd_(b)
-        R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], nolabel=x.get('tag') in ('back', 'bulkhead', 'filler')))
+        R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind']))
+    floor = FINISHED_FLOOR[sh['storey']]
     zmin = min(r['v0'] for r in R)
-    z0 = FFL[storey] if storey == 1 else (zmin if abs(zmin - FFL[storey]) < 0.02 else FFL[storey])
-    if any(r['o'].startswith('WC Vanity') for r in R): z0 = 0.012   # WC floor tile top in the model
+    z0 = sh.get('finished_floor', zmin if sh['storey'] == 'GF' and abs(zmin - floor) < 0.02 else floor)
     for r in R:
         r['v0'] -= z0
         r['v1'] -= z0
@@ -171,17 +138,17 @@ def sheet(pdf, outdir, no, title, groups, view, flt, storey, notes, data, ann_e=
         r['h0'] -= H0; r['h1'] -= H0; r['d0'] -= D0; r['d1'] -= D0
     W, DP = H1 - H0, D1 - D0
     _unit = [r for r in R if not any(k in r['o'] for k in ('Pull', 'Handle', 'Towel'))]
-    _doors = [r for r in _unit if r['d1'] - r['d0'] <= 0.03 and r['h1'] - r['h0'] >= 0.2 and r['v1'] - r['v0'] >= 0.2 and r['m'] not in ('Gap Shadow', 'Mirror', 'Glass')]
+    _doors = [r for r in _unit if r['d1'] - r['d0'] <= 0.03 and r['h1'] - r['h0'] >= 0.2 and r['v1'] - r['v0'] >= 0.2 and r['kind'] not in NOT_SOLID and r['m'] not in ('Mirror', 'Glass')]
     DJ = DP - min(r['d0'] for r in (_doors or _unit or R))   # unit depth: wall to the face of the doors (no pulls)
-    if no in ('J-01', 'J-02', 'J-03'):
-        notes = list(notes) + ['Units finish under the suspended ceiling at 2 700. Nothing above it is joinery.', 'Depth shown = wall to door face.']
+    if top:
+        notes += ['Units finish under the suspended ceiling at 2 700. Nothing above it is joinery.', 'Depth shown = wall to door face.']
 
     def visible(r):
         cx, cy = (r['h0'] + r['h1']) / 2, (r['v0'] + r['v1']) / 2
         return not any(g is not r and g['d0'] < r['d0'] - 1e-3 and g['h0'] < cx < g['h1'] and g['v0'] < cy < g['v1'] for g in R)
 
     fronts = [r for r in R if r['d1'] - r['d0'] <= 0.03 and r['h1'] - r['h0'] >= 0.15 and r['v1'] - r['v0'] >= 0.15
-              and r['m'] != 'Gap Shadow' and not r.get('nolabel') and visible(r)]
+              and r['kind'] == 'front' and visible(r)]
 
     fig = plt.figure(figsize=(16.54, 11.69))
     fig.patch.set_facecolor('white')
@@ -215,8 +182,8 @@ def sheet(pdf, outdir, no, title, groups, view, flt, storey, notes, data, ann_e=
         rot = 90 if (w_ < 0.33 and h_ > w_) else 0
         ax.text((r['h0'] + r['h1']) / 2, (r['v0'] + r['v1']) / 2, f"{nom(w_ * 1000)} x {nom(h_ * 1000)}", ha='center', va='center',
                 fontsize=fs, color='white' if dark else '#333', rotation=rot)
-    for (hh, vv, tx) in ann_e:
-        ax.text(hh, vv, renum(tx), fontsize=6.8, ha='center', va='center', color='#1b4f9c', weight='bold',
+    for (hh, vv, tx) in sh.get('elevation_labels', ()):
+        ax.text(hh, vv, with_sheet_numbers(tx), fontsize=6.8, ha='center', va='center', color='#1b4f9c', weight='bold',
                 bbox=dict(boxstyle='round,pad=0.25', fc='white', ec='#1b4f9c', lw=0.6))
     # horizontal chain
     cf = [r for r in fronts if r['v0'] < 2.65 and COL.get(r['m']) in ('#ffffff', '#dcbd8f', '#f3f3f1', '#cfe4ee') and r['h1'] - r['h0'] >= 0.1 and r['v1'] - r['v0'] >= 0.3]
@@ -225,12 +192,12 @@ def sheet(pdf, outdir, no, title, groups, view, flt, storey, notes, data, ann_e=
     else:
         br = sorted(set([0, W] + [round(v, 4) for r in R if r['h1'] - r['h0'] <= 0.03 and r['v1'] - r['v0'] >= 0.5 for v in (r['h0'], r['h1'])]))
     segs = [(a, b) for a, b in zip(br, br[1:]) if b - a >= 0.015]
-    if len(segs) > 1 and no not in NOCHAIN:
+    if len(segs) > 1 and sh.get('module_chain', True):
         for a, b in segs:
             dim_h(ax, a, b, -0.17, txt=str(chain_nom((b - a) * 1000)), fs=6.8 if b - a > 0.2 else 5.5)
     dim_h(ax, 0, W, -0.36, txt=r10(W), fs=8.5)
     # heights ladder (above floor)
-    prio = merge([r['v1'] for r in R if 0.015 <= r['v1'] - r['v0'] <= 0.065 and r['h1'] - r['h0'] >= 0.3 and r['m'] not in ('Gap Shadow', 'Black Steel')] + [V1])
+    prio = merge([r['v1'] for r in R if 0.015 <= r['v1'] - r['v0'] <= 0.065 and r['h1'] - r['h0'] >= 0.3 and r['kind'] not in NOT_SOLID and r['m'] != 'Black Steel'] + [V1])
     norm = merge([v for r in fronts for v in (r['v0'], r['v1'])])
     _cab = [r for r in R if 'Cabinet' in r['o'] and 'Mirror' not in r['o'].replace('Mirror Cabinet', '')]
     if _cab:
@@ -260,16 +227,16 @@ def sheet(pdf, outdir, no, title, groups, view, flt, storey, notes, data, ann_e=
     for r in sorted(R, key=lambda r: r['v1']):
         if r['v0'] >= 0.95 or r['v1'] <= 0:
             continue
-        ax2.add_patch(Rectangle((r['h0'], DP - r['d1']), r['h1'] - r['h0'], r['d1'] - r['d0'], fc='#f7f7f5' if r['m'] == 'Gap Shadow' else COL.get(r['m'], '#dddddd'), ec='k', lw=0.5))
-    hi = [r for r in R if r['v0'] >= 0.95 and r['m'] != 'Gap Shadow' and r['d1'] - r['d0'] >= 0.1 and r['h1'] - r['h0'] >= 0.1]
+        ax2.add_patch(Rectangle((r['h0'], DP - r['d1']), r['h1'] - r['h0'], r['d1'] - r['d0'], fc='#f7f7f5' if r['kind'] in NOT_SOLID else COL.get(r['m'], '#dddddd'), ec='k', lw=0.5))
+    hi = [r for r in R if r['v0'] >= 0.95 and r['kind'] not in NOT_SOLID and r['d1'] - r['d0'] >= 0.1 and r['h1'] - r['h0'] >= 0.1]
     for r in hi:
         ax2.add_patch(Rectangle((r['h0'], DP - r['d1']), r['h1'] - r['h0'], r['d1'] - r['d0'], fc='none', ec='#c0392b', lw=0.6, ls=(0, (4, 3))))
     if hi:
         ax2.text(W, DP + 0.08, 'red dashed = units above 950', fontsize=6.5, color='#c0392b', ha='right', va='top')
-    for (hh, dd, tx) in ann_p:
-        ax2.text(hh, DP - dd, renum(tx), fontsize=6.8, ha='center', va='center', color='#1b4f9c', weight='bold',
+    for (hh, dd, tx) in sh.get('plan_labels', ()):
+        ax2.text(hh, DP - dd, with_sheet_numbers(tx), fontsize=6.8, ha='center', va='center', color='#1b4f9c', weight='bold',
                  bbox=dict(boxstyle='round,pad=0.2', fc='white', ec='#1b4f9c', lw=0.6))
-    if no not in FREESTANDING:
+    if not sh.get('freestanding'):
         ax2.plot([-0.1, W + 0.1], [0, 0], color='k', lw=1.6)
         ax2.text(-0.12, 0, 'wall', fontsize=6.5, ha='right', va='center')
     dim_v(ax2, 0, DJ, -0.25, fs=8)
@@ -278,15 +245,14 @@ def sheet(pdf, outdir, no, title, groups, view, flt, storey, notes, data, ann_e=
     # title block
     tb = fig.add_axes([0.815, 0.06, 0.165, 0.86]); tb.axis('off'); tb.set_xlim(0, 1); tb.set_ylim(0, 1)
     tb.add_patch(Rectangle((0, 0), 1, 1, fc='none', ec='k', lw=1, clip_on=False))
-    tb.text(0.06, 0.96, NEW.get(no, no), fontsize=22, weight='bold', va='top')
+    tb.text(0.06, 0.96, PRINTED[sh['id']], fontsize=22, weight='bold', va='top')
     tb.text(0.06, 0.895, title, fontsize=11, weight='bold', va='top', wrap=True)
     tb.text(0.06, 0.80, f'Overall  {r10(W)} long x {r10(DJ)} deep x ' + ('floor to ceiling' if V1 >= 2.9 - 1e-6 else f'{r10(V1)} high'), fontsize=8, va='top')
-    import textwrap
     tb.texts[1].set_text(textwrap.fill(title, 30))
-    tb.text(0.06, 0.985, GROUP_OF.get(no, '').upper(), fontsize=7, va='top', color='#555')
+    tb.text(0.06, 0.985, SECTION_OF[sh['id']].upper(), fontsize=7, va='top', color='#555')
     y = 0.75
     for n in notes:
-        t = textwrap.fill('- ' + renum(n), 44, subsequent_indent='  ')
+        t = textwrap.fill('- ' + with_sheet_numbers(n), 44, subsequent_indent='  ')
         tb.text(0.06, y, t, fontsize=7.0, va='top')
         y -= 0.0195 * (t.count('\n') + 1) + 0.010
     y = min(y, 0.52)
@@ -301,15 +267,15 @@ def sheet(pdf, outdir, no, title, groups, view, flt, storey, notes, data, ann_e=
     tb.text(0.06, 0.085, 'Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.', fontsize=6.8, va='top', style='italic')
     tb.text(0.06, 0.018, f'House Murray, Geroskipou   |   {DATE}', fontsize=7, va='bottom')
     pdf.savefig(fig)
-    fig.savefig(os.path.join(outdir, f'{NEW.get(no, no)}.png'), dpi=70)
+    fig.savefig(os.path.join(outdir, f"{sh['id']}.png"), dpi=70)
     plt.close(fig)
-    return dict(no=no, W=round(W, 3), D=round(DP, 3), H=round(V1, 3), n=len(R), fronts=len(fronts))
+    return dict(id=sh['id'], W=round(W, 3), D=round(DP, 3), H=round(V1, 3), n=len(R), fronts=len(fronts))
 
 
 if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
-    data = json.load(open(SRC))
+    rows = json.load(open(ROWS_FILE))['rows']
     only = sys.argv[2:] or None
     with PdfPages(os.path.join(out, 'Joinery drawings.pdf')) as pdf:
         if not only:
@@ -318,11 +284,10 @@ if __name__ == '__main__':
             fig.text(0.06, 0.865, f'House Murray, Geroskipou   |   {DATE}   |   design intent, not for manufacture', fontsize=11)
             y = 0.80
             fig.text(0.06, y, 'SHEETS', fontsize=11, weight='bold'); y -= 0.03
-            _bv = {v[0]: v for v in VIEWS}
-            for gname, olds in GROUPS:
-                fig.text(0.06, y, gname.upper(), fontsize=8.5, color='#555'); y -= 0.024
-                for o_ in olds:
-                    fig.text(0.06, y, NEW[o_], fontsize=10, weight='bold'); fig.text(0.115, y, _bv[o_][1], fontsize=10); y -= 0.024
+            for section in SECTIONS:
+                fig.text(0.06, y, section['name'].upper(), fontsize=8.5, color='#555'); y -= 0.024
+                for sheet_id in section['sheets']:
+                    fig.text(0.06, y, PRINTED[sheet_id], fontsize=10, weight='bold'); fig.text(0.115, y, SHEETS[sheet_id]['title'], fontsize=10); y -= 0.024
                 y -= 0.012
             x = 0.56; y = 0.80
             fig.text(x, y, 'NOTES', fontsize=11, weight='bold'); y -= 0.03
@@ -342,7 +307,7 @@ if __name__ == '__main__':
                       'Handles, hinges, drawer runners and internal fittings are open for your recommendation.']:
                 fig.text(x, y, t, fontsize=9.5); y -= 0.026
             pdf.savefig(fig); plt.close(fig)
-        for v in sorted(VIEWS, key=lambda v: NEW.get(v[0], v[0])):
-            if only and v[0] not in only:
+        for sheet_id in sorted(SHEETS, key=PRINTED.get):
+            if only and sheet_id not in only:
                 continue
-            print(sheet(pdf, out, *v[:7], data, *v[7:]))
+            print(sheet(pdf, out, SHEETS[sheet_id], rows))

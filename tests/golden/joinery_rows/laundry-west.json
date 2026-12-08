@@ -1,0 +1,212 @@
+[
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
+  "kind": "opening",
+  "o": "V4 Laundry Fit Gaps",
+  "m": "Gap Shadow",
+  "b": [
+   8.45,
+   5.6,
+   3.312,
+   8.98,
+   6.17,
+   3.412
+  ]
+ },
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
+  "kind": "opening",
+  "o": "V4 Laundry Fit Gaps",
+  "m": "Gap Shadow",
+  "b": [
+   8.45,
+   4.57,
+   3.312,
+   8.96,
+   5.6,
+   3.412
+  ]
+ },
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
+  "kind": "front",
+  "o": "V4 Laundry Fit Doors",
+  "m": "Matt White Joinery",
+  "b": [
+   9.011,
+   5.603,
+   3.415,
+   9.03,
+   6.053,
+   6.109
+  ]
+ },
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
+  "kind": "front",
+  "o": "V4 Laundry Fit Doors",
+  "m": "Matt White Joinery",
+  "b": [
+   9.011,
+   4.603,
+   3.415,
+   9.03,
+   5.098,
+   4.179
+  ]
+ },
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
+  "kind": "front",
+  "o": "V4 Laundry Fit Doors",
+  "m": "Matt White Joinery",
+  "b": [
+   9.011,
+   5.102,
+   3.415,
+   9.03,
+   5.597,
+   4.179
+  ]
+ },
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
+  "kind": "front",
+  "o": "V4 Laundry Fit Doors",
+  "m": "Matt White Joinery",
+  "b": [
+   8.782,
+   4.603,
+   4.815,
+   8.8,
+   5.098,
+   6.109
+  ]
+ },
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
+  "kind": "front",
+  "o": "V4 Laundry Fit Doors",
+  "m": "Matt White Joinery",
+  "b": [
+   8.782,
+   5.102,
+   4.815,
+   8.8,
+   5.597,
+   6.109
+  ]
+ },
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
+  "kind": "filler",
+  "o": "V4 Laundry Fit Fillers",
+  "m": "Matt White Joinery",
+  "b": [
+   9.011,
+   6.056,
+   3.415,
+   9.03,
+   6.119,
+   6.109
+  ]
+ },
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
+  "kind": "filler",
+  "o": "V4 Laundry Fit Fillers",
+  "m": "Matt White Joinery",
+  "b": [
+   9.011,
+   4.573,
+   3.415,
+   9.03,
+   4.6,
+   4.179
+  ]
+ },
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
+  "kind": "filler",
+  "o": "V4 Laundry Fit Fillers",
+  "m": "Matt White Joinery",
+  "b": [
+   8.782,
+   4.573,
+   4.815,
+   8.8,
+   4.6,
+   6.109
+  ]
+ },
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
+  "kind": "carcass",
+  "o": "V4 Laundry Fit Joinery",
+  "m": "Matt White Joinery",
+  "b": [
+   8.45,
+   5.6,
+   3.412,
+   9.01,
+   6.8,
+   6.112
+  ]
+ },
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
+  "kind": "carcass",
+  "o": "V4 Laundry Fit Joinery",
+  "m": "Matt White Joinery",
+  "b": [
+   8.45,
+   4.57,
+   3.412,
+   9.01,
+   5.6,
+   4.182
+  ]
+ },
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
+  "kind": "carcass",
+  "o": "V4 Laundry Fit Joinery",
+  "m": "Matt White Joinery",
+  "b": [
+   8.45,
+   4.57,
+   4.812,
+   8.781,
+   5.6,
+   6.112
+  ]
+ },
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
+  "kind": "strip",
+  "o": "V4 Laundry Fit Fascia",
+  "m": "Render White",
+  "b": [
+   8.45,
+   4.57,
+   6.112,
+   9.01,
+   6.8,
+   6.3
+  ]
+ }
+]

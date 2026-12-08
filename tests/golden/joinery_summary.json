@@ -1,146 +1,146 @@
 {
- "J-01": {
-  "D": 0.615,
-  "H": 2.7,
-  "W": 3.244,
-  "fronts": 20,
-  "n": 49,
-  "no": "J-01"
- },
- "J-02": {
-  "D": 0.62,
-  "H": 2.7,
-  "W": 4.52,
-  "fronts": 16,
-  "n": 64,
-  "no": "J-02"
- },
- "J-03": {
-  "D": 0.61,
-  "H": 2.7,
-  "W": 2.644,
-  "fronts": 10,
-  "n": 27,
-  "no": "J-03"
- },
- "J-04": {
-  "D": 1.08,
-  "H": 0.86,
-  "W": 1.485,
-  "fronts": 6,
-  "n": 14,
-  "no": "J-04"
- },
- "J-05": {
-  "D": 0.6,
-  "H": 2.9,
-  "W": 0.95,
-  "fronts": 3,
-  "n": 24,
-  "no": "J-05"
- },
- "J-06": {
-  "D": 0.44,
-  "H": 2.9,
-  "W": 1.23,
-  "fronts": 6,
-  "n": 13,
-  "no": "J-06"
- },
- "J-07": {
-  "D": 0.6,
-  "H": 2.9,
-  "W": 2.43,
-  "fronts": 9,
-  "n": 22,
-  "no": "J-07"
- },
- "J-08": {
-  "D": 0.456,
-  "H": 2.9,
-  "W": 3.1,
-  "fronts": 7,
-  "n": 29,
-  "no": "J-08"
- },
- "J-09": {
-  "D": 0.648,
-  "H": 2.9,
-  "W": 2.43,
-  "fronts": 10,
-  "n": 20,
-  "no": "J-09"
- },
- "J-10": {
-  "D": 0.445,
-  "H": 2.0,
-  "W": 0.79,
-  "fronts": 5,
-  "n": 21,
-  "no": "J-10"
- },
- "J-11": {
-  "D": 0.61,
-  "H": 2.9,
-  "W": 2.23,
-  "fronts": 5,
-  "n": 18,
-  "no": "J-11"
- },
- "J-12": {
-  "D": 0.71,
-  "H": 2.9,
-  "W": 1.9,
-  "fronts": 3,
-  "n": 14,
-  "no": "J-12"
- },
- "J-13": {
-  "D": 0.6,
-  "H": 2.9,
-  "W": 3.152,
-  "fronts": 6,
-  "n": 34,
-  "no": "J-13"
- },
- "J-14": {
-  "D": 0.6,
-  "H": 2.9,
-  "W": 3.152,
-  "fronts": 18,
-  "n": 52,
-  "no": "J-14"
- },
- "J-15": {
+ "en-suite-vanity": {
   "D": 0.445,
   "H": 2.0,
   "W": 1.827,
   "fronts": 10,
-  "n": 44,
-  "no": "J-15"
+  "id": "en-suite-vanity",
+  "n": 44
  },
- "J-16": {
+ "family-bath": {
   "D": 0.446,
   "H": 2.653,
   "W": 2.029,
   "fronts": 7,
-  "n": 25,
-  "no": "J-16"
+  "id": "family-bath",
+  "n": 25
  },
- "J-17": {
+ "guest-wardrobe": {
   "D": 0.628,
   "H": 2.9,
   "W": 1.95,
   "fronts": 8,
-  "n": 17,
-  "no": "J-17"
+  "id": "guest-wardrobe",
+  "n": 17
  },
- "J-18": {
+ "hall-cupboard": {
+  "D": 0.44,
+  "H": 2.9,
+  "W": 1.23,
+  "fronts": 6,
+  "id": "hall-cupboard",
+  "n": 13
+ },
+ "kids-wardrobe": {
   "D": 0.628,
   "H": 2.9,
   "W": 1.95,
   "fronts": 8,
-  "n": 17,
-  "no": "J-18"
+  "id": "kids-wardrobe",
+  "n": 17
+ },
+ "kitchen-east": {
+  "D": 0.61,
+  "H": 2.7,
+  "W": 2.644,
+  "fronts": 10,
+  "id": "kitchen-east",
+  "n": 27
+ },
+ "kitchen-island": {
+  "D": 1.08,
+  "H": 0.86,
+  "W": 1.485,
+  "fronts": 6,
+  "id": "kitchen-island",
+  "n": 14
+ },
+ "kitchen-north": {
+  "D": 0.62,
+  "H": 2.7,
+  "W": 4.52,
+  "fronts": 16,
+  "id": "kitchen-north",
+  "n": 64
+ },
+ "kitchen-west": {
+  "D": 0.615,
+  "H": 2.7,
+  "W": 3.244,
+  "fronts": 20,
+  "id": "kitchen-west",
+  "n": 49
+ },
+ "laundry-north": {
+  "D": 0.71,
+  "H": 2.9,
+  "W": 1.9,
+  "fronts": 3,
+  "id": "laundry-north",
+  "n": 14
+ },
+ "laundry-west": {
+  "D": 0.61,
+  "H": 2.9,
+  "W": 2.23,
+  "fronts": 5,
+  "id": "laundry-west",
+  "n": 18
+ },
+ "living-west": {
+  "D": 0.6,
+  "H": 2.9,
+  "W": 2.43,
+  "fronts": 9,
+  "id": "living-west",
+  "n": 22
+ },
+ "media-wall": {
+  "D": 0.456,
+  "H": 2.9,
+  "W": 3.1,
+  "fronts": 7,
+  "id": "media-wall",
+  "n": 29
+ },
+ "mudroom-bench": {
+  "D": 0.6,
+  "H": 2.9,
+  "W": 0.95,
+  "fronts": 3,
+  "id": "mudroom-bench",
+  "n": 24
+ },
+ "office-cupboards": {
+  "D": 0.648,
+  "H": 2.9,
+  "W": 2.43,
+  "fronts": 10,
+  "id": "office-cupboards",
+  "n": 20
+ },
+ "walk-in-east": {
+  "D": 0.6,
+  "H": 2.9,
+  "W": 3.152,
+  "fronts": 18,
+  "id": "walk-in-east",
+  "n": 52
+ },
+ "walk-in-west": {
+  "D": 0.6,
+  "H": 2.9,
+  "W": 3.152,
+  "fronts": 6,
+  "id": "walk-in-west",
+  "n": 34
+ },
+ "wc-vanity": {
+  "D": 0.445,
+  "H": 2.0,
+  "W": 0.79,
+  "fronts": 5,
+  "id": "wc-vanity",
+  "n": 21
  }
 }

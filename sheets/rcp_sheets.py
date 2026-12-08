@@ -6,6 +6,7 @@ import build_sheets2 as B
 import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
 from levels import FINISHED_FLOOR
+from joinery_sheets import PRINTED as JOINERY_SHEET
 from matplotlib.patches import Rectangle, Circle
 from matplotlib.backends.backend_pdf import PdfPages
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
@@ -42,7 +43,7 @@ FF = dict(no='A-302', title='First floor: ceilings, beams and lights', ffl=FINIS
           (6.05, 1.7, 0.28, 'pendant'), (1.55, 2.68, 0.28, 'pendant'), (0.4, 2.68, 0.08, 'picture light'), (7.10, 6.60, 0.20, 'disc 400, stair head (roof)')],
   missing=('Balcony uplight: 24 V outdoor LED strip (sealed, about 4.8 W/m, 4000 K, dimmable) in a white aluminium pelmet about 60 deep with a drip edge, 300 below the soffit.',
            'Strip in a 60 deg lensed channel (e.g. ACA-P2LAU) tilted about 55 deg off vertical towards the balustrade, so it lights the soffit and not the wall.',
-           'Pelmet fixings and cable conduit go in before the insulation and render; drivers indoors, fed from the middle or both ends. Walk-in LED strips are on the joinery drawings (J-12, J-13).'),
+           'Pelmet fixings and cable conduit go in before the insulation and render; drivers indoors, fed from the middle or both ends. Walk-in LED strips are on the joinery drawings (%s, %s).' % (JOINERY_SHEET['walk-in-west'], JOINERY_SHEET['walk-in-east'])),
   plain=[(1.9, 1.2, 'BEDROOMS, WALK-IN, LAUNDRY:\nunderside of slab, no false ceiling'), (6.9, 5.3, 'STAIR VOID')])
 
 

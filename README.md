@@ -7,7 +7,8 @@ The Blender file (C:\Users\Mike\Downloads\GH7_designer_v4_nw_kitchen.blend) also
 - `sheets/` - builds the PDFs in Contractor pack (Python 3, needs matplotlib, shapely, ezdxf, Pillow).
   - `build_sheets2.py <outdir>` -> Floor plans.pdf + A-101/A-102 (png, dxf, underlay). Reads `archive/_previews/cut2_gf.json`, `cut2_ff.json`, `extras.json`, `laundry_low.json` and the plan underlays in `V4 Site/`. Imports `plangeo.py`. Uses `footprints_ff.json` next to it.
   - `rcp_sheets.py <outdir>` -> Ceiling plans (draft).pdf. Reads `archive/_previews/rcp.json`; imports build_sheets2.
-  - `joinery_sheets.py <outdir>` -> Joinery drawings.pdf + J-xx.png. Reads `joinery_patched.json` next to it (box rows exported from the model, hand-patched since).
+  - `joinery_sheets.py <outdir>` -> Joinery drawings.pdf + one PNG per sheet, named by sheet id. Reads two files next to it: `joinery_patched.json` (the rows: one box each, with its run, room and kind; exported from the model, hand-patched since) and `joinery_sheets.json` (the sheets: which runs each draws, which it shows for context, notes and labels; the order of `sections` gives the printed J numbers).
+  - `levels.py`: the finished floor level of each storey, used by the joinery, ceiling, elevation and plan sheets.
   - `elev_sheets.py <imgdir> <out.pdf>` -> Elevations.pdf from the four elevation renders (e_n, e_e, e_s, e_w) in `V4 Site/Contractor set/`.
   - Font: every sheet uses Inter, bundled in `sheets/fonts/` (SIL Open Font Licence) and pinned by `house_font.py`, so output does not depend on which fonts the machine has installed. It also turns text hinting off, which otherwise spaces the lettering differently from one machine to the next.
   - Set `HOUSE_RENDERS` to the renders folder (e.g. `C:\Users\Mike\Documents\renders`); default is the cloud path.
@@ -19,10 +20,11 @@ The Blender file (C:\Users\Mike\Downloads\GH7_designer_v4_nw_kitchen.blend) also
 
 ## Tests
 `pip install -r requirements.txt`, then `python tests/run_tests.py` from this folder (about 25 s). It rebuilds every sheet from `tests/fixtures/` (a frozen copy of the inputs) and compares with `tests/golden/`:
-- joinery boxes per group, every coordinate within 1 mm (the precise check; the generator must reproduce these)
+- joinery boxes per run, matched on kind, every coordinate within 1 mm (the precise check; the generator must reproduce these)
+- every joinery row belongs to a run that a sheet draws
 - joinery sheet summaries (overall sizes within 1 mm, row and front counts exactly)
 - every piece of text on every page: string, size and rotation exactly, position within 1 mm
-- every sheet as an image, as a loose layout check (J-01..J-18, A-101, A-102, ceiling plans, elevations); diffs go to `tests/_out/diff/` with changed pixels in red
+- every sheet as an image, as a loose layout check (joinery sheets, A-101, A-102, ceiling plans, elevations); diffs go to `tests/_out/diff/` with changed pixels in red
 
 `python tests/run_tests.py joinery` (or `plans`, `ceiling`, `elevations`) runs one part. After an intended change, `--update` rewrites the golden files; commit them with the change. An unknown part name stops the run. Golden images need matplotlib 3.11.2 (pinned in `requirements.txt` with Pillow and pymupdf, Python 3.11+): other versions draw lettering slightly differently and fail every sheet. The runner warns when versions differ; installing the pin or running `--update` once on an unchanged checkout fixes it. The joinery box checks do not depend on it.
 
