@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
-from levels import FINISHED_FLOOR, CEILING
+from levels import FINISHED_FLOOR, CEILING, SLAB_CEILING
 from matplotlib.patches import Rectangle
 from matplotlib.backends.backend_pdf import PdfPages
 
@@ -128,9 +128,9 @@ def sheet(pdf, outdir, sh, rows):
     for r in R:
         r['v0'] -= z0
         r['v1'] -= z0
-    R = [r for r in R if r['v0'] < 2.9 - 1e-6]          # ceiling is about 2 900: nothing is drawn above it
+    R = [r for r in R if r['v0'] < SLAB_CEILING - 1e-6]
     for r in R:
-        r['v1'] = min(r['v1'], 2.9)
+        r['v1'] = min(r['v1'], SLAB_CEILING)
     body = [r for r in R if r['kind'] != 'fitting']     # a towel bar or pull is not part of the overall length
     H0, H1 = min(r['h0'] for r in body), max(r['h1'] for r in body)
     V1 = max(r['v1'] for r in R)
@@ -211,7 +211,7 @@ def sheet(pdf, outdir, sh, rows):
         if v - last < 0.045:
             continue
         ax.plot([W + 0.03, xl], [v, v], color='k', lw=0.5)
-        to_ceiling = V1 >= 2.9 - 1e-6 and v >= V1 - 1e-6
+        to_ceiling = V1 >= SLAB_CEILING - 1e-6 and v >= V1 - 1e-6
         tight = to_ceiling and last > 0 and v - last < 0.2
         ax.text(xl + 0.02, v + (0.035 if tight else 0), 'ceiling' if to_ceiling else r10(v), fontsize=6.8, va='center', ha='left')
         if to_ceiling and last > 0:
@@ -219,7 +219,7 @@ def sheet(pdf, outdir, sh, rows):
             ax.text(xl + (0.3 if tight else 0.12), (v + last) / 2, 'strip to suit' if tight else 'to suit', fontsize=6, va='center', ha='left', color='#b3261e')
         last = v
     ax.text(xl + 0.02, V1 + 0.07, 'height above\nfinished floor', fontsize=6, ha='left', va='bottom')
-    dim_v(ax, 0, V1, -0.25, txt='floor to ceiling, about 2 900' if V1 >= 2.9 - 1e-6 else r10(V1), fs=8.5)
+    dim_v(ax, 0, V1, -0.25, txt=f'floor to ceiling, about {r10(SLAB_CEILING)}' if V1 >= SLAB_CEILING - 1e-6 else r10(V1), fs=8.5)
     ax.text(-0.25, V1 + 0.3, f'ELEVATION  (you are facing {FACING[view]})', fontsize=9, weight='bold', va='bottom')
 
     # plan
@@ -248,7 +248,7 @@ def sheet(pdf, outdir, sh, rows):
     tb.add_patch(Rectangle((0, 0), 1, 1, fc='none', ec='k', lw=1, clip_on=False))
     tb.text(0.06, 0.96, PRINTED[sh['id']], fontsize=22, weight='bold', va='top')
     tb.text(0.06, 0.895, title, fontsize=11, weight='bold', va='top', wrap=True)
-    tb.text(0.06, 0.80, f'Overall  {r10(W)} long x {r10(DJ)} deep x ' + ('floor to ceiling' if V1 >= 2.9 - 1e-6 else f'{r10(V1)} high'), fontsize=8, va='top')
+    tb.text(0.06, 0.80, f'Overall  {r10(W)} long x {r10(DJ)} deep x ' + ('floor to ceiling' if V1 >= SLAB_CEILING - 1e-6 else f'{r10(V1)} high'), fontsize=8, va='top')
     tb.texts[1].set_text(textwrap.fill(title, 30))
     tb.text(0.06, 0.985, SECTION_OF[sh['id']].upper(), fontsize=7, va='top', color='#555')
     y = 0.75
