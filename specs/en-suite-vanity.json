@@ -28,8 +28,8 @@
    "doors": 2
   },
   {
-   "from": 917,
-   "to": 1757,
+   "from": 904,
+   "to": 1744,
    "doors": 2
   }
  ],
@@ -39,12 +39,6 @@
   "cabinet": "solid oak",
   "cabinet_inside": "white carcass board"
  },
- "exceptions": [
-  {
-   "rule": "filler",
-   "reason": "the two 885 drawer columns leave 4 to the north wall, not a 30 filler: waiting on Mike"
-  }
- ],
  "object_names": {
   "carcass": "ES Vanity Carcass",
   "drawer": "ES Vanity Drawer {column}{n}",

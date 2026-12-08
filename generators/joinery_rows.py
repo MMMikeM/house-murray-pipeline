@@ -287,12 +287,22 @@ def vanity_parts(spec):
             groove = (bottom + height, bottom + height + HANDLE_GROOVE)
             part('shadow', names['groove'].format(column=c, n=n), 'shadow', (u0 + half, u1 - half), (FRONT, 2 * FRONT), groove, groove=True)
             bottom = groove[1]
-    for i, cabinet in enumerate(spec['mirror_cabinets']):
-        mirror_cabinet_parts(part, spec, names['cabinet'], names.get('cabinets', [''])[i], cabinet['from'] * MM, cabinet['to'] * MM, cabinet['doors'])
+    cabinets = spec['mirror_cabinets']
+    for i, cabinet in enumerate(cabinets):
+        c0, c1 = cabinet['from'] * MM, cabinet['to'] * MM
+        named = lambda piece: names['cabinet'].format(cabinet=names.get('cabinets', [''])[i], part=piece)
+        mirror_cabinet_parts(part, spec, named, c0, c1, cabinet['doors'])
+        # Its mirror doors are hinged, so the cabinet nearest a wall gets the wall filler, however tight the drawers below sit.
+        bottom, top = MIRROR_CABINET
+        front = VANITY_DEPTH - MIRROR_CABINET_DEPTH
+        if ends['left'] == 'filler' and i == 0:
+            part('filler', named('Filler'), finish['cabinet'], (0, c0), (front, front + FRONT), (bottom, top), end='filler', width=c0, group='mirror cabinet')
+        if ends['right'] == 'filler' and i == len(cabinets) - 1:
+            part('filler', named('Filler'), finish['cabinet'], (c1, length), (front, front + FRONT), (bottom, top), end='filler', width=length - c1, group='mirror cabinet')
     return parts, length
 
 
-def mirror_cabinet_parts(part, spec, name, label, c0, c1, doors):
+def mirror_cabinet_parts(part, spec, named, c0, c1, doors):
     """An oak box on the wall with mirror doors, an LED bar down each side of them and a light under it."""
     finish, back_of = spec['finish'], VANITY_DEPTH
     front = back_of - MIRROR_CABINET_DEPTH
@@ -303,7 +313,6 @@ def mirror_cabinet_parts(part, spec, name, label, c0, c1, doors):
     bar = (inside - doors * door) / 2
     # Side names and door numbers can run from either end: some of the model's cabinets were named from the other side.
     sides = ('L', 'R') if spec['object_names'].get('sides_named_from', 'left') == 'left' else ('R', 'L')
-    named = lambda piece: name.format(cabinet=label, part=piece)
     boards = spec['finish']['cabinet']
     part('panel', named('Bottom'), boards, (c0, c1), (front, back_of), (bottom, bottom + CABINET_TOP))
     part('panel', named('Top'), boards, (c0, c1), (front, back_of), (top - CABINET_TOP, top))
@@ -351,7 +360,7 @@ def rule_breaks(spec, parts, length):
     fillers = [p for p in parts if p['kind'] == 'filler']
     grooves = [p for p in parts if p.get('groove')]
     columns = {}
-    for p in fronts + fillers: columns.setdefault(p['u'], []).append(p)
+    for p in fronts + [f for f in fillers if 'group' not in f]: columns.setdefault(p['u'], []).append(p)
     edges = sorted(columns)
     is_filler = lambda u: columns[u][0]['kind'] == 'filler'
     if spec['ends']['left'] == 'panel' and not near(edges[0][0], half):
@@ -380,7 +389,17 @@ def rule_breaks(spec, parts, length):
         for size in (w, h):
             if not near(mm(size) % NOMINAL_STEP, 0) and not near(mm(size) % NOMINAL_STEP, NOMINAL_STEP):
                 out.append(('nominal size', f"{p['name']} {where} has a nominal size of {mm(size)}"))
+    hinged_level = [p for p in parts if p['kind'] == 'front']
+
+    def meets_hinged_door(filler):
+        """Whether the front nearest a wall filler, at its heights, is a hinged door: the rule is for doors that swing against a wall."""
+        level = [f for f in hinged_level if min(f['z'][1], filler['z'][1]) > max(f['z'][0], filler['z'][0])]
+        reach = lambda f: min(abs(f['u'][0] - filler['u'][1]), abs(filler['u'][0] - f['u'][1]))
+        nearest = min(level, key=reach, default=None)
+        return nearest is not None and nearest['face'] == 'doors'
+
     for p in fillers:
+        if p['end'] != 'corner' and not meets_hinged_door(p): continue
         rule, want = ('corner', CORNER_STRIP) if p['end'] == 'corner' else ('filler', FILLER)
         fits = near(p['width'], want) if rule == 'corner' else FILLER - 1e-6 <= p['width'] <= MAX_FILLER + 1e-6
         if not fits: out.append((rule, f"{p['name']} is {mm(p['width'])} wide, not {mm(want)}" + ('' if rule == 'corner' else f' to {mm(MAX_FILLER)}')))

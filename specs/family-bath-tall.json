@@ -6,7 +6,7 @@
  "front_line": {
   "from": [
    8550,
-   2790
+   2770
   ],
   "to": [
    8550,
@@ -44,12 +44,6 @@
   "carcass": "solid oak",
   "strip": "wall colour"
  },
- "exceptions": [
-  {
-   "rule": "filler",
-   "reason": "the 450 unit leaves 10 to the north wall, not a 30 filler: waiting on Mike"
-  }
- ],
  "object_names": {
   "door": "FB Tall Unit Door",
   "carcass": "FB Tall Unit Carcass",

@@ -35,7 +35,7 @@ A `vanity` spec has no heights at all: `drawer_columns` (widths), `ends` (`free`
 
 ## House rules (in `generators/joinery_rows.py`, checked by the tests on every generated run)
 - full overlay, 3 mm gaps
-- 30 filler at walls, in the door finish
+- 30 filler wherever a hinged door meets a wall, in the door finish. A mirror cabinet's doors are hinged, so the cabinet nearest a wall gets one; vanity drawers may sit tight to the wall
 - exposed end: the last door laps the end panel
 - internal corner: blind corner unit and a 45 strip on each run
 - hinged doors no wider than 500
@@ -85,8 +85,6 @@ From the visual review of all 18 sheets at `2cfe8d2`. No check finds these; each
 - **kitchen-west**, steel bar on the microwave door: a pull, or do kitchen fronts have no handles?
 - **wc-vanity**, oak shelf: does the joiner supply it? Its rows stay unassigned until then.
 - **Door width rule**: doors over 900 high no wider than 500, doors up to 900 high up to 600. Not applied until confirmed.
-- **en-suite-vanity**, filler: the two 885 drawer columns leave 4 to the north wall, not a 30 filler. An exception in the spec until Mike decides.
-- **family-bath-tall**, filler: the 450 tall unit leaves 10 to the north wall, not a 30 filler. An exception in the spec until Mike decides.
 
 ## Frozen runs against the house rules
 
