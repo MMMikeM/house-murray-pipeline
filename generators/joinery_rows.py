@@ -32,6 +32,7 @@ MAX_DOOR_HEIGHT = 2.700
 MAX_HINGED_WIDTH = 0.500
 STRIP_SETBACK = 0.020       # the strip above the doors, behind the door face
 STRIP_FINISH = 'wall colour'
+MIN_CLEARANCE = 0.020      # least space above the door line for the strip; a spec sets its own with `min_clearance` (mm)
 NOMINAL_STEP = 5            # mm; a nominal size is the front plus its gap
 CORNER_STRIP = 0.045        # at an internal corner, beside the blind corner unit
 
@@ -70,6 +71,10 @@ def finished_floor(spec):
 
 def door_top(spec):
     return spec.get('door_top', DOOR_TOP * 1000) * MM
+
+
+def min_clearance(spec):
+    return spec.get('min_clearance', MIN_CLEARANCE * 1000) * MM
 
 
 RENDER_MATERIAL = {
@@ -129,7 +134,8 @@ def wardrobe_parts(spec):
 
 def strip_above(part, spec, length, doors_top):
     """No ceiling height is known: the strip, and an end panel beside it, stop at the door top in the rows and are marked to suit."""
-    part('strip', spec['object_names']['strip'], spec['finish']['strip'], (0, length), (STRIP_SETBACK, STRIP_SETBACK + STRIP), (doors_top, doors_top), to_suit=True)
+    part('strip', spec['object_names']['strip'], spec['finish']['strip'], (0, length), (STRIP_SETBACK, STRIP_SETBACK + STRIP), (doors_top, doors_top), to_suit=True,
+         min_clearance=min_clearance(spec))
 
 
 def tiered_parts(spec):
@@ -348,7 +354,7 @@ def rows_from(spec, parts):
         ys = sorted(y0 * MM + ay * u + dy * d for u, d in zip(p['u'], p['d']))
         box = [xs[0], ys[0], floor + p['z'][0], xs[1], ys[1], floor + p['z'][1]]
         rows.append({'run': spec['run'], 'room': spec['room'], 'kind': p['kind'], 'o': p['name'], 'm': RENDER_MATERIAL[p['finish']], 'b': [round(v, 4) for v in box]}
-                    | ({'top': 'to suit'} if p.get('to_suit') else {}))
+                    | ({'top': 'to suit'} if p.get('to_suit') else {}) | ({'min_clear_above': p['min_clearance']} if 'min_clearance' in p else {}))
     return rows
 
 

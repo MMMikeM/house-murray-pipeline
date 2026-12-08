@@ -41,6 +41,7 @@ A `vanity` spec has no heights at all: `drawer_columns` (widths), `ends` (`free`
 - hinged doors no wider than 500
 - door tops at the run's design value: 2 800, or 2 700 in the kitchen, hall and mudroom; no door taller than 2 700. Checked on every column of a wardrobe or tiered run; a vanity and its mirror cabinets are exempt by type
 - strip above set back 20, wall colour
+- at least 20 clear above the door line for the strip (`min_clearance` in a spec, mm). It goes on each to-suit strip row as `min_clear_above`; the sheets print it, and the Blender builder reports a run where the model's ceiling leaves less
 - plinth 100
 - nominal sizes on a 5 mm step
 - no panel edge showing between fronts

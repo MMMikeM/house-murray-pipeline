@@ -799,44 +799,51 @@
     "rot": 0.0
    },
    {
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "x": 346.55,
+    "y": 154.3,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "KEY",
     "x": 346.55,
-    "y": 150.6,
+    "y": 131.83,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 139.37,
+    "y": 120.6,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 131.7,
+    "y": 112.94,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 124.04,
+    "y": 105.28,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 116.38,
+    "y": 97.61,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Steel",
     "x": 355.57,
-    "y": 108.72,
+    "y": 89.95,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1252,37 +1259,44 @@
     "rot": 0.0
    },
    {
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "x": 346.55,
+    "y": 171.8,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "KEY",
     "x": 346.55,
-    "y": 150.6,
+    "y": 149.32,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 139.37,
+    "y": 138.09,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 131.7,
+    "y": 130.43,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 124.04,
+    "y": 122.77,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 116.38,
+    "y": 115.11,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1607,37 +1621,44 @@
     "rot": 0.0
    },
    {
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "x": 346.55,
+    "y": 166.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "KEY",
     "x": 346.55,
-    "y": 150.6,
+    "y": 144.34,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 139.37,
+    "y": 133.11,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 131.7,
+    "y": 125.45,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 124.04,
+    "y": 117.79,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 116.38,
+    "y": 110.13,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2051,6 +2072,13 @@
     "rot": 0.0
    },
    {
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "x": 346.55,
+    "y": 189.29,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "KEY",
     "x": 346.55,
     "y": 150.6,
@@ -2364,30 +2392,37 @@
     "rot": 0.0
    },
    {
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "x": 346.55,
+    "y": 161.84,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "KEY",
     "x": 346.55,
-    "y": 150.6,
+    "y": 139.37,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 139.37,
+    "y": 128.13,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 131.7,
+    "y": 120.47,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 124.04,
+    "y": 112.81,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2649,37 +2684,44 @@
     "rot": 0.0
    },
    {
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "x": 346.55,
+    "y": 169.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "KEY",
     "x": 346.55,
-    "y": 150.6,
+    "y": 146.9,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 139.37,
+    "y": 135.66,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 131.7,
+    "y": 128.0,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 124.04,
+    "y": 120.34,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "LED strip",
     "x": 355.57,
-    "y": 116.38,
+    "y": 112.68,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2934,23 +2976,30 @@
     "rot": 0.0
    },
    {
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "x": 346.55,
+    "y": 154.3,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "KEY",
     "x": 346.55,
-    "y": 150.6,
+    "y": 131.83,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 139.37,
+    "y": 120.6,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 131.7,
+    "y": 112.94,
     "size": 7.0,
     "rot": 0.0
    },
@@ -3233,30 +3282,37 @@
     "rot": 0.0
    },
    {
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "x": 346.55,
+    "y": 161.84,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "KEY",
     "x": 346.55,
-    "y": 150.6,
+    "y": 139.37,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 139.37,
+    "y": 128.13,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 131.7,
+    "y": 120.47,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 124.04,
+    "y": 112.81,
     "size": 7.0,
     "rot": 0.0
    },
@@ -3511,30 +3567,37 @@
     "rot": 0.0
    },
    {
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "x": 346.55,
+    "y": 169.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "KEY",
     "x": 346.55,
-    "y": 150.6,
+    "y": 146.9,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 139.37,
+    "y": 135.66,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 131.7,
+    "y": 128.0,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 124.04,
+    "y": 120.34,
     "size": 7.0,
     "rot": 0.0
    },
@@ -3789,30 +3852,37 @@
     "rot": 0.0
    },
    {
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "x": 346.55,
+    "y": 169.37,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "KEY",
     "x": 346.55,
-    "y": 150.6,
+    "y": 146.9,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 139.37,
+    "y": 135.66,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 131.7,
+    "y": 128.0,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 124.04,
+    "y": 120.34,
     "size": 7.0,
     "rot": 0.0
    },
@@ -4111,70 +4181,77 @@
    {
     "s": "- Oak carcass and back. Black rail 25 dia,\n  centre 1840 above the floor. LED strip\n  4000 K under each hat shelf.",
     "x": 346.55,
-    "y": 196.82,
+    "y": 200.14,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Low zone: open shoe shelves in both side\n  modules.",
     "x": 346.55,
-    "y": 179.33,
+    "y": 187.12,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Top boxes: matt white push-to-open doors\n  up to the 2 800 line. Their underside is\n  the en-suite door head.",
     "x": 346.55,
-    "y": 166.82,
+    "y": 177.92,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Middle module is the en-suite doorway\n  (800, centred in the module): only the top\n  box bridges it. Door opens into the en-\n  suite.",
     "x": 346.55,
-    "y": 149.32,
+    "y": 164.9,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "x": 346.55,
+    "y": 148.05,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 126.85,
+    "y": 131.19,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 115.62,
+    "y": 119.96,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 107.96,
+    "y": 112.3,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 100.3,
+    "y": 104.64,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 92.63,
+    "y": 96.98,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "LED strip",
     "x": 355.57,
-    "y": 84.97,
+    "y": 89.32,
     "size": 7.0,
     "rot": 0.0
    },
@@ -4562,44 +4639,51 @@
     "rot": 0.0
    },
    {
-    "s": "KEY",
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
     "x": 346.55,
     "y": 149.32,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "KEY",
+    "x": 346.55,
+    "y": 126.85,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 138.09,
+    "y": 115.62,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 130.43,
+    "y": 107.96,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 122.77,
+    "y": 100.3,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 115.11,
+    "y": 92.63,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "LED strip",
     "x": 355.57,
-    "y": 107.45,
+    "y": 84.97,
     "size": 7.0,
     "rot": 0.0
    },
@@ -5354,37 +5438,44 @@
     "rot": 0.0
    },
    {
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "x": 346.55,
+    "y": 169.24,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "KEY",
     "x": 346.55,
-    "y": 150.6,
+    "y": 146.77,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 139.37,
+    "y": 135.53,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 131.7,
+    "y": 127.87,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Mirror",
     "x": 355.57,
-    "y": 124.04,
+    "y": 120.21,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "LED strip",
     "x": 355.57,
-    "y": 116.38,
+    "y": 112.55,
     "size": 7.0,
     "rot": 0.0
    },
@@ -5621,6 +5712,13 @@
     "s": "LAUNDRY",
     "x": 346.55,
     "y": 269.34,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "x": 346.55,
+    "y": 209.33,
     "size": 7.0,
     "rot": 0.0
    },
@@ -5871,6 +5969,13 @@
     "s": "- Washer and dryer stacked, cupboard over.",
     "x": 346.55,
     "y": 209.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "x": 346.55,
+    "y": 201.8,
     "size": 7.0,
     "rot": 0.0
    },

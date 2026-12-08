@@ -404,6 +404,7 @@
    2.68,
    2.8
   ],
-  "top": "to suit"
+  "top": "to suit",
+  "min_clear_above": 0.02
  }
 ]

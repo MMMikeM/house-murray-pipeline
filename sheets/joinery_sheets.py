@@ -7,6 +7,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
 from levels import FINISHED_FLOOR
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'generators'))
+from joinery_rows import MIN_CLEARANCE  # noqa: E402
 
 # A drawing placeholder, not a ceiling height: no ceiling height is known. It only sets where the line above the strip is drawn,
 # and nothing is measured from it; the generator and the checks never read it.
@@ -123,7 +125,8 @@ def sheet(pdf, outdir, sh, rows):
             continue
         h0, h1 = ph(b)
         d0, d1 = pd_(b)
-        R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit'))
+        R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit',
+                      min_clear_above=x.get('min_clear_above')))
     floor = FINISHED_FLOOR[sh['storey']]
     zmin = min(r['v0'] for r in R)
     z0 = sh.get('finished_floor', zmin if sh['storey'] == 'GF' and abs(zmin - floor) < 0.02 else floor)
@@ -140,6 +143,10 @@ def sheet(pdf, outdir, sh, rows):
     body = [r for r in R if r['kind'] != 'fitting']     # a towel bar or pull is not part of the overall length
     H0, H1 = min(r['h0'] for r in body), max(r['h1'] for r in body)
     V1 = TOP_LINE_PLACEHOLDER if closure else HT
+    if closure:
+        clear = min((r['min_clear_above'] for r in R if r['min_clear_above'] is not None), default=MIN_CLEARANCE)
+        notes.append(f'Doors assume at least {mm(clear)} clear above the door line. If the ceiling is lower, the door heights '
+                     'reduce: please confirm before manufacture.')
     D0, D1 = min(r['d0'] for r in R), max(r['d1'] for r in R)
     for r in R:
         r['h0'] -= H0; r['h1'] -= H0; r['d0'] -= D0; r['d1'] -= D0
@@ -255,14 +262,18 @@ def sheet(pdf, outdir, sh, rows):
     tb.text(0.06, 0.80, f'Overall  {r10(W)} long x {r10(DJ)} deep x {r10(HT)} high' + ('\nStrip above to suit, measure on site' if closure else ''), fontsize=8, va='top')
     tb.texts[1].set_text(textwrap.fill(title, 30))
     tb.text(0.06, 0.985, SECTION_OF[sh['id']].upper(), fontsize=7, va='top', color='#555')
+    wrapped = [textwrap.fill('- ' + with_sheet_numbers(n), 44, subsequent_indent='  ') for n in notes]
+    used = {COL.get(r['m']) for r in R}
+    keys = sum(c in used for c, _ in LEGEND)
+    notes_height = lambda line, gap: sum(line * (t.count('\n') + 1) + gap for t in wrapped)
+    # Long notes would push the key into the fixed text below it (top at 0.2); only then are the notes set closer.
+    line, gap = (0.0195, 0.010) if 0.75 - notes_height(0.0195, 0.010) - 0.035 - 0.03 * keys >= 0.215 else (0.015, 0.006)
     y = 0.75
-    for n in notes:
-        t = textwrap.fill('- ' + with_sheet_numbers(n), 44, subsequent_indent='  ')
+    for t in wrapped:
         tb.text(0.06, y, t, fontsize=7.0, va='top')
-        y -= 0.0195 * (t.count('\n') + 1) + 0.010
+        y -= line * (t.count('\n') + 1) + gap
     y = min(y, 0.52)
     tb.text(0.06, y, 'KEY', fontsize=8, weight='bold', va='top'); y -= 0.035
-    used = {COL.get(r['m']) for r in R}
     for c, lab in LEGEND:
         if c in used:
             tb.add_patch(Rectangle((0.06, y - 0.018), 0.09, 0.018, fc=c, ec='k', lw=0.5))
