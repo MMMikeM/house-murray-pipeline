@@ -84,160 +84,206 @@ From `python generators/frozen_rules.py`. The rows carry no modules or face type
 
 Every break below is on the known-defects list (`specs/known_defects.json`) as "fixed when the run is ported".
 
-### kitchen-west: 15 breaks
-- **gaps**: 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 4.4515, 0.101, 1.8, 5.0485, 0.478]; `V4 Kitchen Fronts` [1.78, 4.4515, 0.482, 1.8, 5.0485, 0.859]
-- **gaps**: 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 5.0515, 0.101, 1.8, 5.6485, 0.478]; `V4 Kitchen Fronts` [1.78, 5.0515, 0.482, 1.8, 5.6485, 0.859]
-- **gaps**: 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 5.6515, 0.101, 1.8, 6.5485, 0.478]; `V4 Kitchen Fronts` [1.78, 5.6515, 0.482, 1.8, 6.5485, 0.859]
-- **gaps**: 4.0 between two fronts: `V4 Mudroom Bench Unit` [1.78, 3.8515, 0.101, 1.8, 4.4485, 0.478]; `V4 Mudroom Bench Unit` [1.78, 3.8515, 0.482, 1.8, 4.4485, 0.859]
-- **gaps**: 4.0 between two fronts: `V4 Mudroom Bench Unit` [1.78, 3.8515, 1.461, 1.8, 4.4485, 2.699]; `V4 Mudroom Bench Unit` [1.78, 3.8515, 0.861, 1.8, 4.4485, 1.457]
-- **door width**: a door 600.0 wide: `V4 Kitchen Fronts` [1.78, 4.4515, 1.461, 1.8, 5.0485, 2.699]
-- **door width**: a door 600.0 wide: `V4 Kitchen Wall Units` [1.78, 5.0515, 1.984, 1.8, 5.6485, 2.699]
-- **nominal size**: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 5.0515, 1.984, 1.8, 5.6485, 2.699]
-- **nominal size**: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 5.6515, 1.984, 1.8, 6.0985, 2.699]
-- **nominal size**: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 6.1015, 1.984, 1.8, 6.5485, 2.699]
-- **nominal size**: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 6.5515, 1.984, 1.8, 7.0485, 2.699]
-- **door width**: a door 600.0 wide: `V4 Mudroom Bench Unit` [1.78, 3.8515, 1.461, 1.8, 4.4485, 2.699]
-- **filler**: a filler 42.0 wide: `V4 Kitchen Fronts` [1.78, 7.0515, 0.101, 1.8, 7.0935, 0.859]
-- **filler**: a filler 42.0 wide: `V4 Kitchen Wall Units` [1.51, 7.0515, 1.43, 1.53, 7.0935, 1.981]
-- **filler**: a filler 42.0 wide: `V4 Kitchen Wall Units` [1.78, 7.0515, 1.984, 1.8, 7.0935, 2.699]
+### Counts by run and rule
 
-### kitchen-north: 16 breaks
-- **gaps**: 4.0 between two fronts: `V4 Kitchen Fronts` [1.8115, 7.095, 0.401, 2.4085, 7.115, 0.618]; `V4 Kitchen Fronts` [1.8115, 7.095, 0.622, 2.4085, 7.115, 0.859]
-- **gaps**: 4.0 between two fronts: `V4 Kitchen Fronts` [4.5115, 7.095, 0.401, 5.1085, 7.115, 0.618]; `V4 Kitchen Fronts` [4.5115, 7.095, 0.622, 5.1085, 7.115, 0.859]
-- **door width**: a door 600.0 wide: `V4 Kitchen Fronts` [2.4115, 7.095, 0.101, 3.0085, 7.115, 0.859]
-- **door width**: a door 600.0 wide: `V4 Kitchen Fronts` [3.9115, 7.095, 0.101, 4.5085, 7.115, 0.859]
-- **door width**: a door 600.0 wide: `V4 Kitchen Wall Units` [1.8115, 7.095, 1.984, 2.4085, 7.115, 2.699]
-- **nominal size**: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.8115, 7.095, 1.984, 2.4085, 7.115, 2.699]
-- **door width**: a door 600.0 wide: `V4 Kitchen Wall Units` [2.4115, 7.095, 1.984, 3.0085, 7.115, 2.699]
-- **nominal size**: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [2.4115, 7.095, 1.984, 3.0085, 7.115, 2.699]
-- **nominal size**: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [3.0115, 7.095, 1.984, 3.4585, 7.115, 2.699]
-- **nominal size**: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [3.4615, 7.095, 1.984, 3.9085, 7.115, 2.699]
-- **door width**: a door 600.0 wide: `V4 Kitchen Wall Units` [3.9115, 7.095, 1.984, 4.5085, 7.115, 2.699]
-- **nominal size**: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [3.9115, 7.095, 1.984, 4.5085, 7.115, 2.699]
-- **door width**: a door 600.0 wide: `V4 Kitchen Wall Units` [4.5115, 7.095, 1.984, 5.1085, 7.115, 2.699]
-- **nominal size**: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [4.5115, 7.095, 1.984, 5.1085, 7.115, 2.699]
-- **filler**: a filler 8.5 wide: `V4 Kitchen Fronts` [1.8, 7.095, 0.101, 1.8085, 7.115, 0.859]
-- **filler**: a filler 8.5 wide: `V4 Kitchen Fronts` [5.1115, 7.095, 0.101, 5.12, 7.115, 0.859]
+| Run | gaps | filler | door width | door top | door height | strip | plinth | nominal size | Total |
+|---|---|---|---|---|---|---|---|---|---|
+| kitchen-west | 5 real | 3 real | 3 real | - | - | - | - | 4 real | 15 |
+| kitchen-north | 2 real | 2 real | 6 real | - | - | - | - | 6 real | 16 |
+| kitchen-east | 1 real | 3 real | 2 real | - | - | - | - | 2 real | 8 |
+| kitchen-island | 2 real | - | - | - | - | - | - | 6 real | 8 |
+| mudroom-bench | - | - | 1 classification | 1 real | - | 2 real | 1 classification | 2 classification | 7 |
+| hall-cupboard | - | - | - | 1 real | - | 1 real | - | - | 2 |
+| living-west | - | - | - | - | - | - | - | 2 classification | 2 |
+| media-wall | 8 real | - | 2 real | 1 real | - | - | 1 real | 2 real | 14 |
+| wc-vanity | 1 real | - | - | - | - | - | - | 4 real + 2 classification | 7 |
+| walk-in-west | - | 2 real | 6 real | - | - | 1 real | 1 classification | 6 real | 16 |
+| walk-in-east | - | 2 real | 6 real | - | - | 1 real | - | 6 real | 15 |
+| en-suite-vanity | 2 real | - | - | - | - | - | - | 4 real + 4 classification | 10 |
+| family-bath | 2 real | - | - | 1 real | - | - | 1 real | 3 real + 2 classification | 9 |
+| **All** | 23 | 12 | 26 | 4 | 0 | 5 | 4 | 55 | 114 real + 15 classification |
 
-### kitchen-east: 8 breaks
-- **gaps**: 4.0 between two fronts: `V4 Kitchen Fronts` [5.12, 5.9515, 0.401, 5.14, 6.5485, 0.618]; `V4 Kitchen Fronts` [5.12, 5.9515, 0.622, 5.14, 6.5485, 0.859]
-- **door width**: a door 600.0 wide: `V4 Kitchen Fronts` [5.12, 4.4515, 0.101, 5.14, 5.0485, 2.699]
-- **door width**: a door 600.0 wide: `V4 Kitchen Wall Units` [5.12, 5.9515, 1.984, 5.14, 6.5485, 2.699]
-- **nominal size**: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [5.12, 5.9515, 1.984, 5.14, 6.5485, 2.699]
-- **nominal size**: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [5.12, 6.5515, 1.984, 5.14, 7.0485, 2.699]
-- **filler**: a filler 42.0 wide: `V4 Kitchen Fronts` [5.12, 7.0515, 0.101, 5.14, 7.0935, 0.859]
-- **filler**: a filler 42.0 wide: `V4 Kitchen Wall Units` [5.39, 7.0515, 1.43, 5.41, 7.0935, 1.981]
-- **filler**: a filler 42.0 wide: `V4 Kitchen Wall Units` [5.12, 7.0515, 1.984, 5.14, 7.0935, 2.699]
+A "classification" break exists only because a row's kind was guessed when the rows were migrated:
+- en-suite-vanity, nominal size: a mirror cabinet back read as a front.
+- family-bath, nominal size: a mirror cabinet back read as a front.
+- living-west, nominal size: the oak niche back read as a front.
+- mudroom-bench, door width: the oak back panel read as a front.
+- mudroom-bench, nominal size: the oak back panel read as a front.
+- mudroom-bench, plinth: the oak back panel read as a front.
+- walk-in-west, plinth: the open modules have no low fronts, so a top door was read as the lowest front.
+- wc-vanity, nominal size: a mirror cabinet back read as a front.
 
-### kitchen-island: 8 breaks
-- **gaps**: 4.0 between two fronts: `V4 Island` [3.98, 4.4715, 0.401, 4.0, 5.211, 0.618]; `V4 Island` [3.98, 4.4715, 0.622, 4.0, 5.211, 0.859]
-- **gaps**: 4.0 between two fronts: `V4 Island` [3.98, 5.214, 0.401, 4.0, 5.9535, 0.618]; `V4 Island` [3.98, 5.214, 0.622, 4.0, 5.9535, 0.859]
-- **nominal size**: a front with a nominal size of 742.5: `V4 Island` [3.98, 4.4715, 0.101, 4.0, 5.211, 0.398]
-- **nominal size**: a front with a nominal size of 742.5: `V4 Island` [3.98, 4.4715, 0.401, 4.0, 5.211, 0.618]
-- **nominal size**: a front with a nominal size of 742.5: `V4 Island` [3.98, 4.4715, 0.622, 4.0, 5.211, 0.859]
-- **nominal size**: a front with a nominal size of 742.5: `V4 Island` [3.98, 5.214, 0.101, 4.0, 5.9535, 0.398]
-- **nominal size**: a front with a nominal size of 742.5: `V4 Island` [3.98, 5.214, 0.401, 4.0, 5.9535, 0.618]
-- **nominal size**: a front with a nominal size of 742.5: `V4 Island` [3.98, 5.214, 0.622, 4.0, 5.9535, 0.859]
+Read these with care: the 42 wide "fillers" in kitchen west and east are corner strips (the rule there is 45, so they still break it); a "door" is any front taller than it is wide, so the 551 wide media wall fronts and the 600 wide kitchen fronts may be flaps or appliance doors.
 
-### mudroom-bench: 7 breaks
-- **door width**: a door 953.0 wide: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
-- **nominal size**: a front with a nominal size of 953.0: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
-- **nominal size**: a front with a nominal size of 1943.0: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
-- **plinth**: the lowest front starts 458.5 above the floor: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
-- **door top**: the highest front tops out at 2700.0, not 2800.0: `V4 Mudroom Bench Unit` [0.2815, 3.85, 2.4415, 0.7385, 3.87, 2.6985]
-- **strip**: the strip above is set back 0.0: `V4 Mudroom Bench Unit` [0.25, 3.85, 2.7, 1.2, 3.87, 3.0]
-- **strip**: the strip above is Matt White Joinery: `V4 Mudroom Bench Unit` [0.25, 3.85, 2.7, 1.2, 3.87, 3.0]
+### Every break, with its rows
 
-### hall-cupboard: 2 breaks
-- **door top**: the highest front tops out at 2700.5, not 2800.0: `DV2 Hall Tall Unit` [8.88, 4.4465, 2.401, 8.9, 4.8435, 2.699]
-- **strip**: the strip above is set back 0.0: `V4 Hall Cupboard Head` [8.6, 4.445, 2.7, 8.9, 5.675, 3.0]
+**kitchen-west**: 15 breaks
 
-### living-west: 2 breaks
-- **nominal size**: a front with a nominal size of 1407.0: `V4 West Cabinet Wall` [0.25, 0.298, 1.168, 0.268, 1.702, 1.432]
-- **nominal size**: a front with a nominal size of 267.0: `V4 West Cabinet Wall` [0.25, 0.298, 1.168, 0.268, 1.702, 1.432]
+- gaps: 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 4.4515, 0.101, 1.8, 5.0485, 0.478]; `V4 Kitchen Fronts` [1.78, 4.4515, 0.482, 1.8, 5.0485, 0.859]
+- gaps: 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 5.0515, 0.101, 1.8, 5.6485, 0.478]; `V4 Kitchen Fronts` [1.78, 5.0515, 0.482, 1.8, 5.6485, 0.859]
+- gaps: 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 5.6515, 0.101, 1.8, 6.5485, 0.478]; `V4 Kitchen Fronts` [1.78, 5.6515, 0.482, 1.8, 6.5485, 0.859]
+- gaps: 4.0 between two fronts: `V4 Mudroom Bench Unit` [1.78, 3.8515, 0.101, 1.8, 4.4485, 0.478]; `V4 Mudroom Bench Unit` [1.78, 3.8515, 0.482, 1.8, 4.4485, 0.859]
+- gaps: 4.0 between two fronts: `V4 Mudroom Bench Unit` [1.78, 3.8515, 1.461, 1.8, 4.4485, 2.699]; `V4 Mudroom Bench Unit` [1.78, 3.8515, 0.861, 1.8, 4.4485, 1.457]
+- door width: a door 600.0 wide: `V4 Kitchen Fronts` [1.78, 4.4515, 1.461, 1.8, 5.0485, 2.699]
+- door width: a door 600.0 wide: `V4 Kitchen Wall Units` [1.78, 5.0515, 1.984, 1.8, 5.6485, 2.699]
+- nominal size: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 5.0515, 1.984, 1.8, 5.6485, 2.699]
+- nominal size: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 5.6515, 1.984, 1.8, 6.0985, 2.699]
+- nominal size: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 6.1015, 1.984, 1.8, 6.5485, 2.699]
+- nominal size: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 6.5515, 1.984, 1.8, 7.0485, 2.699]
+- door width: a door 600.0 wide: `V4 Mudroom Bench Unit` [1.78, 3.8515, 1.461, 1.8, 4.4485, 2.699]
+- filler: a filler 42.0 wide: `V4 Kitchen Fronts` [1.78, 7.0515, 0.101, 1.8, 7.0935, 0.859]
+- filler: a filler 42.0 wide: `V4 Kitchen Wall Units` [1.51, 7.0515, 1.43, 1.53, 7.0935, 1.981]
+- filler: a filler 42.0 wide: `V4 Kitchen Wall Units` [1.78, 7.0515, 1.984, 1.8, 7.0935, 2.699]
 
-### media-wall: 14 breaks
-- **gaps**: 4.0 between two fronts: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]; `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]
-- **gaps**: 4.0 between two fronts: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]; `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]
-- **gaps**: 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]; `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]
-- **gaps**: 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
-- **gaps**: 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]; `Alt Media Wall` [8.35, 1.802, 1.902, 8.37, 2.798, 2.698]
-- **gaps**: 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
-- **gaps**: 4.0 between two fronts: `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
-- **gaps**: 4.0 between two fronts: `Alt Media Wall` [8.35, 1.802, 1.902, 8.37, 2.798, 2.698]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
-- **door width**: a door 551.0 wide: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
-- **nominal size**: a front with a nominal size of 623.0: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
-- **door width**: a door 551.0 wide: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]
-- **nominal size**: a front with a nominal size of 623.0: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]
-- **plinth**: the lowest front starts 98.5 above the floor: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
-- **door top**: the highest front tops out at 2699.5, not 2800.0: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]
+**kitchen-north**: 16 breaks
 
-### wc-vanity: 7 breaks
-- **gaps**: 5.0 between two fronts: `WC Mirror Cabinet` [8.598, 6.3225, 1.2396, 8.6, 6.654, 1.9888]; `WC Mirror Cabinet` [8.598, 5.986, 1.2396, 8.6, 6.3175, 1.9888]
-- **nominal size**: a front with a nominal size of 767.0: `WC Mirror Cabinet` [8.45, 5.938, 1.2363, 8.458, 6.702, 1.9921]
-- **nominal size**: a front with a nominal size of 758.8: `WC Mirror Cabinet` [8.45, 5.938, 1.2363, 8.458, 6.702, 1.9921]
-- **nominal size**: a front with a nominal size of 788.1: `WC Vanity Drawer 1` [8.8758, 5.9236, 0.21500000000000002, 8.8952, 6.7087, 0.4853]
-- **nominal size**: a front with a nominal size of 273.3: `WC Vanity Drawer 1` [8.8758, 5.9236, 0.21500000000000002, 8.8952, 6.7087, 0.4853]
-- **nominal size**: a front with a nominal size of 788.1: `WC Vanity Drawer 2` [8.8758, 5.9236, 0.5106999999999999, 8.8952, 6.7087, 0.779]
-- **nominal size**: a front with a nominal size of 271.3: `WC Vanity Drawer 2` [8.8758, 5.9236, 0.5106999999999999, 8.8952, 6.7087, 0.779]
+- gaps: 4.0 between two fronts: `V4 Kitchen Fronts` [1.8115, 7.095, 0.401, 2.4085, 7.115, 0.618]; `V4 Kitchen Fronts` [1.8115, 7.095, 0.622, 2.4085, 7.115, 0.859]
+- gaps: 4.0 between two fronts: `V4 Kitchen Fronts` [4.5115, 7.095, 0.401, 5.1085, 7.115, 0.618]; `V4 Kitchen Fronts` [4.5115, 7.095, 0.622, 5.1085, 7.115, 0.859]
+- door width: a door 600.0 wide: `V4 Kitchen Fronts` [2.4115, 7.095, 0.101, 3.0085, 7.115, 0.859]
+- door width: a door 600.0 wide: `V4 Kitchen Fronts` [3.9115, 7.095, 0.101, 4.5085, 7.115, 0.859]
+- door width: a door 600.0 wide: `V4 Kitchen Wall Units` [1.8115, 7.095, 1.984, 2.4085, 7.115, 2.699]
+- nominal size: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.8115, 7.095, 1.984, 2.4085, 7.115, 2.699]
+- door width: a door 600.0 wide: `V4 Kitchen Wall Units` [2.4115, 7.095, 1.984, 3.0085, 7.115, 2.699]
+- nominal size: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [2.4115, 7.095, 1.984, 3.0085, 7.115, 2.699]
+- nominal size: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [3.0115, 7.095, 1.984, 3.4585, 7.115, 2.699]
+- nominal size: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [3.4615, 7.095, 1.984, 3.9085, 7.115, 2.699]
+- door width: a door 600.0 wide: `V4 Kitchen Wall Units` [3.9115, 7.095, 1.984, 4.5085, 7.115, 2.699]
+- nominal size: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [3.9115, 7.095, 1.984, 4.5085, 7.115, 2.699]
+- door width: a door 600.0 wide: `V4 Kitchen Wall Units` [4.5115, 7.095, 1.984, 5.1085, 7.115, 2.699]
+- nominal size: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [4.5115, 7.095, 1.984, 5.1085, 7.115, 2.699]
+- filler: a filler 8.5 wide: `V4 Kitchen Fronts` [1.8, 7.095, 0.101, 1.8085, 7.115, 0.859]
+- filler: a filler 8.5 wide: `V4 Kitchen Fronts` [5.1115, 7.095, 0.101, 5.12, 7.115, 0.859]
 
-### walk-in-west: 16 breaks
-- **door width**: a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 4.5795, 5.4015, 3.95, 5.0915, 6.1105]
-- **nominal size**: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 4.5795, 5.4015, 3.95, 5.0915, 6.1105]
-- **door width**: a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 5.0945, 5.4015, 3.95, 5.6065, 6.1105]
-- **nominal size**: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 5.0945, 5.4015, 3.95, 5.6065, 6.1105]
-- **door width**: a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 5.6095, 5.4015, 3.95, 6.1215, 6.1105]
-- **nominal size**: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 5.6095, 5.4015, 3.95, 6.1215, 6.1105]
-- **door width**: a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 6.1245, 5.4015, 3.95, 6.6365, 6.1105]
-- **nominal size**: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 6.1245, 5.4015, 3.95, 6.6365, 6.1105]
-- **door width**: a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 6.6395, 5.4015, 3.95, 7.1515, 6.1105]
-- **nominal size**: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 6.6395, 5.4015, 3.95, 7.1515, 6.1105]
-- **door width**: a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 7.1545, 5.4015, 3.95, 7.6665, 6.1105]
-- **nominal size**: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 7.1545, 5.4015, 3.95, 7.6665, 6.1105]
-- **plinth**: the lowest front starts 2088.0 above the floor: `V4 Walk-in Joinery` [3.93, 4.5795, 5.4015, 3.95, 5.0915, 6.1105]
-- **filler**: a filler 30.5 wide: `V4 Walk-in Joinery` [3.93, 7.6695, 3.312, 3.95, 7.7, 5.4]
-- **filler**: a filler 30.5 wide: `V4 Walk-in Joinery` [3.93, 7.6695, 5.4015, 3.95, 7.7, 6.1105]
-- **strip**: the strip above is Matt White Joinery: `V4 Walk-in Joinery` [3.35, 4.548, 6.004, 3.93, 7.7, 6.3]
+**kitchen-east**: 8 breaks
 
-### walk-in-east: 15 breaks
-- **door width**: a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 4.5795, 5.4015, 5.17, 5.0915, 6.1105]
-- **nominal size**: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 4.5795, 5.4015, 5.17, 5.0915, 6.1105]
-- **door width**: a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 5.0945, 5.4015, 5.17, 5.6065, 6.1105]
-- **nominal size**: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 5.0945, 5.4015, 5.17, 5.6065, 6.1105]
-- **door width**: a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 5.6095, 5.4015, 5.17, 6.1215, 6.1105]
-- **nominal size**: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 5.6095, 5.4015, 5.17, 6.1215, 6.1105]
-- **door width**: a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 6.1245, 5.4015, 5.17, 6.6365, 6.1105]
-- **nominal size**: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 6.1245, 5.4015, 5.17, 6.6365, 6.1105]
-- **door width**: a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 6.6395, 5.4015, 5.17, 7.1515, 6.1105]
-- **nominal size**: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 6.6395, 5.4015, 5.17, 7.1515, 6.1105]
-- **door width**: a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 7.1545, 5.4015, 5.17, 7.6665, 6.1105]
-- **nominal size**: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 7.1545, 5.4015, 5.17, 7.6665, 6.1105]
-- **filler**: a filler 30.5 wide: `V4 Walk-in Joinery` [5.15, 7.6695, 3.312, 5.17, 7.7, 5.4]
-- **filler**: a filler 30.5 wide: `V4 Walk-in Joinery` [5.15, 7.6695, 5.4015, 5.17, 7.7, 6.1105]
-- **strip**: the strip above is Matt White Joinery: `V4 Walk-in Joinery` [5.17, 4.548, 6.004, 5.6, 7.7, 6.3]
+- gaps: 4.0 between two fronts: `V4 Kitchen Fronts` [5.12, 5.9515, 0.401, 5.14, 6.5485, 0.618]; `V4 Kitchen Fronts` [5.12, 5.9515, 0.622, 5.14, 6.5485, 0.859]
+- door width: a door 600.0 wide: `V4 Kitchen Fronts` [5.12, 4.4515, 0.101, 5.14, 5.0485, 2.699]
+- door width: a door 600.0 wide: `V4 Kitchen Wall Units` [5.12, 5.9515, 1.984, 5.14, 6.5485, 2.699]
+- nominal size: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [5.12, 5.9515, 1.984, 5.14, 6.5485, 2.699]
+- nominal size: a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [5.12, 6.5515, 1.984, 5.14, 7.0485, 2.699]
+- filler: a filler 42.0 wide: `V4 Kitchen Fronts` [5.12, 7.0515, 0.101, 5.14, 7.0935, 0.859]
+- filler: a filler 42.0 wide: `V4 Kitchen Wall Units` [5.39, 7.0515, 1.43, 5.41, 7.0935, 1.981]
+- filler: a filler 42.0 wide: `V4 Kitchen Wall Units` [5.12, 7.0515, 1.984, 5.14, 7.0935, 2.699]
 
-### en-suite-vanity: 10 breaks
-- **gaps**: 5.0 between two fronts: `ES L Cabinet Door Mirror 1` [1.348, 6.007, 4.5364, 1.35, 6.3605, 5.2887]; `ES L Cabinet Door Mirror 2` [1.348, 6.3655, 4.5364, 1.35, 6.719, 5.2887]
-- **gaps**: 5.0 between two fronts: `ES R Cabinet Door Mirror 1` [1.348, 6.907, 4.5364, 1.35, 7.2605, 5.2887]; `ES R Cabinet Door Mirror 2` [1.348, 7.2655, 4.5364, 1.35, 7.619, 5.2887]
-- **nominal size**: a front with a nominal size of 807.0: `ES L Cabinet Back` [1.2, 5.961, 4.5331, 1.208, 6.765, 5.292]
-- **nominal size**: a front with a nominal size of 761.9: `ES L Cabinet Back` [1.2, 5.961, 4.5331, 1.208, 6.765, 5.292]
-- **nominal size**: a front with a nominal size of 807.0: `ES R Cabinet Back` [1.2, 6.861, 4.5331, 1.208, 7.665, 5.292]
-- **nominal size**: a front with a nominal size of 761.9: `ES R Cabinet Back` [1.2, 6.861, 4.5331, 1.208, 7.665, 5.292]
-- **nominal size**: a front with a nominal size of 273.3: `ES Vanity Drawer 11` [1.6258, 5.929, 3.515, 1.6452, 6.8115, 3.7853]
-- **nominal size**: a front with a nominal size of 271.3: `ES Vanity Drawer 12` [1.6258, 5.929, 3.8107, 1.6452, 6.8115, 4.079]
-- **nominal size**: a front with a nominal size of 273.3: `ES Vanity Drawer 21` [1.6258, 6.8145, 3.515, 1.6452, 7.697, 3.7853]
-- **nominal size**: a front with a nominal size of 271.3: `ES Vanity Drawer 22` [1.6258, 6.8145, 3.8107, 1.6452, 7.697, 4.079]
+**kitchen-island**: 8 breaks
 
-### family-bath: 9 breaks
-- **gaps**: 5.0 between two fronts: `FB Cabinet Door Mirror 1` [8.408, 1.6625, 4.5364, 8.41, 2.046, 5.2887]; `FB Cabinet Door Mirror 2` [8.408, 1.274, 4.5364, 8.41, 1.6575, 5.2887]
-- **gaps**: 4.0 between two fronts: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]; `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
-- **nominal size**: a front with a nominal size of 867.0: `FB Cabinet Back` [8.26, 1.228, 4.5331, 8.268, 2.092, 5.292]
-- **nominal size**: a front with a nominal size of 761.9: `FB Cabinet Back` [8.26, 1.228, 4.5331, 8.268, 2.092, 5.292]
-- **nominal size**: a front with a nominal size of 692.0: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]
-- **nominal size**: a front with a nominal size of 1858.0: `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
-- **nominal size**: a front with a nominal size of 272.0: `FB Vanity Drawer 1` [8.686, 1.214, 3.81, 8.705, 2.11, 4.079]
-- **plinth**: the lowest front starts 101.5 above the floor: `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
-- **door top**: the highest front tops out at 2652.5, not 2800.0: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]
+- gaps: 4.0 between two fronts: `V4 Island` [3.98, 4.4715, 0.401, 4.0, 5.211, 0.618]; `V4 Island` [3.98, 4.4715, 0.622, 4.0, 5.211, 0.859]
+- gaps: 4.0 between two fronts: `V4 Island` [3.98, 5.214, 0.401, 4.0, 5.9535, 0.618]; `V4 Island` [3.98, 5.214, 0.622, 4.0, 5.9535, 0.859]
+- nominal size: a front with a nominal size of 742.5: `V4 Island` [3.98, 4.4715, 0.101, 4.0, 5.211, 0.398]
+- nominal size: a front with a nominal size of 742.5: `V4 Island` [3.98, 4.4715, 0.401, 4.0, 5.211, 0.618]
+- nominal size: a front with a nominal size of 742.5: `V4 Island` [3.98, 4.4715, 0.622, 4.0, 5.211, 0.859]
+- nominal size: a front with a nominal size of 742.5: `V4 Island` [3.98, 5.214, 0.101, 4.0, 5.9535, 0.398]
+- nominal size: a front with a nominal size of 742.5: `V4 Island` [3.98, 5.214, 0.401, 4.0, 5.9535, 0.618]
+- nominal size: a front with a nominal size of 742.5: `V4 Island` [3.98, 5.214, 0.622, 4.0, 5.9535, 0.859]
+
+**mudroom-bench**: 7 breaks
+
+- door width: a door 953.0 wide: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
+- nominal size: a front with a nominal size of 953.0: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
+- nominal size: a front with a nominal size of 1943.0: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
+- plinth: the lowest front starts 458.5 above the floor: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
+- door top: the highest front tops out at 2700.0, not 2800.0: `V4 Mudroom Bench Unit` [0.2815, 3.85, 2.4415, 0.7385, 3.87, 2.6985]
+- strip: the strip above is set back 0.0: `V4 Mudroom Bench Unit` [0.25, 3.85, 2.7, 1.2, 3.87, 3.0]
+- strip: the strip above is Matt White Joinery: `V4 Mudroom Bench Unit` [0.25, 3.85, 2.7, 1.2, 3.87, 3.0]
+
+**hall-cupboard**: 2 breaks
+
+- door top: the highest front tops out at 2700.5, not 2800.0: `DV2 Hall Tall Unit` [8.88, 4.4465, 2.401, 8.9, 4.8435, 2.699]
+- strip: the strip above is set back 0.0: `V4 Hall Cupboard Head` [8.6, 4.445, 2.7, 8.9, 5.675, 3.0]
+
+**living-west**: 2 breaks
+
+- nominal size: a front with a nominal size of 1407.0: `V4 West Cabinet Wall` [0.25, 0.298, 1.168, 0.268, 1.702, 1.432]
+- nominal size: a front with a nominal size of 267.0: `V4 West Cabinet Wall` [0.25, 0.298, 1.168, 0.268, 1.702, 1.432]
+
+**media-wall**: 14 breaks
+
+- gaps: 4.0 between two fronts: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]; `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]
+- gaps: 4.0 between two fronts: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]; `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]
+- gaps: 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]; `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]
+- gaps: 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
+- gaps: 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]; `Alt Media Wall` [8.35, 1.802, 1.902, 8.37, 2.798, 2.698]
+- gaps: 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
+- gaps: 4.0 between two fronts: `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
+- gaps: 4.0 between two fronts: `Alt Media Wall` [8.35, 1.802, 1.902, 8.37, 2.798, 2.698]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
+- door width: a door 551.0 wide: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
+- nominal size: a front with a nominal size of 623.0: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
+- door width: a door 551.0 wide: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]
+- nominal size: a front with a nominal size of 623.0: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]
+- plinth: the lowest front starts 98.5 above the floor: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
+- door top: the highest front tops out at 2699.5, not 2800.0: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]
+
+**wc-vanity**: 7 breaks
+
+- gaps: 5.0 between two fronts: `WC Mirror Cabinet` [8.598, 6.3225, 1.2396, 8.6, 6.654, 1.9888]; `WC Mirror Cabinet` [8.598, 5.986, 1.2396, 8.6, 6.3175, 1.9888]
+- nominal size: a front with a nominal size of 767.0: `WC Mirror Cabinet` [8.45, 5.938, 1.2363, 8.458, 6.702, 1.9921]
+- nominal size: a front with a nominal size of 758.8: `WC Mirror Cabinet` [8.45, 5.938, 1.2363, 8.458, 6.702, 1.9921]
+- nominal size: a front with a nominal size of 788.1: `WC Vanity Drawer 1` [8.8758, 5.9236, 0.21500000000000002, 8.8952, 6.7087, 0.4853]
+- nominal size: a front with a nominal size of 273.3: `WC Vanity Drawer 1` [8.8758, 5.9236, 0.21500000000000002, 8.8952, 6.7087, 0.4853]
+- nominal size: a front with a nominal size of 788.1: `WC Vanity Drawer 2` [8.8758, 5.9236, 0.5106999999999999, 8.8952, 6.7087, 0.779]
+- nominal size: a front with a nominal size of 271.3: `WC Vanity Drawer 2` [8.8758, 5.9236, 0.5106999999999999, 8.8952, 6.7087, 0.779]
+
+**walk-in-west**: 16 breaks
+
+- door width: a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 4.5795, 5.4015, 3.95, 5.0915, 6.1105]
+- nominal size: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 4.5795, 5.4015, 3.95, 5.0915, 6.1105]
+- door width: a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 5.0945, 5.4015, 3.95, 5.6065, 6.1105]
+- nominal size: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 5.0945, 5.4015, 3.95, 5.6065, 6.1105]
+- door width: a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 5.6095, 5.4015, 3.95, 6.1215, 6.1105]
+- nominal size: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 5.6095, 5.4015, 3.95, 6.1215, 6.1105]
+- door width: a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 6.1245, 5.4015, 3.95, 6.6365, 6.1105]
+- nominal size: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 6.1245, 5.4015, 3.95, 6.6365, 6.1105]
+- door width: a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 6.6395, 5.4015, 3.95, 7.1515, 6.1105]
+- nominal size: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 6.6395, 5.4015, 3.95, 7.1515, 6.1105]
+- door width: a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 7.1545, 5.4015, 3.95, 7.6665, 6.1105]
+- nominal size: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 7.1545, 5.4015, 3.95, 7.6665, 6.1105]
+- plinth: the lowest front starts 2088.0 above the floor: `V4 Walk-in Joinery` [3.93, 4.5795, 5.4015, 3.95, 5.0915, 6.1105]
+- filler: a filler 30.5 wide: `V4 Walk-in Joinery` [3.93, 7.6695, 3.312, 3.95, 7.7, 5.4]
+- filler: a filler 30.5 wide: `V4 Walk-in Joinery` [3.93, 7.6695, 5.4015, 3.95, 7.7, 6.1105]
+- strip: the strip above is Matt White Joinery: `V4 Walk-in Joinery` [3.35, 4.548, 6.004, 3.93, 7.7, 6.3]
+
+**walk-in-east**: 15 breaks
+
+- door width: a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 4.5795, 5.4015, 5.17, 5.0915, 6.1105]
+- nominal size: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 4.5795, 5.4015, 5.17, 5.0915, 6.1105]
+- door width: a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 5.0945, 5.4015, 5.17, 5.6065, 6.1105]
+- nominal size: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 5.0945, 5.4015, 5.17, 5.6065, 6.1105]
+- door width: a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 5.6095, 5.4015, 5.17, 6.1215, 6.1105]
+- nominal size: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 5.6095, 5.4015, 5.17, 6.1215, 6.1105]
+- door width: a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 6.1245, 5.4015, 5.17, 6.6365, 6.1105]
+- nominal size: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 6.1245, 5.4015, 5.17, 6.6365, 6.1105]
+- door width: a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 6.6395, 5.4015, 5.17, 7.1515, 6.1105]
+- nominal size: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 6.6395, 5.4015, 5.17, 7.1515, 6.1105]
+- door width: a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 7.1545, 5.4015, 5.17, 7.6665, 6.1105]
+- nominal size: a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 7.1545, 5.4015, 5.17, 7.6665, 6.1105]
+- filler: a filler 30.5 wide: `V4 Walk-in Joinery` [5.15, 7.6695, 3.312, 5.17, 7.7, 5.4]
+- filler: a filler 30.5 wide: `V4 Walk-in Joinery` [5.15, 7.6695, 5.4015, 5.17, 7.7, 6.1105]
+- strip: the strip above is Matt White Joinery: `V4 Walk-in Joinery` [5.17, 4.548, 6.004, 5.6, 7.7, 6.3]
+
+**en-suite-vanity**: 10 breaks
+
+- gaps: 5.0 between two fronts: `ES L Cabinet Door Mirror 1` [1.348, 6.007, 4.5364, 1.35, 6.3605, 5.2887]; `ES L Cabinet Door Mirror 2` [1.348, 6.3655, 4.5364, 1.35, 6.719, 5.2887]
+- gaps: 5.0 between two fronts: `ES R Cabinet Door Mirror 1` [1.348, 6.907, 4.5364, 1.35, 7.2605, 5.2887]; `ES R Cabinet Door Mirror 2` [1.348, 7.2655, 4.5364, 1.35, 7.619, 5.2887]
+- nominal size: a front with a nominal size of 807.0: `ES L Cabinet Back` [1.2, 5.961, 4.5331, 1.208, 6.765, 5.292]
+- nominal size: a front with a nominal size of 761.9: `ES L Cabinet Back` [1.2, 5.961, 4.5331, 1.208, 6.765, 5.292]
+- nominal size: a front with a nominal size of 807.0: `ES R Cabinet Back` [1.2, 6.861, 4.5331, 1.208, 7.665, 5.292]
+- nominal size: a front with a nominal size of 761.9: `ES R Cabinet Back` [1.2, 6.861, 4.5331, 1.208, 7.665, 5.292]
+- nominal size: a front with a nominal size of 273.3: `ES Vanity Drawer 11` [1.6258, 5.929, 3.515, 1.6452, 6.8115, 3.7853]
+- nominal size: a front with a nominal size of 271.3: `ES Vanity Drawer 12` [1.6258, 5.929, 3.8107, 1.6452, 6.8115, 4.079]
+- nominal size: a front with a nominal size of 273.3: `ES Vanity Drawer 21` [1.6258, 6.8145, 3.515, 1.6452, 7.697, 3.7853]
+- nominal size: a front with a nominal size of 271.3: `ES Vanity Drawer 22` [1.6258, 6.8145, 3.8107, 1.6452, 7.697, 4.079]
+
+**family-bath**: 9 breaks
+
+- gaps: 5.0 between two fronts: `FB Cabinet Door Mirror 1` [8.408, 1.6625, 4.5364, 8.41, 2.046, 5.2887]; `FB Cabinet Door Mirror 2` [8.408, 1.274, 4.5364, 8.41, 1.6575, 5.2887]
+- gaps: 4.0 between two fronts: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]; `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
+- nominal size: a front with a nominal size of 867.0: `FB Cabinet Back` [8.26, 1.228, 4.5331, 8.268, 2.092, 5.292]
+- nominal size: a front with a nominal size of 761.9: `FB Cabinet Back` [8.26, 1.228, 4.5331, 8.268, 2.092, 5.292]
+- nominal size: a front with a nominal size of 692.0: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]
+- nominal size: a front with a nominal size of 1858.0: `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
+- nominal size: a front with a nominal size of 272.0: `FB Vanity Drawer 1` [8.686, 1.214, 3.81, 8.705, 2.11, 4.079]
+- plinth: the lowest front starts 101.5 above the floor: `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
+- door top: the highest front tops out at 2652.5, not 2800.0: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]
 
 ## Output
 - Rows in `sheets/joinery_patched.json`: `run`, `room`, `kind`, `o` (object name), `m` (render material), `b` = [xmin, ymin, zmin, xmax, ymax, zmax] in model metres. `python generators/joinery_rows.py` rewrites the rows of every run that has a spec.
