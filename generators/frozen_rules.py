@@ -9,7 +9,7 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'sheets'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from levels import FINISHED_FLOOR  # noqa: E402
+from levels import FINISHED_FLOOR, CEILING  # noqa: E402
 import joinery_rows as G  # noqa: E402
 
 TOL = 0.001
@@ -31,7 +31,7 @@ def box_text(r):
 def frozen_breaks(run, rows, sheet):
     """(rule, what is wrong, the rows involved) for one frozen run, read in its own sheet's view."""
     floor = sheet.get('finished_floor', FINISHED_FLOOR[sheet['storey']])
-    door_top = sheet.get('under_ceiling', G.DOOR_TOP)
+    door_top = min(G.DOOR_TOP, CEILING[sheet['ceiling']]) if 'ceiling' in sheet else G.DOOR_TOP
     view = [dict(r=r, u=ACROSS[sheet['facing']](r['b']), d=AWAY[sheet['facing']](r['b']), z=(r['b'][2] - floor, r['b'][5] - floor)) for r in rows]
     fronts = [p for p in view if p['r']['kind'] == 'front' and p['d'][1] - p['d'][0] <= 0.03]
     out = []

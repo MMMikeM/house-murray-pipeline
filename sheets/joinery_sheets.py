@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
-from levels import FINISHED_FLOOR
+from levels import FINISHED_FLOOR, CEILING
 from matplotlib.patches import Rectangle
 from matplotlib.backends.backend_pdf import PdfPages
 
@@ -109,7 +109,7 @@ def dim_v(ax, a, b, x, txt=None, fs=7.5, tick=0.02, side='left'):
 
 def sheet(pdf, outdir, sh, rows):
     title, view, notes = sh['title'], sh['facing'], list(sh['notes'])
-    clip, top = clip_to(**sh['clip']), sh.get('under_ceiling')
+    clip, top = clip_to(**sh['clip']), CEILING[sh['ceiling']] if sh.get('under_ceiling') else None
     shown = sh['runs'] + sh.get('context', [])
     ph, pd_ = PROJ[view]
     R = []
@@ -142,7 +142,7 @@ def sheet(pdf, outdir, sh, rows):
     _doors = [r for r in _unit if r['d1'] - r['d0'] <= 0.03 and r['h1'] - r['h0'] >= 0.2 and r['v1'] - r['v0'] >= 0.2 and r['kind'] not in NOT_SOLID and r['m'] not in ('Mirror', 'Glass')]
     DJ = DP - min(r['d0'] for r in (_doors or _unit or R))   # unit depth: wall to the face of the doors (no pulls)
     if top:
-        notes += ['Units finish under the suspended ceiling at 2 700. Nothing above it is joinery.', 'Depth shown = wall to door face.']
+        notes += [f'Units finish under the suspended ceiling at {r10(top)}. Nothing above it is joinery.', 'Depth shown = wall to door face.']
 
     def visible(r):
         cx, cy = (r['h0'] + r['h1']) / 2, (r['v0'] + r['v1']) / 2

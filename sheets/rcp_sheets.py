@@ -5,7 +5,7 @@ sys.argv = [sys.argv[0], sys.argv[1] if len(sys.argv) > 1 else 'outR']
 import build_sheets2 as B
 import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
-from levels import FINISHED_FLOOR
+from levels import FINISHED_FLOOR, CEILING
 from joinery_sheets import PRINTED as JOINERY_SHEET
 from matplotlib.patches import Rectangle, Circle
 from matplotlib.backends.backend_pdf import PdfPages
@@ -16,25 +16,25 @@ MM = 1 / 25.4; W, H = 420, 297
 BEAM = '#b3261e'; LIGHT = '#e08a00'
 r10 = lambda v: f'{int(round(v * 100) * 10):,}'.replace(',', ' ')
 # (label, box x0 y0 x1 y1, level above that storey's floor, hatch colour, note)
-GF = dict(no='A-301', title='Ground floor: ceilings, beams and lights', ffl=FINISHED_FLOOR['GF'], soffit=2.70, slab=3.0, tag='GF',
-  zones=[('KITCHEN dropped ceiling', (1.2, 4.45, 5.6, 7.08), 2.70, '#cfe0f5', 'flush with beam soffit; LED slot set in'),
+GF = dict(no='A-301', title='Ground floor: ceilings, beams and lights', ffl=FINISHED_FLOOR['GF'], soffit=2.70, slab=CEILING['ground floor slab'], tag='GF',
+  zones=[('KITCHEN dropped ceiling', (1.2, 4.45, 5.6, 7.08), CEILING['kitchen'], '#cfe0f5', 'flush with beam soffit; LED slot set in'),
          ('BULKHEAD around beam', (3.7, 0.25, 4.7, 4.45), 2.70, '#cfe0f5', 'flush with beam soffit'),
-         ('LIVING ceiling', (4.7, 0.25, 8.35, 4.45), 2.95, '#e6f2d9', '250 above beam soffit'),
-         ('MEDIA WALL', (8.35, 0.25, 8.8, 3.35), 3.00, '#e8e8e8', 'joinery closes to the slab; AC supply duct runs inside its top'),
-         ('HALL and ENTRANCE dropped ceiling', [(8.6, 4.7, 10.35, 5.675), (8.35, 3.35, 10.35, 4.25), (8.6, 4.25, 10.35, 4.45)], 2.70, '#cfe0f5', 'flush with beam soffit'),
-         ('WC ceiling', (8.6, 5.8, 10.35, 6.8), 2.70, '#cfe0f5', 'flush with beam soffit'),
+         ('LIVING ceiling', (4.7, 0.25, 8.35, 4.45), CEILING['living'], '#e6f2d9', '250 above beam soffit'),
+         ('MEDIA WALL', (8.35, 0.25, 8.8, 3.35), CEILING['ground floor slab'], '#e8e8e8', 'joinery closes to the slab; AC supply duct runs inside its top'),
+         ('HALL and ENTRANCE dropped ceiling', [(8.6, 4.7, 10.35, 5.675), (8.35, 3.35, 10.35, 4.25), (8.6, 4.25, 10.35, 4.45)], CEILING['hall'], '#cfe0f5', 'flush with beam soffit'),
+         ('WC ceiling', (8.6, 5.8, 10.35, 6.8), CEILING['wc'], '#cfe0f5', 'flush with beam soffit'),
          ('PORCH canopy (outside)', [(10.6, 4.7, 11.8, 7.055), (8.6, 7.055, 11.8, 7.655)], 2.99, '#dcdcdc', 'dark soffit'),
-         ('OFFICE lowered ceiling, plain painted', [(10.6, 0.55, 13.95, 4.45), (9.05, 0.55, 10.6, 3.25)], 2.80, '#f5e6cf', '100 above beam soffit; curtain tracks recessed, divider slot runs wall to wall')],
+         ('OFFICE lowered ceiling, plain painted', [(10.6, 0.55, 13.95, 4.45), (9.05, 0.55, 10.6, 3.25)], CEILING['office'], '#f5e6cf', '100 above beam soffit; curtain tracks recessed, divider slot runs wall to wall')],
   slots=[(2.065, 4.725, 4.855, 6.83, 'LED slot'), (3.44, 4.713, 3.48, 5.713, 'island linear pendant 1000')],
   ac=dict(unit=(8.9, 3.45, 9.6, 4.2), ret=(8.95, 4.02, 9.55, 4.38), duct=[(8.42, 0.8, 8.76, 3.48), (8.76, 3.36, 8.9, 3.48)], sup=(8.35, 0.78, 8.35, 2.82)),
   lines=[(10.47, 0.55, 10.47, 3.25), (13.84, 2.08, 13.84, 3.82)],
   lights=[(9.45, 5.15, 0.15, 'globe pendant 300'), (2.47, 1.83, 0.20, 'pendant'), (3.37, 1.83, 0.20, 'pendant'), (10.80, 5.25, 0.07, 'downlight'), (10.80, 6.62, 0.07, 'downlight'), (7.04, 2.16, 0.30, 'disc 600'), (9.91, 1.73, 0.24, 'disc 480'), (12.12, 1.3, 0.28, 'pendant'), (9.95, 3.90, 0.15, 'disc 300'), (9.4, 6.3, 0.15, 'disc 300')],
   missing='Entrance: opal globe pendant 300, underside about 2 150, kept clear of the front door swing. Hall: ceiling disc, clear of the AC unit above. Back door wall lights are on the west elevation. Carport (off the sheet): two recessed LED lines in the soffit, full length, about 550 in from each side.',
   plain=[(2.0, 2.2, 'DINING: underside of slab,\nno false ceiling'), (6.9, 6.3, 'STAIR VOID')])
-FF = dict(no='A-302', title='First floor: ceilings, beams and lights', ffl=FINISHED_FLOOR['FF'], soffit=2.69, slab=2.99, tag='Roof',
-  zones=[('EN-SUITE ceiling', (1.2, 4.7, 3.25, 7.7), 2.78, '#e6f2d9', '90 above beam soffit'),
-         ('FAMILY BATHROOM ceiling', (8.25, 0.25, 10.85, 3.25), 2.65, '#f5e6cf', '40 below beam soffit'),
-         ('PASSAGE ceiling', (4.1, 3.35, 10.35, 4.45), 2.69, '#cfe0f5', 'flush with beam soffit'),
+FF = dict(no='A-302', title='First floor: ceilings, beams and lights', ffl=FINISHED_FLOOR['FF'], soffit=2.69, slab=CEILING['first floor slab'], tag='Roof',
+  zones=[('EN-SUITE ceiling', (1.2, 4.7, 3.25, 7.7), CEILING['en-suite'], '#e6f2d9', '90 above beam soffit'),
+         ('FAMILY BATHROOM ceiling', (8.25, 0.25, 10.85, 3.25), CEILING['family bathroom'], '#f5e6cf', '40 below beam soffit'),
+         ('PASSAGE ceiling', (4.1, 3.35, 10.35, 4.45), CEILING['passage'], '#cfe0f5', 'flush with beam soffit'),
          ('BULKHEAD over wardrobe', (3.35, 4.55, 3.95, 7.70), 2.69, '#cfe0f5', 'to suit, down to top of joinery'),
          ('BULKHEAD over wardrobe', (5.15, 4.55, 5.60, 7.70), 2.69, '#cfe0f5', 'to suit, down to top of joinery')],
   slots=[(0.30, -0.06, 13.90, 0.0, 'balcony uplight: LED strip in a pelmet on the wall, 300 below the soffit')], lines=[],

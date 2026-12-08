@@ -47,6 +47,7 @@
  "sheets": [
   {
    "id": "kitchen-west",
+   "ceiling": "kitchen",
    "title": "Kitchen: west run with oven tower and pantry tall",
    "runs": [
     "kitchen-west"
@@ -62,7 +63,7 @@
     "ymax": 7.094
    },
    "storey": "GF",
-   "under_ceiling": 2.7,
+   "under_ceiling": true,
    "notes": [
     "Grey opening in the tall unit = built-in oven niche.",
     "Integrated extractor, 900 wide, housed under the oak wall units."
@@ -87,6 +88,7 @@
   },
   {
    "id": "kitchen-north",
+   "ceiling": "kitchen",
    "title": "Kitchen: north run under the window",
    "runs": [
     "kitchen-north"
@@ -102,7 +104,7 @@
     "xmax": 5.72
    },
    "storey": "GF",
-   "under_ceiling": 2.7,
+   "under_ceiling": true,
    "notes": [
     "Window sits below the wall units."
    ],
@@ -136,6 +138,7 @@
   },
   {
    "id": "kitchen-east",
+   "ceiling": "kitchen",
    "title": "Kitchen: east run with fridge housing",
    "runs": [
     "kitchen-east"
@@ -148,7 +151,7 @@
     "ymax": 7.094
    },
    "storey": "GF",
-   "under_ceiling": 2.7,
+   "under_ceiling": true,
    "notes": [
     "Open void between the two full-height panels = fridge-freezer space, 900 clear."
    ],
@@ -169,6 +172,7 @@
   },
   {
    "id": "kitchen-island",
+   "ceiling": "kitchen",
    "title": "Kitchen island",
    "runs": [
     "kitchen-island"
@@ -206,6 +210,7 @@
   },
   {
    "id": "hall-cupboard",
+   "ceiling": "hall",
    "title": "Entrance hall tall cupboard",
    "runs": [
     "hall-cupboard"
@@ -221,6 +226,7 @@
   },
   {
    "id": "living-west",
+   "ceiling": "ground floor slab",
    "title": "Living room: west cabinet wall",
    "runs": [
     "living-west"
@@ -236,6 +242,7 @@
   },
   {
    "id": "media-wall",
+   "ceiling": "ground floor slab",
    "title": "Living room: media wall",
    "runs": [
     "media-wall"
@@ -250,6 +257,7 @@
   },
   {
    "id": "office-cupboards",
+   "ceiling": "ground floor slab",
    "title": "Office cupboards",
    "runs": [
     "office-cupboards"
@@ -269,6 +277,7 @@
   },
   {
    "id": "wc-vanity",
+   "ceiling": "wc",
    "title": "Downstairs WC: vanity and mirror cabinet",
    "runs": [
     "wc-vanity"
@@ -291,6 +300,7 @@
   },
   {
    "id": "laundry-west",
+   "ceiling": "first floor slab",
    "title": "Laundry: west run",
    "runs": [
     "laundry-west"
@@ -314,6 +324,7 @@
   },
   {
    "id": "laundry-north",
+   "ceiling": "first floor slab",
    "title": "Laundry: north run and machine stack",
    "runs": [
     "laundry-north"
@@ -344,6 +355,7 @@
   },
   {
    "id": "walk-in-west",
+   "ceiling": "first floor slab",
    "title": "Walk-in wardrobe: west run",
    "runs": [
     "walk-in-west"
@@ -377,6 +389,7 @@
   },
   {
    "id": "walk-in-east",
+   "ceiling": "first floor slab",
    "title": "Walk-in wardrobe: east run",
    "runs": [
     "walk-in-east"
@@ -395,6 +408,7 @@
   },
   {
    "id": "en-suite-vanity",
+   "ceiling": "en-suite",
    "title": "En-suite: double vanity and mirror cabinets",
    "runs": [
     "en-suite-vanity"
@@ -416,6 +430,7 @@
   },
   {
    "id": "family-bath",
+   "ceiling": "family bathroom",
    "title": "Family bathroom: vanity, mirror cabinet, tall unit",
    "runs": [
     "family-bath"
@@ -438,6 +453,7 @@
   },
   {
    "id": "guest-wardrobe",
+   "ceiling": "first floor slab",
    "title": "Guest room wardrobe",
    "runs": [
     "guest-wardrobe"
@@ -452,6 +468,7 @@
   },
   {
    "id": "kids-wardrobe",
+   "ceiling": "first floor slab",
    "title": "Kids' room wardrobe",
    "runs": [
     "kids-wardrobe"
