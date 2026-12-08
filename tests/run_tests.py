@@ -4,6 +4,7 @@ Rebuilds every sheet from the frozen inputs in tests/fixtures and compares the r
   - joinery rows per run (the boxes the joinery sheets draw): matched on kind, every coordinate within 1 mm
   - every joinery row belongs to a run that a joinery sheet draws
   - the rows on file for every run that has a spec in specs/ are the ones the generator makes from it
+  - every generated run keeps the house rules, or names its exception with a reason (each exception is printed)
   - joinery sheet summaries (overall width, depth and height within 1 mm; row and front counts exactly)
   - every piece of text on every page: the string, size and rotation exactly, the position within 1 mm on the sheet
   - every sheet as an image, as a loose layout check: the joinery sheets, A-101, A-102, the ceiling plans and the elevations
@@ -88,8 +89,9 @@ def build_joinery(dst):
     joinery = json.load(open(os.path.join(SHEETS, 'joinery_patched.json')))
     rows = {UNASSIGNED: joinery['unassigned']}
     for r in joinery['rows']: rows.setdefault(r['run'], []).append(r)
-    stale_runs = json.loads(run([os.path.join(ROOT, 'generators', 'joinery_rows.py'), '--differences']))
-    return imgs, {'summary': summary, 'rows': rows, 'text': text, 'undrawn': undrawn_runs(joinery['rows']), 'off_spec': stale_runs}
+    generator = json.loads(run([os.path.join(ROOT, 'generators', 'joinery_rows.py'), '--report']))
+    for e in generator['exceptions']: print(f'joinery house-rule exception: {e}')
+    return imgs, {'summary': summary, 'rows': rows, 'text': text, 'undrawn': undrawn_runs(joinery['rows']), 'generator': generator}
 
 
 def undrawn_runs(rows):
@@ -273,7 +275,9 @@ def check(part, imgs, data, diff_dir):
         gs = json.load(open(os.path.join(GOLD, 'joinery_summary.json')))
         fails += [f'joinery summary {e}' for e in compare_summaries(gs, data['summary'])]
         fails += [f'joinery run {run}: has rows but no sheet draws it' for run in data['undrawn']]
-        fails += [f'joinery spec {e} (run generators/joinery_rows.py to rewrite the rows)' for e in data['off_spec']]
+        fails += [f'joinery spec {e} (run generators/joinery_rows.py to rewrite the rows)' for e in data['generator']['differences']]
+        fails += [f'joinery house rule broken: {e}' for e in data['generator']['breaks']]
+        fails += [f'joinery {e}' for e in data['generator']['unused_exceptions']]
     return fails
 
 

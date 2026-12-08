@@ -18,8 +18,6 @@
   "left": "panel",
   "right": "filler"
  },
- "end_panel": 19,
- "strip_setback": 19,
  "modules": [
   {
    "width": 480,
@@ -46,10 +44,6 @@
    "top_door": 400
   }
  ],
- "pulls": {
-  "centre": 1038,
-  "inset": 17
- },
  "finish": {
   "fronts": "matt white lacquer",
   "end_panel": "matt white lacquer",
