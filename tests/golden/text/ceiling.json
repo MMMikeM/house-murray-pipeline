@@ -38,14 +38,14 @@
     "rot": 0.0
    },
    {
-    "s": "Red dashed = cast beam hanging below the slab. Beam soffit is about 2 700 above the finished floor and is the datum for this sheet.",
+    "s": "Red dashed = cast beam hanging below the slab.",
     "x": 150.0,
     "y": 34.25,
     "size": 5.4,
     "rot": 0.0
    },
    {
-    "s": "Dropped ceilings and bulkheads are set out from the beam soffit as built rather than the floor, so heights above floor are approximate.",
+    "s": "No ceiling or bulkhead heights are given: measure on site.",
     "x": 150.0,
     "y": 31.1,
     "size": 5.4,
@@ -87,56 +87,56 @@
     "rot": 0.0
    },
    {
-    "s": "KITCHEN dropped ceiling\n2 700 above floor\nflush with beam soffit; LED slot set in",
+    "s": "KITCHEN dropped ceiling\nLED slot set in",
     "x": 90.6,
     "y": 191.1,
     "size": 5.4,
     "rot": 0.0
    },
    {
-    "s": "BULKHEAD around beam\n2 700 above floor\nflush with beam soffit",
+    "s": "BULKHEAD around beam",
     "x": 149.0,
     "y": 147.5,
     "size": 4.6,
     "rot": 90.0
    },
    {
-    "s": "LIVING ceiling\n2 950 above floor\n250 above beam soffit",
+    "s": "LIVING ceiling",
     "x": 160.6,
     "y": 107.1,
     "size": 5.4,
     "rot": 0.0
    },
    {
-    "s": "MEDIA WALL\n2 900 above floor\njoinery closes to the slab; AC supply duct runs inside its top",
+    "s": "MEDIA WALL\nstrip above the joinery to suit; AC supply duct runs inside its top",
     "x": 236.5,
     "y": 136.5,
     "size": 4.6,
     "rot": 90.0
    },
    {
-    "s": "HALL and ENTRANCE dropped ceiling\n2 700 above floor\nflush with beam soffit",
+    "s": "HALL and ENTRANCE dropped ceiling",
     "x": 241.0,
     "y": 204.3,
     "size": 4.6,
     "rot": 90.0
    },
    {
-    "s": "WC ceiling\n2 700 above floor\nflush with beam soffit",
+    "s": "WC ceiling",
     "x": 238.6,
     "y": 218.1,
     "size": 5.4,
     "rot": 0.0
    },
    {
-    "s": "PORCH canopy (outside)\n2 990 above floor\ndark soffit",
+    "s": "PORCH canopy (outside)\ndark soffit",
     "x": 289.0,
     "y": 218.05,
     "size": 4.6,
     "rot": 90.0
    },
    {
-    "s": "OFFICE lowered ceiling, plain painted\n2 800 above floor\n100 above beam soffit; curtain tracks recessed, divider slot runs wall to wall",
+    "s": "OFFICE lowered ceiling, plain painted\ncurtain tracks recessed, divider slot runs wall to wall",
     "x": 278.6,
     "y": 113.1,
     "size": 5.4,
@@ -435,14 +435,14 @@
     "rot": 0.0
    },
    {
-    "s": "Red dashed = cast beam hanging below the slab. Beam soffit is about 2 690 above the finished floor and is the datum for this sheet.",
+    "s": "Red dashed = cast beam hanging below the slab.",
     "x": 150.0,
     "y": 34.25,
     "size": 5.4,
     "rot": 0.0
    },
    {
-    "s": "Dropped ceilings and bulkheads are set out from the beam soffit as built rather than the floor, so heights above floor are approximate.",
+    "s": "No ceiling or bulkhead heights are given: measure on site.",
     "x": 150.0,
     "y": 31.1,
     "size": 5.4,
@@ -491,35 +491,35 @@
     "rot": 0.0
    },
    {
-    "s": "EN-SUITE ceiling\n2 780 above floor\n90 above beam soffit",
+    "s": "EN-SUITE ceiling",
     "x": 90.6,
     "y": 196.1,
     "size": 5.4,
     "rot": 0.0
    },
    {
-    "s": "FAMILY BATHROOM ceiling\n2 650 above floor\n40 below beam soffit",
+    "s": "FAMILY BATHROOM ceiling",
     "x": 231.6,
     "y": 107.1,
     "size": 5.4,
     "rot": 0.0
    },
    {
-    "s": "PASSAGE ceiling\n2 690 above floor\nflush with beam soffit",
+    "s": "PASSAGE ceiling",
     "x": 148.6,
     "y": 169.1,
     "size": 5.4,
     "rot": 0.0
    },
    {
-    "s": "BULKHEAD over wardrobe\n2 690 above floor\nto suit, down to top of joinery",
+    "s": "BULKHEAD over wardrobe\nto suit, down to top of joinery",
     "x": 138.0,
     "y": 223.0,
     "size": 4.6,
     "rot": 90.0
    },
    {
-    "s": "BULKHEAD over wardrobe\n2 690 above floor\nto suit, down to top of joinery",
+    "s": "BULKHEAD over wardrobe\nto suit, down to top of joinery",
     "x": 172.5,
     "y": 223.0,
     "size": 4.6,

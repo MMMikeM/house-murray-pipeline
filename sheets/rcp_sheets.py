@@ -5,7 +5,6 @@ sys.argv = [sys.argv[0], sys.argv[1] if len(sys.argv) > 1 else 'outR']
 import build_sheets2 as B
 import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
-from levels import FINISHED_FLOOR, CEILING
 from joinery_sheets import PRINTED as JOINERY_SHEET
 from matplotlib.patches import Rectangle, Circle
 from matplotlib.backends.backend_pdf import PdfPages
@@ -14,29 +13,28 @@ D = json.load(open(f'{B.PREV}/rcp.json'))
 LABEL_ROT = {'HALL and ENTRANCE dropped ceiling': (8.80, 5.19)}
 MM = 1 / 25.4; W, H = 420, 297
 BEAM = '#b3261e'; LIGHT = '#e08a00'
-r10 = lambda v: f'{int(round(v * 100) * 10):,}'.replace(',', ' ')
-# (label, box x0 y0 x1 y1, level above that storey's floor, hatch colour, note)
-GF = dict(no='A-301', title='Ground floor: ceilings, beams and lights', ffl=FINISHED_FLOOR['GF'], soffit=2.70, slab=CEILING['ground floor slab'], tag='GF',
-  zones=[('KITCHEN dropped ceiling', (1.2, 4.45, 5.6, 7.08), CEILING['kitchen'], '#cfe0f5', 'flush with beam soffit; LED slot set in'),
-         ('BULKHEAD around beam', (3.7, 0.25, 4.7, 4.45), 2.70, '#cfe0f5', 'flush with beam soffit'),
-         ('LIVING ceiling', (4.7, 0.25, 8.35, 4.45), CEILING['living'], '#e6f2d9', '250 above beam soffit'),
-         ('MEDIA WALL', (8.35, 0.25, 8.8, 3.35), CEILING['ground floor slab'], '#e8e8e8', 'joinery closes to the slab; AC supply duct runs inside its top'),
-         ('HALL and ENTRANCE dropped ceiling', [(8.6, 4.7, 10.35, 5.675), (8.35, 3.35, 10.35, 4.25), (8.6, 4.25, 10.35, 4.45)], CEILING['hall'], '#cfe0f5', 'flush with beam soffit'),
-         ('WC ceiling', (8.6, 5.8, 10.35, 6.8), CEILING['wc'], '#cfe0f5', 'flush with beam soffit'),
-         ('PORCH canopy (outside)', [(10.6, 4.7, 11.8, 7.055), (8.6, 7.055, 11.8, 7.655)], 2.99, '#dcdcdc', 'dark soffit'),
-         ('OFFICE lowered ceiling, plain painted', [(10.6, 0.55, 13.95, 4.45), (9.05, 0.55, 10.6, 3.25)], CEILING['office'], '#f5e6cf', '100 above beam soffit; curtain tracks recessed, divider slot runs wall to wall')],
+# (label, box x0 y0 x1 y1, hatch colour, note). No ceiling height is known, so none is given.
+GF = dict(no='A-301', title='Ground floor: ceilings, beams and lights', tag='GF',
+  zones=[('KITCHEN dropped ceiling', (1.2, 4.45, 5.6, 7.08), '#cfe0f5', 'LED slot set in'),
+         ('BULKHEAD around beam', (3.7, 0.25, 4.7, 4.45), '#cfe0f5', ''),
+         ('LIVING ceiling', (4.7, 0.25, 8.35, 4.45), '#e6f2d9', ''),
+         ('MEDIA WALL', (8.35, 0.25, 8.8, 3.35), '#e8e8e8', 'strip above the joinery to suit; AC supply duct runs inside its top'),
+         ('HALL and ENTRANCE dropped ceiling', [(8.6, 4.7, 10.35, 5.675), (8.35, 3.35, 10.35, 4.25), (8.6, 4.25, 10.35, 4.45)], '#cfe0f5', ''),
+         ('WC ceiling', (8.6, 5.8, 10.35, 6.8), '#cfe0f5', ''),
+         ('PORCH canopy (outside)', [(10.6, 4.7, 11.8, 7.055), (8.6, 7.055, 11.8, 7.655)], '#dcdcdc', 'dark soffit'),
+         ('OFFICE lowered ceiling, plain painted', [(10.6, 0.55, 13.95, 4.45), (9.05, 0.55, 10.6, 3.25)], '#f5e6cf', 'curtain tracks recessed, divider slot runs wall to wall')],
   slots=[(2.065, 4.725, 4.855, 6.83, 'LED slot'), (3.44, 4.713, 3.48, 5.713, 'island linear pendant 1000')],
   ac=dict(unit=(8.9, 3.45, 9.6, 4.2), ret=(8.95, 4.02, 9.55, 4.38), duct=[(8.42, 0.8, 8.76, 3.48), (8.76, 3.36, 8.9, 3.48)], sup=(8.35, 0.78, 8.35, 2.82)),
   lines=[(10.47, 0.55, 10.47, 3.25), (13.84, 2.08, 13.84, 3.82)],
   lights=[(9.45, 5.15, 0.15, 'globe pendant 300'), (2.47, 1.83, 0.20, 'pendant'), (3.37, 1.83, 0.20, 'pendant'), (10.80, 5.25, 0.07, 'downlight'), (10.80, 6.62, 0.07, 'downlight'), (7.04, 2.16, 0.30, 'disc 600'), (9.91, 1.73, 0.24, 'disc 480'), (12.12, 1.3, 0.28, 'pendant'), (9.95, 3.90, 0.15, 'disc 300'), (9.4, 6.3, 0.15, 'disc 300')],
   missing='Entrance: opal globe pendant 300, underside about 2 150, kept clear of the front door swing. Hall: ceiling disc, clear of the AC unit above. Back door wall lights are on the west elevation. Carport (off the sheet): two recessed LED lines in the soffit, full length, about 550 in from each side.',
   plain=[(2.0, 2.2, 'DINING: underside of slab,\nno false ceiling'), (6.9, 6.3, 'STAIR VOID')])
-FF = dict(no='A-302', title='First floor: ceilings, beams and lights', ffl=FINISHED_FLOOR['FF'], soffit=2.69, slab=CEILING['first floor slab'], tag='Roof',
-  zones=[('EN-SUITE ceiling', (1.2, 4.7, 3.25, 7.7), CEILING['en-suite'], '#e6f2d9', '90 above beam soffit'),
-         ('FAMILY BATHROOM ceiling', (8.25, 0.25, 10.85, 3.25), CEILING['family bathroom'], '#f5e6cf', '40 below beam soffit'),
-         ('PASSAGE ceiling', (4.1, 3.35, 10.35, 4.45), CEILING['passage'], '#cfe0f5', 'flush with beam soffit'),
-         ('BULKHEAD over wardrobe', (3.35, 4.55, 3.95, 7.70), 2.69, '#cfe0f5', 'to suit, down to top of joinery'),
-         ('BULKHEAD over wardrobe', (5.15, 4.55, 5.60, 7.70), 2.69, '#cfe0f5', 'to suit, down to top of joinery')],
+FF = dict(no='A-302', title='First floor: ceilings, beams and lights', tag='Roof',
+  zones=[('EN-SUITE ceiling', (1.2, 4.7, 3.25, 7.7), '#e6f2d9', ''),
+         ('FAMILY BATHROOM ceiling', (8.25, 0.25, 10.85, 3.25), '#f5e6cf', ''),
+         ('PASSAGE ceiling', (4.1, 3.35, 10.35, 4.45), '#cfe0f5', ''),
+         ('BULKHEAD over wardrobe', (3.35, 4.55, 3.95, 7.70), '#cfe0f5', 'to suit, down to top of joinery'),
+         ('BULKHEAD over wardrobe', (5.15, 4.55, 5.60, 7.70), '#cfe0f5', 'to suit, down to top of joinery')],
   slots=[(0.30, -0.06, 13.90, 0.0, 'balcony uplight: LED strip in a pelmet on the wall, 300 below the soffit')], lines=[],
   lights=[(2.22, 5.57, 0.15, 'disc 300'), (2.22, 7.15, 0.15, 'disc 300'), (9.55, 2.24, 0.15, 'disc 300'), (9.55, 0.75, 0.15, 'disc 300'), (12.45, 2.09, 0.24, 'disc 480'),
           (9.4, 5.72, 0.19, 'disc 380'), (4.9, 3.9, 0.165, 'disc 330'), (7.35, 3.9, 0.165, 'disc 330'), (9.8, 3.9, 0.165, 'disc 330'), (4.55, 6.17, 0.19, 'disc 380'),
@@ -55,7 +53,8 @@ def sheet(pdf, S, bs):
     ax = fig.add_axes([left / W, bottom / H, dw / W, dh / H]); ax.set_xlim(B.X0, B.X1); ax.set_ylim(B.Y0, B.Y1); ax.axis('off')
     from shapely.geometry import box as _box
     from shapely.ops import unary_union as _uu
-    for name, bxs, lv, fc, note in S['zones']:
+    for name, bxs, fc, note in S['zones']:
+        label = name + (f'\n{note}' if note else '')
         bxs = [bxs] if isinstance(bxs[0], (int, float)) else bxs          # one box, or several boxes drawn as one zone (label on the first)
         for p in B.P.polys_of(_uu([_box(*b) for b in bxs])):
             ax.add_patch(B.poly_patch(p, fc=fc, ec='#3b6ea5', lw=0.6, zorder=1))
@@ -63,12 +62,12 @@ def sheet(pdf, S, bs):
         small = (x1 - x0) <= 1.2 + 1e-6
         if name in LABEL_ROT:                      # placed by hand, rotated, where it covers no fitting
             lx, ly = LABEL_ROT[name]
-            ax.text(lx, ly, f'{name}\n{r10(lv)} above floor\n{note}', ha='center', va='center', fontsize=4.6, rotation=90, zorder=9, linespacing=1.25,
+            ax.text(lx, ly, label, ha='center', va='center', fontsize=4.6, rotation=90, zorder=9, linespacing=1.25,
                     bbox=dict(boxstyle='round,pad=0.12', fc='white', ec='none', alpha=0.8))
         elif small:
-            ax.text((x0 + x1) / 2, (y0 + y1) / 2, f'{name}\n{r10(lv)} above floor\n{note}', ha='center', va='center', fontsize=4.6, rotation=90, zorder=9, linespacing=1.25)
+            ax.text((x0 + x1) / 2, (y0 + y1) / 2, label, ha='center', va='center', fontsize=4.6, rotation=90, zorder=9, linespacing=1.25)
         else:
-            ax.text(x0 + 0.08, y0 + 0.08, f'{name}\n{r10(lv)} above floor\n{note}', ha='left', va='bottom', fontsize=5.4, zorder=9, linespacing=1.25,
+            ax.text(x0 + 0.08, y0 + 0.08, label, ha='left', va='bottom', fontsize=5.4, zorder=9, linespacing=1.25,
                     bbox=dict(boxstyle='round,pad=0.15', fc='white', ec='none', alpha=0.8))
     for x, y, t in S['plain']:
         ax.text(x, y, t, ha='center', va='center', fontsize=5.6, color='#555', zorder=6)
@@ -76,12 +75,14 @@ def sheet(pdf, S, bs):
         ax.add_patch(B.poly_patch(p, fc='#bdbdbd', ec='#444', lw=0.5, zorder=3))
     for p in B.P.polys_of(g['cols']):
         ax.add_patch(B.poly_patch(p, fc='#111', ec='#111', lw=0.5, zorder=4))
-    for b in D['beams']:
-        if not b['n'].endswith(S['tag']): continue
+    beams = [b for b in D['beams'] if b['n'].endswith(S['tag'])]
+    # A beam within the slab depth has its underside at the slab's: the highest beam underside on the storey.
+    slab_underside = max(b['b'][2] for b in beams)
+    for b in beams:
         x0, y0, z0, x1, y1, z1 = b['b']
         if (x1 - x0) < 0.02: x0 -= 0.125; x1 += 0.125
         if (y1 - y0) < 0.02: y0 -= 0.125; y1 += 0.125
-        sof = z0 - S['ffl']; down = sof < S['slab'] - 0.1
+        down = z0 < slab_underside - 0.1
         ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc='none', ec=BEAM, lw=0.9 if down else 0.5, ls=(0, (4, 2)) if down else (0, (1, 2)), zorder=5))
         lab = b['n'].split(' ')[0] + ('' if down else ' (in slab)')
         vert = (y1 - y0) > (x1 - x0)
@@ -118,8 +119,8 @@ def sheet(pdf, S, bs):
     T(12, 8 + TB - 4, 'House Murray', 11, 'bold'); T(12, 8 + TB - 10, 'Geroskipou, Paphos', 7.5)
     T(12, 8 + TB - 17, S['title'], 11, 'bold'); T(12, 8 + TB - 24, f"Sheet {S['no']}   First issue   Scale 1:50 at A3   {B.DATE}", 7)
     notes = ['Reflected ceiling plan: the ceiling drawn as if seen in a mirror on the floor. North is up, same as the floor plans.',
-             f"Red dashed = cast beam hanging below the slab. Beam soffit is about {r10(S['soffit'])} above the finished floor and is the datum for this sheet.",
-             'Dropped ceilings and bulkheads are set out from the beam soffit as built rather than the floor, so heights above floor are approximate.',
+             'Red dashed = cast beam hanging below the slab.',
+             'No ceiling or bulkhead heights are given: measure on site.',
              'Red dotted = beam within the slab depth (nothing shows below). Blue dashed line = recessed curtain track.',
              'Orange = light fitting, indicative position. All lamps 4000 K.', *([S['missing']] if isinstance(S['missing'], str) else S['missing']),
              'Bulkheads over tall joinery are on the joinery drawings.'] + (['Teal = air conditioning: ducted indoor unit above the hall ceiling, return grille in the hall ceiling, supply duct inside the media wall, linear supply grille on its living-room face. Positions indicative.'] if S.get('ac') else [])
