@@ -131,7 +131,8 @@ def sheet(pdf, outdir, sh, rows):
     R = [r for r in R if r['v0'] < 2.9 - 1e-6]          # ceiling is about 2 900: nothing is drawn above it
     for r in R:
         r['v1'] = min(r['v1'], 2.9)
-    H0, H1 = min(r['h0'] for r in R), max(r['h1'] for r in R)
+    body = [r for r in R if r['kind'] != 'fitting']     # a towel bar or pull is not part of the overall length
+    H0, H1 = min(r['h0'] for r in body), max(r['h1'] for r in body)
     V1 = max(r['v1'] for r in R)
     D0, D1 = min(r['d0'] for r in R), max(r['d1'] for r in R)
     for r in R:
