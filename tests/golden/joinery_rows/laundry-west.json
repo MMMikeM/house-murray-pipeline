@@ -2,6 +2,21 @@
  {
   "run": "laundry-west",
   "room": "Laundry",
+  "kind": "shadow",
+  "o": "V4 Laundry Fit Gaps",
+  "m": "Gap Shadow",
+  "b": [
+   8.96,
+   4.605,
+   3.3,
+   8.98,
+   6.055,
+   3.412
+  ]
+ },
+ {
+  "run": "laundry-west",
+  "room": "Laundry",
   "kind": "front",
   "o": "V4 Laundry Fit Doors",
   "m": "Matt White Joinery",
@@ -62,21 +77,6 @@
  {
   "run": "laundry-west",
   "room": "Laundry",
-  "kind": "shadow",
-  "o": "V4 Laundry Fit Gaps",
-  "m": "Gap Shadow",
-  "b": [
-   8.96,
-   4.605,
-   3.3,
-   8.98,
-   5.105,
-   3.412
-  ]
- },
- {
-  "run": "laundry-west",
-  "room": "Laundry",
   "kind": "front",
   "o": "V4 Laundry Fit Doors",
   "m": "Matt White Joinery",
@@ -132,21 +132,6 @@
    8.781,
    5.605,
    6.112
-  ]
- },
- {
-  "run": "laundry-west",
-  "room": "Laundry",
-  "kind": "shadow",
-  "o": "V4 Laundry Fit Gaps",
-  "m": "Gap Shadow",
-  "b": [
-   8.96,
-   5.105,
-   3.3,
-   8.98,
-   5.605,
-   3.412
   ]
  },
  {
@@ -177,21 +162,6 @@
    9.011,
    6.8,
    6.112
-  ]
- },
- {
-  "run": "laundry-west",
-  "room": "Laundry",
-  "kind": "shadow",
-  "o": "V4 Laundry Fit Gaps",
-  "m": "Gap Shadow",
-  "b": [
-   8.96,
-   5.605,
-   3.3,
-   8.98,
-   6.055,
-   3.412
   ]
  },
  {

@@ -36,6 +36,7 @@ CORNER_STRIP = 0.045        # at an internal corner, beside the blind corner uni
 
 FRONT = 0.019               # front and filler thickness
 PANEL = 0.020               # end panel thickness
+LINING = 0.018              # boards lining an open niche
 STRIP = 0.002               # the strip is drawn as a skin
 PLINTH_SETBACK, PLINTH_FACE = 0.050, 0.020
 PANEL_BELOW_CEILING = 0.003
@@ -58,6 +59,8 @@ RENDER_MATERIAL = {
     'white carcass board': 'White Matt Carcass',
     'wall colour': 'Render White',
     'solid oak': 'Oak Furniture HQ',
+    'oak veneer': 'Oak',
+    'black': 'Black Glass',
     'shadow': 'Gap Shadow',
 }
 
@@ -110,9 +113,10 @@ def strip_above(part, spec, length, doors_top, joinery_top):
 
 
 def tiered_parts(spec):
-    """A run whose modules stack units of their own heights and depths: base and wall units, tall units, doors over an appliance opening.
+    """A run whose modules stack units of their own heights and depths: base and wall units, tall units, doors over an appliance opening,
+    open niches lined in their own finish.
 
-    Each end is a filler at a wall, or a corner strip where the run meets another run's door face."""
+    Each end is a filler at a wall, a corner strip where the run meets another run's door face, or an end panel the last door laps."""
     (x0, y0), (x1, y1) = spec['front_line']['from'], spec['front_line']['to']
     length = (abs(x1 - x0) + abs(y1 - y0)) * MM
     depth, joinery_top, doors_top = spec['depth'] * MM, ceiling(spec['run']), door_top(spec['run'])
@@ -128,8 +132,8 @@ def tiered_parts(spec):
     spare = length - sum(m['width'] for m in spec['modules']) * MM - CORNER_STRIP * list(ends.values()).count('corner')
     filler_ends = [side for side in ends if ends[side] == 'filler']
     assert filler_ends or abs(spare) < 1e-9, 'a run fixed between two surfaces needs a wall filler to take what the modules leave over'
-    # A run fixed between two surfaces gives its leftover to the wall filler, never to a door.
-    end_width = {side: CORNER_STRIP if ends[side] == 'corner' else spare / len(filler_ends) for side in ends}
+    # A run fixed between two surfaces gives its leftover to the wall filler, never to a door. An end panel sits behind the door that laps it.
+    end_width = {side: {'corner': CORNER_STRIP, 'panel': 0}.get(ends[side], spare / max(len(filler_ends), 1)) for side in ends}
     modules, left = [], end_width['left']
     for m in spec['modules']:
         modules.append(dict(m, u0=left, u1=left + m['width'] * MM)); left += m['width'] * MM
@@ -139,24 +143,78 @@ def tiered_parts(spec):
         """(bottom, top, how far the door face sits behind the run's front line) for each unit of a module."""
         return [(unit['bottom'] * MM, unit['top'] * MM, depth - unit.get('depth', spec['depth']) * MM) for unit in m['units']]
 
+    def inside_panels(u0, u1):
+        return (u0 + (PANEL if u0 == 0 and ends['left'] == 'panel' else 0), u1 - (PANEL if near_end(u1) and ends['right'] == 'panel' else 0))
+
+    near_end = lambda u: abs(u - length) < 1e-9
+    plinth_kind, plinth_finish = ('plinth', finish['plinth']) if 'plinth' in finish else ('shadow', 'shadow')
+    plinths = []
+    for m in modules:
+        if m['units'][0]['bottom'] * MM == PLINTH:
+            if plinths and abs(plinths[-1][1] - m['u0']) < 1e-9: plinths[-1] = (plinths[-1][0], m['u1'])
+            else: plinths.append((m['u0'], m['u1']))
+    for u0, u1 in plinths:
+        part(plinth_kind, names['plinth'], plinth_finish, inside_panels(u0, u1), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
     for m in modules:
         for unit, (bottom, top, back) in zip(m['units'], tiers(m)):
-            assert unit['face'] == 'doors', 'only door units are built so far'
+            if unit['face'] == 'open': continue
+            assert unit['face'] == 'doors', 'only door units and open niches are built so far'
             part('front', names['door'], finish['fronts'], (m['u0'] + half, m['u1'] - half), (back, back + FRONT), (bottom + half, top - half), face='doors')
             behind_other_run = m is modules[-1] and spec['ends']['right'] == 'corner'
-            part('carcass', names['carcass'], finish['carcass'], (m['u0'], length + blind if behind_other_run else m['u1']), (back + FRONT, depth), (bottom, top))
-        if m['units'][0]['bottom'] * MM == PLINTH:
-            part('shadow', names['plinth'], 'shadow', (m['u0'], m['u1']), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
+            part('carcass', names['carcass'], finish['carcass'], (m['u0'], length + blind) if behind_other_run else inside_panels(m['u0'], m['u1']), (back + FRONT, depth), (bottom, top))
+    for niche in open_niches(modules):
+        lining_parts(part, names['lining'], niche, depth)
     for side, m in (('left', modules[0]), ('right', modules[-1])):
         end = spec['ends'][side]
+        if end == 'panel':
+            u = (0, PANEL) if side == 'left' else (length - PANEL, length)
+            part('panel', names['end_panel'], finish['end_panel'], u, (FRONT, depth), (below_finish, joinery_top - PANEL_BELOW_CEILING))
+            continue
         u = (0, m['u0'] - half) if side == 'left' else (m['u1'] + half, length)
         line = m['u0'] if side == 'left' else length - m['u1']
-        for bottom, top, back in tiers(m):
+        for bottom, top, back in joined(tiers(m)):
             part('filler', names['filler'], finish['filler'], u, (back, back + FRONT), (bottom + half, top - half), end=end, width=line)
     for o in spec.get('openings', []):
         part('opening', names['opening'], 'shadow', (o['left'] * MM, o['right'] * MM), (FRONT, depth), (o['bottom'] * MM, o['top'] * MM))
     strip_above(part, spec, length, doors_top, joinery_top)
     return parts, length
+
+
+def joined(tiers):
+    """Tiers that meet at the same depth, as one: a filler runs past an open niche."""
+    out = []
+    for bottom, top, back in sorted(tiers):
+        if out and abs(out[-1][1] - bottom) < 1e-9 and abs(out[-1][2] - back) < 1e-9: out[-1] = (out[-1][0], top, back)
+        else: out.append((bottom, top, back))
+    return out
+
+
+def open_niches(modules):
+    """Open units in neighbouring modules at the same heights, as one niche: (u0, u1, bottom, top, lining finish, module edges inside it)."""
+    niches = []
+    for m in modules:
+        for unit in m['units']:
+            if unit['face'] != 'open': continue
+            key = (unit['bottom'] * MM, unit['top'] * MM, unit['lining'])
+            last = niches[-1] if niches else None
+            if last and last[2:5] == key and abs(last[1] - m['u0']) < 1e-9:
+                niches[-1] = (last[0], m['u1'], *key, last[5] + [m['u0']])
+            else:
+                niches.append((m['u0'], m['u1'], *key, []))
+    return niches
+
+
+def lining_parts(part, name, niche, depth):
+    """Bottom, top, back and sides of an open niche, and one divider on each module edge inside it."""
+    u0, u1, bottom, top, lining, edges = niche
+    inner = (bottom + LINING, top - LINING)
+    part('panel', name, lining, (u0, u1), (0, depth), (bottom, bottom + LINING))
+    part('panel', name, lining, (u0, u1), (0, depth), (top - LINING, top))
+    part('panel', name, lining, (u0 + LINING, u1 - LINING), (depth - LINING, depth), inner)
+    for u in (u0, u1 - LINING):
+        part('panel', name, lining, (u, u + LINING), (0, depth), inner)
+    for e in edges:
+        part('panel', name, lining, (e - LINING / 2, e + LINING / 2), (0, depth - LINING), inner)
 
 
 def rows_from(spec, parts):
@@ -187,6 +245,8 @@ def rule_breaks(spec, parts, length):
     is_filler = lambda u: columns[u][0]['kind'] == 'filler'
     if spec['ends']['left'] == 'panel' and not near(edges[0][0], half):
         out.append(('exposed end', f'the first front starts {mm(edges[0][0])} from the end, so it does not lap the end panel'))
+    if spec['ends']['right'] == 'panel' and not near(edges[-1][1], length - half):
+        out.append(('exposed end', f'the last front stops {mm(length - edges[-1][1])} from the end, so it does not lap the end panel'))
     for (a0, a1), (b0, b1) in zip(edges, edges[1:]):
         if not near(b0 - a1, GAP): out.append(('gaps', f'{mm(b0 - a1)} between fronts at {mm(a1)} along the run'))
     first = edges[0][0] - (0 if is_filler(edges[0]) else half)

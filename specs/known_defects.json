@@ -19,7 +19,6 @@
  {"run": "mudroom-bench", "rule": "plinth", "reason": "frozen run: fixed when the run is ported"},
  {"run": "mudroom-bench", "rule": "strip", "reason": "frozen run: fixed when the run is ported"},
  {"run": "hall-cupboard", "rule": "strip", "reason": "the ceiling plan drops the hall ceiling to 2 700: when ported, door tops meet that ceiling and there is no strip"},
- {"run": "living-west", "rule": "nominal size", "reason": "frozen run: fixed when the run is ported"},
  {"run": "media-wall", "rule": "door top", "reason": "frozen run: fixed when the run is ported"},
  {"run": "media-wall", "rule": "door width", "reason": "frozen run: fixed when the run is ported"},
  {"run": "media-wall", "rule": "gaps", "reason": "frozen run: fixed when the run is ported"},

@@ -85,15 +85,15 @@
   "W": 2.23,
   "fronts": 5,
   "id": "laundry-west",
-  "n": 19
+  "n": 17
  },
  "living-west": {
   "D": 0.6,
   "H": 2.9,
   "W": 2.43,
-  "fronts": 9,
+  "fronts": 8,
   "id": "living-west",
-  "n": 22
+  "n": 27
  },
  "media-wall": {
   "D": 0.45,

@@ -1,0 +1,122 @@
+{
+ "run": "living-west",
+ "room": "Living west wall",
+ "storey": "GF",
+ "front_line": {
+  "from": [
+   850,
+   250
+  ],
+  "to": [
+   850,
+   2680
+  ]
+ },
+ "depth": 600,
+ "ends": {
+  "left": "filler",
+  "right": "panel"
+ },
+ "modules": [
+  {
+   "width": 480,
+   "units": [
+    {
+     "face": "doors",
+     "bottom": 100,
+     "top": 1150
+    },
+    {
+     "face": "open",
+     "bottom": 1150,
+     "top": 1450,
+     "lining": "oak veneer"
+    },
+    {
+     "face": "doors",
+     "bottom": 1450,
+     "top": 2800
+    }
+   ]
+  },
+  {
+   "width": 480,
+   "units": [
+    {
+     "face": "doors",
+     "bottom": 100,
+     "top": 1150
+    },
+    {
+     "face": "open",
+     "bottom": 1150,
+     "top": 1450,
+     "lining": "oak veneer"
+    },
+    {
+     "face": "doors",
+     "bottom": 1450,
+     "top": 2800
+    }
+   ]
+  },
+  {
+   "width": 480,
+   "units": [
+    {
+     "face": "doors",
+     "bottom": 100,
+     "top": 1150
+    },
+    {
+     "face": "open",
+     "bottom": 1150,
+     "top": 1450,
+     "lining": "oak veneer"
+    },
+    {
+     "face": "doors",
+     "bottom": 1450,
+     "top": 2800
+    }
+   ]
+  },
+  {
+   "width": 480,
+   "units": [
+    {
+     "face": "doors",
+     "bottom": 100,
+     "top": 2800
+    }
+   ]
+  },
+  {
+   "width": 480,
+   "units": [
+    {
+     "face": "doors",
+     "bottom": 100,
+     "top": 2800
+    }
+   ]
+  }
+ ],
+ "finish": {
+  "fronts": "matt white lacquer",
+  "filler": "matt white lacquer",
+  "end_panel": "matt white lacquer",
+  "carcass": "white carcass board",
+  "strip": "wall colour",
+  "plinth": "black"
+ },
+ "object_names": {
+  "door": "V4 West Cabinet Wall",
+  "filler": "V4 West Cabinet Wall",
+  "end_panel": "V4 West Cabinet Wall",
+  "carcass": "V4 West Cabinet Wall",
+  "plinth": "V4 West Cabinet Wall",
+  "strip": "V4 West Cabinet Wall",
+  "lining": "V4 West Cabinet Wall"
+ }
+}
