@@ -63,6 +63,22 @@ Read from the frozen rows and the sheet notes; each line is spec vocabulary or g
 | Tall unit on a plinth beside a vanity | family bath |
 | A sheet that shows a neighbouring run as context | kitchen north, kitchen west, laundry west and north |
 
+## Found by eye on the sheets
+
+From the visual review of all 18 sheets at `2cfe8d2`. No check finds these; each is on `specs/known_defects.json` with `"source": "review"` and is fixed when its run is ported.
+
+- **laundry-north**, appliance opening: the washer and dryer niche is blank paper behind its label: the niche comes from the spec when the run is ported.
+- **mudroom-bench**, panel labelled as a front: the oak back panel prints 950 x 1940 like a front: it is a panel and gets no size label.
+- **wc-vanity**, mirror cabinet doors: doors print 750 high; en-suite and family bath print 755: one design, one value (1 200 to 2 000).
+- **en-suite-vanity**, mirror cabinet doors: doors print 755 high; the WC prints 750: one design, one value (1 200 to 2 000).
+- **family-bath**, mirror cabinet doors: doors print 755 high; the WC prints 750: one design, one value (1 200 to 2 000).
+- **family-bath**, drawer heights: vanity drawers are 270 + 275; the WC and en-suite are 270 + 270: make them match.
+- **kitchen-west**, appliance opening: the oven niche carries no size: the data only held the oven itself.
+- **kitchen-west**, steel bar: a steel bar on the pantry front is kept as a pull until Mike says whether kitchen fronts have handles.
+- **open decision**, plinth finish: black in some runs, a grey shadow recess in others: waiting on Mike.
+- **hall-cupboard**, strip and door top: the ceiling plan drops the hall ceiling to 2 700, so door tops meet that ceiling and there is no strip above.
+- **walk-in-west, walk-in-east**, door width: top doors are 515 wide, over the 500 limit (12 doors). Ask Mike before choosing a new arrangement or an exception.
+
 ## Frozen runs against the house rules
 
 From `python generators/frozen_rules.py`. The rows carry no modules or face types, so they are read as best they can be: a front is a row of kind `front` in its own sheet view, a door is a front taller than it is wide, and a size within 1 mm of a rule keeps it. Kinds on frozen rows were assigned by rule, so some "fronts" here are backs or mirror parts. The exposed-end, panel-edge and internal-corner rules cannot be read from rows and are not checked. Kitchen door tops are checked against the suspended ceiling at 2 700.

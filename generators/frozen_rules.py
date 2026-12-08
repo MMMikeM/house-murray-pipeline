@@ -88,13 +88,16 @@ def all_frozen_breaks():
 def against_known_defects():
     """The known-defects list as lines to print, the breaks and unassigned rows that are not on it, and the entries nothing needs any more."""
     defects = G.known_defects()
-    listed = {(d['run'], d['rule'], d.get('row')) for d in defects}
+    ported = {spec['run'] for spec in G.load_specs()}
+    # A defect a person found ("source": "review") has no check behind it: it stays until its run is ported, then has to be cleared by hand.
+    listed = {(d['run'], d['rule'], d.get('row')) for d in defects if 'source' not in d}
+    ported_reviews = [f"{d['run']}: {d['rule']} (the run is ported: confirm it is fixed)" for d in defects if 'source' in d and d['run'] in ported]
     found = {(run, rule, None) for run, breaks in all_frozen_breaks().items() for rule, _, _ in breaks}
     found |= {('unassigned', 'no run', r['o']) for r in json.load(open(G.ROWS_FILE))['unassigned']}
     name = lambda key: f'{key[0]}: {key[1]}' + (f' ({key[2]})' if key[2] else '')
     return {'known_defects': [name((d['run'], d['rule'], d.get('row'))) + f": {d['reason']}" for d in defects],
             'unlisted_defects': sorted(name(k) for k in found - listed),
-            'stale_defects': sorted(name(k) for k in listed - found)}
+            'stale_defects': sorted(name(k) for k in listed - found) + ported_reviews}
 
 
 if __name__ == '__main__':
