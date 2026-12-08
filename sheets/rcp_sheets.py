@@ -4,6 +4,7 @@ import sys, json, os
 sys.argv = [sys.argv[0], sys.argv[1] if len(sys.argv) > 1 else 'outR']
 import build_sheets2 as B
 import matplotlib.pyplot as plt
+import house_font  # noqa: F401  pins Inter
 from matplotlib.patches import Rectangle, Circle
 from matplotlib.backends.backend_pdf import PdfPages
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)

@@ -4,6 +4,7 @@ import math, os, sys, shutil, json
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import house_font  # noqa: F401  pins Inter
 import matplotlib.patheffects as pe
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import FancyArrowPatch, Rectangle, PathPatch, Arc

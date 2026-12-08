@@ -9,6 +9,7 @@ The Blender file (C:\Users\Mike\Downloads\GH7_designer_v4_nw_kitchen.blend) also
   - `rcp_sheets.py <outdir>` -> Ceiling plans (draft).pdf. Reads `archive/_previews/rcp.json`; imports build_sheets2.
   - `joinery_sheets.py <outdir>` -> Joinery drawings.pdf + J-xx.png. Reads `joinery_patched.json` next to it (box rows exported from the model, hand-patched since).
   - `elev_sheets.py <imgdir> <out.pdf>` -> Elevations.pdf from the four elevation renders (e_n, e_e, e_s, e_w) in `V4 Site/Contractor set/`.
+  - Font: every sheet uses Inter, bundled in `sheets/fonts/` (SIL Open Font Licence) and pinned by `house_font.py`, so output matches whatever is installed on the machine.
   - Set `HOUSE_RENDERS` to the renders folder (e.g. `C:\Users\Mike\Documents\renders`); default is the cloud path.
 - `generators/` - kitchen (`v5_kitchen_runs`) and walk-in (`v4_walkin`) generators, same as the text blocks in the .blend.
 - `device_tools/` - `booklet_pil.py <imgdir> <out.pdf>` (render booklet), `contact.py <dir> <out.jpg> ids...` (contact sheets).

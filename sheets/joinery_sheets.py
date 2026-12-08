@@ -5,6 +5,7 @@ import json, sys, os
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import house_font  # noqa: F401  pins Inter
 from matplotlib.patches import Rectangle
 from matplotlib.backends.backend_pdf import PdfPages
 

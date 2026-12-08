@@ -4,6 +4,7 @@ usage: python3 elev_sheets.py <image dir> <out pdf>
 import sys, os
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, matplotlib.patheffects as pe
+import house_font  # noqa: F401  pins Inter
 from matplotlib.patches import Rectangle
 from matplotlib.backends.backend_pdf import PdfPages
 from PIL import Image
