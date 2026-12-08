@@ -9,9 +9,7 @@
    3.853,
    2.3985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "OF Cupboard Top Door 1",
@@ -23,9 +21,7 @@
    3.853,
    2.7985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "OF Cupboard Door 2",
@@ -37,9 +33,7 @@
    3.853,
    2.3985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "OF Cupboard Top Door 2",
@@ -51,9 +45,7 @@
    3.853,
    2.7985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "OF Cupboard Door 3",
@@ -65,9 +57,7 @@
    3.853,
    2.3985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "OF Cupboard Top Door 3",
@@ -79,9 +69,7 @@
    3.853,
    2.7985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "OF Cupboard Door 4",
@@ -93,9 +81,7 @@
    3.853,
    2.3985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "OF Cupboard Top Door 4",
@@ -107,9 +93,7 @@
    3.853,
    2.7985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "OF Cupboard Door 5",
@@ -121,9 +105,7 @@
    3.853,
    2.3985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "OF Cupboard Top Door 5",
@@ -135,9 +117,7 @@
    3.853,
    2.7985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "OF Cupboard Pull 1",
@@ -149,9 +129,7 @@
    3.834,
    1.21
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "OF Cupboard Pull 2",
@@ -163,9 +141,7 @@
    3.834,
    1.21
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "OF Cupboard Pull 3",
@@ -177,9 +153,7 @@
    3.834,
    1.21
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "OF Cupboard Pull 4",
@@ -191,9 +165,7 @@
    3.834,
    1.21
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "OF Cupboard Pull 5",
@@ -205,9 +177,7 @@
    3.834,
    1.21
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "OF Cupboards Carcass",
@@ -219,9 +189,7 @@
    4.454,
    3.0
   ],
-  "m": "White Matt Carcass",
-  "nf": 6,
-  "hid": false
+  "m": "White Matt Carcass"
  },
  {
   "o": "OF Cupboards End Panel",
@@ -233,9 +201,7 @@
    4.454,
    2.997
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "OF Cupboards Plinth",
@@ -247,9 +213,7 @@
    3.904,
    0.1
   ],
-  "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false
+  "m": "Gap Shadow"
  },
  {
   "o": "OF Cupboards Filler",
@@ -262,8 +226,6 @@
    2.7985
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -277,8 +239,6 @@
    3.0
   ],
   "m": "Render White",
-  "nf": 6,
-  "hid": false,
   "tag": "bulkhead"
  }
 ]

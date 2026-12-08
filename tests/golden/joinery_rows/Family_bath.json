@@ -9,9 +9,7 @@
    2.092,
    5.292
   ],
-  "m": "White Matt Carcass",
-  "nf": 6,
-  "hid": false
+  "m": "White Matt Carcass"
  },
  {
   "o": "FB Cabinet Bottom",
@@ -23,9 +21,7 @@
    2.11,
    4.5331
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "FB Cabinet Door 1",
@@ -37,9 +33,7 @@
    2.047,
    5.2899
   ],
-  "m": "White Matt Carcass",
-  "nf": 6,
-  "hid": false
+  "m": "White Matt Carcass"
  },
  {
   "o": "FB Cabinet Door 2",
@@ -51,9 +45,7 @@
    1.6585,
    5.2899
   ],
-  "m": "White Matt Carcass",
-  "nf": 6,
-  "hid": false
+  "m": "White Matt Carcass"
  },
  {
   "o": "FB Cabinet Door Mirror 1",
@@ -65,9 +57,7 @@
    2.046,
    5.2887
   ],
-  "m": "Mirror",
-  "nf": 6,
-  "hid": false
+  "m": "Mirror"
  },
  {
   "o": "FB Cabinet Door Mirror 2",
@@ -79,9 +69,7 @@
    1.6575,
    5.2887
   ],
-  "m": "Mirror",
-  "nf": 6,
-  "hid": false
+  "m": "Mirror"
  },
  {
   "o": "FB Cabinet Light Bar Back L",
@@ -93,9 +81,7 @@
    2.092,
    5.292
   ],
-  "m": "White Matt Carcass",
-  "nf": 6,
-  "hid": false
+  "m": "White Matt Carcass"
  },
  {
   "o": "FB Cabinet Light Bar Back R",
@@ -107,9 +93,7 @@
    1.273,
    5.292
   ],
-  "m": "White Matt Carcass",
-  "nf": 6,
-  "hid": false
+  "m": "White Matt Carcass"
  },
  {
   "o": "FB Cabinet Light Bar L",
@@ -121,9 +105,7 @@
    2.092,
    5.292
   ],
-  "m": "LED Diffuser Opal",
-  "nf": 6,
-  "hid": false
+  "m": "LED Diffuser Opal"
  },
  {
   "o": "FB Cabinet Light Bar R",
@@ -135,9 +117,7 @@
    1.273,
    5.292
   ],
-  "m": "LED Diffuser Opal",
-  "nf": 6,
-  "hid": false
+  "m": "LED Diffuser Opal"
  },
  {
   "o": "FB Cabinet Shelf 1",
@@ -149,9 +129,7 @@
    2.047,
    4.7861
   ],
-  "m": "Glass",
-  "nf": 6,
-  "hid": false
+  "m": "Glass"
  },
  {
   "o": "FB Cabinet Shelf 2",
@@ -163,9 +141,7 @@
    2.047,
    5.0524
   ],
-  "m": "Glass",
-  "nf": 6,
-  "hid": false
+  "m": "Glass"
  },
  {
   "o": "FB Cabinet Side L",
@@ -177,9 +153,7 @@
    2.11,
    5.312
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "FB Cabinet Side R",
@@ -191,9 +165,7 @@
    1.228,
    5.312
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "FB Cabinet Top",
@@ -205,9 +177,7 @@
    2.11,
    5.312
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "FB Cabinet Under Light 1",
@@ -219,9 +189,7 @@
    2.05,
    4.5153
   ],
-  "m": "LED Diffuser Opal",
-  "nf": 6,
-  "hid": false
+  "m": "LED Diffuser Opal"
  },
  {
   "o": "FB Tall Unit Carcass",
@@ -233,9 +201,7 @@
    3.239,
    5.965
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "FB Tall Unit Door High 1",
@@ -247,9 +213,7 @@
    3.2374,
    5.963
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "FB Tall Unit Door Low 1",
@@ -261,9 +225,7 @@
    3.2374,
    5.27
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "FB Tall Unit LED",
@@ -275,9 +237,7 @@
    3.2186,
    3.645
   ],
-  "m": "LED Diffuser Opal",
-  "nf": 6,
-  "hid": false
+  "m": "LED Diffuser Opal"
  },
  {
   "o": "FB Tall Unit Plinth",
@@ -289,9 +249,7 @@
    3.239,
    3.412
   ],
-  "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false
+  "m": "Gap Shadow"
  },
  {
   "o": "FB Vanity Carcass",
@@ -303,10 +261,7 @@
    2.091,
    4.0587
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false,
-  "r12": 1
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "FB Vanity Drawer 1",
@@ -318,10 +273,7 @@
    2.11,
    4.079
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false,
-  "r12": 1
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "FB Vanity Drawer 2",
@@ -333,10 +285,7 @@
    2.11,
    3.786
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false,
-  "r12": 1
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "FB Vanity End Panel",
@@ -348,10 +297,7 @@
    2.11,
    4.0668
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false,
-  "r12": 1
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "FB Vanity Groove 1",
@@ -363,9 +309,6 @@
    2.11,
    3.807
   ],
-  "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false,
-  "r12": 1
+  "m": "Gap Shadow"
  }
 ]

@@ -9,9 +9,7 @@
    6.17,
    3.412
   ],
-  "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false
+  "m": "Gap Shadow"
  },
  {
   "o": "V4 Laundry Fit Gaps",
@@ -23,9 +21,7 @@
    6.8,
    3.412
   ],
-  "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false
+  "m": "Gap Shadow"
  },
  {
   "o": "V4 Laundry Fit Gaps",
@@ -37,9 +33,7 @@
    5.6,
    3.412
   ],
-  "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false
+  "m": "Gap Shadow"
  },
  {
   "o": "V4 Laundry Fit Doors",
@@ -51,9 +45,7 @@
    6.053,
    6.109
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Laundry Fit Doors",
@@ -65,9 +57,7 @@
    6.119,
    6.109
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Laundry Fit Doors",
@@ -79,9 +69,7 @@
    6.119,
    6.109
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Laundry Fit Doors",
@@ -93,9 +81,7 @@
    6.119,
    6.109
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Laundry Fit Doors",
@@ -107,9 +93,7 @@
    5.098,
    4.179
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Laundry Fit Doors",
@@ -121,9 +105,7 @@
    5.597,
    4.179
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Laundry Fit Doors",
@@ -135,9 +117,7 @@
    5.098,
    6.109
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Laundry Fit Doors",
@@ -149,9 +129,7 @@
    5.597,
    6.109
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Laundry Fit Fillers",
@@ -164,8 +142,6 @@
    6.109
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -179,8 +155,6 @@
    6.109
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -194,8 +168,6 @@
    4.179
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -209,8 +181,6 @@
    6.109
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -223,9 +193,7 @@
    6.8,
    6.112
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Laundry Fit Joinery",
@@ -237,9 +205,7 @@
    6.8,
    6.112
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Laundry Fit Joinery",
@@ -251,9 +217,7 @@
    6.8,
    6.112
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Laundry Fit Joinery",
@@ -265,9 +229,7 @@
    6.8,
    6.112
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Laundry Fit Joinery",
@@ -279,9 +241,7 @@
    5.6,
    4.182
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Laundry Fit Joinery",
@@ -293,9 +253,7 @@
    5.6,
    6.112
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Laundry Fit Fascia",
@@ -308,8 +266,6 @@
    6.3
   ],
   "m": "Render White",
-  "nf": 6,
-  "hid": false,
   "tag": "bulkhead"
  },
  {
@@ -323,8 +279,6 @@
    6.3
   ],
   "m": "Render White",
-  "nf": 6,
-  "hid": false,
   "tag": "bulkhead"
  },
  {
@@ -337,8 +291,6 @@
    6.8,
    5.162
   ],
-  "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false
+  "m": "Gap Shadow"
  }
 ]

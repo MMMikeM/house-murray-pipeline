@@ -1,4 +1,4 @@
-"""Joinery design-intent sheets from mesh-island boxes (joinery.json exported from Blender).
+"""Joinery design-intent sheets from the joinery rows in joinery_patched.json.
 usage: python3 joinery_sheets.py outdir
 """
 import json, sys, os
@@ -34,7 +34,6 @@ PROJ = {
 }
 FREESTANDING = {'J-04'}
 NOCHAIN = {'J-10', 'J-15', 'J-16'}
-CUTS = {}
 SKIP = {'J-10': ('V4 WC Shelf',)}
 FACING = {'N': 'north', 'S': 'south', 'W': 'west', 'E': 'east'}
 
@@ -144,7 +143,6 @@ def dim_v(ax, a, b, x, txt=None, fs=7.5, tick=0.02, side='left'):
 def sheet(pdf, outdir, no, title, groups, view, flt, storey, notes, data, ann_e=(), ann_p=()):
     ph, pd_ = PROJ[view]
     R = []
-    extra = []
     for x in (x for g in groups for x in data[g]):
         b = flt(x['b'])
         if b is None or x['o'] in SKIP.get(no, ()):
@@ -153,19 +151,9 @@ def sheet(pdf, outdir, no, title, groups, view, flt, storey, notes, data, ann_e=
             continue
         if no in ('J-01', 'J-02', 'J-03') and b[5] > 2.7:
             b = list(b); b[5] = 2.7
-        if no in CUTS:                       # an open bay: split anything that runs across it
-            lo, hi = CUTS[no]
-            if b[1] >= lo - 1e-3 and b[4] <= hi + 1e-3:
-                continue
-            if b[1] < lo - 1e-3 and b[4] > hi + 1e-3:
-                extra.append((b[:4] + [lo] + b[5:], x)); b = b[:1] + [hi] + b[2:]
         h0, h1 = ph(b)
         d0, d1 = pd_(b)
         R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], nolabel=x.get('tag') in ('back', 'bulkhead', 'filler')))
-    for b, x in extra:
-        h0, h1 = ph(b)
-        d0, d1 = pd_(b)
-        R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o']))
     zmin = min(r['v0'] for r in R)
     z0 = FFL[storey] if storey == 1 else (zmin if abs(zmin - FFL[storey]) < 0.02 else FFL[storey])
     if any(r['o'].startswith('WC Vanity') for r in R): z0 = 0.012   # WC floor tile top in the model

@@ -9,9 +9,7 @@
    3.865,
    5.7105
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "WR Bedroom 1 Top Door 1",
@@ -23,9 +21,7 @@
    3.865,
    6.1105
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "WR Bedroom 1 Door 2",
@@ -37,9 +33,7 @@
    3.865,
    5.7105
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "WR Bedroom 1 Top Door 2",
@@ -51,9 +45,7 @@
    3.865,
    6.1105
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "WR Bedroom 1 Door 3",
@@ -65,9 +57,7 @@
    3.865,
    5.7105
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "WR Bedroom 1 Top Door 3",
@@ -79,9 +69,7 @@
    3.865,
    6.1105
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "WR Bedroom 1 Door 4",
@@ -93,9 +81,7 @@
    3.865,
    5.7105
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "WR Bedroom 1 Top Door 4",
@@ -107,9 +93,7 @@
    3.865,
    6.1105
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "WR Bedroom 1 Pull 1",
@@ -121,9 +105,7 @@
    3.846,
    4.51
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "WR Bedroom 1 Pull 2",
@@ -135,9 +117,7 @@
    3.846,
    4.51
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "WR Bedroom 1 Pull 3",
@@ -149,9 +129,7 @@
    3.846,
    4.51
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "WR Bedroom 1 Pull 4",
@@ -163,9 +141,7 @@
    3.846,
    4.51
   ],
-  "m": "Oak Furniture HQ",
-  "nf": 6,
-  "hid": false
+  "m": "Oak Furniture HQ"
  },
  {
   "o": "WR Bedroom 1 Carcass",
@@ -177,9 +153,7 @@
    4.446,
    6.3
   ],
-  "m": "White Matt Carcass",
-  "nf": 6,
-  "hid": false
+  "m": "White Matt Carcass"
  },
  {
   "o": "WR Bedroom 1 End Panel",
@@ -191,9 +165,7 @@
    4.446,
    6.297
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "WR Bedroom 1 Plinth",
@@ -205,9 +177,7 @@
    3.916,
    3.412
   ],
-  "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false
+  "m": "Gap Shadow"
  },
  {
   "o": "WR Bedroom 1 Filler",
@@ -220,8 +190,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -235,8 +203,6 @@
    6.3
   ],
   "m": "Render White",
-  "nf": 6,
-  "hid": false,
   "tag": "bulkhead"
  }
 ]

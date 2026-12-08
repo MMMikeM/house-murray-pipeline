@@ -9,9 +9,7 @@
    5.05,
    2.7
   ],
-  "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false
+  "m": "Gap Shadow"
  },
  {
   "o": "DV2 Hall Tall Unit",
@@ -23,9 +21,7 @@
    5.675,
    2.69
   ],
-  "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false
+  "m": "Gap Shadow"
  },
  {
   "o": "DV2 Hall Tall Unit",
@@ -37,9 +33,7 @@
    5.05,
    0.1
   ],
-  "m": "Black Glass",
-  "nf": 6,
-  "hid": false
+  "m": "Black Glass"
  },
  {
   "o": "DV2 Hall Tall Unit",
@@ -51,9 +45,7 @@
    5.655,
    0.1
   ],
-  "m": "Black Glass",
-  "nf": 6,
-  "hid": false
+  "m": "Black Glass"
  },
  {
   "o": "DV2 Hall Tall Unit",
@@ -65,9 +57,7 @@
    4.465,
    2.7
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "DV2 Hall Tall Unit",
@@ -80,8 +70,6 @@
    2.699
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -94,9 +82,7 @@
    4.8435,
    2.398
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "DV2 Hall Tall Unit",
@@ -108,9 +94,7 @@
    4.8435,
    2.699
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "DV2 Hall Tall Unit",
@@ -122,9 +106,7 @@
    5.2435,
    2.398
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "DV2 Hall Tall Unit",
@@ -136,9 +118,7 @@
    5.2435,
    2.699
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "DV2 Hall Tall Unit",
@@ -150,9 +130,7 @@
    5.6435,
    2.398
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "DV2 Hall Tall Unit",
@@ -164,9 +142,7 @@
    5.6435,
    2.699
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 Hall Cupboard Head",
@@ -178,8 +154,6 @@
    5.675,
    3.0
   ],
-  "m": "Render White",
-  "nf": 2,
-  "hid": false
+  "m": "Render White"
  }
 ]

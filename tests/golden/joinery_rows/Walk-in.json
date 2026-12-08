@@ -10,8 +10,6 @@
    6.0
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "upright"
  },
  {
@@ -25,8 +23,6 @@
    6.0
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "upright"
  },
  {
@@ -40,8 +36,6 @@
    6.0
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "upright"
  },
  {
@@ -55,8 +49,6 @@
    6.0
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "upright"
  },
  {
@@ -70,8 +62,6 @@
    6.0
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "top"
  },
  {
@@ -85,8 +75,6 @@
    3.392
   ],
   "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false,
   "tag": "plinth"
  },
  {
@@ -100,8 +88,6 @@
    3.412
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "bottom"
  },
  {
@@ -115,8 +101,6 @@
    4.012
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "shelf"
  },
  {
@@ -130,8 +114,6 @@
    5.4
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "hat shelf"
  },
  {
@@ -145,8 +127,6 @@
    5.98
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "back"
  },
  {
@@ -160,8 +140,6 @@
    5.38
   ],
   "m": "LED Diffuser Opal Low",
-  "nf": 6,
-  "hid": false,
   "tag": "led"
  },
  {
@@ -175,8 +153,6 @@
    5.1625
   ],
   "m": "Black Steel",
-  "nf": 6,
-  "hid": false,
   "tag": "rail"
  },
  {
@@ -190,8 +166,6 @@
    3.712
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "shelf"
  },
  {
@@ -205,8 +179,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "door"
  },
  {
@@ -220,8 +192,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "door"
  },
  {
@@ -235,8 +205,6 @@
    5.42
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "bridge"
  },
  {
@@ -250,8 +218,6 @@
    5.98
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "back"
  },
  {
@@ -265,8 +231,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "door"
  },
  {
@@ -280,8 +244,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "door"
  },
  {
@@ -295,8 +257,6 @@
    3.392
   ],
   "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false,
   "tag": "plinth"
  },
  {
@@ -310,8 +270,6 @@
    3.412
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "bottom"
  },
  {
@@ -325,8 +283,6 @@
    4.012
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "shelf"
  },
  {
@@ -340,8 +296,6 @@
    5.4
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "hat shelf"
  },
  {
@@ -355,8 +309,6 @@
    5.98
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "back"
  },
  {
@@ -370,8 +322,6 @@
    5.38
   ],
   "m": "LED Diffuser Opal Low",
-  "nf": 6,
-  "hid": false,
   "tag": "led"
  },
  {
@@ -385,8 +335,6 @@
    5.1625
   ],
   "m": "Black Steel",
-  "nf": 6,
-  "hid": false,
   "tag": "rail"
  },
  {
@@ -400,8 +348,6 @@
    3.712
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "shelf"
  },
  {
@@ -415,8 +361,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "door"
  },
  {
@@ -430,8 +374,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "door"
  },
  {
@@ -445,8 +387,6 @@
    5.4
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -460,8 +400,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -475,8 +413,6 @@
    5.4
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -490,8 +426,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -505,8 +439,6 @@
    6.3
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "bulkhead"
  },
  {
@@ -520,8 +452,6 @@
    6.0
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "upright"
  },
  {
@@ -535,8 +465,6 @@
    6.0
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "upright"
  },
  {
@@ -550,8 +478,6 @@
    6.0
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "upright"
  },
  {
@@ -565,8 +491,6 @@
    6.0
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "upright"
  },
  {
@@ -580,8 +504,6 @@
    6.0
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "top"
  },
  {
@@ -595,8 +517,6 @@
    3.392
   ],
   "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false,
   "tag": "plinth"
  },
  {
@@ -610,8 +530,6 @@
    3.412
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "bottom"
  },
  {
@@ -625,8 +543,6 @@
    4.012
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "shelf"
  },
  {
@@ -640,8 +556,6 @@
    5.4
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "hat shelf"
  },
  {
@@ -655,8 +569,6 @@
    5.98
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "back"
  },
  {
@@ -670,8 +582,6 @@
    5.38
   ],
   "m": "LED Diffuser Opal Low",
-  "nf": 6,
-  "hid": false,
   "tag": "led"
  },
  {
@@ -685,8 +595,6 @@
    5.1625
   ],
   "m": "Black Steel",
-  "nf": 6,
-  "hid": false,
   "tag": "rail"
  },
  {
@@ -700,8 +608,6 @@
    3.992
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "divider"
  },
  {
@@ -715,8 +621,6 @@
    3.7105
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "drawer"
  },
  {
@@ -730,8 +634,6 @@
    4.0105
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "drawer"
  },
  {
@@ -745,8 +647,6 @@
    3.7105
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "drawer"
  },
  {
@@ -760,8 +660,6 @@
    4.0105
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "drawer"
  },
  {
@@ -775,8 +673,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "door"
  },
  {
@@ -790,8 +686,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "door"
  },
  {
@@ -805,8 +699,6 @@
    3.392
   ],
   "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false,
   "tag": "plinth"
  },
  {
@@ -820,8 +712,6 @@
    3.412
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "bottom"
  },
  {
@@ -835,8 +725,6 @@
    4.012
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "shelf"
  },
  {
@@ -850,8 +738,6 @@
    5.4
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "hat shelf"
  },
  {
@@ -865,8 +751,6 @@
    5.98
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "back"
  },
  {
@@ -880,8 +764,6 @@
    5.38
   ],
   "m": "LED Diffuser Opal Low",
-  "nf": 6,
-  "hid": false,
   "tag": "led"
  },
  {
@@ -895,8 +777,6 @@
    5.1625
   ],
   "m": "Black Steel",
-  "nf": 6,
-  "hid": false,
   "tag": "rail"
  },
  {
@@ -910,8 +790,6 @@
    3.992
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "divider"
  },
  {
@@ -925,8 +803,6 @@
    3.7105
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "drawer"
  },
  {
@@ -940,8 +816,6 @@
    4.0105
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "drawer"
  },
  {
@@ -955,8 +829,6 @@
    3.7105
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "drawer"
  },
  {
@@ -970,8 +842,6 @@
    4.0105
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "drawer"
  },
  {
@@ -985,8 +855,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "door"
  },
  {
@@ -1000,8 +868,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "door"
  },
  {
@@ -1015,8 +881,6 @@
    3.392
   ],
   "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false,
   "tag": "plinth"
  },
  {
@@ -1030,8 +894,6 @@
    3.412
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "bottom"
  },
  {
@@ -1045,8 +907,6 @@
    4.012
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "shelf"
  },
  {
@@ -1060,8 +920,6 @@
    5.4
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "hat shelf"
  },
  {
@@ -1075,8 +933,6 @@
    5.98
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "back"
  },
  {
@@ -1090,8 +946,6 @@
    5.38
   ],
   "m": "LED Diffuser Opal Low",
-  "nf": 6,
-  "hid": false,
   "tag": "led"
  },
  {
@@ -1105,8 +959,6 @@
    5.1625
   ],
   "m": "Black Steel",
-  "nf": 6,
-  "hid": false,
   "tag": "rail"
  },
  {
@@ -1120,8 +972,6 @@
    3.992
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "divider"
  },
  {
@@ -1135,8 +985,6 @@
    3.7105
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "drawer"
  },
  {
@@ -1150,8 +998,6 @@
    4.0105
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "drawer"
  },
  {
@@ -1165,8 +1011,6 @@
    3.7105
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "drawer"
  },
  {
@@ -1180,8 +1024,6 @@
    4.0105
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "drawer"
  },
  {
@@ -1195,8 +1037,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "door"
  },
  {
@@ -1210,8 +1050,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "door"
  },
  {
@@ -1225,8 +1063,6 @@
    5.4
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -1240,8 +1076,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -1255,8 +1089,6 @@
    5.4
   ],
   "m": "Oak",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -1270,8 +1102,6 @@
    6.1105
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  },
  {
@@ -1285,8 +1115,6 @@
    6.3
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "bulkhead"
  }
 ]

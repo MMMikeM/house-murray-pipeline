@@ -9,9 +9,7 @@
    2.62,
    0.1
   ],
-  "m": "Black Glass",
-  "nf": 6,
-  "hid": false
+  "m": "Black Glass"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -23,9 +21,7 @@
    1.72,
    1.15
   ],
-  "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false
+  "m": "Gap Shadow"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -37,9 +33,7 @@
    1.72,
    2.8
   ],
-  "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false
+  "m": "Gap Shadow"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -51,9 +45,7 @@
    2.66,
    2.8
   ],
-  "m": "Gap Shadow",
-  "nf": 6,
-  "hid": false
+  "m": "Gap Shadow"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -66,8 +58,6 @@
    3.0
   ],
   "m": "Render White",
-  "nf": 6,
-  "hid": false,
   "tag": "bulkhead"
  },
  {
@@ -80,9 +70,7 @@
    0.7585,
    1.1485
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -94,9 +82,7 @@
    0.7585,
    2.7985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -108,9 +94,7 @@
    1.2385,
    1.1485
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -122,9 +106,7 @@
    1.2385,
    2.7985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -136,9 +118,7 @@
    1.7185,
    1.1485
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -150,9 +130,7 @@
    1.7185,
    2.7985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -164,9 +142,7 @@
    2.1985,
    2.7985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -178,9 +154,7 @@
    2.6785,
    2.7985
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -192,9 +166,7 @@
    1.72,
    1.168
   ],
-  "m": "Oak",
-  "nf": 6,
-  "hid": false
+  "m": "Oak"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -206,9 +178,7 @@
    1.72,
    1.45
   ],
-  "m": "Oak",
-  "nf": 6,
-  "hid": false
+  "m": "Oak"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -220,9 +190,7 @@
    0.298,
    1.432
   ],
-  "m": "Oak",
-  "nf": 6,
-  "hid": false
+  "m": "Oak"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -234,9 +202,7 @@
    1.72,
    1.432
   ],
-  "m": "Oak",
-  "nf": 6,
-  "hid": false
+  "m": "Oak"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -248,9 +214,7 @@
    1.702,
    1.432
   ],
-  "m": "Oak",
-  "nf": 6,
-  "hid": false
+  "m": "Oak"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -262,9 +226,7 @@
    0.769,
    1.432
   ],
-  "m": "Oak",
-  "nf": 6,
-  "hid": false
+  "m": "Oak"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -276,9 +238,7 @@
    1.249,
    1.432
   ],
-  "m": "Oak",
-  "nf": 6,
-  "hid": false
+  "m": "Oak"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -290,9 +250,7 @@
    2.68,
    2.8
   ],
-  "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false
+  "m": "Matt White Joinery"
  },
  {
   "o": "V4 West Cabinet Wall",
@@ -305,8 +263,6 @@
    2.7985
   ],
   "m": "Matt White Joinery",
-  "nf": 6,
-  "hid": false,
   "tag": "filler"
  }
 ]
