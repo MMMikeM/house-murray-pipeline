@@ -1,19 +1,5 @@
 [
  {
-  "o": "ES Bench Base",
-  "b": [
-   1.2,
-   4.5,
-   3.312,
-   1.4895,
-   5.604,
-   3.732
-  ],
-  "m": "Tile Glazed Ink 7.5x30",
-  "nf": 6,
-  "hid": false
- },
- {
   "o": "ES L Cabinet Back",
   "b": [
    1.2,
@@ -593,21 +579,6 @@
   ],
   "m": "Gap Shadow",
   "nf": 6,
-  "hid": false,
-  "r12": 1
- },
- {
-  "o": "ES Vanity Hand Towel",
-  "b": [
-   1.265,
-   5.8596,
-   3.724,
-   1.585,
-   5.9024,
-   4.039999999999999
-  ],
-  "m": "Linen Ochre",
-  "nf": 544,
   "hid": false,
   "r12": 1
  },

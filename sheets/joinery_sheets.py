@@ -18,11 +18,11 @@ COL = {
     'Oak': '#dcbd8f', 'Oak Furniture HQ': '#dcbd8f',
     'Gap Shadow': '#8c8c8c', 'Black Glass': '#2b2b2b',
     'Appliance Steel': '#a9adb1', 'Brushed Steel': '#a9adb1', 'Black Steel': '#2b2b2b',
-    'Sink Composite Black': '#2b2b2b', 'Mirror': '#cfe4ee', 'Glass': '#e4f0f4',
+    'Mirror': '#cfe4ee', 'Glass': '#e4f0f4',
     'LED Diffuser Opal': '#ffe9a6', 'LED Diffuser Opal Low': '#ffe9a6', 'LED Strip Opal': '#ffe9a6', 'KL Ceiling Matte': '#ececec',
 }
 LEGEND = [('#ffffff', 'Matt white fronts / panels'), ('#dcbd8f', 'Oak'),
-          ('#8c8c8c', 'Recess, shadow gap or open niche'), ('#2b2b2b', 'Recessed plinth, black appliance or sink'),
+          ('#8c8c8c', 'Recess, shadow gap or open niche'), ('#2b2b2b', 'Recessed plinth, black steel rail or hooks'),
           ('#a9adb1', 'Steel'), ('#cfe4ee', 'Mirror'), ('#ffe9a6', 'LED strip')]
 
 # view dir = the way you face. h = horizontal on the sheet, d = depth (larger = further away)
@@ -35,7 +35,7 @@ PROJ = {
 FREESTANDING = {'J-04'}
 NOCHAIN = {'J-10', 'J-15', 'J-16'}
 CUTS = {}
-SKIP = {'J-10': ('V4 WC Shelf',), 'J-01': ('KL Ceiling',), 'J-02': ('KL Ceiling',), 'J-03': ('KL Ceiling',), 'J-04': ('KL Ceiling',)}
+SKIP = {'J-10': ('V4 WC Shelf',)}
 FACING = {'N': 'north', 'S': 'south', 'W': 'west', 'E': 'east'}
 
 
@@ -51,9 +51,9 @@ def box(xmin=-99, xmax=99, ymin=-99, ymax=99, zmin=-99, zmax=99):
 # (sheet no, title, groups, view, filter, storey, notes)
 VIEWS = [
     ('J-01', 'Kitchen: west run with oven tower and pantry tall', ['Kitchen', 'Mudroom'], 'W', box(xmin=1.2, xmax=1.83, ymin=3.85, ymax=7.094), 0,
-     ['Black panel in the tall unit = built-in oven position.', 'Steel strip under the oak wall units = integrated extractor, 900 wide, over the hob.'], [(0.92, 1.36, 'OVEN'), (0.3, 1.36, 'microwave\nbehind door'), (2.29, 1.0, 'HOB below, extractor above')], ()),
+     ['Grey opening in the tall unit = built-in oven niche.', 'Integrated extractor, 900 wide, housed under the oak wall units.'], [(0.92, 1.36, 'OVEN'), (0.3, 1.36, 'microwave\nbehind door'), (2.29, 1.0, 'extractor above')], ()),
     ('J-02', 'Kitchen: north run under the window', ['Kitchen'], 'N', box(ymin=7.075, xmin=1.2, xmax=5.72), 0,
-     ['Window sits below the wall units.'], [(0.29, 0.48, 'west run\nsee J-01'), (4.23, 0.48, 'east run\nsee J-03'), (0.29, 2.34, 'west run\nsee J-01'), (4.23, 2.34, 'east run\nsee J-03'), (2.26, 1.52, 'WINDOW')], [(2.26, 0.27, 'sink 760 x 450')]),
+     ['Window sits below the wall units.'], [(0.29, 0.48, 'west run\nsee J-01'), (4.23, 0.48, 'east run\nsee J-03'), (0.29, 2.34, 'west run\nsee J-01'), (4.23, 2.34, 'east run\nsee J-03'), (2.26, 1.52, 'WINDOW')], ()),
     ('J-03', 'Kitchen: east run with fridge housing', ['Kitchen'], 'E', box(xmin=5.09, xmax=5.73, ymin=4.45, ymax=7.094), 0,
      ['Open void between the two full-height panels = fridge-freezer space, 900 clear.'], [(1.585, 1.3, 'FRIDGE-FREEZER\nspace, 900 clear')], [(1.585, 0.3, 'fridge-freezer')]),
     ('J-04', 'Kitchen island', ['Kitchen'], 'W', box(xmin=2.9, xmax=4.01, ymin=4.44, ymax=5.98, zmax=1.0), 0,
@@ -63,8 +63,8 @@ VIEWS = [
     ('J-07', 'Living room: west cabinet wall', ['Living west wall'], 'W', box(), 0, ['Oak-lined open niche between the lower and upper doors.', '30 filler at the south wall; the north door laps the end panel.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, about 100 at a 2 900 ceiling: scribe it to the ceiling on site. No door taller than 2 700.']),
     ('J-08', 'Living room: media wall', ['Media wall'], 'E', box(), 0, ['Central recess for the TV. Open shelves both ends with LED strips under.', 'Top band: cut-out for the AC linear supply grille, 2 040 long x 140 high, centred on the unit, 2 755 to 2 895 above the floor. The supply duct runs inside the top of the unit: keep the void clear.']),
     ('J-09', 'Office cupboards', ['Office'], 'N', box(xmin=11.4, ymin=3.7, ymax=4.5), 0, ['Five 480 modules. Oak pulls: doors 1+2 and 3+4 as pairs, door 5 single.', 'West end exposed: door laps the end panel. East end: 30 filler to the wall.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, about 100 at a 2 900 ceiling: scribe it to the ceiling on site. No door taller than 2 700.']),
-    ('J-10', 'Downstairs WC: vanity and mirror cabinet', ['WC'], 'W', box(xmin=8.3, xmax=9.0, ymin=5.7, ymax=7.0), 0, ['Wall-hung vanity, LED strip under.', 'Vanity underside 200 above the finished floor.', 'Mirror cabinet from 1 200 to 2 000 above the finished floor.', 'Basin and tap are not part of the joinery.']),
-    ('J-11', 'Laundry: west run', ['Laundry'], 'W', box(xmax=9.06), 1, [], [(1.88, 1.3, 'blind corner behind\nthe north run\n(see J-12)')], [(0.53, 0.42, 'prep bowl')]),
+    ('J-10', 'Downstairs WC: vanity and mirror cabinet', ['WC'], 'W', box(xmin=8.3, xmax=9.0, ymin=5.7, ymax=7.0), 0, ['Wall-hung vanity, LED strip under.', 'Vanity underside 200 above the finished floor.', 'Mirror cabinet from 1 200 to 2 000 above the finished floor.']),
+    ('J-11', 'Laundry: west run', ['Laundry'], 'W', box(xmax=9.06), 1, [], [(1.88, 1.3, 'blind corner behind\nthe north run\n(see J-12)')], ()),
     ('J-12', 'Laundry: north run and machine stack', ['Laundry'], 'N', box(ymin=6.09), 1, ['Washer and dryer stacked, cupboard over.'], [(0.3, 1.3, 'west run\ntall unit\n(see J-11)'), (1.56, 1.02, 'washer below, dryer above')], ()),
     ('J-13', 'Walk-in wardrobe: west run', ['Walk-in'], 'W', box(xmax=4.0), 1,
      ['Three 1030 modules, 600 deep, with a 30 filler at each wall.',
@@ -78,8 +78,8 @@ VIEWS = [
       'Oak carcass and back. Black rail 25 dia, centre 1840 above the floor. LED strip 4000 K under each hat shelf.',
       'Low zone: twelve oak drawers with routed finger pulls, four per bay.',
       'Top boxes: matt white push-to-open doors up to the 2 800 line, same as the west run.']),
-    ('J-15', 'En-suite: double vanity and mirror cabinets', ['En-suite'], 'W', box(xmin=1.1, xmax=1.7, ymin=5.8, ymax=7.8), 1, ['Wall-hung vanity, LED strip under.', 'Two mirror cabinets with side light bars, from 1 200 to 2 000 above the finished floor.', 'Vanity underside 200 above the finished floor.', 'Basins and taps are not part of the joinery.']),
-    ('J-16', 'Family bathroom: vanity, mirror cabinet, tall unit', ['Family bath'], 'W', box(xmin=8.2, xmax=8.8, ymin=1.1, ymax=3.3), 1, ['Wall-hung vanity.', 'Mirror cabinet from 1 200 to 2 000 above the finished floor.', 'Tall unit on a plinth.', 'Vanity underside 200 above the finished floor.', 'Basin and tap are not part of the joinery.']),
+    ('J-15', 'En-suite: double vanity and mirror cabinets', ['En-suite'], 'W', box(xmin=1.1, xmax=1.7, ymin=5.8, ymax=7.8), 1, ['Wall-hung vanity, LED strip under.', 'Two mirror cabinets with side light bars, from 1 200 to 2 000 above the finished floor.', 'Vanity underside 200 above the finished floor.']),
+    ('J-16', 'Family bathroom: vanity, mirror cabinet, tall unit', ['Family bath'], 'W', box(xmin=8.2, xmax=8.8, ymin=1.1, ymax=3.3), 1, ['Wall-hung vanity.', 'Mirror cabinet from 1 200 to 2 000 above the finished floor.', 'Tall unit on a plinth.', 'Vanity underside 200 above the finished floor.']),
     ('J-17', 'Guest room wardrobe', ['Guest wardrobe'], 'N', box(), 1, ['Four 480 doors with top boxes over. West end exposed: door laps the end panel. East end: 30 filler to the wall.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, about 100 at a 2 900 ceiling: scribe it to the ceiling on site. No door taller than 2 700.']),
     ('J-18', "Kids' room wardrobe", ['Kids wardrobe'], 'E', box(), 1, ['Four 480 doors with top boxes over. North end exposed: door laps the end panel. South end: 30 filler to the wall.', 'Door tops at 2 800. Above them a strip set back 20, wall colour, about 100 at a 2 900 ceiling: scribe it to the ceiling on site. No door taller than 2 700.']),
 ]
@@ -349,7 +349,7 @@ if __name__ == '__main__':
                       'the module sizes and take up the difference in the end fillers. Happy to discuss alternatives.',
                       '',
                       'Plinths are recessed, 100 high; black in the kitchen.',
-                      'Appliances, basins and taps are shown for position only.',
+                      'Openings for appliances are shown as voids.',
                       'Handles, hinges, drawer runners and internal fittings are open for your recommendation.']:
                 fig.text(x, y, t, fontsize=9.5); y -= 0.026
             pdf.savefig(fig); plt.close(fig)

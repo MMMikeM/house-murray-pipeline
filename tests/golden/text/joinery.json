@@ -388,7 +388,7 @@
     "rot": 0.0
    },
    {
-    "s": "Appliances, basins and taps are shown for position only.",
+    "s": "Openings for appliances are shown as voids.",
     "x": 235.26,
     "y": 135.99,
     "size": 9.5,
@@ -444,13 +444,6 @@
    {
     "s": "600 x 600",
     "x": 114.45,
-    "y": 173.86,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x 600",
-    "x": 142.59,
     "y": 173.86,
     "size": 7.0,
     "rot": 0.0
@@ -561,13 +554,6 @@
     "rot": 0.0
    },
    {
-    "s": "900 x 150",
-    "x": 205.9,
-    "y": 191.02,
-    "size": 5.8,
-    "rot": 0.0
-   },
-   {
     "s": "OVEN",
     "x": 143.53,
     "y": 183.29,
@@ -582,7 +568,7 @@
     "rot": 0.0
    },
    {
-    "s": "HOB below, extractor above",
+    "s": "extractor above",
     "x": 207.78,
     "y": 166.4,
     "size": 6.8,
@@ -666,13 +652,6 @@
     "rot": 0.0
    },
    {
-    "s": "1 400",
-    "x": 262.84,
-    "y": 185.16,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
     "s": "1 460",
     "x": 262.84,
     "y": 187.93,
@@ -682,7 +661,7 @@
    {
     "s": "1 600",
     "x": 262.84,
-    "y": 194.67,
+    "y": 194.73,
     "size": 6.8,
     "rot": 0.0
    },
@@ -778,14 +757,14 @@
     "rot": 0.0
    },
    {
-    "s": "- Black panel in the tall unit = built-in\n  oven position.",
+    "s": "- Grey opening in the tall unit = built-in\n  oven niche.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Steel strip under the oak wall units =\n  integrated extractor, 900 wide, over the\n  hob.",
+    "s": "- Integrated extractor, 900 wide, housed\n  under the oak wall units.",
     "x": 346.55,
     "y": 196.82,
     "size": 7.0,
@@ -794,14 +773,14 @@
    {
     "s": "- Units finish under the suspended ceiling\n  at 2 700. Nothing above it is joinery.",
     "x": 346.55,
-    "y": 179.33,
+    "y": 184.31,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 166.82,
+    "y": 171.8,
     "size": 7.0,
     "rot": 0.0
    },
@@ -834,7 +813,7 @@
     "rot": 0.0
    },
    {
-    "s": "Recessed plinth, black appliance or sink",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 116.38,
     "size": 7.0,
@@ -1175,13 +1154,6 @@
     "rot": 0.0
    },
    {
-    "s": "sink 760 x 450",
-    "x": 176.45,
-    "y": 54.91,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
     "s": "wall",
     "x": 64.94,
     "y": 71.31,
@@ -1280,7 +1252,7 @@
     "rot": 0.0
    },
    {
-    "s": "Recessed plinth, black appliance or sink",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 116.38,
     "size": 7.0,
@@ -1621,7 +1593,7 @@
     "rot": 0.0
    },
    {
-    "s": "Recessed plinth, black appliance or sink",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 116.38,
     "size": 7.0,
@@ -1836,7 +1808,7 @@
     "rot": 0.0
    },
    {
-    "s": "Recessed plinth, black appliance or sink",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 124.04,
     "size": 7.0,
@@ -2065,7 +2037,7 @@
     "rot": 0.0
    },
    {
-    "s": "Recessed plinth, black appliance or sink",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 116.38,
     "size": 7.0,
@@ -2385,7 +2357,7 @@
     "rot": 0.0
    },
    {
-    "s": "Recessed plinth, black appliance or sink",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 116.38,
     "size": 7.0,
@@ -2670,7 +2642,7 @@
     "rot": 0.0
    },
    {
-    "s": "Recessed plinth, black appliance or sink",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 124.04,
     "size": 7.0,
@@ -2948,7 +2920,7 @@
     "rot": 0.0
    },
    {
-    "s": "Recessed plinth, black appliance or sink",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 124.04,
     "size": 7.0,
@@ -4165,7 +4137,7 @@
     "rot": 0.0
    },
    {
-    "s": "Recessed plinth, black appliance or sink",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 97.61,
     "size": 7.0,
@@ -4590,7 +4562,7 @@
     "rot": 0.0
    },
    {
-    "s": "Recessed plinth, black appliance or sink",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 115.11,
     "size": 7.0,
@@ -4805,13 +4777,6 @@
     "rot": 0.0
    },
    {
-    "s": "- Basin and tap are not part of the joinery.",
-    "x": 346.55,
-    "y": 176.77,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "KEY",
     "x": 346.55,
     "y": 150.6,
@@ -4874,69 +4839,69 @@
   "texts": [
    {
     "s": "finished floor",
-    "x": 99.43,
+    "x": 99.81,
     "y": 129.64,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "885 x 270",
-    "x": 203.4,
+    "x": 203.02,
     "y": 147.66,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "885 x 270",
-    "x": 153.26,
+    "x": 152.88,
     "y": 147.66,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "885 x 270",
-    "x": 203.4,
+    "x": 203.02,
     "y": 164.34,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "885 x 270",
-    "x": 153.26,
+    "x": 152.88,
     "y": 164.34,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "355 x 755",
-    "x": 142.7,
+    "x": 142.32,
     "y": 219.14,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "355 x 755",
-    "x": 163.0,
+    "x": 162.62,
     "y": 219.14,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "355 x 755",
-    "x": 193.66,
+    "x": 193.28,
     "y": 219.14,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "355 x 755",
-    "x": 213.96,
+    "x": 213.58,
     "y": 219.14,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "1 840",
+    "s": "1 830",
     "x": 176.45,
     "y": 108.97,
     "size": 8.5,
@@ -4944,84 +4909,84 @@
    },
    {
     "s": "200",
-    "x": 241.01,
+    "x": 240.63,
     "y": 140.0,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "470",
-    "x": 241.01,
+    "x": 240.63,
     "y": 155.31,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "770",
-    "x": 241.01,
+    "x": 240.63,
     "y": 171.94,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "1 200",
-    "x": 241.01,
+    "x": 240.63,
     "y": 196.46,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "2 000",
-    "x": 241.01,
+    "x": 240.63,
     "y": 241.75,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "height above\nfinished floor",
-    "x": 241.01,
+    "x": 240.63,
     "y": 245.72,
     "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "2 000",
-    "x": 109.34,
+    "x": 109.72,
     "y": 185.13,
     "size": 8.5,
     "rot": 90.0
    },
    {
     "s": "ELEVATION  (you are facing west)",
-    "x": 110.19,
+    "x": 110.57,
     "y": 258.74,
     "size": 9.0,
     "rot": 0.0
    },
    {
     "s": "red dashed = units above 950",
-    "x": 228.55,
+    "x": 228.17,
     "y": 40.66,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "wall",
-    "x": 117.55,
+    "x": 117.93,
     "y": 70.4,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "445",
-    "x": 109.34,
+    "x": 109.72,
     "y": 57.8,
     "size": 8.0,
     "rot": 90.0
    },
    {
     "s": "PLAN  (front of the unit at the bottom)",
-    "x": 124.35,
+    "x": 124.72,
     "y": 81.73,
     "size": 9.0,
     "rot": 0.0
@@ -5041,7 +5006,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  1 840 long x 450 deep x 2 000 high",
+    "s": "Overall  1 830 long x 450 deep x 2 000 high",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -5072,13 +5037,6 @@
     "s": "- Vanity underside 200 above the finished\n  floor.",
     "x": 346.55,
     "y": 184.31,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "- Basins and taps are not part of the\n  joinery.",
-    "x": 346.55,
-    "y": 171.8,
     "size": 7.0,
     "rot": 0.0
    },
@@ -5361,13 +5319,6 @@
     "rot": 0.0
    },
    {
-    "s": "- Basin and tap are not part of the joinery.",
-    "x": 346.55,
-    "y": 169.24,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "KEY",
     "x": 346.55,
     "y": 150.6,
@@ -5590,13 +5541,6 @@
     "rot": 0.0
    },
    {
-    "s": "prep bowl",
-    "x": 150.03,
-    "y": 60.72,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
     "s": "wall",
     "x": 120.68,
     "y": 69.3,
@@ -5667,13 +5611,6 @@
     "rot": 0.0
    },
    {
-    "s": "Steel",
-    "x": 355.57,
-    "y": 124.04,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "Numbers on each front: nominal\nmodule, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
@@ -5704,20 +5641,6 @@
     "x": 114.85,
     "y": 119.66,
     "size": 6.5,
-    "rot": 0.0
-   },
-   {
-    "s": "370 x 370",
-    "x": 202.99,
-    "y": 175.05,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "370 x 370",
-    "x": 202.99,
-    "y": 136.5,
-    "size": 7.0,
     "rot": 0.0
    },
    {
@@ -5798,34 +5721,6 @@
     "rot": 0.0
    },
    {
-    "s": "220",
-    "x": 228.3,
-    "y": 128.3,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "580",
-    "x": 228.3,
-    "y": 144.7,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "1 090",
-    "x": 228.3,
-    "y": 166.85,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "1 460",
-    "x": 228.3,
-    "y": 183.25,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
     "s": "1 850",
     "x": 228.3,
     "y": 200.89,
@@ -5889,9 +5784,9 @@
     "rot": 0.0
    },
    {
-    "s": "704",
+    "s": "700",
     "x": 122.6,
-    "y": 57.37,
+    "y": 57.46,
     "size": 8.0,
     "rot": 90.0
    },
@@ -5955,13 +5850,6 @@
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
     "y": 131.7,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "Recessed plinth, black appliance or sink",
-    "x": 355.57,
-    "y": 124.04,
     "size": 7.0,
     "rot": 0.0
    },
