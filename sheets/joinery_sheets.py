@@ -269,7 +269,7 @@ def sheet(pdf, outdir, sh, rows):
     pdf.savefig(fig)
     fig.savefig(os.path.join(outdir, f"{sh['id']}.png"), dpi=70)
     plt.close(fig)
-    return dict(id=sh['id'], W=round(W, 3), D=round(DP, 3), H=round(V1, 3), n=len(R), fronts=len(fronts))
+    return dict(id=sh['id'], W=round(W, 3), D=round(DJ, 3), H=round(V1, 3), n=len(R), fronts=len(fronts))
 
 
 if __name__ == '__main__':
