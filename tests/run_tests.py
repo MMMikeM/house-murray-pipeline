@@ -10,6 +10,7 @@ Rebuilds every sheet from the frozen inputs in tests/fixtures and compares the r
   - every piece of text on every page: the string, size and rotation exactly, the position within 1 mm on the sheet
   - every sheet as an image, as a loose layout check: the joinery sheets, A-101, A-102, the ceiling plans and the elevations
   - only the Blender builder reads generators/model_assumptions.py: nothing a drawing comes from may rest on an assumed ceiling
+  - the builder's to-suit logic (generators/to_suit.py) against made-up ceilings: a beam, a ceiling under the door line, nothing above
 
 Usage:
   python tests/run_tests.py            run and compare; writes diff images to tests/_out/diff/
@@ -113,6 +114,28 @@ def model_assumption_readers():
             if f.endswith(('.py', '.json')) and path not in MODEL_ASSUMPTION_READERS and MODEL_ASSUMPTIONS in open(os.path.join(ROOT, path), errors='replace').read():
                 found.append(path)
     return found
+
+
+def to_suit_failures():
+    """The builder's to-suit logic against made-up ceilings; Blender is not needed for this part."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import to_suit
+    strip = {'run': 'r', 'o': 'strip', 'kind': 'strip', 'top': 'to suit', 'min_clear_above': 0.020, 'b': [0.0, 0.0, 2.8, 1.0, 0.002, 2.8]}
+    beam = lambda x, y, z: 2.81 if 0.15 <= x <= 0.40 else 2.9       # a 250 beam hanging to 10 above the door line
+    cases = [
+        ('flat ceiling', lambda x, y, z: 2.9, {'r': 2.9}, 2.9, []),
+        ('beam', beam, {'r': 2.81}, 2.81, ['r: 10 clear above the 2800 door line, needs at least 20']),
+        ('ceiling under the door line', lambda x, y, z: 2.65 if z < 2.65 else None, {}, 2.8, ['at or below the 2800 door line']),
+        ('nothing above', lambda x, y, z: None, {}, 2.8, ['no ceiling found above']),
+        ('assumption out of date', lambda x, y, z: 2.9, {'r': 3.0}, 2.9, ['the assumptions file says 3000']),
+    ]
+    fails = []
+    for name, cast_up, assumed, want_top, want_notes in cases:
+        (row,), notes = to_suit.resolve([strip], cast_up, assumed)
+        if abs(row['b'][5] - want_top) > 1e-9: fails.append(f'{name}: top {row["b"][5]}, expected {want_top}')
+        if len(notes) != len(want_notes) or not all(any(w in n for n in notes) for w in want_notes):
+            fails.append(f'{name}: reported {notes}, expected {want_notes}')
+    return fails
 
 
 def undrawn_runs(rows):
@@ -316,6 +339,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'joinery summary {e}' for e in compare_summaries(gs, data['summary'])]
         fails += [f'joinery run {run}: has rows but no sheet draws it' for run in data['undrawn']]
         fails += [f'{path} names {MODEL_ASSUMPTIONS}: only the Blender builder may read it' for path in model_assumption_readers()]
+        fails += [f'to-suit logic, {e}' for e in to_suit_failures()]
         fails += [f'joinery spec {e} (run generators/joinery_rows.py to rewrite the rows)' for e in data['generator']['differences']]
         fails += [f'joinery house rule broken: {e}' for e in data['generator']['breaks']]
         fails += [f'joinery {e}' for e in data['generator']['unused_exceptions']]
