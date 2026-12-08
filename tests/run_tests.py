@@ -124,10 +124,10 @@ def to_suit_failures():
     beam = lambda x, y, z: 2.81 if 0.15 <= x <= 0.40 else 2.9       # a 250 beam hanging to 10 above the door line
     cases = [
         ('flat ceiling', lambda x, y, z: 2.9, {'r': 2.9}, 2.9, []),
-        ('beam', beam, {'r': 2.81}, 2.81, ['r: 10 clear above the 2800 door line, needs at least 20']),
-        ('ceiling under the door line', lambda x, y, z: 2.65 if z < 2.65 else None, {}, 2.8, ['at or below the 2800 door line']),
+        ('beam', beam, {'r': 2.81}, 2.81, ['r: 10 clear above the door line (z 2800), needs at least 20']),
+        ('ceiling under the door line', lambda x, y, z: 2.65 if z < 2.65 else None, {}, 2.8, ['at or below the door line (z 2800)']),
         ('nothing above', lambda x, y, z: None, {}, 2.8, ['no ceiling found above']),
-        ('assumption out of date', lambda x, y, z: 2.9, {'r': 3.0}, 2.9, ['the assumptions file says 3000']),
+        ('assumption out of date', lambda x, y, z: 2.9, {'r': 3.0}, 2.9, ['the assumptions file says z 3000']),
     ]
     fails = []
     for name, cast_up, assumed, want_top, want_notes in cases:

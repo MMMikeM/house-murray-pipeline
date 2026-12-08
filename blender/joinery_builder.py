@@ -47,6 +47,7 @@ def run_object(name, rows, collection):
     materials = sorted({r['m'] for r in rows})
     me, bm = bpy.data.meshes.new(name), bmesh.new()
     for r in rows:
+        if r['kind'] == 'opening': continue          # an appliance opening is a void, not a box
         x0, y0, z0, x1, y1, z1 = r['b']
         if min(x1 - x0, y1 - y0, z1 - z0) < 1e-5: continue
         vs = [bm.verts.new(p) for p in ((x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1))]

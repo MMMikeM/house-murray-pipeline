@@ -85,7 +85,7 @@ From the visual review of all 18 sheets at `2cfe8d2`. No check finds these; each
 - **Plinth finish**: black in some runs, a grey shadow recess in others.
 - **kitchen-west**, steel bar on the microwave door: a pull, or do kitchen fronts have no handles?
 - **wc-vanity**, oak shelf: does the joiner supply it? Its rows stay unassigned until then.
-- **family-bath-tall**, door top: recommended 2 700 (it is 2 800 now, the default; the top door prints 450 x 845). Waiting on Mike to confirm. The model's bathroom ceiling is about 2 653, below either door line.
+- **family-bath-tall**, door top: recommended 2 700 (it is 2 800 now, the default; the top door prints 450 x 845). Waiting on Mike to confirm. The render model's bathroom ceiling (`generators/model_assumptions.py`) is below either door line, so the builder will report it.
 - **Door width rule**: doors over 900 high no wider than 500, doors up to 900 high up to 600. Not applied until confirmed.
 
 ## Frozen runs against the house rules

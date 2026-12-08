@@ -30,6 +30,7 @@ def lowest_ceiling(b, cast_up):
 
 def resolve(rows, cast_up, assumed_ceiling=None):
     """Rows with each to-suit top raised to the ceiling above it, and a report line for every run that needs a look.
+    Heights in the report are model z in mm, so first-floor door lines read 6 112, not 2 800.
 
     assumed_ceiling: {run: z} from the model assumptions, compared with what the geometry gives."""
     mm = lambda v: round(v * 1000)
@@ -43,12 +44,12 @@ def resolve(rows, cast_up, assumed_ceiling=None):
         if missed:
             report.append(f"{run}: no ceiling found above {missed} points of {r['o']}; it is left at the door line"); continue
         if low <= door_line + 1e-6:
-            report.append(f"{run}: the model's ceiling is at {mm(low)}, at or below the {mm(door_line)} door line above {r['o']}; nothing is built above the doors")
+            report.append(f"{run}: the model's ceiling (z {mm(low)}) is at or below the door line (z {mm(door_line)}) above {r['o']}; nothing is built above the doors")
             continue
         r['b'][5] = low
         if 'min_clear_above' in r and low - door_line < r['min_clear_above'] - 1e-6:
-            report.append(f"{run}: {mm(low - door_line)} clear above the {mm(door_line)} door line, needs at least {mm(r['min_clear_above'])}")
+            report.append(f"{run}: {mm(low - door_line)} clear above the door line (z {mm(door_line)}), needs at least {mm(r['min_clear_above'])}")
         assumed = (assumed_ceiling or {}).get(run)
         if assumed is not None and abs(low - assumed) > SAME_HEIGHT:
-            report.append(f"{run}: the model's ceiling above {r['o']} is at {mm(low)}, the assumptions file says {mm(assumed)}")
+            report.append(f"{run}: the model's ceiling above {r['o']} is at z {mm(low)}, the assumptions file says z {mm(assumed)}")
     return out, sorted(set(report))

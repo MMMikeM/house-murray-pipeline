@@ -463,7 +463,8 @@ def differences(generated, rows, tol=0.001):
         if len(unused) != len(made):
             out.append(f'{run}: {len(made)} rows from the spec, {len(unused)} on file'); continue
         for g in made:
-            same = [r for r in unused if (r['kind'], r['o'], r['m'], r['room'], r.get('top')) == (g['kind'], g['o'], g['m'], g['room'], g.get('top'))]
+            key = lambda r: (r['kind'], r['o'], r['m'], r['room'], r.get('top'), r.get('min_clear_above'))
+            same = [r for r in unused if key(r) == key(g)]
             move = lambda r: max(abs(p - q) for p, q in zip(g['b'], r['b']))
             nearest = min(same, key=move, default=None)
             if nearest is None or move(nearest) > tol + 1e-9:

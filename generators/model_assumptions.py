@@ -28,7 +28,7 @@ ASSUMED_CEILING_Z = {
 RUN_ZONE = {
     'kitchen-west': 'kitchen', 'kitchen-north': 'kitchen', 'kitchen-east': 'kitchen', 'kitchen-island': 'kitchen',
     'hall-cupboard': 'hall', 'living-west': 'ground floor slab', 'media-wall': 'ground floor slab',
-    'office-cupboards': 'ground floor slab', 'wc-vanity': 'wc',
+    'office-cupboards': 'office', 'wc-vanity': 'wc',
     'laundry-west': 'first floor slab', 'laundry-north': 'first floor slab', 'walk-in-west': 'first floor slab',
     'walk-in-east': 'first floor slab', 'guest-wardrobe': 'first floor slab', 'kids-wardrobe': 'first floor slab',
     'en-suite-vanity': 'en-suite', 'family-bath': 'family bathroom', 'family-bath-tall': 'family bathroom',
