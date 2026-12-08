@@ -24,9 +24,8 @@ GOLD = os.path.join(HERE, 'golden')
 OUT = os.path.join(HERE, '_out')
 DPI = 60                 # raster resolution for PDF pages
 TOL_ROW = 0.001          # metres, per box coordinate
-# An overall size spans two edges, and each may move by TOL_ROW.
+# An overall size spans two edges, and each may move by TOL_ROW. Every float in a sheet summary is such a size.
 TOL_SIZE = 2 * TOL_ROW
-SIZE_FIELDS = ('W', 'D', 'H')
 FLOAT_NOISE = 1e-9
 PIX_LEVEL = 24           # a pixel counts as changed when any channel moves more than this (0-255)
 PIX_SHARE = 0.002        # an image fails when more than this share of its pixels changed
@@ -41,12 +40,16 @@ def run(args):
     return p.stdout
 
 
+# A part owns the golden images that start with its prefix.
+IMAGE_PREFIX = {'joinery': 'J-', 'plans': 'A-', 'ceiling': 'RCP-', 'elevations': 'ELEV-'}
+
+
 def pdf_pages(pdf, prefix, dst):
     import pymupdf
     doc = pymupdf.open(pdf)
     names = []
     for i, page in enumerate(doc):
-        n = f'{prefix}-p{i + 1}.png'
+        n = f'{prefix}p{i + 1}.png'
         page.get_pixmap(dpi=DPI).save(os.path.join(dst, n)); names.append(n)
     return names
 
@@ -69,7 +72,7 @@ def build_joinery(dst):
             d = ast.literal_eval(ln); summary[d['no']] = d
     imgs = {}
     for f in sorted(os.listdir(o)):
-        if f.startswith('J-') and f.endswith('.png'):
+        if f.startswith(IMAGE_PREFIX['joinery']) and f.endswith('.png'):
             shrink(os.path.join(o, f), os.path.join(dst, f)); imgs[f] = os.path.join(dst, f)
     rows = json.load(open(os.path.join(SHEETS, 'joinery_patched.json')))
     return imgs, {'summary': summary, 'rows': rows}
@@ -88,21 +91,24 @@ def build_ceiling(dst):
     o = os.path.join(dst, 'ceiling'); os.makedirs(o, exist_ok=True)
     run(['rcp_sheets.py', o])
     pdf = [f for f in os.listdir(o) if f.endswith('.pdf')][0]
-    return {n: os.path.join(dst, n) for n in pdf_pages(os.path.join(o, pdf), 'RCP', dst)}, {}
+    return {n: os.path.join(dst, n) for n in pdf_pages(os.path.join(o, pdf), IMAGE_PREFIX['ceiling'], dst)}, {}
 
 
 def build_elevations(dst):
     o = os.path.join(dst, 'elevations'); os.makedirs(o, exist_ok=True)
     pdf = os.path.join(o, 'Elevations.pdf')
     run(['elev_sheets.py', os.path.join(FIX, 'V4 Site', 'Contractor set'), pdf])
-    return {n: os.path.join(dst, n) for n in pdf_pages(pdf, 'ELEV', dst)}, {}
+    return {n: os.path.join(dst, n) for n in pdf_pages(pdf, IMAGE_PREFIX['elevations'], dst)}, {}
 
 
 PARTS = {'joinery': build_joinery, 'plans': build_plans, 'ceiling': build_ceiling, 'elevations': build_elevations}
-IMAGE_PREFIX = {'joinery': 'J-', 'plans': 'A-', 'ceiling': 'RCP-', 'elevations': 'ELEV-'}
 
 
 # ---------------------------------------------------------------- comparisons
+def max_move(row, other):
+    return max(abs(x - y) for x, y in zip(row['b'], other['b']))
+
+
 def compare_rows(golden, current):
     """Per group: every golden box has its own current box with the same object name and material, every coordinate within TOL_ROW."""
     errs = []
@@ -114,12 +120,13 @@ def compare_rows(golden, current):
             errs.append(f'group {g}: {len(a)} rows expected, {len(b)} now'); continue
         unused = list(b)
         for r in a:
-            move = lambda c: max(abs(x - y) for x, y in zip(r['b'], c['b']))
-            nearest = min((c for c in unused if c['o'] == r['o'] and c['m'] == r['m']), key=move, default=None)
+            box = f'group {g}: {r["o"]} {r["b"]} {r["m"]}'
+            nearest = min((c for c in unused if c['o'] == r['o'] and c['m'] == r['m']), key=lambda c: max_move(r, c), default=None)
             if nearest is None:
-                errs.append(f'group {g}: {r["o"]} {r["b"]} {r["m"]} has no box left with that name and material'); break
-            if move(nearest) > TOL_ROW + FLOAT_NOISE:
-                errs.append(f'group {g}: {r["o"]} {r["b"]} {r["m"]} -> nearest {nearest["b"]} (max move {move(nearest) * 1000:.1f} mm)'); break
+                errs.append(f'{box} has no box left with that name and material'); break
+            moved = max_move(r, nearest)
+            if moved > TOL_ROW + FLOAT_NOISE:
+                errs.append(f'{box} -> nearest {nearest["b"]} (max move {moved * 1000:.1f} mm)'); break
             unused.remove(nearest)
     return errs
 
@@ -130,7 +137,7 @@ def compare_summaries(golden, current):
         a, b = golden.get(k), current.get(k)
         if a is None or b is None or set(a) != set(b):
             errs.append(f'{k}: {a} -> {b}'); continue
-        moved = [f for f in a if (abs(a[f] - b[f]) > TOL_SIZE + FLOAT_NOISE if f in SIZE_FIELDS else a[f] != b[f])]
+        moved = [f for f in a if (abs(a[f] - b[f]) > TOL_SIZE + FLOAT_NOISE if isinstance(a[f], float) and isinstance(b[f], float) else a[f] != b[f])]
         if moved: errs.append(f'{k}: ' + ', '.join(f'{f} {a[f]} -> {b[f]}' for f in moved))
     return errs
 
@@ -170,9 +177,13 @@ def env_warning(gold_env, here_env, parts):
             'The joinery box and summary checks are unaffected.')
 
 
-def remove_stale(folder, keep, prefix=''):
-    for f in os.listdir(folder):
-        if f.startswith(prefix) and f not in keep: os.remove(os.path.join(folder, f))
+def stale(folder, produced, prefix=''):
+    """Golden files with this prefix that the run no longer produces."""
+    return sorted(f for f in os.listdir(folder) if f.startswith(prefix) and f not in produced)
+
+
+def remove_stale(folder, produced, prefix=''):
+    for f in stale(folder, produced, prefix): os.remove(os.path.join(folder, f))
 
 
 def update_golden(part, imgs, data):
@@ -194,8 +205,7 @@ def check(part, imgs, data, diff_dir):
         g = os.path.join(gimg, n)
         msg = 'no golden image' if not os.path.exists(g) else compare_image(g, path, diff_dir)
         if msg: fails.append(f'{part} {n}: {msg}')
-    gone = {f for f in os.listdir(gimg) if f.startswith(IMAGE_PREFIX[part])} - set(imgs)
-    fails += [f'{part} {n}: sheet no longer produced' for n in sorted(gone)]
+    fails += [f'{part} {n}: sheet no longer produced' for n in stale(gimg, imgs, IMAGE_PREFIX[part])]
     if data.get('rows') is not None:
         gj = os.path.join(GOLD, 'joinery_rows')
         golden = {f[:-5].replace('_', ' '): json.load(open(os.path.join(gj, f))) for f in os.listdir(gj) if f.endswith('.json')}
