@@ -26,7 +26,8 @@ GAP = 0.003                 # between fronts; each front gives up half
 FILLER = 0.030              # at a wall, in the door finish; scribed on site, so it also takes what the modules leave over
 MAX_FILLER = 0.050
 PLINTH = 0.100
-DOOR_TOP = 2.800            # a spec sets its own with `door_top` where the design differs (2 700 in the kitchen, hall and mudroom)
+DOOR_TOP = 2.800            # a spec sets its own with `door_top` where the design differs
+DOOR_TOPS = (2.800, 2.700)  # the design values: 2 700 in the kitchen, hall and mudroom
 MAX_DOOR_HEIGHT = 2.700
 MAX_HINGED_WIDTH = 0.500
 STRIP_SETBACK = 0.020       # the strip above the doors, behind the door face
@@ -372,6 +373,8 @@ def rule_breaks(spec, parts, length):
     first = edges[0][0] - (0 if is_filler(edges[0]) else half)
     last = edges[-1][1] + (0 if is_filler(edges[-1]) else half)
     if not near(first, 0) or not near(last, length): out.append(('panel edge', f'fronts cover {mm(first)} to {mm(last)} of {mm(length)}, leaving an edge showing'))
+    if spec['type'] in TYPES_WITH_DOOR_TOP and not any(near(door_top(spec), t) for t in DOOR_TOPS):
+        out.append(('door top', f"the design door top is {mm(door_top(spec))}, not one of {', '.join(str(mm(t)) for t in DOOR_TOPS)}"))
     for u, stack in columns.items():
         stack.sort(key=lambda p: p['z'])
         for a, b in zip(stack, stack[1:]):

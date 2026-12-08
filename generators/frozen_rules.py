@@ -65,6 +65,8 @@ def frozen_breaks(run, rows, sheet):
         high = max(fronts, key=lambda p: p['z'][1])
         if abs(high['z'][1] + G.GAP / 2 - door_top) > TOL:
             out.append(('door top', f"the highest front tops out at {mm(high['z'][1] + G.GAP / 2)}, not {mm(door_top)}", [high['r']], abs(high['z'][1] + G.GAP / 2 - door_top)))
+    if fronts and run in DOOR_TOP and not any(p['r']['kind'] == 'strip' for p in view):
+        out.append(('strip', 'no strip above the door tops', [], None))
     face = min((p['d'][0] for p in fronts), default=None)
     for p in view:
         if p['r']['kind'] == 'filler':

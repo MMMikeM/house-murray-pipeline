@@ -84,11 +84,13 @@ From the visual review of all 18 sheets at `2cfe8d2`. No check finds these; each
 - **Plinth finish**: black in some runs, a grey shadow recess in others.
 - **kitchen-west**, steel bar on the microwave door: a pull, or do kitchen fronts have no handles?
 - **wc-vanity**, oak shelf: does the joiner supply it? Its rows stay unassigned until then.
+- **family-bath-tall**, door top: the tall unit's top door used to stop at 2 650, which came from the removed bathroom ceiling. It now meets the 2 800 default (450 x 845, was 450 x 695): keep 2 800, or is this unit 2 700?
+- **media-wall**, AC grille: the J-07 note gives the grille cut-out as 2 755 to 2 895 above the floor, inside the band that is now to suit. Its height needs confirming against the strip.
 - **Door width rule**: doors over 900 high no wider than 500, doors up to 900 high up to 600. Not applied until confirmed.
 
 ## Frozen runs against the house rules
 
-From `python generators/frozen_rules.py`. A frozen run's door top is its design value in `DOOR_TOP` in that file; it moves into the spec when the run is ported. The rows carry no modules or face types, so they are read as best they can be: a front is a row of kind `front` in its own sheet view, a door is a front taller than it is wide, and a size within 1 mm of a rule keeps it. Kinds on frozen rows were assigned by rule, so some "fronts" here are backs or mirror parts. The exposed-end, panel-edge and internal-corner rules cannot be read from rows and are not checked. Door tops are checked against 2 800, or the ceiling of the sheet's zone in `sheets/levels.py` where it is lower. No run breaks the door-height rule.
+From `python generators/frozen_rules.py`. The rows carry no modules or face types, so they are read as best they can be: a front is a row of kind `front` in its own sheet view, a door is a front taller than it is wide, and a size within 1 mm of a rule keeps it. Kinds on frozen rows were assigned by rule, so some "fronts" here are backs or mirror parts. The exposed-end, panel-edge and internal-corner rules cannot be read from rows and are not checked. Door tops are checked against 2 800, or the ceiling of the sheet's zone in `sheets/levels.py` where it is lower. No run breaks the door-height rule.
 
 Every break below is on the known-defects list (`specs/known_defects.json`).
 
@@ -100,15 +102,15 @@ Every break below is on the known-defects list (`specs/known_defects.json`).
 
 | Run | gaps | filler | door width | door top | strip | plinth | nominal size | Total |
 |---|---|---|---|---|---|---|---|---|
-| kitchen-west | 5 resolves on port | 3 resolves on port | 3 decision | - | - | - | 4 resolves on port | 15 |
-| kitchen-north | 2 resolves on port | 2 decision | 6 decision | - | - | - | 6 resolves on port | 16 |
-| kitchen-east | 1 resolves on port | 3 resolves on port | 2 decision | - | - | - | 2 resolves on port | 8 |
+| kitchen-west | 5 resolves on port | 3 resolves on port | 3 decision | - | 1 decision | - | 4 resolves on port | 16 |
+| kitchen-north | 2 resolves on port | 2 decision | 6 decision | - | 1 decision | - | 6 resolves on port | 17 |
+| kitchen-east | 1 resolves on port | 3 resolves on port | 2 decision | - | 1 decision | - | 2 resolves on port | 9 |
 | kitchen-island | 2 resolves on port | - | - | - | - | - | 6 resolves on port | 8 |
 | mudroom-bench | - | - | 1 class. | - | 2 decision | 1 class. | 2 class. | 6 |
-| media-wall | 8 resolves on port | - | 2 decision | 1 decision | - | 1 resolves on port | 2 resolves on port | 14 |
+| media-wall | 8 resolves on port | - | 2 decision | 1 decision | 1 decision | 1 resolves on port | 2 resolves on port | 15 |
 | walk-in-west | - | 2 resolves on port | 6 decision | - | 1 decision | 1 class. | 6 resolves on port | 16 |
 | walk-in-east | - | 2 resolves on port | 6 decision | - | 1 decision | - | 6 resolves on port | 15 |
-| **All** | 18 | 12 | 26 | 1 | 4 | 3 | 34 | 32 decision, 61 resolves on port, 5 class. |
+| **All** | 18 | 12 | 26 | 1 | 8 | 3 | 34 | 36 decision, 61 resolves on port, 5 class. |
 
 Classification breaks:
 - mudroom-bench, door width: the oak back panel read as a front.
@@ -120,7 +122,7 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 
 ### Every break, with its rows
 
-**kitchen-west**: 15 breaks
+**kitchen-west**: 16 breaks
 
 - gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 4.4515, 0.101, 1.8, 5.0485, 0.478]; `V4 Kitchen Fronts` [1.78, 4.4515, 0.482, 1.8, 5.0485, 0.859]
 - gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 5.0515, 0.101, 1.8, 5.6485, 0.478]; `V4 Kitchen Fronts` [1.78, 5.0515, 0.482, 1.8, 5.6485, 0.859]
@@ -134,11 +136,12 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 - nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 6.1015, 1.984, 1.8, 6.5485, 2.699]
 - nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 6.5515, 1.984, 1.8, 7.0485, 2.699]
 - door width (decision): a door 600.0 wide: `V4 Mudroom Bench Unit` [1.78, 3.8515, 1.461, 1.8, 4.4485, 2.699]
+- strip (decision): no strip above the door tops: 
 - filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Fronts` [1.78, 7.0515, 0.101, 1.8, 7.0935, 0.859]
 - filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Wall Units` [1.51, 7.0515, 1.43, 1.53, 7.0935, 1.981]
 - filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Wall Units` [1.78, 7.0515, 1.984, 1.8, 7.0935, 2.699]
 
-**kitchen-north**: 16 breaks
+**kitchen-north**: 17 breaks
 
 - gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [1.8115, 7.095, 0.401, 2.4085, 7.115, 0.618]; `V4 Kitchen Fronts` [1.8115, 7.095, 0.622, 2.4085, 7.115, 0.859]
 - gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [4.5115, 7.095, 0.401, 5.1085, 7.115, 0.618]; `V4 Kitchen Fronts` [4.5115, 7.095, 0.622, 5.1085, 7.115, 0.859]
@@ -154,16 +157,18 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 - nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [3.9115, 7.095, 1.984, 4.5085, 7.115, 2.699]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Wall Units` [4.5115, 7.095, 1.984, 5.1085, 7.115, 2.699]
 - nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [4.5115, 7.095, 1.984, 5.1085, 7.115, 2.699]
+- strip (decision): no strip above the door tops: 
 - filler (decision): a filler 8.5 wide: `V4 Kitchen Fronts` [1.8, 7.095, 0.101, 1.8085, 7.115, 0.859]
 - filler (decision): a filler 8.5 wide: `V4 Kitchen Fronts` [5.1115, 7.095, 0.101, 5.12, 7.115, 0.859]
 
-**kitchen-east**: 8 breaks
+**kitchen-east**: 9 breaks
 
 - gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [5.12, 5.9515, 0.401, 5.14, 6.5485, 0.618]; `V4 Kitchen Fronts` [5.12, 5.9515, 0.622, 5.14, 6.5485, 0.859]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Fronts` [5.12, 4.4515, 0.101, 5.14, 5.0485, 2.699]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Wall Units` [5.12, 5.9515, 1.984, 5.14, 6.5485, 2.699]
 - nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [5.12, 5.9515, 1.984, 5.14, 6.5485, 2.699]
 - nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [5.12, 6.5515, 1.984, 5.14, 7.0485, 2.699]
+- strip (decision): no strip above the door tops: 
 - filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Fronts` [5.12, 7.0515, 0.101, 5.14, 7.0935, 0.859]
 - filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Wall Units` [5.39, 7.0515, 1.43, 5.41, 7.0935, 1.981]
 - filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Wall Units` [5.12, 7.0515, 1.984, 5.14, 7.0935, 2.699]
@@ -188,7 +193,7 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 - strip (decision): the strip above is set back 0.0: `V4 Mudroom Bench Unit` [0.25, 3.85, 2.7, 1.2, 3.87, 3.0]
 - strip (decision): the strip above is Matt White Joinery: `V4 Mudroom Bench Unit` [0.25, 3.85, 2.7, 1.2, 3.87, 3.0]
 
-**media-wall**: 14 breaks
+**media-wall**: 15 breaks
 
 - gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]; `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]
 - gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]; `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]
@@ -204,6 +209,7 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 - nominal size (resolves on port): a front with a nominal size of 623.0: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]
 - plinth (resolves on port): the lowest front starts 98.5 above the floor: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
 - door top (decision): the highest front tops out at 2699.5, not 2800.0: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]
+- strip (decision): no strip above the door tops: 
 
 **walk-in-west**: 16 breaks
 
