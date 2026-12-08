@@ -9,7 +9,7 @@ The Blender file (C:\Users\Mike\Downloads\GH7_designer_v4_nw_kitchen.blend) also
   - `rcp_sheets.py <outdir>` -> Ceiling plans (draft).pdf. Reads `archive/_previews/rcp.json`; imports build_sheets2.
   - `joinery_sheets.py <outdir>` -> Joinery drawings.pdf + J-xx.png. Reads `joinery_patched.json` next to it (box rows exported from the model, hand-patched since).
   - `elev_sheets.py <imgdir> <out.pdf>` -> Elevations.pdf from the four elevation renders (e_n, e_e, e_s, e_w) in `V4 Site/Contractor set/`.
-  - Font: every sheet uses Inter, bundled in `sheets/fonts/` (SIL Open Font Licence) and pinned by `house_font.py`, so output matches whatever is installed on the machine.
+  - Font: every sheet uses Inter, bundled in `sheets/fonts/` (SIL Open Font Licence) and pinned by `house_font.py`, so output does not depend on which fonts the machine has installed. It also turns text hinting off, which otherwise spaces the lettering differently from one machine to the next.
   - Set `HOUSE_RENDERS` to the renders folder (e.g. `C:\Users\Mike\Documents\renders`); default is the cloud path.
 - `generators/` - kitchen (`v5_kitchen_runs`) and walk-in (`v4_walkin`) generators, same as the text blocks in the .blend.
 - `device_tools/` - `booklet_pil.py <imgdir> <out.pdf>` (render booklet), `contact.py <dir> <out.jpg> ids...` (contact sheets).
@@ -20,10 +20,10 @@ The Blender file (C:\Users\Mike\Downloads\GH7_designer_v4_nw_kitchen.blend) also
 ## Tests
 `pip install -r requirements.txt`, then `python tests/run_tests.py` from this folder (about 25 s). It rebuilds every sheet from `tests/fixtures/` (a frozen copy of the inputs) and compares with `tests/golden/`:
 - joinery boxes per group, every coordinate within 1 mm (the precise check; the generator must reproduce these)
-- joinery sheet summaries (overall sizes, row and front counts)
+- joinery sheet summaries (overall sizes within 2 mm, row and front counts exactly)
 - every sheet as an image (J-01..J-18, A-101, A-102, ceiling plans, elevations); diffs go to `tests/_out/diff/` with changed pixels in red
 
-`python tests/run_tests.py joinery` (or `plans`, `ceiling`, `elevations`) runs one part. After an intended change, `--update` rewrites the golden files; commit them with the change. Golden images need matplotlib 3.11.2 (pinned in `requirements.txt`, Python 3.11+): other versions draw lettering slightly differently and fail every sheet. The runner warns when versions differ; installing the pin or running `--update` once on an unchanged checkout fixes it. The joinery box checks do not depend on it.
+`python tests/run_tests.py joinery` (or `plans`, `ceiling`, `elevations`) runs one part. After an intended change, `--update` rewrites the golden files; commit them with the change. An unknown part name stops the run. Golden images need matplotlib 3.11.2 (pinned in `requirements.txt` with Pillow and pymupdf, Python 3.11+): other versions draw lettering slightly differently and fail every sheet. The runner warns when versions differ; installing the pin or running `--update` once on an unchanged checkout fixes it. The joinery box checks do not depend on it.
 
 ## Known rough edges
 - Joinery is mostly hand-edited meshes; `joinery_patched.json` is an export, not a spec. Plan: one JSON spec per run feeding one generator that builds the Blender geometry and writes the drawing rows.

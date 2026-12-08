@@ -1,6 +1,6 @@
 matplotlib==3.11.2
 shapely
 ezdxf
-Pillow
+Pillow==13.0.0
 numpy
-pymupdf
+pymupdf==2.2

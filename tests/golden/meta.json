@@ -1,4 +1,18 @@
 {
- "matplotlib": "3.11.2",
- "freetype": "2.14.3"
+ "joinery": {
+  "matplotlib": "3.11.2",
+  "freetype": "2.14.3"
+ },
+ "plans": {
+  "matplotlib": "3.11.2",
+  "freetype": "2.14.3"
+ },
+ "ceiling": {
+  "matplotlib": "3.11.2",
+  "freetype": "2.14.3"
+ },
+ "elevations": {
+  "matplotlib": "3.11.2",
+  "freetype": "2.14.3"
+ }
 }

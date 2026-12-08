@@ -3,8 +3,8 @@
 `python tests/run_tests.py` rebuilds every sheet from the frozen inputs in `fixtures/` and compares with `golden/`. About 25 seconds.
 
 ## What is checked
-- **Joinery boxes** (`golden/joinery_rows/<group>.json`): every box the joinery sheets draw, per group, matched by object name and material, every coordinate within 1 mm. This is the precise check, and the target for the JSON-spec generator: it must reproduce these rows.
-- **Joinery summaries** (`golden/joinery_summary.json`): overall width, depth, height, row count and front count per sheet.
+- **Joinery boxes** (`golden/joinery_rows/<group>.json`): every box the joinery sheets draw, per group, each matched to its own box with the same object name and material, every coordinate within 1 mm. This is the precise check, and the target for the JSON-spec generator: it must reproduce these rows.
+- **Joinery summaries** (`golden/joinery_summary.json`): overall width, depth and height per sheet within 2 mm (a size spans two edges, each allowed 1 mm), row count and front count exactly.
 - **Sheet images** (`golden/images/`): J-01..J-18, A-101, A-102, the two ceiling plan sheets and the four elevation sheets. An image fails when more than 0.2% of its pixels change; diffs are written to `tests/_out/diff/` with changed pixels in red. These catch layout, label and linework changes; moves of a few millimetres are below a pixel at sheet scale, which is why the box check exists.
 
 ## Inputs (`fixtures/renders/`, a frozen copy of the renders folder as of 8 Dec 2026)
@@ -16,6 +16,6 @@
 The joinery input is `sheets/joinery_patched.json` itself (until the generator replaces it).
 
 ## Updating
-When a change is intended, run `python tests/run_tests.py --update` and commit the new golden files with the change, so the diff shows what moved. `python tests/run_tests.py joinery` (or `plans`, `ceiling`, `elevations`) runs one part.
+When a change is intended, run `python tests/run_tests.py --update` and commit the new golden files with the change, so the diff shows what moved. `python tests/run_tests.py joinery` (or `plans`, `ceiling`, `elevations`) runs one part; a name that is not a part stops the run. `--update` also deletes golden files the updated parts no longer produce.
 
-Golden images were made with matplotlib 3.11.2 (FreeType 2.14.3); `golden/meta.json` records this. The font is pinned to Inter (bundled in `sheets/fonts/`), but text still rasterises slightly differently on other matplotlib builds (3.10 shifts the lettering by a pixel or so and fails most sheets by 1 to 3%, with identical linework), so `requirements.txt` pins 3.11.2, which needs Python 3.11 or later. If the runner warns about a version mismatch, either install the pinned version or run `--update` once on an unchanged checkout to make golden images for that machine. The joinery box and summary checks do not depend on any of this.
+Golden images were made with matplotlib 3.11.2 (FreeType 2.14.3); `golden/meta.json` records the versions per part, with pymupdf and Pillow from the next `--update` on, so updating one part does not relabel the others. The font is pinned to Inter (bundled in `sheets/fonts/`), but text still rasterises slightly differently on other matplotlib builds (3.10 shifts the lettering by a pixel or so and fails most sheets by 1 to 3%, with identical linework), so `requirements.txt` pins 3.11.2, which needs Python 3.11 or later. If the runner warns about a version mismatch, either install the pinned version or run `--update` once on an unchanged checkout to make golden images for that machine. The joinery box and summary checks do not depend on any of this.

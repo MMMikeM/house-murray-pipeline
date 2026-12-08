@@ -2,7 +2,7 @@
 
 Rebuilds every sheet from the frozen inputs in tests/fixtures and compares the result with tests/golden:
   - joinery rows per group (the boxes the joinery sheets draw), within 1 mm
-  - joinery sheet summaries (overall width, depth, height, row and front counts per sheet)
+  - joinery sheet summaries (overall width, depth and height within 2 mm; row and front counts exactly)
   - every sheet as an image: J-01..J-18, A-101, A-102, the ceiling plans and the elevations
 
 Usage:
@@ -24,6 +24,10 @@ GOLD = os.path.join(HERE, 'golden')
 OUT = os.path.join(HERE, '_out')
 DPI = 60                 # raster resolution for PDF pages
 TOL_ROW = 0.001          # metres, per box coordinate
+# An overall size spans two edges, and each may move by TOL_ROW.
+TOL_SIZE = 2 * TOL_ROW
+SIZE_FIELDS = ('W', 'D', 'H')
+FLOAT_NOISE = 1e-9
 PIX_LEVEL = 24           # a pixel counts as changed when any channel moves more than this (0-255)
 PIX_SHARE = 0.002        # an image fails when more than this share of its pixels changed
 
@@ -95,24 +99,39 @@ def build_elevations(dst):
 
 
 PARTS = {'joinery': build_joinery, 'plans': build_plans, 'ceiling': build_ceiling, 'elevations': build_elevations}
+IMAGE_PREFIX = {'joinery': 'J-', 'plans': 'A-', 'ceiling': 'RCP-', 'elevations': 'ELEV-'}
 
 
 # ---------------------------------------------------------------- comparisons
 def compare_rows(golden, current):
-    """Per group: same rows (matched by object name and order), every coordinate within TOL_ROW."""
+    """Per group: every golden box has its own current box with the same object name and material, every coordinate within TOL_ROW."""
     errs = []
     for g in sorted(set(golden) | set(current)):
         a, b = golden.get(g), current.get(g)
         if a is None or b is None:
             errs.append(f'group {g}: {"missing" if b is None else "new"}'); continue
-        ka = sorted((r['o'], [round(x, 4) for x in r['b']], r['m']) for r in a)
-        kb = sorted((r['o'], [round(x, 4) for x in r['b']], r['m']) for r in b)
-        if len(ka) != len(kb):
-            errs.append(f'group {g}: {len(ka)} rows expected, {len(kb)} now'); continue
-        for (oa, ba, ma), (ob, bb, mb) in zip(ka, kb):
-            d = max(abs(x - y) for x, y in zip(ba, bb))
-            if oa != ob or ma != mb or d > TOL_ROW:
-                errs.append(f'group {g}: {oa} {ba} {ma} -> {ob} {bb} {mb} (max move {d * 1000:.1f} mm)'); break
+        if len(a) != len(b):
+            errs.append(f'group {g}: {len(a)} rows expected, {len(b)} now'); continue
+        unused = list(b)
+        for r in a:
+            move = lambda c: max(abs(x - y) for x, y in zip(r['b'], c['b']))
+            nearest = min((c for c in unused if c['o'] == r['o'] and c['m'] == r['m']), key=move, default=None)
+            if nearest is None:
+                errs.append(f'group {g}: {r["o"]} {r["b"]} {r["m"]} has no box left with that name and material'); break
+            if move(nearest) > TOL_ROW + FLOAT_NOISE:
+                errs.append(f'group {g}: {r["o"]} {r["b"]} {r["m"]} -> nearest {nearest["b"]} (max move {move(nearest) * 1000:.1f} mm)'); break
+            unused.remove(nearest)
+    return errs
+
+
+def compare_summaries(golden, current):
+    errs = []
+    for k in sorted(set(golden) | set(current)):
+        a, b = golden.get(k), current.get(k)
+        if a is None or b is None or set(a) != set(b):
+            errs.append(f'{k}: {a} -> {b}'); continue
+        moved = [f for f in a if (abs(a[f] - b[f]) > TOL_SIZE + FLOAT_NOISE if f in SIZE_FIELDS else a[f] != b[f])]
+        if moved: errs.append(f'{k}: ' + ', '.join(f'{f} {a[f]} -> {b[f]}' for f in moved))
     return errs
 
 
@@ -131,64 +150,87 @@ def compare_image(gold, cur, diff_dir):
 
 
 def render_env():
-    """Text rasterising differs between matplotlib/FreeType builds, so golden images only match on the same versions."""
+    """What turns a sheet into pixels: matplotlib and FreeType draw the text, pymupdf rasterises the PDFs, Pillow resizes the PNGs."""
     import matplotlib, matplotlib.ft2font as ft
-    return {'matplotlib': matplotlib.__version__, 'freetype': ft.__freetype_version__}
+    from importlib.metadata import version
+    return {'matplotlib': matplotlib.__version__, 'freetype': ft.__freetype_version__, 'pymupdf': version('pymupdf'), 'pillow': version('pillow')}
+
+
+def env_warning(gold_env, here_env, parts):
+    """Golden images only match on the versions that made them. A version the golden record lacks is unknown, not different."""
+    differs = {}
+    for p in parts:
+        for lib, made_with in gold_env.get(p, {}).items():
+            if here_env.get(lib) != made_with:
+                differs.setdefault(f'{lib} {made_with} (here {here_env.get(lib)})', []).append(p)
+    if not differs: return None
+    return ('Golden images were made with other versions: ' + '; '.join(f'{d} for {", ".join(ps)}' for d, ps in differs.items()) +
+            '. Text renders differently, so image checks will fail on lettering alone. Install the pinned versions '
+            '(pip install -r requirements.txt), or run --update once on an unchanged checkout to make golden images for this machine. '
+            'The joinery box and summary checks are unaffected.')
+
+
+def remove_stale(folder, keep, prefix=''):
+    for f in os.listdir(folder):
+        if f.startswith(prefix) and f not in keep: os.remove(os.path.join(folder, f))
+
+
+def update_golden(part, imgs, data):
+    gimg = os.path.join(GOLD, 'images'); os.makedirs(gimg, exist_ok=True)
+    for n, path in imgs.items(): shutil.copy(path, os.path.join(gimg, n))
+    remove_stale(gimg, set(imgs), IMAGE_PREFIX[part])
+    if data.get('rows') is not None:
+        gj = os.path.join(GOLD, 'joinery_rows'); os.makedirs(gj, exist_ok=True)
+        files = {g.replace(' ', '_') + '.json': rows for g, rows in data['rows'].items()}
+        for f, rows in files.items(): json.dump(rows, open(os.path.join(gj, f), 'w'), indent=1)
+        remove_stale(gj, set(files))
+        json.dump(data['summary'], open(os.path.join(GOLD, 'joinery_summary.json'), 'w'), indent=1, sort_keys=True)
+
+
+def check(part, imgs, data, diff_dir):
+    fails = []
+    gimg = os.path.join(GOLD, 'images')
+    for n, path in imgs.items():
+        g = os.path.join(gimg, n)
+        msg = 'no golden image' if not os.path.exists(g) else compare_image(g, path, diff_dir)
+        if msg: fails.append(f'{part} {n}: {msg}')
+    gone = {f for f in os.listdir(gimg) if f.startswith(IMAGE_PREFIX[part])} - set(imgs)
+    fails += [f'{part} {n}: sheet no longer produced' for n in sorted(gone)]
+    if data.get('rows') is not None:
+        gj = os.path.join(GOLD, 'joinery_rows')
+        golden = {f[:-5].replace('_', ' '): json.load(open(os.path.join(gj, f))) for f in os.listdir(gj) if f.endswith('.json')}
+        fails += [f'joinery rows: {e}' for e in compare_rows(golden, data['rows'])]
+        gs = json.load(open(os.path.join(GOLD, 'joinery_summary.json')))
+        fails += [f'joinery summary {e}' for e in compare_summaries(gs, data['summary'])]
+    return fails
 
 
 def main():
-    update = '--update' in sys.argv
+    args = sys.argv[1:]
+    unknown = [a for a in args if a != '--update' and a not in PARTS]
+    if unknown:
+        sys.exit(f'Unknown argument: {" ".join(unknown)}. Parts are {", ".join(PARTS)}; the only option is --update. Nothing was run.')
+    update = '--update' in args
+    parts = [a for a in args if a in PARTS] or list(PARTS)
     meta_path = os.path.join(GOLD, 'meta.json')
     here_env = render_env()
-    gold_env = json.load(open(meta_path)) if os.path.exists(meta_path) else None
-    env_note = None
-    if not update and gold_env and gold_env != here_env:
-        env_note = (f'Golden images were made with matplotlib {gold_env["matplotlib"]} / FreeType {gold_env["freetype"]}; '
-                    f'this machine has {here_env["matplotlib"]} / {here_env["freetype"]}. Text renders differently, so image checks '
-                    'will fail on lettering alone. Install the same matplotlib (pip install -r requirements.txt), or run --update once '
-                    'on an unchanged checkout to make golden images for this machine. The joinery box and summary checks are unaffected.')
-        print('WARNING: ' + env_note + '\n')
-    parts = [a for a in sys.argv[1:] if a in PARTS] or list(PARTS)
+    gold_env = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
+    env_note = None if update else env_warning(gold_env, here_env, parts)
+    if env_note: print('WARNING: ' + env_note + '\n')
     if os.path.exists(OUT): shutil.rmtree(OUT)
     cur_dir, diff_dir = os.path.join(OUT, 'current'), os.path.join(OUT, 'diff')
     os.makedirs(cur_dir); os.makedirs(diff_dir)
     fails = []
     for p in parts:
         imgs, data = PARTS[p](cur_dir)
-        gimg = os.path.join(GOLD, 'images'); os.makedirs(gimg, exist_ok=True)
         if update:
-            for n, path in imgs.items(): shutil.copy(path, os.path.join(gimg, n))
-            if data.get('rows') is not None:
-                gj = os.path.join(GOLD, 'joinery_rows'); os.makedirs(gj, exist_ok=True)
-                for g, rows in data['rows'].items():
-                    json.dump(rows, open(os.path.join(gj, g.replace(' ', '_') + '.json'), 'w'), indent=1)
-                json.dump(data['summary'], open(os.path.join(GOLD, 'joinery_summary.json'), 'w'), indent=1, sort_keys=True)
+            update_golden(p, imgs, data)
+            gold_env[p] = here_env
+            json.dump(gold_env, open(meta_path, 'w'), indent=1)
             print(f'{p}: golden updated ({len(imgs)} images)'); continue
-        # images
-        for n, path in imgs.items():
-            g = os.path.join(gimg, n)
-            msg = 'no golden image' if not os.path.exists(g) else compare_image(g, path, diff_dir)
-            if msg: fails.append(f'{p} {n}: {msg}')
-        extra = set(os.listdir(gimg)) - set(imgs) if p != 'joinery' else {f for f in os.listdir(gimg) if f.startswith('J-')} - set(imgs)
-        if p in ('ceiling', 'elevations'):
-            pre = 'RCP' if p == 'ceiling' else 'ELEV'
-            extra = {f for f in os.listdir(gimg) if f.startswith(pre)} - set(imgs)
-        elif p == 'plans':
-            extra = {f for f in os.listdir(gimg) if f.startswith('A-')} - set(imgs)
-        fails += [f'{p} {n}: sheet no longer produced' for n in sorted(extra)]
-        # joinery data
-        if data.get('rows') is not None:
-            gj = os.path.join(GOLD, 'joinery_rows')
-            golden = {f[:-5].replace('_', ' '): json.load(open(os.path.join(gj, f))) for f in os.listdir(gj)}
-            fails += [f'joinery rows: {e}' for e in compare_rows(golden, data['rows'])]
-            gs = json.load(open(os.path.join(GOLD, 'joinery_summary.json')))
-            for k in sorted(set(gs) | set(data['summary'])):
-                a, b = gs.get(k), data['summary'].get(k)
-                if a != b: fails.append(f'joinery summary {k}: {a} -> {b}')
+        fails += check(p, imgs, data, diff_dir)
         print(f'{p}: checked {len(imgs)} images')
-    if update:
-        json.dump(here_env, open(meta_path, 'w'), indent=1)
-        return
+    if update: return
     if fails:
         print('\nFAIL'); [print('  ' + f) for f in fails]
         print(f'\nDiff images (changed pixels in red): {diff_dir}')
