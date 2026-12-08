@@ -8,7 +8,7 @@ The Blender file (C:\Users\Mike\Downloads\GH7_designer_v4_nw_kitchen.blend) also
   - `build_sheets2.py <outdir>` -> Floor plans.pdf + A-101/A-102 (png, dxf, underlay). Reads `archive/_previews/cut2_gf.json`, `cut2_ff.json`, `extras.json`, `laundry_low.json` and the plan underlays in `V4 Site/`. Imports `plangeo.py`. Uses `footprints_ff.json` next to it.
   - `rcp_sheets.py <outdir>` -> Ceiling plans (draft).pdf. Reads `archive/_previews/rcp.json`; imports build_sheets2.
   - `joinery_sheets.py <outdir>` -> Joinery drawings.pdf + one PNG per sheet, named by sheet id. Reads two files next to it: `joinery_patched.json` (the rows: one box each, with its run, room and kind; exported from the model, hand-patched since) and `joinery_sheets.json` (the sheets: which runs each draws, which it shows for context, notes and labels; the order of `sections` gives the printed J numbers).
-  - `levels.py`: the finished floor level of each storey, used by the joinery, ceiling, elevation and plan sheets.
+  - `levels.py`: the finished floor and slab level of each storey, and the ceiling height of each ceiling-plan zone, used by the joinery, ceiling, elevation and plan sheets and by the generator.
   - `elev_sheets.py <imgdir> <out.pdf>` -> Elevations.pdf from the four elevation renders (e_n, e_e, e_s, e_w) in `V4 Site/Contractor set/`.
   - Font: every sheet uses Inter, bundled in `sheets/fonts/` (SIL Open Font Licence) and pinned by `house_font.py`, so output does not depend on which fonts the machine has installed. It also turns text hinting off, which otherwise spaces the lettering differently from one machine to the next.
   - Set `HOUSE_RENDERS` to the renders folder (e.g. `C:\Users\Mike\Documents\renders`); default is the cloud path.

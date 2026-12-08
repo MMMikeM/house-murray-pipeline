@@ -20,7 +20,9 @@ Fittings are a closed list: pulls, hanging rails, LED profiles built into the jo
 
 ## Spec (per run, `specs/<run>.json`)
 Millimetres; heights above the finished floor of the storey (`sheets/levels.py`). A spec records intended values, never a copy of a model inconsistency.
-`front_line` (the face of the doors, left to right as you face the run), `depth` to the wall, `ceiling`, `ends` (panel / filler / corner), `blind_corner`, `modules` (width, then either hinge side and top door height, or `units`: face, hinge, bottom, top and an optional shallower depth), `openings` for appliances, `finish`, `exceptions`, and `object_names`, which keeps the model's object names until they are renamed once after the port.
+`front_line` (the face of the doors, left to right as you face the run), `depth` to the wall, `back_steps` where the run is shallower over part of its length (`from`, `to`, `depth`, `reason`), `ends` (panel / filler / corner), `blind_corner`, `modules` (width, then either hinge side and top door height, or `units`: face `doors` or `open`, hinge, bottom, top, an optional shallower depth, and a `lining` finish for an open niche), `openings` for appliances, `finish` (including `plinth` for a solid plinth; without it the plinth is a shadow recess), `exceptions`, and `object_names`, which keeps the model's object names until they are renamed once after the port.
+
+The ceiling is not in the spec. Each sheet in `sheets/joinery_sheets.json` names its ceiling-plan zone (`ceiling`), and `CEILING` in `sheets/levels.py` gives its height: the joinery runs up to it. Zones, not rooms, because a room can sit under two ceilings (the walk-in's bulkheads are not its ceiling; the living west wall is under the dining slab).
 
 ## House rules (in `generators/joinery_rows.py`, checked by the tests on every generated run)
 - full overlay, 3 mm gaps
@@ -28,7 +30,7 @@ Millimetres; heights above the finished floor of the storey (`sheets/levels.py`)
 - exposed end: the last door laps the end panel
 - internal corner: blind corner unit and a 45 strip on each run
 - hinged doors no wider than 500
-- door tops at 2 800, no door taller than 2 700
+- door tops at 2 800, or at the ceiling where it is lower (no strip then); no door taller than 2 700
 - strip above set back 20, wall colour
 - plinth 100
 - nominal sizes on a 5 mm step
@@ -93,23 +95,23 @@ Every break below is on the known-defects list (`specs/known_defects.json`).
 ### Counts by run and rule
 
 - **decision**: a real break that needs a choice when the run is ported.
-- **port**: a millimetre break (gaps, nominal sizes, 42 corner strips). Not fixed in the frozen rows; it resolves when the run is generated.
+- **resolves on port**: a millimetre break (gaps, nominal sizes, 42 corner strips). Not fixed in the frozen rows; it resolves when the run is generated.
 - **class.**: exists only because a row's kind was guessed when the rows were migrated.
 
 | Run | gaps | filler | door width | door top | strip | plinth | nominal size | Total |
 |---|---|---|---|---|---|---|---|---|
-| kitchen-west | 5 port | 3 port | 3 decision | - | - | - | 4 port | 15 |
-| kitchen-north | 2 port | 2 decision | 6 decision | - | - | - | 6 port | 16 |
-| kitchen-east | 1 port | 3 port | 2 decision | - | - | - | 2 port | 8 |
-| kitchen-island | 2 port | - | - | - | - | - | 6 port | 8 |
+| kitchen-west | 5 resolves on port | 3 resolves on port | 3 decision | - | - | - | 4 resolves on port | 15 |
+| kitchen-north | 2 resolves on port | 2 decision | 6 decision | - | - | - | 6 resolves on port | 16 |
+| kitchen-east | 1 resolves on port | 3 resolves on port | 2 decision | - | - | - | 2 resolves on port | 8 |
+| kitchen-island | 2 resolves on port | - | - | - | - | - | 6 resolves on port | 8 |
 | mudroom-bench | - | - | 1 class. | 1 decision | 2 decision | 1 class. | 2 class. | 7 |
-| media-wall | 8 port | - | 2 decision | 1 decision | - | 1 decision | 2 port | 14 |
-| wc-vanity | 1 port | - | - | - | - | - | 4 port, 2 class. | 7 |
-| walk-in-west | - | 2 decision | 6 decision | - | 1 decision | 1 class. | 6 port | 16 |
-| walk-in-east | - | 2 decision | 6 decision | - | 1 decision | - | 6 port | 15 |
-| en-suite-vanity | 2 port | - | - | - | - | - | 4 port, 4 class. | 10 |
-| family-bath | 2 port | - | - | 1 decision | - | 1 decision | 3 port, 2 class. | 9 |
-| **All** | 23 | 12 | 26 | 3 | 4 | 4 | 53 | 40 decision, 72 port, 13 class. |
+| media-wall | 8 resolves on port | - | 2 decision | 1 decision | - | 1 decision | 2 resolves on port | 14 |
+| wc-vanity | 1 resolves on port | - | - | - | - | - | 4 resolves on port, 2 class. | 7 |
+| walk-in-west | - | 2 decision | 6 decision | - | 1 decision | 1 class. | 6 resolves on port | 16 |
+| walk-in-east | - | 2 decision | 6 decision | - | 1 decision | - | 6 resolves on port | 15 |
+| en-suite-vanity | 2 resolves on port | - | - | - | - | - | 4 resolves on port, 4 class. | 10 |
+| family-bath | 2 resolves on port | - | - | 1 decision | - | 1 decision | 3 resolves on port, 2 class. | 9 |
+| **All** | 23 | 12 | 26 | 3 | 4 | 4 | 53 | 40 decision, 72 resolves on port, 13 class. |
 
 Classification breaks:
 - en-suite-vanity, nominal size: a mirror cabinet back read as a front.
@@ -128,62 +130,62 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 
 **kitchen-west**: 15 breaks
 
-- gaps (port): 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 4.4515, 0.101, 1.8, 5.0485, 0.478]; `V4 Kitchen Fronts` [1.78, 4.4515, 0.482, 1.8, 5.0485, 0.859]
-- gaps (port): 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 5.0515, 0.101, 1.8, 5.6485, 0.478]; `V4 Kitchen Fronts` [1.78, 5.0515, 0.482, 1.8, 5.6485, 0.859]
-- gaps (port): 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 5.6515, 0.101, 1.8, 6.5485, 0.478]; `V4 Kitchen Fronts` [1.78, 5.6515, 0.482, 1.8, 6.5485, 0.859]
-- gaps (port): 4.0 between two fronts: `V4 Mudroom Bench Unit` [1.78, 3.8515, 0.101, 1.8, 4.4485, 0.478]; `V4 Mudroom Bench Unit` [1.78, 3.8515, 0.482, 1.8, 4.4485, 0.859]
-- gaps (port): 4.0 between two fronts: `V4 Mudroom Bench Unit` [1.78, 3.8515, 1.461, 1.8, 4.4485, 2.699]; `V4 Mudroom Bench Unit` [1.78, 3.8515, 0.861, 1.8, 4.4485, 1.457]
+- gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 4.4515, 0.101, 1.8, 5.0485, 0.478]; `V4 Kitchen Fronts` [1.78, 4.4515, 0.482, 1.8, 5.0485, 0.859]
+- gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 5.0515, 0.101, 1.8, 5.6485, 0.478]; `V4 Kitchen Fronts` [1.78, 5.0515, 0.482, 1.8, 5.6485, 0.859]
+- gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 5.6515, 0.101, 1.8, 6.5485, 0.478]; `V4 Kitchen Fronts` [1.78, 5.6515, 0.482, 1.8, 6.5485, 0.859]
+- gaps (resolves on port): 4.0 between two fronts: `V4 Mudroom Bench Unit` [1.78, 3.8515, 0.101, 1.8, 4.4485, 0.478]; `V4 Mudroom Bench Unit` [1.78, 3.8515, 0.482, 1.8, 4.4485, 0.859]
+- gaps (resolves on port): 4.0 between two fronts: `V4 Mudroom Bench Unit` [1.78, 3.8515, 1.461, 1.8, 4.4485, 2.699]; `V4 Mudroom Bench Unit` [1.78, 3.8515, 0.861, 1.8, 4.4485, 1.457]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Fronts` [1.78, 4.4515, 1.461, 1.8, 5.0485, 2.699]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Wall Units` [1.78, 5.0515, 1.984, 1.8, 5.6485, 2.699]
-- nominal size (port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 5.0515, 1.984, 1.8, 5.6485, 2.699]
-- nominal size (port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 5.6515, 1.984, 1.8, 6.0985, 2.699]
-- nominal size (port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 6.1015, 1.984, 1.8, 6.5485, 2.699]
-- nominal size (port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 6.5515, 1.984, 1.8, 7.0485, 2.699]
+- nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 5.0515, 1.984, 1.8, 5.6485, 2.699]
+- nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 5.6515, 1.984, 1.8, 6.0985, 2.699]
+- nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 6.1015, 1.984, 1.8, 6.5485, 2.699]
+- nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 6.5515, 1.984, 1.8, 7.0485, 2.699]
 - door width (decision): a door 600.0 wide: `V4 Mudroom Bench Unit` [1.78, 3.8515, 1.461, 1.8, 4.4485, 2.699]
-- filler (port): a filler 42.0 wide: `V4 Kitchen Fronts` [1.78, 7.0515, 0.101, 1.8, 7.0935, 0.859]
-- filler (port): a filler 42.0 wide: `V4 Kitchen Wall Units` [1.51, 7.0515, 1.43, 1.53, 7.0935, 1.981]
-- filler (port): a filler 42.0 wide: `V4 Kitchen Wall Units` [1.78, 7.0515, 1.984, 1.8, 7.0935, 2.699]
+- filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Fronts` [1.78, 7.0515, 0.101, 1.8, 7.0935, 0.859]
+- filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Wall Units` [1.51, 7.0515, 1.43, 1.53, 7.0935, 1.981]
+- filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Wall Units` [1.78, 7.0515, 1.984, 1.8, 7.0935, 2.699]
 
 **kitchen-north**: 16 breaks
 
-- gaps (port): 4.0 between two fronts: `V4 Kitchen Fronts` [1.8115, 7.095, 0.401, 2.4085, 7.115, 0.618]; `V4 Kitchen Fronts` [1.8115, 7.095, 0.622, 2.4085, 7.115, 0.859]
-- gaps (port): 4.0 between two fronts: `V4 Kitchen Fronts` [4.5115, 7.095, 0.401, 5.1085, 7.115, 0.618]; `V4 Kitchen Fronts` [4.5115, 7.095, 0.622, 5.1085, 7.115, 0.859]
+- gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [1.8115, 7.095, 0.401, 2.4085, 7.115, 0.618]; `V4 Kitchen Fronts` [1.8115, 7.095, 0.622, 2.4085, 7.115, 0.859]
+- gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [4.5115, 7.095, 0.401, 5.1085, 7.115, 0.618]; `V4 Kitchen Fronts` [4.5115, 7.095, 0.622, 5.1085, 7.115, 0.859]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Fronts` [2.4115, 7.095, 0.101, 3.0085, 7.115, 0.859]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Fronts` [3.9115, 7.095, 0.101, 4.5085, 7.115, 0.859]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Wall Units` [1.8115, 7.095, 1.984, 2.4085, 7.115, 2.699]
-- nominal size (port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.8115, 7.095, 1.984, 2.4085, 7.115, 2.699]
+- nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.8115, 7.095, 1.984, 2.4085, 7.115, 2.699]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Wall Units` [2.4115, 7.095, 1.984, 3.0085, 7.115, 2.699]
-- nominal size (port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [2.4115, 7.095, 1.984, 3.0085, 7.115, 2.699]
-- nominal size (port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [3.0115, 7.095, 1.984, 3.4585, 7.115, 2.699]
-- nominal size (port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [3.4615, 7.095, 1.984, 3.9085, 7.115, 2.699]
+- nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [2.4115, 7.095, 1.984, 3.0085, 7.115, 2.699]
+- nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [3.0115, 7.095, 1.984, 3.4585, 7.115, 2.699]
+- nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [3.4615, 7.095, 1.984, 3.9085, 7.115, 2.699]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Wall Units` [3.9115, 7.095, 1.984, 4.5085, 7.115, 2.699]
-- nominal size (port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [3.9115, 7.095, 1.984, 4.5085, 7.115, 2.699]
+- nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [3.9115, 7.095, 1.984, 4.5085, 7.115, 2.699]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Wall Units` [4.5115, 7.095, 1.984, 5.1085, 7.115, 2.699]
-- nominal size (port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [4.5115, 7.095, 1.984, 5.1085, 7.115, 2.699]
+- nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [4.5115, 7.095, 1.984, 5.1085, 7.115, 2.699]
 - filler (decision): a filler 8.5 wide: `V4 Kitchen Fronts` [1.8, 7.095, 0.101, 1.8085, 7.115, 0.859]
 - filler (decision): a filler 8.5 wide: `V4 Kitchen Fronts` [5.1115, 7.095, 0.101, 5.12, 7.115, 0.859]
 
 **kitchen-east**: 8 breaks
 
-- gaps (port): 4.0 between two fronts: `V4 Kitchen Fronts` [5.12, 5.9515, 0.401, 5.14, 6.5485, 0.618]; `V4 Kitchen Fronts` [5.12, 5.9515, 0.622, 5.14, 6.5485, 0.859]
+- gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [5.12, 5.9515, 0.401, 5.14, 6.5485, 0.618]; `V4 Kitchen Fronts` [5.12, 5.9515, 0.622, 5.14, 6.5485, 0.859]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Fronts` [5.12, 4.4515, 0.101, 5.14, 5.0485, 2.699]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Wall Units` [5.12, 5.9515, 1.984, 5.14, 6.5485, 2.699]
-- nominal size (port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [5.12, 5.9515, 1.984, 5.14, 6.5485, 2.699]
-- nominal size (port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [5.12, 6.5515, 1.984, 5.14, 7.0485, 2.699]
-- filler (port): a filler 42.0 wide: `V4 Kitchen Fronts` [5.12, 7.0515, 0.101, 5.14, 7.0935, 0.859]
-- filler (port): a filler 42.0 wide: `V4 Kitchen Wall Units` [5.39, 7.0515, 1.43, 5.41, 7.0935, 1.981]
-- filler (port): a filler 42.0 wide: `V4 Kitchen Wall Units` [5.12, 7.0515, 1.984, 5.14, 7.0935, 2.699]
+- nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [5.12, 5.9515, 1.984, 5.14, 6.5485, 2.699]
+- nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [5.12, 6.5515, 1.984, 5.14, 7.0485, 2.699]
+- filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Fronts` [5.12, 7.0515, 0.101, 5.14, 7.0935, 0.859]
+- filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Wall Units` [5.39, 7.0515, 1.43, 5.41, 7.0935, 1.981]
+- filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Wall Units` [5.12, 7.0515, 1.984, 5.14, 7.0935, 2.699]
 
 **kitchen-island**: 8 breaks
 
-- gaps (port): 4.0 between two fronts: `V4 Island` [3.98, 4.4715, 0.401, 4.0, 5.211, 0.618]; `V4 Island` [3.98, 4.4715, 0.622, 4.0, 5.211, 0.859]
-- gaps (port): 4.0 between two fronts: `V4 Island` [3.98, 5.214, 0.401, 4.0, 5.9535, 0.618]; `V4 Island` [3.98, 5.214, 0.622, 4.0, 5.9535, 0.859]
-- nominal size (port): a front with a nominal size of 742.5: `V4 Island` [3.98, 4.4715, 0.101, 4.0, 5.211, 0.398]
-- nominal size (port): a front with a nominal size of 742.5: `V4 Island` [3.98, 4.4715, 0.401, 4.0, 5.211, 0.618]
-- nominal size (port): a front with a nominal size of 742.5: `V4 Island` [3.98, 4.4715, 0.622, 4.0, 5.211, 0.859]
-- nominal size (port): a front with a nominal size of 742.5: `V4 Island` [3.98, 5.214, 0.101, 4.0, 5.9535, 0.398]
-- nominal size (port): a front with a nominal size of 742.5: `V4 Island` [3.98, 5.214, 0.401, 4.0, 5.9535, 0.618]
-- nominal size (port): a front with a nominal size of 742.5: `V4 Island` [3.98, 5.214, 0.622, 4.0, 5.9535, 0.859]
+- gaps (resolves on port): 4.0 between two fronts: `V4 Island` [3.98, 4.4715, 0.401, 4.0, 5.211, 0.618]; `V4 Island` [3.98, 4.4715, 0.622, 4.0, 5.211, 0.859]
+- gaps (resolves on port): 4.0 between two fronts: `V4 Island` [3.98, 5.214, 0.401, 4.0, 5.9535, 0.618]; `V4 Island` [3.98, 5.214, 0.622, 4.0, 5.9535, 0.859]
+- nominal size (resolves on port): a front with a nominal size of 742.5: `V4 Island` [3.98, 4.4715, 0.101, 4.0, 5.211, 0.398]
+- nominal size (resolves on port): a front with a nominal size of 742.5: `V4 Island` [3.98, 4.4715, 0.401, 4.0, 5.211, 0.618]
+- nominal size (resolves on port): a front with a nominal size of 742.5: `V4 Island` [3.98, 4.4715, 0.622, 4.0, 5.211, 0.859]
+- nominal size (resolves on port): a front with a nominal size of 742.5: `V4 Island` [3.98, 5.214, 0.101, 4.0, 5.9535, 0.398]
+- nominal size (resolves on port): a front with a nominal size of 742.5: `V4 Island` [3.98, 5.214, 0.401, 4.0, 5.9535, 0.618]
+- nominal size (resolves on port): a front with a nominal size of 742.5: `V4 Island` [3.98, 5.214, 0.622, 4.0, 5.9535, 0.859]
 
 **mudroom-bench**: 7 breaks
 
@@ -197,45 +199,45 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 
 **media-wall**: 14 breaks
 
-- gaps (port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]; `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]
-- gaps (port): 4.0 between two fronts: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]; `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]
-- gaps (port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]; `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]
-- gaps (port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
-- gaps (port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]; `Alt Media Wall` [8.35, 1.802, 1.902, 8.37, 2.798, 2.698]
-- gaps (port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
-- gaps (port): 4.0 between two fronts: `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
-- gaps (port): 4.0 between two fronts: `Alt Media Wall` [8.35, 1.802, 1.902, 8.37, 2.798, 2.698]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
+- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]; `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]
+- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]; `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]
+- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]; `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]
+- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
+- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]; `Alt Media Wall` [8.35, 1.802, 1.902, 8.37, 2.798, 2.698]
+- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
+- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
+- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 1.802, 1.902, 8.37, 2.798, 2.698]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
 - door width (decision): a door 551.0 wide: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
-- nominal size (port): a front with a nominal size of 623.0: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
+- nominal size (resolves on port): a front with a nominal size of 623.0: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
 - door width (decision): a door 551.0 wide: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]
-- nominal size (port): a front with a nominal size of 623.0: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]
+- nominal size (resolves on port): a front with a nominal size of 623.0: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]
 - plinth (decision): the lowest front starts 98.5 above the floor: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
 - door top (decision): the highest front tops out at 2699.5, not 2800.0: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]
 
 **wc-vanity**: 7 breaks
 
-- gaps (port): 5.0 between two fronts: `WC Mirror Cabinet` [8.598, 6.3225, 1.2396, 8.6, 6.654, 1.9888]; `WC Mirror Cabinet` [8.598, 5.986, 1.2396, 8.6, 6.3175, 1.9888]
+- gaps (resolves on port): 5.0 between two fronts: `WC Mirror Cabinet` [8.598, 6.3225, 1.2396, 8.6, 6.654, 1.9888]; `WC Mirror Cabinet` [8.598, 5.986, 1.2396, 8.6, 6.3175, 1.9888]
 - nominal size (class.): a front with a nominal size of 767.0: `WC Mirror Cabinet` [8.45, 5.938, 1.2363, 8.458, 6.702, 1.9921]
 - nominal size (class.): a front with a nominal size of 758.8: `WC Mirror Cabinet` [8.45, 5.938, 1.2363, 8.458, 6.702, 1.9921]
-- nominal size (port): a front with a nominal size of 788.1: `WC Vanity Drawer 1` [8.8758, 5.9236, 0.21500000000000002, 8.8952, 6.7087, 0.4853]
-- nominal size (port): a front with a nominal size of 273.3: `WC Vanity Drawer 1` [8.8758, 5.9236, 0.21500000000000002, 8.8952, 6.7087, 0.4853]
-- nominal size (port): a front with a nominal size of 788.1: `WC Vanity Drawer 2` [8.8758, 5.9236, 0.5106999999999999, 8.8952, 6.7087, 0.779]
-- nominal size (port): a front with a nominal size of 271.3: `WC Vanity Drawer 2` [8.8758, 5.9236, 0.5106999999999999, 8.8952, 6.7087, 0.779]
+- nominal size (resolves on port): a front with a nominal size of 788.1: `WC Vanity Drawer 1` [8.8758, 5.9236, 0.21500000000000002, 8.8952, 6.7087, 0.4853]
+- nominal size (resolves on port): a front with a nominal size of 273.3: `WC Vanity Drawer 1` [8.8758, 5.9236, 0.21500000000000002, 8.8952, 6.7087, 0.4853]
+- nominal size (resolves on port): a front with a nominal size of 788.1: `WC Vanity Drawer 2` [8.8758, 5.9236, 0.5106999999999999, 8.8952, 6.7087, 0.779]
+- nominal size (resolves on port): a front with a nominal size of 271.3: `WC Vanity Drawer 2` [8.8758, 5.9236, 0.5106999999999999, 8.8952, 6.7087, 0.779]
 
 **walk-in-west**: 16 breaks
 
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 4.5795, 5.4015, 3.95, 5.0915, 6.1105]
-- nominal size (port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 4.5795, 5.4015, 3.95, 5.0915, 6.1105]
+- nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 4.5795, 5.4015, 3.95, 5.0915, 6.1105]
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 5.0945, 5.4015, 3.95, 5.6065, 6.1105]
-- nominal size (port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 5.0945, 5.4015, 3.95, 5.6065, 6.1105]
+- nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 5.0945, 5.4015, 3.95, 5.6065, 6.1105]
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 5.6095, 5.4015, 3.95, 6.1215, 6.1105]
-- nominal size (port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 5.6095, 5.4015, 3.95, 6.1215, 6.1105]
+- nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 5.6095, 5.4015, 3.95, 6.1215, 6.1105]
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 6.1245, 5.4015, 3.95, 6.6365, 6.1105]
-- nominal size (port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 6.1245, 5.4015, 3.95, 6.6365, 6.1105]
+- nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 6.1245, 5.4015, 3.95, 6.6365, 6.1105]
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 6.6395, 5.4015, 3.95, 7.1515, 6.1105]
-- nominal size (port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 6.6395, 5.4015, 3.95, 7.1515, 6.1105]
+- nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 6.6395, 5.4015, 3.95, 7.1515, 6.1105]
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 7.1545, 5.4015, 3.95, 7.6665, 6.1105]
-- nominal size (port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 7.1545, 5.4015, 3.95, 7.6665, 6.1105]
+- nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 7.1545, 5.4015, 3.95, 7.6665, 6.1105]
 - plinth (class.): the lowest front starts 2088.0 above the floor: `V4 Walk-in Joinery` [3.93, 4.5795, 5.4015, 3.95, 5.0915, 6.1105]
 - filler (decision): a filler 30.5 wide: `V4 Walk-in Joinery` [3.93, 7.6695, 3.312, 3.95, 7.7, 5.4]
 - filler (decision): a filler 30.5 wide: `V4 Walk-in Joinery` [3.93, 7.6695, 5.4015, 3.95, 7.7, 6.1105]
@@ -244,43 +246,43 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 **walk-in-east**: 15 breaks
 
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 4.5795, 5.4015, 5.17, 5.0915, 6.1105]
-- nominal size (port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 4.5795, 5.4015, 5.17, 5.0915, 6.1105]
+- nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 4.5795, 5.4015, 5.17, 5.0915, 6.1105]
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 5.0945, 5.4015, 5.17, 5.6065, 6.1105]
-- nominal size (port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 5.0945, 5.4015, 5.17, 5.6065, 6.1105]
+- nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 5.0945, 5.4015, 5.17, 5.6065, 6.1105]
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 5.6095, 5.4015, 5.17, 6.1215, 6.1105]
-- nominal size (port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 5.6095, 5.4015, 5.17, 6.1215, 6.1105]
+- nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 5.6095, 5.4015, 5.17, 6.1215, 6.1105]
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 6.1245, 5.4015, 5.17, 6.6365, 6.1105]
-- nominal size (port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 6.1245, 5.4015, 5.17, 6.6365, 6.1105]
+- nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 6.1245, 5.4015, 5.17, 6.6365, 6.1105]
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 6.6395, 5.4015, 5.17, 7.1515, 6.1105]
-- nominal size (port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 6.6395, 5.4015, 5.17, 7.1515, 6.1105]
+- nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 6.6395, 5.4015, 5.17, 7.1515, 6.1105]
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 7.1545, 5.4015, 5.17, 7.6665, 6.1105]
-- nominal size (port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 7.1545, 5.4015, 5.17, 7.6665, 6.1105]
+- nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 7.1545, 5.4015, 5.17, 7.6665, 6.1105]
 - filler (decision): a filler 30.5 wide: `V4 Walk-in Joinery` [5.15, 7.6695, 3.312, 5.17, 7.7, 5.4]
 - filler (decision): a filler 30.5 wide: `V4 Walk-in Joinery` [5.15, 7.6695, 5.4015, 5.17, 7.7, 6.1105]
 - strip (decision): the strip above is Matt White Joinery: `V4 Walk-in Joinery` [5.17, 4.548, 6.004, 5.6, 7.7, 6.3]
 
 **en-suite-vanity**: 10 breaks
 
-- gaps (port): 5.0 between two fronts: `ES L Cabinet Door Mirror 1` [1.348, 6.007, 4.5364, 1.35, 6.3605, 5.2887]; `ES L Cabinet Door Mirror 2` [1.348, 6.3655, 4.5364, 1.35, 6.719, 5.2887]
-- gaps (port): 5.0 between two fronts: `ES R Cabinet Door Mirror 1` [1.348, 6.907, 4.5364, 1.35, 7.2605, 5.2887]; `ES R Cabinet Door Mirror 2` [1.348, 7.2655, 4.5364, 1.35, 7.619, 5.2887]
+- gaps (resolves on port): 5.0 between two fronts: `ES L Cabinet Door Mirror 1` [1.348, 6.007, 4.5364, 1.35, 6.3605, 5.2887]; `ES L Cabinet Door Mirror 2` [1.348, 6.3655, 4.5364, 1.35, 6.719, 5.2887]
+- gaps (resolves on port): 5.0 between two fronts: `ES R Cabinet Door Mirror 1` [1.348, 6.907, 4.5364, 1.35, 7.2605, 5.2887]; `ES R Cabinet Door Mirror 2` [1.348, 7.2655, 4.5364, 1.35, 7.619, 5.2887]
 - nominal size (class.): a front with a nominal size of 807.0: `ES L Cabinet Back` [1.2, 5.961, 4.5331, 1.208, 6.765, 5.292]
 - nominal size (class.): a front with a nominal size of 761.9: `ES L Cabinet Back` [1.2, 5.961, 4.5331, 1.208, 6.765, 5.292]
 - nominal size (class.): a front with a nominal size of 807.0: `ES R Cabinet Back` [1.2, 6.861, 4.5331, 1.208, 7.665, 5.292]
 - nominal size (class.): a front with a nominal size of 761.9: `ES R Cabinet Back` [1.2, 6.861, 4.5331, 1.208, 7.665, 5.292]
-- nominal size (port): a front with a nominal size of 273.3: `ES Vanity Drawer 11` [1.6258, 5.929, 3.515, 1.6452, 6.8115, 3.7853]
-- nominal size (port): a front with a nominal size of 271.3: `ES Vanity Drawer 12` [1.6258, 5.929, 3.8107, 1.6452, 6.8115, 4.079]
-- nominal size (port): a front with a nominal size of 273.3: `ES Vanity Drawer 21` [1.6258, 6.8145, 3.515, 1.6452, 7.697, 3.7853]
-- nominal size (port): a front with a nominal size of 271.3: `ES Vanity Drawer 22` [1.6258, 6.8145, 3.8107, 1.6452, 7.697, 4.079]
+- nominal size (resolves on port): a front with a nominal size of 273.3: `ES Vanity Drawer 11` [1.6258, 5.929, 3.515, 1.6452, 6.8115, 3.7853]
+- nominal size (resolves on port): a front with a nominal size of 271.3: `ES Vanity Drawer 12` [1.6258, 5.929, 3.8107, 1.6452, 6.8115, 4.079]
+- nominal size (resolves on port): a front with a nominal size of 273.3: `ES Vanity Drawer 21` [1.6258, 6.8145, 3.515, 1.6452, 7.697, 3.7853]
+- nominal size (resolves on port): a front with a nominal size of 271.3: `ES Vanity Drawer 22` [1.6258, 6.8145, 3.8107, 1.6452, 7.697, 4.079]
 
 **family-bath**: 9 breaks
 
-- gaps (port): 5.0 between two fronts: `FB Cabinet Door Mirror 1` [8.408, 1.6625, 4.5364, 8.41, 2.046, 5.2887]; `FB Cabinet Door Mirror 2` [8.408, 1.274, 4.5364, 8.41, 1.6575, 5.2887]
-- gaps (port): 4.0 between two fronts: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]; `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
+- gaps (resolves on port): 5.0 between two fronts: `FB Cabinet Door Mirror 1` [8.408, 1.6625, 4.5364, 8.41, 2.046, 5.2887]; `FB Cabinet Door Mirror 2` [8.408, 1.274, 4.5364, 8.41, 1.6575, 5.2887]
+- gaps (resolves on port): 4.0 between two fronts: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]; `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
 - nominal size (class.): a front with a nominal size of 867.0: `FB Cabinet Back` [8.26, 1.228, 4.5331, 8.268, 2.092, 5.292]
 - nominal size (class.): a front with a nominal size of 761.9: `FB Cabinet Back` [8.26, 1.228, 4.5331, 8.268, 2.092, 5.292]
-- nominal size (port): a front with a nominal size of 692.0: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]
-- nominal size (port): a front with a nominal size of 1858.0: `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
-- nominal size (port): a front with a nominal size of 272.0: `FB Vanity Drawer 1` [8.686, 1.214, 3.81, 8.705, 2.11, 4.079]
+- nominal size (resolves on port): a front with a nominal size of 692.0: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]
+- nominal size (resolves on port): a front with a nominal size of 1858.0: `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
+- nominal size (resolves on port): a front with a nominal size of 272.0: `FB Vanity Drawer 1` [8.686, 1.214, 3.81, 8.705, 2.11, 4.079]
 - plinth (decision): the lowest front starts 101.5 above the floor: `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
 - door top (decision): the highest front tops out at 2652.5, not 2650.0: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]
 
