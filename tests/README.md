@@ -14,7 +14,7 @@
 - `archive/_previews/rcp.json` - beams, ceilings and lights for the ceiling plans
 - `V4 Site/Ground floor - plan.jpg`, `First floor - plan.jpg` - plan underlay renders
 - `V4 Site/Contractor set/e_n.jpg` .. `e_w.jpg` - elevation renders
-The joinery input is `sheets/joinery_patched.json` itself (until the generator replaces it).
+The joinery input is `sheets/joinery_patched.json` itself. For runs that have a spec in `specs/`, the test also checks that those rows are what `generators/joinery_rows.py` makes from the spec.
 
 ## Updating
 When a change is intended, run `python tests/run_tests.py --update` and commit the new golden files with the change, so the diff shows what moved. `python tests/run_tests.py joinery` (or `plans`, `ceiling`, `elevations`) runs one part; a name that is not a part stops the run. `--update` also deletes golden files the updated parts no longer produce.

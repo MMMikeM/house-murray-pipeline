@@ -22,6 +22,7 @@ The Blender file (C:\Users\Mike\Downloads\GH7_designer_v4_nw_kitchen.blend) also
 `pip install -r requirements.txt`, then `python tests/run_tests.py` from this folder (about 25 s). It rebuilds every sheet from `tests/fixtures/` (a frozen copy of the inputs) and compares with `tests/golden/`:
 - joinery boxes per run, matched on kind, every coordinate within 1 mm (the precise check; the generator must reproduce these)
 - every joinery row belongs to a run that a sheet draws
+- the rows on file for each run with a spec are the ones `generators/joinery_rows.py` makes from it
 - joinery sheet summaries (overall sizes within 1 mm, row and front counts exactly)
 - every piece of text on every page: string, size and rotation exactly, position within 1 mm
 - every sheet as an image, as a loose layout check (joinery sheets, A-101, A-102, ceiling plans, elevations); diffs go to `tests/_out/diff/` with changed pixels in red
@@ -29,6 +30,6 @@ The Blender file (C:\Users\Mike\Downloads\GH7_designer_v4_nw_kitchen.blend) also
 `python tests/run_tests.py joinery` (or `plans`, `ceiling`, `elevations`) runs one part. After an intended change, `--update` rewrites the golden files; commit them with the change. An unknown part name stops the run. Golden images need matplotlib 3.11.2 (pinned in `requirements.txt` with Pillow and pymupdf, Python 3.11+): other versions draw lettering slightly differently and fail every sheet. The runner warns when versions differ; installing the pin or running `--update` once on an unchanged checkout fixes it. The joinery box checks do not depend on it.
 
 ## Known rough edges
-- Joinery is mostly hand-edited meshes; `joinery_patched.json` is an export, not a spec. Plan: one JSON spec per run feeding one generator that builds the Blender geometry and writes the drawing rows.
+- Joinery is mostly hand-edited meshes. `generators/joinery_rows.py` writes the rows of the runs that have a spec in `specs/` (three so far); the rest of `joinery_patched.json` is an export, hand-patched. The Blender builder from the same specs is not written. See `TASK_joinery_generator.md`.
 - West elevation gets a white-balance correction in post after rendering (see NOTES, search "WB").
 - Final renders use `pct 100, spp 400, tl 180`; previews `pct 35, spp 40, tl 15`.
