@@ -95,7 +95,7 @@ Every break below is on the known-defects list (`specs/known_defects.json`).
 ### Counts by run and rule
 
 - **decision**: a real break that needs a choice when the run is ported.
-- **resolves on port**: a millimetre break (gaps, nominal sizes, 42 corner strips). Not fixed in the frozen rows; it resolves when the run is generated.
+- **resolves on port**: within 3 mm of the rule (`RESOLVES_ON_PORT` in `generators/frozen_rules.py`). Not fixed in the frozen rows; it resolves when the run is generated. A filler is measured against both the 30 wall filler and the 45 corner strip, since a frozen row does not say which it is.
 - **class.**: exists only because a row's kind was guessed when the rows were migrated.
 
 | Run | gaps | filler | door width | door top | strip | plinth | nominal size | Total |
@@ -105,13 +105,13 @@ Every break below is on the known-defects list (`specs/known_defects.json`).
 | kitchen-east | 1 resolves on port | 3 resolves on port | 2 decision | - | - | - | 2 resolves on port | 8 |
 | kitchen-island | 2 resolves on port | - | - | - | - | - | 6 resolves on port | 8 |
 | mudroom-bench | - | - | 1 class. | 1 decision | 2 decision | 1 class. | 2 class. | 7 |
-| media-wall | 8 resolves on port | - | 2 decision | 1 decision | - | 1 decision | 2 resolves on port | 14 |
+| media-wall | 8 resolves on port | - | 2 decision | 1 decision | - | 1 resolves on port | 2 resolves on port | 14 |
 | wc-vanity | 1 resolves on port | - | - | - | - | - | 4 resolves on port, 2 class. | 7 |
-| walk-in-west | - | 2 decision | 6 decision | - | 1 decision | 1 class. | 6 resolves on port | 16 |
-| walk-in-east | - | 2 decision | 6 decision | - | 1 decision | - | 6 resolves on port | 15 |
+| walk-in-west | - | 2 resolves on port | 6 decision | - | 1 decision | 1 class. | 6 resolves on port | 16 |
+| walk-in-east | - | 2 resolves on port | 6 decision | - | 1 decision | - | 6 resolves on port | 15 |
 | en-suite-vanity | 2 resolves on port | - | - | - | - | - | 4 resolves on port, 4 class. | 10 |
-| family-bath | 2 resolves on port | - | - | 1 decision | - | 1 decision | 3 resolves on port, 2 class. | 9 |
-| **All** | 23 | 12 | 26 | 3 | 4 | 4 | 53 | 40 decision, 72 resolves on port, 13 class. |
+| family-bath | 2 resolves on port | - | - | 1 resolves on port | - | 1 resolves on port | 3 resolves on port, 2 class. | 9 |
+| **All** | 23 | 12 | 26 | 3 | 4 | 4 | 53 | 33 decision, 79 resolves on port, 13 class. |
 
 Classification breaks:
 - en-suite-vanity, nominal size: a mirror cabinet back read as a front.
@@ -121,8 +121,6 @@ Classification breaks:
 - mudroom-bench, plinth: the oak back panel read as a front.
 - walk-in-west, plinth: the open modules have no low fronts, so a top door was read as the lowest front.
 - wc-vanity, nominal size: a mirror cabinet back read as a front.
-
-Also millimetres off, but left as decisions until Mike widens "resolves on port": media-wall plinth: the lowest front starts 98.5 above the floor; walk-in-west filler: a filler 30.5 wide; walk-in-west filler: a filler 30.5 wide; walk-in-east filler: a filler 30.5 wide; walk-in-east filler: a filler 30.5 wide; family-bath plinth: the lowest front starts 101.5 above the floor; family-bath door top: the highest front tops out at 2652.5, not 2650.0.
 
 Read these with care: a "door" is any front taller than it is wide, so the 551 wide media wall fronts and the 600 wide kitchen fronts may be flaps or appliance doors.
 
@@ -211,7 +209,7 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 - nominal size (resolves on port): a front with a nominal size of 623.0: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
 - door width (decision): a door 551.0 wide: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]
 - nominal size (resolves on port): a front with a nominal size of 623.0: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]
-- plinth (decision): the lowest front starts 98.5 above the floor: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
+- plinth (resolves on port): the lowest front starts 98.5 above the floor: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
 - door top (decision): the highest front tops out at 2699.5, not 2800.0: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]
 
 **wc-vanity**: 7 breaks
@@ -239,8 +237,8 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [3.93, 7.1545, 5.4015, 3.95, 7.6665, 6.1105]
 - nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [3.93, 7.1545, 5.4015, 3.95, 7.6665, 6.1105]
 - plinth (class.): the lowest front starts 2088.0 above the floor: `V4 Walk-in Joinery` [3.93, 4.5795, 5.4015, 3.95, 5.0915, 6.1105]
-- filler (decision): a filler 30.5 wide: `V4 Walk-in Joinery` [3.93, 7.6695, 3.312, 3.95, 7.7, 5.4]
-- filler (decision): a filler 30.5 wide: `V4 Walk-in Joinery` [3.93, 7.6695, 5.4015, 3.95, 7.7, 6.1105]
+- filler (resolves on port): a filler 30.5 wide: `V4 Walk-in Joinery` [3.93, 7.6695, 3.312, 3.95, 7.7, 5.4]
+- filler (resolves on port): a filler 30.5 wide: `V4 Walk-in Joinery` [3.93, 7.6695, 5.4015, 3.95, 7.7, 6.1105]
 - strip (decision): the strip above is Matt White Joinery: `V4 Walk-in Joinery` [3.35, 4.548, 6.004, 3.93, 7.7, 6.3]
 
 **walk-in-east**: 15 breaks
@@ -257,8 +255,8 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 - nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 6.6395, 5.4015, 5.17, 7.1515, 6.1105]
 - door width (decision): a door 515.0 wide: `V4 Walk-in Joinery` [5.15, 7.1545, 5.4015, 5.17, 7.6665, 6.1105]
 - nominal size (resolves on port): a front with a nominal size of 712.0: `V4 Walk-in Joinery` [5.15, 7.1545, 5.4015, 5.17, 7.6665, 6.1105]
-- filler (decision): a filler 30.5 wide: `V4 Walk-in Joinery` [5.15, 7.6695, 3.312, 5.17, 7.7, 5.4]
-- filler (decision): a filler 30.5 wide: `V4 Walk-in Joinery` [5.15, 7.6695, 5.4015, 5.17, 7.7, 6.1105]
+- filler (resolves on port): a filler 30.5 wide: `V4 Walk-in Joinery` [5.15, 7.6695, 3.312, 5.17, 7.7, 5.4]
+- filler (resolves on port): a filler 30.5 wide: `V4 Walk-in Joinery` [5.15, 7.6695, 5.4015, 5.17, 7.7, 6.1105]
 - strip (decision): the strip above is Matt White Joinery: `V4 Walk-in Joinery` [5.17, 4.548, 6.004, 5.6, 7.7, 6.3]
 
 **en-suite-vanity**: 10 breaks
@@ -283,8 +281,8 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 - nominal size (resolves on port): a front with a nominal size of 692.0: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]
 - nominal size (resolves on port): a front with a nominal size of 1858.0: `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
 - nominal size (resolves on port): a front with a nominal size of 272.0: `FB Vanity Drawer 1` [8.686, 1.214, 3.81, 8.705, 2.11, 4.079]
-- plinth (decision): the lowest front starts 101.5 above the floor: `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
-- door top (decision): the highest front tops out at 2652.5, not 2650.0: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]
+- plinth (resolves on port): the lowest front starts 101.5 above the floor: `FB Tall Unit Door Low 1` [8.5386, 2.791, 3.415, 8.5478, 3.2374, 5.27]
+- door top (resolves on port): the highest front tops out at 2652.5, not 2650.0: `FB Tall Unit Door High 1` [8.5386, 2.791, 5.274, 8.5478, 3.2374, 5.963]
 
 ## Output
 - Rows in `sheets/joinery_patched.json`: `run`, `room`, `kind`, `o` (object name), `m` (render material), `b` = [xmin, ymin, zmin, xmax, ymax, zmax] in model metres. `python generators/joinery_rows.py` rewrites the rows of every run that has a spec.
