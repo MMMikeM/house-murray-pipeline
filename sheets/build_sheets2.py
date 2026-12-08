@@ -5,7 +5,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
-from levels import FINISHED_FLOOR
+from levels import SLAB_TOP
 import matplotlib.patheffects as pe
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import FancyArrowPatch, Rectangle, PathPatch, Arc
@@ -244,8 +244,8 @@ def prepare(sheet):
                 if not any(db.contains(p) for db in drops)] + [box(*b) for b in sheet.get('add', [])]
     high = []
     if tag == 'ff':
-        # en-suite north window (WINDOWS 'En-suite N' in the model): 1.872-2.94, sill 4.675; sill is printed above the finished floor
-        high.append((box(1.872, 7.70, 2.94, 7.95), 4.675 - FINISHED_FLOOR['FF']))
+        # en-suite north window (WINDOWS 'En-suite N' in the model): 1.872-2.94, sill 4.675; sill is printed above the slab
+        high.append((box(1.872, 7.70, 2.94, 7.95), 4.675 - SLAB_TOP['FF']))
     pocket = None
     if tag == 'gf':
         fr, lf = EX['pocket']['V4 WC Pocket Door'], EX['pocket']['V4 WC Pocket Door Leaf']
@@ -442,7 +442,7 @@ def draw_sheet(pdf, sheet, g):
     for p, sill in g['high']:
         ax.add_patch(poly_patch(p, fc='white', ec=INK, lw=lw(0.18), ls=(0, (3, 2)), zorder=4.5))
         x, y = p.centroid.x, p.bounds[1] - 0.12
-        ax.text(x, y, f'High-level window\nsill +{round(sill * 100) * 10} above floor', ha='center', va='top',
+        ax.text(x, y, f'High-level window\nsill +{round(sill * 100) * 10} above slab', ha='center', va='top',
                 fontsize=4.8, color=INK, zorder=8, path_effects=HALO)
     # pocket door: pocket dashed inside the wall, leaf drawn closed across the opening
     pk = g['pocket']
@@ -633,7 +633,7 @@ def dxf_sheet(sheet, g):
         outline(p, 'A-OPEN')
     for p, sill in g['high']:
         outline(p, 'A-OPEN-HIGH')
-        t = msp.add_text(f'HIGH-LEVEL WINDOW, SILL +{round(sill * 1000)}', height=70, dxfattribs={'layer': 'A-ANNO'})
+        t = msp.add_text(f'HIGH-LEVEL WINDOW, SILL +{round(sill * 1000)} ABOVE SLAB', height=70, dxfattribs={'layer': 'A-ANNO'})
         t.set_placement((p.centroid.x * k, (p.bounds[1] - 0.15) * k), align=TextEntityAlignment.TOP_CENTER)
     if g['pocket']:
         outline(g['pocket']['cavity'], 'A-STAIR-ABOVE' if False else 'A-OPEN-HIGH')

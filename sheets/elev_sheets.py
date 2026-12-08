@@ -1,11 +1,11 @@
-"""Dimensioned elevations: rendered ortho view + opening tags (size, sill and head above that storey's finished floor).
+"""Dimensioned elevations: rendered ortho view + opening tags (size, sill and head above that storey's slab).
 usage: python3 elev_sheets.py <image dir> <out pdf>
 """
 import sys, os
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, matplotlib.patheffects as pe
 import house_font  # noqa: F401  pins Inter
-from levels import FINISHED_FLOOR
+from levels import SLAB_TOP
 from matplotlib.patches import Rectangle
 from matplotlib.backends.backend_pdf import PdfPages
 from PIL import Image
@@ -18,7 +18,7 @@ CAMS = {
     'S': dict(img='e_s', c=(7.1, -8.0, 5.85), s=19.5, u=lambda x, y: (x - 7.1), title='South elevation (garden side)', no='A-203'),
     'W': dict(img='e_w', c=(-8.0, 3.4, 4.925), s=18.0, u=lambda x, y: -(y - 3.4), title='West elevation (carports and boundary wall not shown)', no='A-204'),
 }
-GF, FF = FINISHED_FLOOR['GF'], FINISHED_FLOOR['FF']
+GF, FF = SLAB_TOP['GF'], SLAB_TOP['FF']
 ROOF_SLAB_TOP = 6.6
 # (name, facade, a0, a1, z0, z1, storey datum, kind)
 OPEN = [
@@ -104,13 +104,14 @@ def sheet(pdf, f, imgdir):
         ax.add_patch(Rectangle((ua, z0), ub - ua, z1 - z0, fc='none', ec='#d0021b', lw=0.9))
         w, h = r10(a1 - a0), r10(z1 - z0)
         sill, head = r10(z0 - dat), r10(z1 - dat)
-        l2 = f'floor to {head}' if sill <= 0 else f'sill {sill}  head {head}'
+        l2 = f'floor to {head}' if sill == 0 else f'sill {sill}  head {head}'
         ax.text((ua + ub) / 2, z0 - 0.08, f'{name}\n{w} x {h}\n{l2}', ha='center', va='top', fontsize=7.4, color='#111', linespacing=1.25,
                 bbox=dict(boxstyle='round,pad=0.25', fc='white', ec='#d0021b', lw=0.6, alpha=0.93), zorder=5)
     fig.text(0.03, 0.115, cam['title'], fontsize=17, weight='bold')
     fig.text(0.03, 0.09, f"Sheet {cam['no']}   First issue   {DATE}   House Murray, Geroskipou, Paphos", fontsize=8.5)
     notes = ['Red boxes are structural openings. Each tag gives width x height, then sill and head.',
-             'Sill and head are measured from the finished floor of that storey.',
+             'Sill and head are above slab: measured from the top of that storey\'s slab.',
+             'Finished floor = slab + floor build-up, to the contractor\'s detail.',
              'Stair head glazing on the roof is measured from the top of the roof slab.',
              'Blue dotted lines: opening edges, sills and heads that line up with each other.',
              'Rendered view is for intent only.']

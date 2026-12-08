@@ -701,7 +701,7 @@
     "rot": 0.0
    },
    {
-    "s": "High-level window\nsill +1360 above floor",
+    "s": "High-level window\nsill +1380 above slab",
     "x": 113.12,
     "y": 252.1,
     "size": 4.8,
