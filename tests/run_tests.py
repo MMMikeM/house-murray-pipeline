@@ -9,6 +9,7 @@ Rebuilds every sheet from the frozen inputs in tests/fixtures and compares the r
   - joinery sheet summaries (overall width, depth and height within 1 mm; row and front counts exactly)
   - every piece of text on every page: the string, size and rotation exactly, the position within 1 mm on the sheet
   - every sheet as an image, as a loose layout check: the joinery sheets, A-101, A-102, the ceiling plans and the elevations
+  - only the Blender builder reads generators/model_assumptions.py: nothing a drawing comes from may rest on an assumed ceiling
 
 Usage:
   python tests/run_tests.py            run and compare; writes diff images to tests/_out/diff/
@@ -95,6 +96,23 @@ def build_joinery(dst):
     for e in generator['exceptions']: print(f'joinery house-rule exception: {e}')
     for e in generator['known_defects']: print(f'joinery known defect: {e}')
     return imgs, {'summary': summary, 'rows': rows, 'text': text, 'undrawn': undrawn_runs(joinery['rows']), 'generator': generator}
+
+
+MODEL_ASSUMPTIONS = 'model_assumptions'
+MODEL_ASSUMPTION_READERS = {os.path.join('blender', 'joinery_builder.py'), os.path.join('generators', 'model_assumptions.py'),
+                            os.path.join('tests', 'run_tests.py')}
+
+
+def model_assumption_readers():
+    """Files other than the builder that name the model assumptions module."""
+    found = []
+    for folder, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in ('.git', '_out', 'golden', 'fixtures', '__pycache__')]
+        for f in files:
+            path = os.path.relpath(os.path.join(folder, f), ROOT)
+            if f.endswith(('.py', '.json')) and path not in MODEL_ASSUMPTION_READERS and MODEL_ASSUMPTIONS in open(os.path.join(ROOT, path), errors='replace').read():
+                found.append(path)
+    return found
 
 
 def undrawn_runs(rows):
@@ -297,6 +315,7 @@ def check(part, imgs, data, diff_dir):
         gs = json.load(open(os.path.join(GOLD, 'joinery_summary.json')))
         fails += [f'joinery summary {e}' for e in compare_summaries(gs, data['summary'])]
         fails += [f'joinery run {run}: has rows but no sheet draws it' for run in data['undrawn']]
+        fails += [f'{path} names {MODEL_ASSUMPTIONS}: only the Blender builder may read it' for path in model_assumption_readers()]
         fails += [f'joinery spec {e} (run generators/joinery_rows.py to rewrite the rows)' for e in data['generator']['differences']]
         fails += [f'joinery house rule broken: {e}' for e in data['generator']['breaks']]
         fails += [f'joinery {e}' for e in data['generator']['unused_exceptions']]
