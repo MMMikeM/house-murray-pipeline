@@ -72,5 +72,9 @@
   "carcass": "DV2 Hall Tall Unit",
   "plinth": "DV2 Hall Tall Unit",
   "strip": "V4 Hall Cupboard Head"
- }
+ },
+ "replaces": [
+  "DV2 Hall Tall Unit",
+  "V4 Hall Cupboard Head"
+ ]
 }

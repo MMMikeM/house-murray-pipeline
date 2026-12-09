@@ -104,12 +104,6 @@
   "height": 140,
   "object": "V4 AC Supply Grille"
  },
- "pending": [
-  {
-   "item": "strip height",
-   "reason": "the strip is 200 here, not 100, so that the 140 AC grille fits in it at every ceiling: the doors come down when the ceiling is under 3 000. Pending Mike"
-  }
- ],
  "finish": {
   "fronts": "matt white lacquer",
   "carcass": "white carcass board",
@@ -125,5 +119,14 @@
   "opening": "Alt Media Wall",
   "end_panel": "Alt Media Wall",
   "lining": "Alt Media Wall"
- }
+ },
+ "replaces": [
+  "Alt Media Wall"
+ ],
+ "exceptions": [
+  {
+   "rule": "strip",
+   "reason": "the strip is 200 here, not 100, to house the 140 AC grille at every ceiling: the doors come down when the ceiling is under 3 000"
+  }
+ ]
 }

@@ -81,5 +81,13 @@
   "plinth": "V4 Laundry Fit Gaps",
   "strip": "V4 Laundry Fit Fascia",
   "opening": "V4 Laundry Fit Machine Niche"
- }
+ },
+ "replaces": [
+  "V4 Laundry Fit Doors",
+  "V4 Laundry Fit Fascia",
+  "V4 Laundry Fit Fillers",
+  "V4 Laundry Fit Gaps",
+  "V4 Laundry Fit Joinery",
+  "V4 Laundry Fit Machine Niche"
+ ]
 }

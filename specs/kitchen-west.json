@@ -187,5 +187,12 @@
   "strip": "V4 Kitchen Strip",
   "opening": "V4 Kitchen Carcass",
   "end_panel": "V4 Kitchen Carcass"
- }
+ },
+ "replaces": [
+  "V4 Kitchen Carcass",
+  "V4 Kitchen Fronts",
+  "V4 Kitchen Strip",
+  "V4 Kitchen Wall Units",
+  "V4 Mudroom Bench Unit"
+ ]
 }

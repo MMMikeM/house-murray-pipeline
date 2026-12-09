@@ -5,11 +5,12 @@ Rebuilds every sheet from the frozen inputs in tests/fixtures and compares the r
   - every joinery row belongs to a run that a joinery sheet draws
   - the rows on file for every run that has a spec in specs/ are the ones the generator makes from it
   - every generated run keeps the house rules, or names its exception with a reason (each exception is printed)
-  - every joinery row comes from a spec, and every row without a run is on specs/known_defects.json (the list is printed)
+  - every joinery row comes from a spec
   - joinery sheet summaries (overall width, depth and height within 1 mm, or "to suit" exactly; row and front counts exactly)
   - every piece of text on every page: the string, size and rotation exactly, the position within 1 mm on the sheet
   - every sheet as an image, as a loose layout check: the joinery sheets, A-101, A-102, the ceiling plans and the elevations
-  - only the Blender builder reads generators/model_assumptions.py: nothing a drawing comes from may rest on an assumed ceiling
+  - only the Blender builder reads generators/model_assumptions.py, and nothing under sheets/ reads specs/render_ceilings.json:
+    nothing a drawing comes from may rest on an assumed ceiling
   - the door-top rule on every generated run at several ceilings: the house rules hold, parts marked to suit meet the ceiling,
     nothing below the top row moves, and the fronts marked to suit are the ones on the door line
   - the builder's scribing (generators/to_suit.py) against made-up ceilings: a beam, a slab above, a downstand below the door
@@ -58,7 +59,6 @@ def run_sheets(part, args, dst):
 
 
 # A part owns the golden images that start with its prefix.
-UNASSIGNED = 'unassigned'
 IMAGE_PREFIX = {'joinery': 'J-', 'plans': 'A-', 'ceiling': 'RCP-', 'elevations': 'ELEV-'}
 
 
@@ -93,28 +93,30 @@ def build_joinery(dst):
             n = IMAGE_PREFIX['joinery'] + f
             shrink(os.path.join(o, f), os.path.join(dst, n)); imgs[n] = os.path.join(dst, n)
     joinery = json.load(open(os.path.join(SHEETS, 'joinery_patched.json')))
-    rows = {UNASSIGNED: joinery['unassigned']}
+    rows = {}
     for r in joinery['rows']: rows.setdefault(r['run'], []).append(r)
     generator = json.loads(run([os.path.join(ROOT, 'generators', 'joinery_rows.py'), '--report']))
     for e in generator['exceptions']: print(f'joinery house-rule exception: {e}')
     for e in generator['pending']: print(f'joinery pending: {e}')
-    for e in generator['known_defects']: print(f'joinery known defect: {e}')
     return imgs, {'summary': summary, 'rows': rows, 'text': text, 'undrawn': undrawn_runs(joinery['rows']), 'generator': generator}
 
 
 MODEL_ASSUMPTIONS = 'model_assumptions'
+RENDER_CEILINGS = 'render_ceilings'
 MODEL_ASSUMPTION_READERS = {os.path.join('blender', 'joinery_builder.py'), os.path.join('generators', 'model_assumptions.py'),
                             os.path.join('tests', 'run_tests.py')}
 
 
 def model_assumption_readers():
-    """Files other than the builder that name the model assumptions module."""
+    """Files other than the builder that name the model assumptions module, and files under sheets/ that name the render ceilings."""
     found = []
     for folder, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d not in ('.git', '_out', 'golden', 'fixtures', '__pycache__')]
         for f in files:
             path = os.path.relpath(os.path.join(folder, f), ROOT)
-            if f.endswith(('.py', '.json')) and path not in MODEL_ASSUMPTION_READERS and MODEL_ASSUMPTIONS in open(os.path.join(ROOT, path), errors='replace').read():
+            if not f.endswith(('.py', '.json')): continue
+            text = open(os.path.join(ROOT, path), errors='replace').read()
+            if path not in MODEL_ASSUMPTION_READERS and MODEL_ASSUMPTIONS in text or path.startswith('sheets' + os.sep) and RENDER_CEILINGS in text:
                 found.append(path)
     return found
 
@@ -147,10 +149,20 @@ def to_suit_failures():
     given = M.ceilings(zones={'hall': 2.8})
     if given['hall'] != (2.8, 'override') or any(h != M.ZONE_CEILING[z] for z, (h, _) in given.items() if z != 'hall'):
         fails.append(f'ceilings(hall 2.8) moved other zones: {given}')
-    try:
-        M.ceilings(zones={'kitchn': 2.7}); fails.append('ceilings() took an unknown zone')
-    except KeyError:
-        pass
+    saved = {'default': None, 'zones': {'kitchen': 2.7, 'hall': None}}
+    given = M.ceilings(saved=saved)
+    if given['kitchen'] != (2.7, M.RENDER_CEILINGS_FILE) or any(h != M.ZONE_CEILING[z] for z, (h, _) in given.items() if z != 'kitchen'):
+        fails.append(f'ceilings() with kitchen 2.7 saved gave {given}')
+    given = M.ceilings(zones={'hall': 2.8}, saved={'default': 3.0, 'zones': {'kitchen': 2.7}})
+    if given['hall'] != (2.8, 'override') or given['kitchen'][0] != 2.7 or given['office'] != (3.0, M.RENDER_CEILINGS_FILE):
+        fails.append(f'ceilings(hall 2.8) over a saved default 3.0 and kitchen 2.7 gave {given}')
+    if M.ceilings(2.9, saved=saved)['kitchen'] != (2.9, 'default'): fails.append('a default argument did not override the saved kitchen ceiling')
+    for bad in ({'zones': {'kitchn': 2.7}}, {'saved': {'default': None, 'zones': {'kitchn': 2.7}}}):
+        try:
+            M.ceilings(**bad); fails.append(f'ceilings() took an unknown zone: {bad}')
+        except KeyError:
+            pass
+    if M.render_ceilings() != {'default': None, 'zones': {}}: fails.append(f'{M.RENDER_CEILINGS_FILE} moves a ceiling: {M.render_ceilings()}')
     fails += [f'run {run} has no zone in model_assumptions.RUN_ZONE' for run in sorted({s['run'] for s in G.load_specs()} - set(M.RUN_ZONE))]
     rcp = json.load(open(os.path.join(FIX, 'archive', '_previews', 'rcp.json')))
     known = {c['n'] for c in rcp['ceil']} | {l['n'] for l in rcp['lights']}
@@ -397,15 +409,13 @@ def check(part, imgs, data, diff_dir):
         gs = json.load(open(os.path.join(GOLD, 'joinery_summary.json')))
         fails += [f'joinery summary {e}' for e in compare_summaries(gs, data['summary'])]
         fails += [f'joinery run {run}: has rows but no sheet draws it' for run in data['undrawn']]
-        fails += [f'{path} names {MODEL_ASSUMPTIONS}: only the Blender builder may read it' for path in model_assumption_readers()]
+        fails += [f'{path} names {MODEL_ASSUMPTIONS} or {RENDER_CEILINGS}: only the Blender builder may read them' for path in model_assumption_readers()]
         fails += [f'to-suit logic, {e}' for e in to_suit_failures()]
         fails += [f'door-top rule, {e}' for e in ceiling_rule_failures()]
         fails += [f'kitchen lines: {e}' for e in kitchen_lines_failures()]
         fails += [f'joinery spec {e} (run generators/joinery_rows.py to rewrite the rows)' for e in data['generator']['differences']]
         fails += [f'joinery house rule broken: {e}' for e in data['generator']['breaks']]
         fails += [f'joinery {e}' for e in data['generator']['unused_exceptions']]
-        fails += [f'joinery defect not on the known-defects list: {e}' for e in data['generator']['unlisted_defects']]
-        fails += [f'joinery known defect no longer found, remove it from specs/known_defects.json: {e}' for e in data['generator']['stale_defects']]
     return fails
 
 

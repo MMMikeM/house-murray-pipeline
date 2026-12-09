@@ -283,5 +283,50 @@
    6.645,
    1.212
   ]
+ },
+ {
+  "run": "wc-vanity",
+  "room": "WC",
+  "kind": "panel",
+  "o": "V4 WC Shelf",
+  "m": "Oak Furniture HQ",
+  "b": [
+   10.15,
+   5.8,
+   1.175,
+   10.35,
+   6.74,
+   1.2
+  ]
+ },
+ {
+  "run": "wc-vanity",
+  "room": "WC",
+  "kind": "panel",
+  "o": "V4 WC Shelf",
+  "m": "Oak Furniture HQ",
+  "b": [
+   8.46,
+   6.74,
+   1.175,
+   10.35,
+   6.8,
+   1.2
+  ]
+ },
+ {
+  "run": "wc-vanity",
+  "room": "WC",
+  "kind": "panel",
+  "o": "V4 WC Shelf",
+  "m": "Oak Furniture HQ",
+  "b": [
+   8.675,
+   6.8,
+   1.175,
+   10.275,
+   6.93,
+   1.2
+  ]
  }
 ]

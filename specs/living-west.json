@@ -118,5 +118,8 @@
   "plinth": "V4 West Cabinet Wall",
   "strip": "V4 West Cabinet Wall",
   "lining": "V4 West Cabinet Wall"
- }
+ },
+ "replaces": [
+  "V4 West Cabinet Wall"
+ ]
 }

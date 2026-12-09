@@ -312,10 +312,26 @@
   "m": "Matt White Joinery",
   "b": [
    5.12,
-   5.0515,
+   5.5015,
    1.9815,
    5.139,
    5.9485,
+   2.7985
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Fronts",
+  "m": "Matt White Joinery",
+  "b": [
+   5.12,
+   5.0515,
+   1.9815,
+   5.139,
+   5.4985,
    2.7985
   ],
   "height": "to suit"

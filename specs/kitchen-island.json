@@ -72,5 +72,8 @@
   "door": "V4 Island",
   "carcass": "V4 Island",
   "plinth": "V4 Island"
- }
+ },
+ "replaces": [
+  "V4 Island"
+ ]
 }

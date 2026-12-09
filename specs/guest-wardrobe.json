@@ -57,5 +57,20 @@
   "plinth": "WR Bedroom 1 Plinth",
   "filler": "WR Bedroom 1 Filler",
   "strip": "WR Bedroom 1 Top Strip"
- }
+ },
+ "replaces": [
+  "WR Bedroom 1 Carcass",
+  "WR Bedroom 1 Door 1",
+  "WR Bedroom 1 Door 2",
+  "WR Bedroom 1 Door 3",
+  "WR Bedroom 1 Door 4",
+  "WR Bedroom 1 End Panel",
+  "WR Bedroom 1 Filler",
+  "WR Bedroom 1 Plinth",
+  "WR Bedroom 1 Pull 1",
+  "WR Bedroom 1 Pull 2",
+  "WR Bedroom 1 Pull 3",
+  "WR Bedroom 1 Pull 4",
+  "WR Bedroom 1 Top Strip"
+ ]
 }

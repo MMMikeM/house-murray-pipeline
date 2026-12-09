@@ -38,5 +38,40 @@
   "drawer": "WC Vanity Drawer {n}",
   "groove": "WC Vanity Groove {n}",
   "cabinet": "WC Mirror Cabinet"
+ },
+ "replaces": [
+  "V4 WC Shelf",
+  "WC Mirror Cabinet",
+  "WC Vanity Carcass",
+  "WC Vanity Drawer 1",
+  "WC Vanity Drawer 2",
+  "WC Vanity Groove 1",
+  "WC Vanity Groove 2"
+ ],
+ "wall_shelf": {
+  "top": 1188,
+  "thickness": 25,
+  "finish": "solid oak",
+  "object": "V4 WC Shelf",
+  "pieces": [
+   [
+    10150,
+    5800,
+    10350,
+    6740
+   ],
+   [
+    8460,
+    6740,
+    10350,
+    6800
+   ],
+   [
+    8675,
+    6800,
+    10275,
+    6930
+   ]
+  ]
  }
 }

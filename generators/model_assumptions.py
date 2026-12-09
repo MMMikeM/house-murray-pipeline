@@ -1,6 +1,6 @@
 """The ceilings the render model is built to: for renders only.
 
-Only the Blender builder (blender/joinery_builder.py) reads this file, as the defaults of its ceiling argument. The
+Only the Blender builder (blender/joinery_builder.py) reads this file and specs/render_ceilings.json, as the defaults of its ceiling argument. The
 drawings, specs, generator and checks never do: no ceiling height is known, and nothing printed may rest on one. A test
 fails if anything else names this module.
 
@@ -56,11 +56,29 @@ RUN_ZONE = {
 }
 
 
-def ceilings(default=None, zones=None):
-    """{zone: (height, where it came from)}. A zone named in `zones` takes its value; every other zone takes `default`,
-    or stays as the model has it when no default is given."""
-    zones = zones or {}
-    unknown = sorted(set(zones) - set(ZONES))
+RENDER_CEILINGS_FILE = 'render_ceilings.json'
+
+
+def render_ceilings():
+    """The render ceilings kept with the specs: {"default": height or null, "zones": {zone: height or null}}."""
+    import json, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'specs', RENDER_CEILINGS_FILE)
+    return json.load(open(path)) if os.path.exists(path) else {'default': None, 'zones': {}}
+
+
+def ceilings(default=None, zones=None, saved=None):
+    """{zone: (height, where it came from)}. A zone named in `zones` takes its value; every other zone takes `default`. With
+    neither, a zone takes its height in `saved` (the render ceilings file), then the file's default, and stays as the model has
+    it when the file gives no height (null or left out)."""
+    zones, saved = zones or {}, saved or {'default': None, 'zones': {}}
+    kept = {z: h for z, h in saved.get('zones', {}).items() if h is not None}
+    unknown = sorted((set(zones) | set(saved.get('zones', {}))) - set(ZONES))
     if unknown: raise KeyError(f'no zone {", ".join(unknown)}: the zones are {", ".join(ZONES)}')
-    return {z: (zones[z], 'override') if z in zones else (ZONE_CEILING[z], 'as modelled') if default is None else (default, 'default')
-            for z in ZONES}
+
+    def one(z):
+        if z in zones: return zones[z], 'override'
+        if default is not None: return default, 'default'
+        if z in kept: return kept[z], RENDER_CEILINGS_FILE
+        if saved.get('default') is not None: return saved['default'], RENDER_CEILINGS_FILE
+        return ZONE_CEILING[z], 'as modelled'
+    return {z: one(z) for z in ZONES}

@@ -42,5 +42,27 @@
   "cabinet": "FB Cabinet {part}",
   "sides_named_from": "right",
   "under_light": "Under Light 1"
- }
+ },
+ "replaces": [
+  "FB Cabinet Back",
+  "FB Cabinet Bottom",
+  "FB Cabinet Door 1",
+  "FB Cabinet Door 2",
+  "FB Cabinet Door Mirror 1",
+  "FB Cabinet Door Mirror 2",
+  "FB Cabinet Light Bar Back L",
+  "FB Cabinet Light Bar Back R",
+  "FB Cabinet Light Bar L",
+  "FB Cabinet Light Bar R",
+  "FB Cabinet Side L",
+  "FB Cabinet Side R",
+  "FB Cabinet Top",
+  "FB Cabinet Under Light 1",
+  "FB Vanity Carcass",
+  "FB Vanity Drawer 1",
+  "FB Vanity Drawer 2",
+  "FB Vanity End Panel",
+  "FB Vanity Groove 1",
+  "FB Vanity Groove 2"
+ ]
 }

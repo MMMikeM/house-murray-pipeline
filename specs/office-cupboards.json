@@ -62,5 +62,22 @@
   "plinth": "OF Cupboards Plinth",
   "filler": "OF Cupboards Filler",
   "strip": "OF Cupboards Top Strip"
- }
+ },
+ "replaces": [
+  "OF Cupboard Door 1",
+  "OF Cupboard Door 2",
+  "OF Cupboard Door 3",
+  "OF Cupboard Door 4",
+  "OF Cupboard Door 5",
+  "OF Cupboard Pull 1",
+  "OF Cupboard Pull 2",
+  "OF Cupboard Pull 3",
+  "OF Cupboard Pull 4",
+  "OF Cupboard Pull 5",
+  "OF Cupboards Carcass",
+  "OF Cupboards End Panel",
+  "OF Cupboards Filler",
+  "OF Cupboards Plinth",
+  "OF Cupboards Top Strip"
+ ]
 }

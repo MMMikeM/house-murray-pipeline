@@ -146,12 +146,6 @@
    "object": "V4 Kitchen Wall Units"
   }
  ],
- "exceptions": [
-  {
-   "rule": "filler",
-   "reason": "the run is 3 320 between the side runs' door faces and its modules 3 300, which leaves 10 at each end; the top doors at the ends want 30 to 50 to clear the side runs' fronts. Pending Mike: narrow a module, or keep 10"
-  }
- ],
  "finish": {
   "fronts": "matt white lacquer",
   "filler": "matt white lacquer",
@@ -167,5 +161,11 @@
   "strip": "V4 Kitchen Strip",
   "opening": "V4 Kitchen Carcass",
   "end_panel": "V4 Kitchen Carcass"
- }
+ },
+ "replaces": [
+  "V4 Kitchen Carcass",
+  "V4 Kitchen Fronts",
+  "V4 Kitchen Strip",
+  "V4 Kitchen Wall Units"
+ ]
 }

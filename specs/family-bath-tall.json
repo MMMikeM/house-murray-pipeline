@@ -25,14 +25,8 @@
     {
      "face": "doors",
      "bottom": 100,
-     "top": 1955,
-     "name": "FB Tall Unit Door Low 1"
-    },
-    {
-     "face": "doors",
-     "bottom": 1955,
      "top": "door top",
-     "name": "FB Tall Unit Door High 1"
+     "name": "FB Tall Unit Door Low 1"
     }
    ]
   }
@@ -51,5 +45,13 @@
   "plinth": "FB Tall Unit Plinth",
   "filler": "FB Tall Unit Filler",
   "strip": "FB Tall Unit Strip"
- }
+ },
+ "replaces": [
+  "FB Tall Unit Carcass",
+  "FB Tall Unit Door High 1",
+  "FB Tall Unit Door Low 1",
+  "FB Tall Unit Filler",
+  "FB Tall Unit Plinth",
+  "FB Tall Unit Strip"
+ ]
 }

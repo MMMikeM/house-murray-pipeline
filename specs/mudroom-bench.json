@@ -56,5 +56,9 @@
   "bench": "V4 Mudroom Bench Unit",
   "filler": "V4 Mudroom Filler",
   "strip": "V4 Mudroom Bench Unit"
- }
+ },
+ "replaces": [
+  "V4 Mudroom Bench Unit",
+  "V4 Mudroom Filler"
+ ]
 }

@@ -252,7 +252,8 @@ def sheet(pdf, outdir, sh, rows):
             ax.text(xl + (0.3 if tight else 0.12), (v + last) / 2, 'strip to suit,\nmeasure on site' if tight else 'to suit,\nmeasure on site', fontsize=6, va='center', ha='left', color='#b3261e')
         last = v
     ax.text(xl + 0.02, V1 + 0.07, 'height above\nfinished floor', fontsize=6, ha='left', va='bottom')
-    dim_v(ax, 0, HT, -0.25, txt='to suit' if closure else mm(HT), fs=8.5)
+    if not closure:      # an overall height to suit would only repeat the heights column
+        dim_v(ax, 0, HT, -0.25, txt=mm(HT), fs=8.5)
     ax.text(-0.25, V1 + 0.3, f'ELEVATION  (you are facing {FACING[view]})', fontsize=9, weight='bold', va='bottom')
 
     # plan
@@ -342,7 +343,7 @@ if __name__ == '__main__':
                       'Wall-to-wall sizes will move a little once the rooms are plastered and tiled. Our intent is to keep',
                       'the module sizes and take up the difference in the end fillers. Happy to discuss alternatives.',
                       '',
-                      'Plinths are recessed, 100 high; black in the kitchen.',
+                      'Plinths are recessed, 100 high; black throughout.',
                       'Openings for appliances are shown as voids.',
                       'Handles, hinges, drawer runners and internal fittings are open for your recommendation.']:
                 fig.text(x, y, t, fontsize=9.5); y -= 0.026

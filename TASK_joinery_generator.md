@@ -20,7 +20,7 @@ Goal: one JSON spec per joinery run feeds one generator that (a) builds the run 
 - **Finish**: what a spec names (`matt white lacquer`, `solid oak`). `RENDER_MATERIAL` in `generators/joinery_rows.py` maps a finish to the Blender material.
 
 ## Approach
-Joinery is defined by specs, not filtered from the model. The J sheets draw only rows generated from `specs/`: no hand rows and no hand edits. A row with no run (the WC oak shelf, waiting on Mike) stays in `unassigned` and is listed in `specs/known_defects.json`.
+Joinery is defined by specs, not filtered from the model. The J sheets draw only rows generated from `specs/`: no hand rows and no hand edits. Every row has a run.
 
 ## Scope
 The joinery data and the J sheets hold only what the joiner supplies. Stone, sinks, taps, basins, tiles, ceiling lights, appliances, towel bars and bought furniture stay in the Blender model for renders and are left out of the rows. An appliance opening is joinery: it is a row of kind `opening`, generated from the spec, with its label on the sheet. The strip above the doors keeps its design intent on the sheets and is by the joiner or the builder.
@@ -33,7 +33,11 @@ Millimetres; heights above the finished floor of the storey (`sheets/levels.py`)
 
 A `bench` spec (the mudroom) gives the door widths over the bench, the `heights` of its cubbies, seat, coat niche and shelf, and its `hooks` (count and height); the doors run from the shelf to the door top, with the filler at the wall beside them only.
 
-A `walk-in` spec gives its modules' low zone (`shoes`, `drawers` or `doorway`), `carcass_top`, the underside of the beam (structure, followed as modelled), and `hat_shelf`, the top of the hat shelf and the line of the top doors' underside and the en-suite door head; the type holds the rest: oak uprights to the floor, an 80 plinth under the oak bottom board, the low shelf at 700, the rail at 1 840, the LED strip, and white top doors to the door top.
+A `walk-in` spec gives its modules' low zone (`shoes`, `drawers` or `doorway`), and `hat_shelf`, the top of the hat shelf and the line of the top doors' underside and the en-suite door head; the type holds the rest: oak uprights from the floor to the door top, behind the top doors and scribed to the beam by the builder, an 80 plinth under the oak bottom board, the low shelf at 700, the rail at 1 840, the LED strip, and white top doors to the door top.
+
+A run may carry a `wall_shelf`, a shelf on the walls beside it given in place: plan rectangles (`pieces`, in model mm), its `top` above the finished floor, `thickness`, `finish` and `object` (the WC's oak shelf).
+
+Every spec lists in `replaces` the hand-made model objects its rows stand for. The builder ignores them when it casts for ceilings and clashes, and `replaced_faces()` lists what else lives in them before any is hidden.
 
 A `vanity` spec has no heights at all: `drawer_columns` (widths), `ends` (`free`, `panel` or `filler`) and `mirror_cabinets` (spans along the run, with a door count). The vanity type holds the design every bathroom shares: underside 200, two 270 drawers each with a 30 handle groove above, a 150 deep oak mirror cabinet from 1 200 to 2 000 with 755 mirror doors and an LED bar of at least 45 each side.
 
@@ -43,13 +47,13 @@ No spec holds a door top or a ceiling. A wardrobe module is one single door from
 
 ## House rules (in `generators/joinery_rows.py`, checked by the tests on every generated run)
 - full overlay, 3 mm gaps
-- 30 filler wherever a hinged door meets a wall, in the door finish. A mirror cabinet's doors are hinged, so the cabinet nearest a wall gets one; vanity drawers may sit tight to the wall
+- 30 filler wherever a hinged door meets a wall, in the door finish. Not at an internal corner (`against fronts`): the side run carries the 45 corner strip there. A mirror cabinet's doors are hinged, so the cabinet nearest a wall gets one; vanity drawers may sit tight to the wall
 - exposed end: the last door laps the end panel
 - internal corner: blind corner unit and a 45 strip on each run
 - side-hinged doors no wider than 600; a full-height door (over 2 000 high) no wider than 500. Lift-up flaps and drawers have no limit
 - door top = ceiling - 100, at most 2 800 above the finished floor; no door taller than 2 700. Checked on every column of a wardrobe or tiered run; a column may stop below the door line only where its top box was left out. A vanity and its mirror cabinets are exempt by type
 - only the top row follows the ceiling; a top box lower than 250 is left out (`MIN_TOP_BOX`). A top box's height keeps no 5 mm step
-- strip above set back 20, wall colour, 100 high unless the ceiling is above 2 900
+- strip above set back 20, wall colour, 100 high unless the ceiling is above 2 900 (`strip_height` other than 100 is the `strip` rule's to excuse)
 - plinth 100, black (`PLINTH_FINISH`)
 - nominal sizes on a 5 mm step
 - no panel edge showing between fronts
@@ -60,10 +64,7 @@ Also fixed in the generator, as intended values: fronts 19 thick, end panels 20,
 
 ## Waiting on Mike
 
-- **wc-vanity**, oak shelf: does the joiner supply it? Its rows stay unassigned until then.
-- **kitchen-east**, tall unit: split on the 1 980 line (in the spec as `pending`).
-- **kitchen-east**, the 900 front over the fridge: a lift-up flap or two 450 doors (an exception until then).
-- **kitchen-north**, end fillers: the run is 3 320 between the side runs' door faces and its modules 3 300, leaving 10 at each end where the top doors want 30 to 50 (an exception until then).
+- **wc-vanity**, oak shelf: its top is 1 188 above the finished floor, as modelled (1 200 above the slab); the mirror cabinet's bottom is on 1 200.
 
 ## Output
 - Rows in `sheets/joinery_patched.json`: `run`, `room`, `kind`, `o` (object name), `m` (render material), `b` = [xmin, ymin, zmin, xmax, ymax, zmax] in model metres. `python generators/joinery_rows.py` rewrites the rows of every run that has a spec.
@@ -79,5 +80,5 @@ Also fixed in the generator, as intended values: fronts 19 thick, end panels 20,
 2. Done: living west wall (open oak-lined niche across three modules, end panel at the right, black plinth). Hall cupboard (single full-height doors with the strip above to suit, back stepped around the column with `back_steps`).
 3. Done: the three vanities as one `vanity` type (heights, drawers, handle grooves and mirror cabinets are the type's; a spec gives widths, ends and cabinet spans), and the family bath tall unit as its own run, `family-bath-tall`, on the same sheet. The mirror cabinets' glass shelves are not generated: internal fittings are open for the joiner's recommendation.
 4. Unfreeze everything, in this order, one commit and push per run: (a) done: kitchen west, north, east and island as one system on the shared kitchen lines; (b) done: mudroom bench, as a `bench` type; (c) done: media wall (shelves and LED strips in open units, a `fixed` TV panel, the AC `grille` centred in a 200 strip, pending Mike); (d) done: walk-in west and east, as a `walk-in` type (`blender/v4_walkin.py` RUNS for the vocabulary, 30 fillers, the bridge over the en-suite doorway, the carcass top under the beam at 2 688, the hat shelf at 2 090); (e) done: regenerate the ported runs for Mike's later decisions: single full-height doors (no top boxes over them: wardrobes, office, hall), the laundry 575 door split on the top of the machine stack, black plinths everywhere. Done: the frozen machinery is deleted: no hand rows, `frozen_rules.py` and the frozen known defects gone, no `--accept-frozen`, rounding gone from the sheets, and every row comes from a spec.
-5. Blender builder: `blender/joinery_builder.py` takes the render ceiling as an argument, a default plus optional per-zone overrides (`build(repo, 2.9, {'kitchen': 2.7})`; with no argument every zone stays as modelled). It sets each zone's dropped ceiling to it, underside only, with what hangs from it, following the restore and clean protocol of `blender/v4_clean_faces.py`; the slab zones cannot move. It then generates the joinery from the same ceilings with the door-top rule, so the two meet, and scribes each to-suit part to what is really above it: cut where a downstand beam steps it down or a slab steps it up (one BVH over the ceilings, slabs and beams; the scribing is `generators/to_suit.py`, tested without Blender). It reports, per run, the ceiling, door top and strip that result, and every clash with a downstand below the door line. `generators/model_assumptions.py` holds the defaults, the zones' objects and the run-to-zone table; only the builder reads it. Not yet run in Blender. Only replace a hand-made mesh once its run is ported; re-render the views that show it (shot ids in `blender/v4_contractor_set.py`).
+5. Blender builder: `blender/joinery_builder.py` takes the render ceiling as an argument, a default plus optional per-zone overrides (`build(repo, 2.9, {'kitchen': 2.7})`); with no argument it reads `specs/render_ceilings.json` (`{"default": null, "zones": {}}`, heights in metres above each zone's finished floor, null or left out = as modelled), and arguments override the file for that call. Ceilings are per zone, so runs in one room cannot disagree. Nothing under `sheets/` may read the file. It sets each zone's dropped ceiling to it, underside only, with what hangs from it, following the restore and clean protocol of `blender/v4_clean_faces.py`; the slab zones cannot move. It then generates the joinery from the same ceilings with the door-top rule, so the two meet, and scribes each to-suit part to what is really above it: cut where a downstand beam steps it down or a slab steps it up (one BVH over the ceilings, slabs and beams; the scribing is `generators/to_suit.py`, tested without Blender). It reports, per run, the ceiling, door top and strip that result, and every clash with a downstand below the door line; the meshes the specs `replace` are left out of those rays. `generators/model_assumptions.py` holds the defaults, the zones' objects and the run-to-zone table; only the builder reads it. Run in Blender at `be16cf2`: 19 runs built, within 2 to 3 mm of the old units. Before any hand-made mesh is hidden, split every non-joinery part out of it (stone, appliances, sinks, taps), checked with `replaced_faces()`; re-render the views that show it (shot ids in `blender/v4_contractor_set.py`).
 6. Rename the model's object names once, in one commit that also updates the goldens.

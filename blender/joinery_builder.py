@@ -4,6 +4,10 @@
     joinery_builder.build(r'<repo>')                          # every zone as modelled: no ceiling moves
     joinery_builder.build(r'<repo>', 2.9, {'kitchen': 2.7})   # every zone at 2.9 above its floor, the kitchen at 2.7
     joinery_builder.build(r'<repo>', zones={'hall': 2.8})     # the hall at 2.8, the rest as modelled
+    joinery_builder.replaced_faces(r'<repo>')                 # what else lives in the hand-made meshes the runs replace
+
+With no argument, build() takes the ceilings in specs/render_ceilings.json, and a zone the file gives no height stays as
+modelled; arguments override the file for that call.
 
 The ceiling is an argument, a default plus optional per-zone overrides, in metres above the zone's finished floor
 (generators/model_assumptions.py holds the defaults). build() sets each zone's dropped ceiling to it, then generates the
@@ -89,15 +93,16 @@ def set_ceilings(zone_ceilings, zones, floor):
     return lines
 
 
-def fabric_tree():
-    """One BVH over the ceilings, slabs and beams, in world space, so each ray is a tree lookup and not a scene ray_cast."""
+def fabric_tree(ignore=()):
+    """One BVH over the ceilings, slabs and beams, in world space, so each ray is a tree lookup and not a scene ray_cast.
+    ignore: the hand-made meshes the runs replace, which a strip must not close against."""
     depsgraph = bpy.context.evaluated_depsgraph_get()
     verts, polys = [], []
     for name in CEILING_COLLECTIONS:
         c = bpy.data.collections.get(name)
         if c is None: continue
         for o in c.all_objects:
-            if o.type != 'MESH' or o.hide_render: continue
+            if o.type != 'MESH' or o.hide_render or o.name in ignore: continue
             ev = o.evaluated_get(depsgraph)
             me = ev.to_mesh()
             base = len(verts)
@@ -146,9 +151,9 @@ def build(repo, default=None, zones=None):
     A zone given neither stays as modelled."""
     sys.path.insert(0, os.path.join(repo, 'generators'))
     import joinery_rows, to_suit, model_assumptions as M
-    zone_ceilings = M.ceilings(default, zones)
+    zone_ceilings = M.ceilings(default, zones, M.render_ceilings())
     report = set_ceilings(zone_ceilings, M.ZONES, joinery_rows.FINISHED_FLOOR)
-    tree = fabric_tree()
+    tree = fabric_tree({n for s in joinery_rows.load_specs() for n in s.get('replaces', [])})
 
     def cast_up(x, y, z):
         hit = tree.ray_cast(Vector((x, y, z)), UP)
@@ -170,3 +175,28 @@ def build(repo, default=None, zones=None):
         report += [f'{run}: no material {m} in the file' for m in run_object(f'JG {run}', rows, collection)]
     for line in report: print(line)
     return report
+
+
+def replaced_faces(repo):
+    """Per hand-made mesh a spec replaces, its faces by material, marking each material that is not a joinery finish: the stone,
+    appliances, sinks and taps that must be split into their own objects before the mesh is hidden. Changes nothing.
+    'Black Glass' is the plinth's finish and also an oven's door: check those faces by eye."""
+    sys.path.insert(0, os.path.join(repo, 'generators'))
+    import joinery_rows
+    joinery = set(joinery_rows.RENDER_MATERIAL.values())
+    lines = []
+    for spec in joinery_rows.load_specs():
+        for name in spec.get('replaces', []):
+            o = bpy.data.objects.get(name)
+            if o is None or o.type != 'MESH':
+                lines.append(f"{spec['run']}: {name}: no mesh of that name in the file"); continue
+            faces = {}
+            for p in o.data.polygons:
+                m = o.material_slots[p.material_index].material if p.material_index < len(o.material_slots) else None
+                faces.setdefault(m.name if m else '(no material)', []).append(p)
+            for m, ps in sorted(faces.items()):
+                zs = [(o.matrix_world @ o.data.vertices[i].co).z for p in ps for i in p.vertices]
+                mark = '' if m in joinery else '  NOT JOINERY: split out before hiding'
+                lines.append(f"{spec['run']}: {name}: {m}: {len(ps)} faces, {mm(min(zs))} to {mm(max(zs))} high{mark}")
+    for line in lines: print(line)
+    return lines

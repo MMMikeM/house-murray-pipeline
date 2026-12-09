@@ -395,7 +395,7 @@
     "rot": 0.0
    },
    {
-    "s": "Plinths are recessed, 100 high; black in the kitchen.",
+    "s": "Plinths are recessed, 100 high; black throughout.",
     "x": 235.26,
     "y": 128.27,
     "size": 9.5,
@@ -722,13 +722,6 @@
     "rot": 0.0
    },
    {
-    "s": "to suit",
-    "x": 91.05,
-    "y": 179.0,
-    "size": 8.5,
-    "rot": 90.0
-   },
-   {
     "s": "ELEVATION  (you are facing west)",
     "x": 91.73,
     "y": 260.45,
@@ -806,7 +799,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Microwave in an oak-lined niche behind a\n  lift-up flap, push to open (for example\n  Blum Aventos with TIP-ON).",
+    "s": "- Microwave in an oak-lined niche behind a\n  lift-up flap, up and over (for example\n  Blum AVENTOS HS with SERVO-DRIVE).",
     "x": 346.55,
     "y": 187.12,
     "size": 7.0,
@@ -1210,13 +1203,6 @@
     "rot": 0.0
    },
    {
-    "s": "to suit",
-    "x": 62.64,
-    "y": 179.34,
-    "size": 8.5,
-    "rot": 90.0
-   },
-   {
     "s": "ELEVATION  (you are facing north)",
     "x": 63.31,
     "y": 260.47,
@@ -1397,13 +1383,6 @@
     "rot": 0.0
    },
    {
-    "s": "900 x to suit",
-    "x": 188.73,
-    "y": 223.96,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "600 x to suit",
     "x": 154.93,
     "y": 223.96,
@@ -1428,6 +1407,20 @@
     "s": "500 x 760",
     "x": 130.14,
     "y": 137.87,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x to suit",
+    "x": 178.59,
+    "y": 223.96,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x to suit",
+    "x": 198.87,
+    "y": 223.96,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1495,8 +1488,15 @@
     "rot": 0.0
    },
    {
-    "s": "900",
-    "x": 188.73,
+    "s": "450",
+    "x": 178.59,
+    "y": 109.25,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "450",
+    "x": 198.87,
     "y": 109.25,
     "size": 6.8,
     "rot": 0.0
@@ -1586,13 +1586,6 @@
     "rot": 0.0
    },
    {
-    "s": "to suit",
-    "x": 104.89,
-    "y": 179.34,
-    "size": 8.5,
-    "rot": 90.0
-   },
-   {
     "s": "ELEVATION  (you are facing east)",
     "x": 105.57,
     "y": 260.47,
@@ -1677,65 +1670,65 @@
     "rot": 0.0
    },
    {
-    "s": "- Tall unit doors split on the 1 980 line,\n  level with the top of the wall units: to\n  be confirmed.",
+    "s": "- Tall unit doors split on the 1 980 line,\n  level with the top of the wall units.",
     "x": 346.55,
     "y": 179.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Front over the fridge, 900 wide: a lift-up\n  flap or two doors, to be confirmed.",
+    "s": "- Over the fridge, two 450 doors.",
     "x": 346.55,
-    "y": 161.84,
+    "y": 166.82,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 149.32,
+    "y": 159.28,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
-    "y": 141.79,
+    "y": 151.75,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 119.32,
+    "y": 129.28,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 108.08,
+    "y": 118.04,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 100.42,
+    "y": 110.38,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 92.76,
+    "y": 102.72,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 85.1,
+    "y": 95.06,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2072,13 +2065,6 @@
     "rot": 0.0
    },
    {
-    "s": "to suit",
-    "x": 142.97,
-    "y": 179.0,
-    "size": 8.5,
-    "rot": 90.0
-   },
-   {
     "s": "ELEVATION  (you are facing north)",
     "x": 143.65,
     "y": 260.45,
@@ -2378,13 +2364,6 @@
     "rot": 0.0
    },
    {
-    "s": "to suit",
-    "x": 109.48,
-    "y": 179.0,
-    "size": 8.5,
-    "rot": 90.0
-   },
-   {
     "s": "ELEVATION  (you are facing west)",
     "x": 110.16,
     "y": 260.45,
@@ -2677,13 +2656,6 @@
     "rot": 0.0
    },
    {
-    "s": "to suit",
-    "x": 91.91,
-    "y": 176.41,
-    "size": 8.5,
-    "rot": 90.0
-   },
-   {
     "s": "ELEVATION  (you are facing east)",
     "x": 92.61,
     "y": 260.25,
@@ -2925,13 +2897,6 @@
     "y": 249.5,
     "size": 6.0,
     "rot": 0.0
-   },
-   {
-    "s": "to suit",
-    "x": 135.38,
-    "y": 176.23,
-    "size": 8.5,
-    "rot": 90.0
    },
    {
     "s": "ELEVATION  (you are facing west)",
@@ -3198,13 +3163,6 @@
     "rot": 0.0
    },
    {
-    "s": "to suit",
-    "x": 110.09,
-    "y": 179.8,
-    "size": 8.5,
-    "rot": 90.0
-   },
-   {
     "s": "ELEVATION  (you are facing north)",
     "x": 110.76,
     "y": 260.51,
@@ -3455,13 +3413,6 @@
     "rot": 0.0
    },
    {
-    "s": "to suit",
-    "x": 120.64,
-    "y": 179.47,
-    "size": 8.5,
-    "rot": 90.0
-   },
-   {
     "s": "ELEVATION  (you are facing north)",
     "x": 121.32,
     "y": 260.48,
@@ -3703,13 +3654,6 @@
     "y": 250.13,
     "size": 6.0,
     "rot": 0.0
-   },
-   {
-    "s": "to suit",
-    "x": 120.64,
-    "y": 179.47,
-    "size": 8.5,
-    "rot": 90.0
    },
    {
     "s": "ELEVATION  (you are facing east)",
@@ -3990,13 +3934,6 @@
     "rot": 0.0
    },
    {
-    "s": "2 688",
-    "x": 257.67,
-    "y": 237.28,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
     "s": "door top",
     "x": 257.67,
     "y": 242.35,
@@ -4023,13 +3960,6 @@
     "y": 250.04,
     "size": 6.0,
     "rot": 0.0
-   },
-   {
-    "s": "to suit",
-    "x": 93.2,
-    "y": 178.97,
-    "size": 8.5,
-    "rot": 90.0
    },
    {
     "s": "ELEVATION  (you are facing west)",
@@ -4429,13 +4359,6 @@
     "rot": 0.0
    },
    {
-    "s": "2 688",
-    "x": 257.67,
-    "y": 237.28,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
     "s": "door top",
     "x": 257.67,
     "y": 242.35,
@@ -4462,13 +4385,6 @@
     "y": 250.04,
     "size": 6.0,
     "rot": 0.0
-   },
-   {
-    "s": "to suit",
-    "x": 93.2,
-    "y": 178.97,
-    "size": 8.5,
-    "rot": 90.0
    },
    {
     "s": "ELEVATION  (you are facing east)",
@@ -4801,6 +4717,13 @@
     "s": "- Mirror cabinet from 1 200 to 2 000 above\n  the finished floor.",
     "x": 346.55,
     "y": 189.29,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Oak shelf, 25 thick, top 1 188 above the\n  finished floor, along the north wall (190\n  deep) and the east wall (200 deep): not in\n  this view.",
+    "x": 346.55,
+    "y": 176.77,
     "size": 7.0,
     "rot": 0.0
    },
@@ -5151,16 +5074,9 @@
     "rot": 0.0
    },
    {
-    "s": "450 x 1855",
-    "x": 212.11,
-    "y": 158.95,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "450 x to suit",
     "x": 212.11,
-    "y": 221.89,
+    "y": 178.65,
     "size": 7.0,
     "rot": 0.0
    },
@@ -5254,13 +5170,6 @@
     "y": 249.52,
     "size": 6.0,
     "rot": 0.0
-   },
-   {
-    "s": "to suit",
-    "x": 116.54,
-    "y": 176.32,
-    "size": 8.5,
-    "rot": 90.0
    },
    {
     "s": "ELEVATION  (you are facing west)",
@@ -5569,13 +5478,6 @@
     "rot": 0.0
    },
    {
-    "s": "to suit",
-    "x": 114.13,
-    "y": 179.17,
-    "size": 8.5,
-    "rot": 90.0
-   },
-   {
     "s": "ELEVATION  (you are facing west)",
     "x": 114.81,
     "y": 260.46,
@@ -5824,13 +5726,6 @@
     "y": 250.39,
     "size": 6.0,
     "rot": 0.0
-   },
-   {
-    "s": "to suit",
-    "x": 122.6,
-    "y": 180.81,
-    "size": 8.5,
-    "rot": 90.0
    },
    {
     "s": "ELEVATION  (you are facing north)",

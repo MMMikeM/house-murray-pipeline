@@ -26,36 +26,6 @@
    3.4135,
    8.55,
    3.2185,
-   5.2655
-  ]
- },
- {
-  "run": "family-bath-tall",
-  "room": "Family bath",
-  "kind": "carcass",
-  "o": "FB Tall Unit Carcass",
-  "m": "Oak Furniture HQ",
-  "b": [
-   8.26,
-   2.79,
-   3.412,
-   8.531,
-   3.22,
-   5.267
-  ]
- },
- {
-  "run": "family-bath-tall",
-  "room": "Family bath",
-  "kind": "front",
-  "o": "FB Tall Unit Door High 1",
-  "m": "Oak Furniture HQ",
-  "b": [
-   8.531,
-   2.7715,
-   5.2685,
-   8.55,
-   3.2185,
    6.1105
   ],
   "height": "to suit"
@@ -69,7 +39,7 @@
   "b": [
    8.26,
    2.79,
-   5.267,
+   3.412,
    8.531,
    3.22,
    6.112

@@ -11,9 +11,9 @@
   "D": 0.445,
   "H": "to suit",
   "W": 2.04,
-  "fronts": 6,
+  "fronts": 5,
   "id": "family-bath",
-  "n": 28
+  "n": 26
  },
  "guest-wardrobe": {
   "D": 0.6,
@@ -43,9 +43,9 @@
   "D": 0.62,
   "H": "to suit",
   "W": 2.645,
-  "fronts": 11,
+  "fronts": 12,
   "id": "kitchen-east",
-  "n": 33
+  "n": 34
  },
  "kitchen-island": {
   "D": 1.08,

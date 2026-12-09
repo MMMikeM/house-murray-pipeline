@@ -576,7 +576,7 @@ def bench_parts(spec, ceiling):
 
 
 def walkin_parts(spec, ceiling):
-    """A walk-in wardrobe run: oak uprights from the floor to the carcass top, which sits under the beam; in each module an oak
+    """A walk-in wardrobe run: oak uprights from the floor to the door top, behind the top doors; in each module an oak
     bottom board, low shelf, back and hat shelf, with a rail and an LED strip under the hat shelf. The low zone holds shoe shelves
     or drawers; a doorway module has only a bridge at the hat shelf line. White top doors run from the hat shelf to the door top, and
     a filler at each wall goes from the floor to the hat shelf in oak and on up in white."""
@@ -586,7 +586,7 @@ def walkin_parts(spec, ceiling):
     floor = 0                   # the oak frame stands on the floor finish
     name, finish = spec['object_names']['joinery'], spec['finish']
     oak, white = finish['carcass'], finish['fronts']
-    top, hat = spec['carcass_top'] * MM, spec['hat_shelf'] * MM
+    top, hat = doors_top, spec['hat_shelf'] * MM
     half, board = GAP / 2, WALKIN_BOARD
     parts = []
 
@@ -605,8 +605,8 @@ def walkin_parts(spec, ceiling):
         elif lows[k] == 'doorway': u = (e - board, e)          # the doorway's cheeks stand in the modules beside it
         elif lows[k - 1] == 'doorway': u = (e, e + board)
         else: u = (e - board / 2, e + board / 2)
-        part('panel', oak, u, frame, (floor, top))
-    part('panel', oak, (edges[0], edges[-1]), frame, (top - board, top))
+        part('panel', oak, u, frame, (floor, top), varies=True)
+    part('panel', oak, (edges[0], edges[-1]), frame, (top - board, top), varies=True)
     led_depth, led_thick, led_back, led_in = WALKIN_LED
     rail = (FRONT + depth) / 2
     for k, m in enumerate(spec['modules']):
@@ -614,14 +614,14 @@ def walkin_parts(spec, ceiling):
         middle = (a + b) / 2
         if m['low'] == 'doorway':
             part('panel', oak, (a, b), frame, (hat, hat + board))
-            part('panel', oak, (a, b), (depth - WALKIN_BACK, depth), (hat + board, top - board))
+            part('panel', oak, (a, b), (depth - WALKIN_BACK, depth), (hat + board, top - board), varies=True)
         else:
             inner = (a + (board if k == 0 or lows[k - 1] == 'doorway' else board / 2), b - (board if k == len(lows) - 1 or lows[k + 1] == 'doorway' else board / 2))
             part('plinth', PLINTH_FINISH, inner, (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (floor, WALKIN_PLINTH))
             part('panel', oak, inner, frame, (WALKIN_PLINTH, WALKIN_PLINTH + board))
             part('panel', oak, inner, frame, (WALKIN_LOW_SHELF - board, WALKIN_LOW_SHELF))
             part('panel', oak, inner, frame, (hat - board, hat))
-            part('panel', oak, inner, (depth - WALKIN_BACK, depth), (WALKIN_PLINTH + board, top - board))
+            part('panel', oak, inner, (depth - WALKIN_BACK, depth), (WALKIN_PLINTH + board, top - board), varies=True)
             part('fitting', 'opal diffuser', (inner[0] + led_in, inner[1] - led_in), (led_back, led_back + led_depth), (hat - board - led_thick, hat - board))
             r = WALKIN_RAIL_DIAMETER / 2
             part('fitting', 'black steel', inner, (rail - r, rail + r), (WALKIN_RAIL - r, WALKIN_RAIL + r))
@@ -683,7 +683,7 @@ def rule_breaks(spec, parts, length, ceiling):
     def below(a):
         return any(b is not a and overlap(a['u'], b['u']) > 1e-6 and b['z'][1] <= a['z'][0] + 1e-6 for b in faces)
 
-    if not faces: return out + strip_breaks(parts)      # a bench whose doors were too low to build
+    if not faces: return out + strip_breaks(spec, parts)      # a bench whose doors were too low to build
     first, last = min(faces, key=lambda p: p['u'][0]), max(faces, key=lambda p: p['u'][1])
     if spec['ends']['left'] == 'panel' and not near(first['u'][0], half):
         out.append(('exposed end', f"the first front starts {mm(first['u'][0])} from the end, so it does not lap the end panel"))
@@ -732,17 +732,18 @@ def rule_breaks(spec, parts, length, ceiling):
         # the filler rule is for doors that swing against a wall
         if p['end'] != 'corner' and (front is None or front['face'] != 'doors'): continue
         rule, want = ('corner', CORNER_STRIP) if p['end'] == 'corner' else ('filler', FILLER)
-        fits = near(p['width'], want) if rule == 'corner' else FILLER - 1e-6 <= p['width'] <= MAX_FILLER + 1e-6
+        # against another run's door face is an internal corner, where that run carries the corner strip: no wall filler width applies
+        fits = near(p['width'], want) if rule == 'corner' else p['end'] == 'against fronts' or FILLER - 1e-6 <= p['width'] <= MAX_FILLER + 1e-6
         if not fits: out.append((rule, f"{p['name']} is {mm(p['width'])} wide, not {mm(want)}" + ('' if rule == 'corner' else f' to {mm(MAX_FILLER)}')))
         doors_finish = front['finish'] if front is not None and 'group' not in p else spec['finish']['fronts']
         if p['finish'] != doors_finish: out.append((rule, f"{p['name']} is {p['finish']}, the doors beside it are {doors_finish}"))
     if spec['ends']['right'] == 'corner' and not spec.get('blind_corner'):
         out.append(('corner', 'the run ends at an internal corner without a blind corner unit'))
-    return out + strip_breaks(parts)
+    return out + strip_breaks(spec, parts)
 
 
-def strip_breaks(parts):
-    out = []
+def strip_breaks(spec, parts):
+    out = [('strip', f"the strip is {spec['strip_height']} high, not {round(STRIP_HEIGHT * 1000)}")] if spec.get('strip_height', STRIP_HEIGHT * 1000) != STRIP_HEIGHT * 1000 else []
     for p in parts:
         if p['kind'] == 'strip':
             if abs(p['d'][0] - STRIP_SETBACK) > 1e-6: out.append(('strip', f"{p['name']} is set back {round(p['d'][0] * 1000, 1)}"))
@@ -762,21 +763,20 @@ def house_rules(spec, parts, length, ceiling):
 
 PARTS = {'wardrobe': wardrobe_parts, 'tiered': tiered_parts, 'vanity': vanity_parts, 'bench': bench_parts, 'walk-in': walkin_parts}
 TYPES_WITH_DOOR_TOP = ('wardrobe', 'tiered', 'bench', 'walk-in')    # a vanity and its mirror cabinets stand on their own heights
-KNOWN_DEFECTS = 'known_defects.json'
+RENDER_CEILINGS = 'render_ceilings.json'      # the builder's, not a run
 
 
 def load_specs():
-    return [json.load(open(os.path.join(SPECS, f))) for f in sorted(os.listdir(SPECS)) if f.endswith('.json') and f != KNOWN_DEFECTS]
+    return [json.load(open(os.path.join(SPECS, f))) for f in sorted(os.listdir(SPECS)) if f.endswith('.json') and f != RENDER_CEILINGS]
 
 
-def against_known_defects(unassigned):
-    """The known-defects list as lines to print, the unassigned rows that are not on it, and the entries nothing needs any more."""
-    defects = json.load(open(os.path.join(SPECS, KNOWN_DEFECTS)))
-    listed = {d['row'] for d in defects}
-    found = {r['o'] for r in unassigned}
-    return {'known_defects': [f"unassigned: {d['row']}: {d['reason']}" for d in defects],
-            'unlisted_defects': sorted(f'unassigned row {o}' for o in found - listed),
-            'stale_defects': sorted(f'unassigned row {o}' for o in listed - found)}
+def wall_shelf_rows(spec):
+    """A shelf on the walls beside a run, as plan rectangles at one height: given in place, since it follows no run."""
+    shelf = spec['wall_shelf']
+    top = finished_floor(spec) + shelf['top'] * MM
+    return [{'run': spec['run'], 'room': spec['room'], 'kind': 'panel', 'o': shelf['object'], 'm': RENDER_MATERIAL[shelf['finish']],
+             'b': [round(v, 4) for v in (x0 * MM, y0 * MM, top - shelf['thickness'] * MM, x1 * MM, y1 * MM, top)]}
+            for x0, y0, x1, y1 in shelf['pieces']]
 
 
 def generate(ceilings=None):
@@ -788,7 +788,7 @@ def generate(ceilings=None):
     for spec in load_specs():
         ceiling = (ceilings or {}).get(spec['run'], reference_ceiling(spec))
         parts, length = PARTS[spec['type']](spec, ceiling)
-        rows[spec['run']] = rows_from(spec, parts)
+        rows[spec['run']] = rows_from(spec, parts) + (wall_shelf_rows(spec) if 'wall_shelf' in spec else [])
         for key, found in zip(report, house_rules(spec, parts, length, ceiling)): report[key] += found
         report['pending'] += [f"{spec['run']}: {p['item']}: {p['reason']}" for p in spec.get('pending', [])]
     return rows, report
@@ -818,14 +818,14 @@ def write_rows(doc, generated):
     order = list(dict.fromkeys([r['run'] for r in doc['rows'] if r['run'] in generated] + list(generated)))
     rows = [row for run in order for row in generated[run]]
     with open(ROWS_FILE, 'w') as f:
-        f.write('{\n "rows": ' + lines(rows) + ',\n "unassigned": ' + lines(doc['unassigned']) + '\n}\n')
+        f.write('{\n "rows": ' + lines(rows) + '\n}\n')
 
 
 if __name__ == '__main__':
     doc = json.load(open(ROWS_FILE))
     made, report = generate()
     if '--report' in sys.argv[1:]:
-        print(json.dumps(dict(report, differences=differences(made, doc['rows']), **against_known_defects(doc['unassigned'])))); sys.exit(0)
+        print(json.dumps(dict(report, differences=differences(made, doc['rows'])))); sys.exit(0)
     for kind, lines in report.items():
         for line in lines: print(f'{kind}: {line}')
     if '--check' in sys.argv[1:]:

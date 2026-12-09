@@ -107,7 +107,8 @@
     {
      "face": "doors",
      "bottom": "wall top",
-     "top": "door top"
+     "top": "door top",
+     "fronts": 2
     }
    ]
   },
@@ -130,18 +131,6 @@
    ]
   }
  ],
- "exceptions": [
-  {
-   "rule": "door width",
-   "reason": "the front over the fridge is 900 wide, as modelled. Pending Mike: a lift-up flap, or two 450 doors"
-  }
- ],
- "pending": [
-  {
-   "item": "tall unit split",
-   "reason": "the 600 tall unit is split on the 1 980 line, since a full-height door is at most 500 wide. Pending Mike: confirm the line"
-  }
- ],
  "finish": {
   "fronts": "matt white lacquer",
   "filler": "matt white lacquer",
@@ -157,5 +146,11 @@
   "strip": "V4 Kitchen Strip",
   "opening": "V4 Kitchen Carcass",
   "end_panel": "V4 Kitchen Carcass"
- }
+ },
+ "replaces": [
+  "V4 Kitchen Carcass",
+  "V4 Kitchen Fronts",
+  "V4 Kitchen Strip",
+  "V4 Kitchen Wall Units"
+ ]
 }
