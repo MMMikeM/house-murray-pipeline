@@ -270,6 +270,14 @@ def covered_end_failures():
     return fails
 
 
+NOT_ON_JOINERY_SHEETS = ('stone', 'marble', 'granite', 'quartz', 'worktop')    # Mike: stone is by others, never on these sheets
+
+
+def words_not_on_joinery_sheets(text):
+    return [f"{sheet['sheet']}: '{t['s']}'" for sheet in text for t in sheet['texts']
+            if any(w in t['s'].lower() for w in NOT_ON_JOINERY_SHEETS)]
+
+
 def kitchen_lines_failures():
     """Every kitchen run takes its heights from the shared kitchen lines, so that the four runs line up: no unit, shelf or
     opening gives a height of its own."""
@@ -478,6 +486,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'kitchen lines: {e}' for e in kitchen_lines_failures()]
         fails += [f'carcass finish: {e}' for e in carcass_finish_failures()]
         fails += [f'covered end: {e}' for e in covered_end_failures()]
+        fails += [f'stone printed on a joinery sheet, {e}' for e in words_not_on_joinery_sheets(data['text'])]
         fails += [f'joinery spec {e} (run generators/joinery_rows.py to rewrite the rows)' for e in data['generator']['differences']]
         fails += [f'joinery house rule broken: {e}' for e in data['generator']['breaks']]
         fails += [f'joinery {e}' for e in data['generator']['unused_exceptions']]

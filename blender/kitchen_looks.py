@@ -6,7 +6,7 @@
 
 Every material that can fill a role carries the custom property finish_role ('kitchen fronts' or 'kitchen stone');
 apply() swaps any slot in the kitchen collections holding a material of that role.
-Re-run it after joinery_builder.build(), which resets generated runs to the house finishes (until the builder maps roles).
+joinery_builder.build() keeps whichever look is applied (it reuses finish-role materials in the room's collections).
 """
 import bpy
 

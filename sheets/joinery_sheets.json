@@ -67,7 +67,7 @@
     "Grey opening in the tall unit = built-in oven niche.",
     "Microwave in an oak-lined niche behind a lift-up flap, up and over (for example Blum AVENTOS HS with SERVO-DRIVE).",
     "Integrated extractor, 900 wide, housed under the oak wall units, 1 460 to 1 600.",
-    "Hob on the worktop over the 900 drawer unit: the top drawer clears the underside of the hob. If the hob vents down, its duct runs through this unit. Hob model to be confirmed.",
+    "Hob over the 900 drawer unit: the top drawer clears the underside of the hob. If the hob vents down, its duct runs through this unit. Hob model to be confirmed.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [
@@ -89,7 +89,7 @@
     [
      2.25,
      0.97,
-     "HOB on the worktop"
+     "HOB"
     ]
    ],
    "closure_above": true
@@ -215,7 +215,7 @@
    "notes": [
     "Drawer fronts both long sides (same on the far side).",
     "Kickplate runs the full length of the unit, set back 100 from the drawer fronts on the long sides.",
-    "Both ends closed by the stone waterfall ends (by others): the carcass ends stay carcass board."
+    "Carcass ends: carcass board."
    ]
   },
   {

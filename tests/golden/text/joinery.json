@@ -603,7 +603,7 @@
     "rot": 0.0
    },
    {
-    "s": "HOB on the worktop",
+    "s": "HOB",
     "x": 204.84,
     "y": 159.55,
     "size": 6.8,
@@ -827,7 +827,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Hob on the worktop over the 900 drawer\n  unit: the top drawer clears the underside\n  of the hob. If the hob vents down, its\n  duct runs through this unit. Hob model to\n  be confirmed.",
+    "s": "- Hob over the 900 drawer unit: the top\n  drawer clears the underside of the hob. If\n  the hob vents down, its duct runs through\n  this unit. Hob model to be confirmed.",
     "x": 346.55,
     "y": 164.9,
     "size": 7.0,
@@ -836,49 +836,49 @@
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 144.22,
+    "y": 148.05,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
-    "y": 138.85,
+    "y": 142.68,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 118.17,
+    "y": 122.0,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 106.93,
+    "y": 110.77,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 99.27,
+    "y": 103.1,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 91.61,
+    "y": 95.44,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 83.95,
+    "y": 87.78,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1934,7 +1934,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Both ends closed by the stone waterfall\n  ends (by others): the carcass ends stay\n  carcass board.",
+    "s": "- Carcass ends: carcass board.",
     "x": 346.55,
     "y": 179.33,
     "size": 7.0,
