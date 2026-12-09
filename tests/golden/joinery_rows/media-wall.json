@@ -6,10 +6,10 @@
   "o": "Alt Media Wall",
   "m": "Black Glass",
   "b": [
-   8.39,
-   0.27,
+   8.4,
+   0.25,
    0.0,
-   8.8,
+   8.42,
    3.33,
    0.1
   ]
@@ -17,91 +17,16 @@
  {
   "run": "media-wall",
   "room": "Media wall",
-  "kind": "shadow",
-  "o": "Alt Media Wall",
-  "m": "Gap Shadow",
-  "b": [
-   8.37,
-   0.25,
-   0.1,
-   8.8,
-   3.332,
-   0.7
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "shadow",
-  "o": "Alt Media Wall",
-  "m": "Gap Shadow",
-  "b": [
-   8.37,
-   0.82,
-   0.72,
-   8.8,
-   2.78,
-   2.7
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "panel",
+  "kind": "front",
   "o": "Alt Media Wall",
   "m": "Matt White Joinery",
   "b": [
-   8.37,
-   0.25,
-   0.7,
-   8.8,
-   0.8,
-   0.72
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "panel",
-  "o": "Alt Media Wall",
-  "m": "Matt White Joinery",
-  "b": [
-   8.37,
-   2.8,
-   0.7,
-   8.8,
-   3.332,
-   0.72
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "panel",
-  "o": "Alt Media Wall",
-  "m": "Matt White Joinery",
-  "b": [
-   8.37,
-   0.8,
-   0.72,
-   8.8,
-   0.82,
-   2.7
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "panel",
-  "o": "Alt Media Wall",
-  "m": "Matt White Joinery",
-  "b": [
-   8.37,
-   2.78,
-   0.72,
-   8.8,
-   2.8,
-   2.7
+   8.35,
+   2.8015,
+   0.1015,
+   8.369,
+   3.3485,
+   0.7185
   ]
  },
  {
@@ -109,44 +34,14 @@
   "room": "Media wall",
   "kind": "carcass",
   "o": "Alt Media Wall",
-  "m": "Matt White Joinery",
+  "m": "White Matt Carcass",
   "b": [
-   8.37,
-   0.25,
-   2.7,
-   8.8,
-   3.332,
-   3.0
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "panel",
-  "o": "Alt Media Wall",
-  "m": "Matt White Joinery",
-  "b": [
-   8.37,
-   3.332,
+   8.369,
+   2.8,
    0.1,
    8.8,
-   3.35,
+   3.33,
    0.72
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "panel",
-  "o": "Alt Media Wall",
-  "m": "Matt White Joinery",
-  "b": [
-   8.37,
-   3.332,
-   2.7,
-   8.8,
-   3.35,
-   3.0
   ]
  },
  {
@@ -157,11 +52,255 @@
   "m": "Matt White Joinery",
   "b": [
    8.5,
-   0.25,
+   2.818,
    1.27,
    8.8,
-   0.8,
+   3.312,
    1.31
+  ]
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "carcass",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   8.5,
+   2.818,
+   1.86,
+   8.8,
+   3.312,
+   1.9
+  ]
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "fitting",
+  "o": "Alt Media Wall",
+  "m": "LED Strip Opal",
+  "b": [
+   8.76,
+   2.84,
+   1.264,
+   8.775,
+   3.29,
+   1.27
+  ]
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "fitting",
+  "o": "Alt Media Wall",
+  "m": "LED Strip Opal",
+  "b": [
+   8.76,
+   2.84,
+   1.854,
+   8.775,
+   3.29,
+   1.86
+  ]
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "fitting",
+  "o": "Alt Media Wall",
+  "m": "LED Strip Opal",
+  "b": [
+   8.76,
+   2.84,
+   2.776,
+   8.775,
+   3.29,
+   2.782
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "front",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   8.35,
+   1.8015,
+   0.1015,
+   8.369,
+   2.7985,
+   0.7185
+  ]
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "front",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   8.35,
+   0.8015,
+   0.1015,
+   8.369,
+   1.7985,
+   0.7185
+  ]
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "carcass",
+  "o": "Alt Media Wall",
+  "m": "White Matt Carcass",
+  "b": [
+   8.369,
+   0.8,
+   0.1,
+   8.8,
+   2.8,
+   0.72
+  ]
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "front",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   8.35,
+   0.8015,
+   0.7215,
+   8.369,
+   2.7985,
+   1.8985
+  ]
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "carcass",
+  "o": "Alt Media Wall",
+  "m": "White Matt Carcass",
+  "b": [
+   8.369,
+   0.8,
+   0.72,
+   8.8,
+   2.8,
+   1.9
+  ]
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "front",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   8.35,
+   1.8015,
+   1.9015,
+   8.369,
+   2.7985,
+   2.7985
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "front",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   8.35,
+   0.8015,
+   1.9015,
+   8.369,
+   1.7985,
+   2.7985
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "carcass",
+  "o": "Alt Media Wall",
+  "m": "White Matt Carcass",
+  "b": [
+   8.369,
+   0.8,
+   1.9,
+   8.8,
+   2.8,
+   2.8
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "front",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   8.35,
+   0.2515,
+   0.1015,
+   8.369,
+   0.7985,
+   0.7185
+  ]
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "carcass",
+  "o": "Alt Media Wall",
+  "m": "White Matt Carcass",
+  "b": [
+   8.369,
+   0.25,
+   0.1,
+   8.8,
+   0.8,
+   0.72
+  ]
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "carcass",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   8.5,
+   0.268,
+   1.27,
+   8.8,
+   0.782,
+   1.31
+  ]
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "carcass",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   8.5,
+   0.268,
+   1.86,
+   8.8,
+   0.782,
+   1.9
   ]
  },
  {
@@ -177,21 +316,6 @@
    8.775,
    0.76,
    1.27
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "carcass",
-  "o": "Alt Media Wall",
-  "m": "Matt White Joinery",
-  "b": [
-   8.5,
-   0.25,
-   1.86,
-   8.8,
-   0.8,
-   1.9
   ]
  },
  {
@@ -218,190 +342,105 @@
   "b": [
    8.76,
    0.29,
-   2.694,
+   2.776,
    8.775,
    0.76,
-   2.7
-  ]
+   2.782
+  ],
+  "height": "to suit"
  },
  {
   "run": "media-wall",
   "room": "Media wall",
-  "kind": "carcass",
+  "kind": "panel",
   "o": "Alt Media Wall",
   "m": "Matt White Joinery",
   "b": [
-   8.5,
+   8.35,
    2.8,
-   1.27,
+   0.72,
    8.8,
-   3.35,
-   1.31
+   3.33,
+   0.738
   ]
  },
  {
   "run": "media-wall",
   "room": "Media wall",
-  "kind": "fitting",
-  "o": "Alt Media Wall",
-  "m": "LED Strip Opal",
-  "b": [
-   8.76,
-   2.84,
-   1.264,
-   8.775,
-   3.292,
-   1.27
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "carcass",
+  "kind": "panel",
   "o": "Alt Media Wall",
   "m": "Matt White Joinery",
   "b": [
-   8.5,
+   8.35,
    2.8,
-   1.86,
+   2.782,
    8.8,
-   3.35,
-   1.9
-  ]
+   3.33,
+   2.8
+  ],
+  "height": "to suit"
  },
  {
   "run": "media-wall",
   "room": "Media wall",
-  "kind": "fitting",
+  "kind": "panel",
   "o": "Alt Media Wall",
-  "m": "LED Strip Opal",
+  "m": "Matt White Joinery",
   "b": [
-   8.76,
-   2.84,
-   1.854,
-   8.775,
-   3.292,
-   1.86
-  ]
+   8.782,
+   2.818,
+   0.738,
+   8.8,
+   3.312,
+   2.782
+  ],
+  "height": "to suit"
  },
  {
   "run": "media-wall",
   "room": "Media wall",
-  "kind": "fitting",
+  "kind": "panel",
   "o": "Alt Media Wall",
-  "m": "LED Strip Opal",
+  "m": "Matt White Joinery",
   "b": [
-   8.76,
-   2.84,
-   2.694,
-   8.775,
-   3.292,
-   2.7
-  ]
+   8.35,
+   3.312,
+   0.738,
+   8.8,
+   3.33,
+   2.782
+  ],
+  "height": "to suit"
  },
  {
   "run": "media-wall",
   "room": "Media wall",
-  "kind": "front",
+  "kind": "panel",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   8.35,
+   2.8,
+   0.738,
+   8.8,
+   2.818,
+   2.782
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "panel",
   "o": "Alt Media Wall",
   "m": "Matt White Joinery",
   "b": [
    8.35,
    0.25,
-   0.1,
-   8.37,
-   0.798,
-   0.72
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "front",
-  "o": "Alt Media Wall",
-  "m": "Matt White Joinery",
-  "b": [
-   8.35,
-   2.802,
-   0.1,
-   8.37,
-   3.35,
-   0.72
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "front",
-  "o": "Alt Media Wall",
-  "m": "Matt White Joinery",
-  "b": [
-   8.35,
-   0.802,
-   0.1,
-   8.37,
-   1.798,
-   0.718
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "front",
-  "o": "Alt Media Wall",
-  "m": "Matt White Joinery",
-  "b": [
-   8.35,
-   0.802,
-   1.902,
-   8.37,
-   1.798,
-   2.698
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "front",
-  "o": "Alt Media Wall",
-  "m": "Matt White Joinery",
-  "b": [
-   8.35,
-   1.802,
-   0.1,
-   8.37,
-   2.798,
-   0.718
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "front",
-  "o": "Alt Media Wall",
-  "m": "Matt White Joinery",
-  "b": [
-   8.35,
-   1.802,
-   1.902,
-   8.37,
-   2.798,
-   2.698
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "front",
-  "o": "Alt Media Wall",
-  "m": "Matt White Joinery",
-  "b": [
-   8.35,
-   0.802,
-   0.722,
-   8.37,
-   2.798,
-   1.898
+   0.72,
+   8.8,
+   0.8,
+   0.738
   ]
  },
  {
@@ -413,11 +452,76 @@
   "b": [
    8.35,
    0.25,
-   2.702,
-   8.37,
+   2.782,
+   8.8,
+   0.8,
+   2.8
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "panel",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   8.782,
+   0.268,
+   0.738,
+   8.8,
+   0.782,
+   2.782
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "panel",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   8.35,
+   0.782,
+   0.738,
+   8.8,
+   0.8,
+   2.782
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "panel",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   8.35,
+   0.25,
+   0.738,
+   8.8,
+   0.268,
+   2.782
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "panel",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   8.369,
+   3.33,
+   0.0,
+   8.8,
    3.35,
    3.0
-  ]
+  ],
+  "top": "to suit"
  },
  {
   "run": "media-wall",
@@ -426,12 +530,30 @@
   "o": "V4 AC Supply Grille",
   "m": "Gap Shadow",
   "b": [
-   8.344,
+   8.364,
    0.78,
-   2.755,
-   8.35,
+   2.83,
+   8.37,
    2.82,
-   2.895
-  ]
+   2.97
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "strip",
+  "o": "Alt Media Wall",
+  "m": "Render White",
+  "b": [
+   8.37,
+   0.25,
+   2.8,
+   8.372,
+   3.35,
+   3.0
+  ],
+  "top": "to suit",
+  "strip_height": 0.2
  }
 ]

@@ -29,7 +29,7 @@ Fittings are a closed list: pulls, hanging rails, LED profiles built into the jo
 
 ## Spec (per run, `specs/<run>.json`)
 Millimetres; heights above the finished floor of the storey (`sheets/levels.py`). A spec records intended values, never a copy of a model inconsistency.
-`type` (`wardrobe`, `tiered` or `vanity`: which builder in `generators/joinery_rows.py` reads it), `front_line` (the face of the doors, left to right as you face the run), `depth` to the wall, `back_steps` where the run is shallower over part of its length (`from`, `to`, `depth`, `reason`), `ends` (panel / filler / corner / `against fronts`, a filler against another run's door face where that run has the corner strip / `free`), `blind_corner` (behind the corner end), `modules` (width, then either hinge side and top door height, or `units`: face `doors`, `drawers`, `flap` (lift-up), `open` or `appliance`, hinge, bottom, top, an optional shallower depth, `fronts` (a count, splitting the module's width), a `lining` finish for an open niche or a niche behind a front, its own `finish`, `object` and `carcass: false` for an appliance that carries its front; a module can also give `side_panels`, its own `object` and `room`), `openings` for appliances placed by number, `back_panels`, `corner_shelves` (open shelves round an internal corner, over the blind corner of the run beside), `freestanding` with `plinth_setback` and `back_face` (the island), `finish` (including `plinth` for a solid plinth; without it the plinth is a shadow recess), `exceptions`, `pending` (a choice made as modelled that Mike has still to confirm, printed by the tests), and `object_names`, which keeps the model's object names until they are renamed once after the port.
+`type` (`wardrobe`, `tiered` or `vanity`: which builder in `generators/joinery_rows.py` reads it), `front_line` (the face of the doors, left to right as you face the run), `depth` to the wall, `back_steps` where the run is shallower over part of its length (`from`, `to`, `depth`, `reason`), `ends` (panel / filler / corner / `against fronts`, a filler against another run's door face where that run has the corner strip / `free`), `blind_corner` (behind the corner end), `modules` (width, then either hinge side and top door height, or `units`: face `doors`, `drawers`, `flap` (lift-up), `fixed` (a panel set in with the fronts), `open` (with `shelves`, `shelf_depth` and `lights`) or `appliance`, hinge, bottom, top, an optional shallower depth, `fronts` (a count, splitting the module's width), a `lining` finish for an open niche or a niche behind a front, its own `finish`, `object` and `carcass: false` for an appliance that carries its front; a module can also give `side_panels`, its own `object` and `room`), `openings` for appliances placed by number, `back_panels`, `corner_shelves` (open shelves round an internal corner, over the blind corner of the run beside), `freestanding` with `plinth_setback` and `back_face` (the island), `grille` (an AC grille centred in the strip), `finish` (including `plinth` for a solid plinth; without it the plinth is a shadow recess), `exceptions`, `pending` (a choice made as modelled that Mike has still to confirm, printed by the tests), and `object_names`, which keeps the model's object names until they are renamed once after the port.
 
 A `bench` spec (the mudroom) gives the door widths over the bench, the `heights` of its cubbies, seat, coat niche and shelf, and its `hooks` (count and height); the doors run from the shelf to the door top, with the filler at the wall beside them only.
 
@@ -61,9 +61,7 @@ Read from the frozen rows and the sheet notes. Ported runs are struck from the l
 
 | Feature | Runs |
 |---|---|
-| Black recessed plinth (`finish.plinth: black`; built) | media wall |
 | Drawer stacks (2 and 3 high; built) | walk-in east |
-| Recess (TV), open shelves with LED strips, top band with a grille cut-out | media wall |
 | Open oak modules: hat shelf, hanging rail, shoe shelves, LED profile | walk-in west and east |
 | Top box bridging a doorway | walk-in west |
 
@@ -94,10 +92,9 @@ Every break below is on the known-defects list (`specs/known_defects.json`).
 
 | Run | gaps | filler | door width | door top | strip | plinth | nominal size | Total |
 |---|---|---|---|---|---|---|---|---|
-| media-wall | 8 resolves on port | - | - | 1 decision | 1 decision | 1 resolves on port | 2 resolves on port | 13 |
 | walk-in-west | - | 2 resolves on port | - | - | 1 decision | 1 class. | 6 resolves on port | 10 |
 | walk-in-east | - | 2 resolves on port | - | - | 1 decision | - | 6 resolves on port | 9 |
-| **All** | 8 | 4 | 0 | 1 | 3 | 2 | 14 | 4 decision, 27 resolves on port, 1 class. |
+| **All** | 0 | 4 | 0 | 0 | 2 | 1 | 12 | 2 decision, 16 resolves on port, 1 class. |
 
 Classification breaks:
 - walk-in-west, plinth: the open modules have no low fronts, so a top door was read as the lowest front.
@@ -105,22 +102,6 @@ Classification breaks:
 Read these with care: a "door" is any front taller than it is wide, so the 551 wide media wall fronts may be flaps.
 
 ### Every break, with its rows
-
-**media-wall**: 13 breaks
-
-- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]; `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]
-- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]; `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]
-- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]; `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]
-- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 0.1, 8.37, 1.798, 0.718]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
-- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]; `Alt Media Wall` [8.35, 1.802, 1.902, 8.37, 2.798, 2.698]
-- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
-- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 1.802, 0.1, 8.37, 2.798, 0.718]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
-- gaps (resolves on port): 4.0 between two fronts: `Alt Media Wall` [8.35, 1.802, 1.902, 8.37, 2.798, 2.698]; `Alt Media Wall` [8.35, 0.802, 0.722, 8.37, 2.798, 1.898]
-- nominal size (resolves on port): a front with a nominal size of 623.0: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
-- nominal size (resolves on port): a front with a nominal size of 623.0: `Alt Media Wall` [8.35, 2.802, 0.1, 8.37, 3.35, 0.72]
-- plinth (resolves on port): the lowest front starts 98.5 above the floor: `Alt Media Wall` [8.35, 0.25, 0.1, 8.37, 0.798, 0.72]
-- door top (decision): the highest front tops out at 2699.5, not 2800.0: `Alt Media Wall` [8.35, 0.802, 1.902, 8.37, 1.798, 2.698]
-- strip (decision): no strip above the door tops: 
 
 **walk-in-west**: 10 breaks
 
@@ -160,6 +141,6 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 1. Done: guest wardrobe, kids' wardrobe, office cupboards (full-height doors with top boxes, end panel one side, filler at the wall); laundry west and north (tiers of base, wall and tall units, corner strips, a blind corner, an appliance opening).
 2. Done: living west wall (open oak-lined niche across three modules, end panel at the right, black plinth). Hall cupboard (top boxes on the door line with the strip above to suit, back stepped around the column with `back_steps`).
 3. Done: the three vanities as one `vanity` type (heights, drawers, handle grooves and mirror cabinets are the type's; a spec gives widths, ends and cabinet spans), and the family bath tall unit as its own run, `family-bath-tall`, on the same sheet. The mirror cabinets' glass shelves are not generated: internal fittings are open for the joiner's recommendation.
-4. Unfreeze everything, in this order, one commit and push per run: (a) done: kitchen west, north, east and island as one system on the shared kitchen lines; (b) done: mudroom bench, as a `bench` type; (c) media wall; (d) walk-in west and east (`blender/v4_walkin.py` RUNS for the vocabulary, 30 fillers, the bridge over the en-suite doorway); (e) regenerate the ported runs for Mike's later decisions: single full-height doors (no top boxes over them: wardrobes, office, hall), the laundry 575 door split on the top of the machine stack, black plinths everywhere. Then delete the frozen machinery: no hand rows, `frozen_rules.py` and the frozen known defects gone, no `--accept-frozen`, rounding gone from the sheets, and every row comes from a spec.
+4. Unfreeze everything, in this order, one commit and push per run: (a) done: kitchen west, north, east and island as one system on the shared kitchen lines; (b) done: mudroom bench, as a `bench` type; (c) done: media wall (shelves and LED strips in open units, a `fixed` TV panel, the AC `grille` centred in a 200 strip, pending Mike); (d) walk-in west and east (`blender/v4_walkin.py` RUNS for the vocabulary, 30 fillers, the bridge over the en-suite doorway); (e) regenerate the ported runs for Mike's later decisions: single full-height doors (no top boxes over them: wardrobes, office, hall), the laundry 575 door split on the top of the machine stack, black plinths everywhere. Then delete the frozen machinery: no hand rows, `frozen_rules.py` and the frozen known defects gone, no `--accept-frozen`, rounding gone from the sheets, and every row comes from a spec.
 5. Blender builder: `blender/joinery_builder.py` takes the render ceiling as an argument, a default plus optional per-zone overrides (`build(repo, 2.9, {'kitchen': 2.7})`; with no argument every zone stays as modelled). It sets each zone's dropped ceiling to it, underside only, with what hangs from it, following the restore and clean protocol of `blender/v4_clean_faces.py`; the slab zones cannot move. It then generates the joinery from the same ceilings with the door-top rule, so the two meet, and scribes each to-suit part to what is really above it: cut where a downstand beam steps it down or a slab steps it up (one BVH over the ceilings, slabs and beams; the scribing is `generators/to_suit.py`, tested without Blender). It reports, per run, the ceiling, door top and strip that result, and every clash with a downstand below the door line. `generators/model_assumptions.py` holds the defaults, the zones' objects and the run-to-zone table; only the builder reads it. Not yet run in Blender. Only replace a hand-made mesh once its run is ported; re-render the views that show it (shot ids in `blender/v4_contractor_set.py`).
 6. Rename the model's object names once, in one commit that also updates the goldens.

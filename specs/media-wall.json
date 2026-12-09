@@ -1,0 +1,130 @@
+{
+ "run": "media-wall",
+ "type": "tiered",
+ "room": "Media wall",
+ "storey": "GF",
+ "front_line": {
+  "from": [
+   8350,
+   3350
+  ],
+  "to": [
+   8350,
+   250
+  ]
+ },
+ "depth": 450,
+ "ends": {
+  "left": "panel",
+  "right": "free"
+ },
+ "strip_height": 200,
+ "modules": [
+  {
+   "width": 550,
+   "units": [
+    {
+     "face": "drawers",
+     "bottom": 100,
+     "top": 720
+    },
+    {
+     "face": "open",
+     "bottom": 720,
+     "top": "door top",
+     "lining": "matt white lacquer",
+     "shelves": [
+      [
+       1270,
+       1310
+      ],
+      [
+       1860,
+       1900
+      ]
+     ],
+     "shelf_depth": 300,
+     "lights": true
+    }
+   ]
+  },
+  {
+   "width": 2000,
+   "units": [
+    {
+     "face": "drawers",
+     "bottom": 100,
+     "top": 720,
+     "fronts": 2
+    },
+    {
+     "face": "fixed",
+     "bottom": 720,
+     "top": 1900
+    },
+    {
+     "face": "flap",
+     "bottom": 1900,
+     "top": "door top",
+     "fronts": 2
+    }
+   ]
+  },
+  {
+   "width": 550,
+   "units": [
+    {
+     "face": "drawers",
+     "bottom": 100,
+     "top": 720
+    },
+    {
+     "face": "open",
+     "bottom": 720,
+     "top": "door top",
+     "lining": "matt white lacquer",
+     "shelves": [
+      [
+       1270,
+       1310
+      ],
+      [
+       1860,
+       1900
+      ]
+     ],
+     "shelf_depth": 300,
+     "lights": true
+    }
+   ]
+  }
+ ],
+ "grille": {
+  "width": 2040,
+  "height": 140,
+  "object": "V4 AC Supply Grille"
+ },
+ "pending": [
+  {
+   "item": "strip height",
+   "reason": "the strip is 200 here, not 100, so that the 140 AC grille fits in it at every ceiling: the doors come down when the ceiling is under 3 000. Pending Mike"
+  }
+ ],
+ "finish": {
+  "fronts": "matt white lacquer",
+  "carcass": "white carcass board",
+  "end_panel": "matt white lacquer",
+  "plinth": "black",
+  "strip": "wall colour"
+ },
+ "object_names": {
+  "door": "Alt Media Wall",
+  "filler": "Alt Media Wall",
+  "carcass": "Alt Media Wall",
+  "plinth": "Alt Media Wall",
+  "strip": "Alt Media Wall",
+  "opening": "Alt Media Wall",
+  "end_panel": "Alt Media Wall",
+  "lining": "Alt Media Wall"
+ }
+}

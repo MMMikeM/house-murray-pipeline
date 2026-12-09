@@ -47,6 +47,9 @@ PULL_WIDTH, PULL_PROUD, PULL_LENGTH = 0.025, 0.028, 0.320
 PULL_INSET, PULL_CENTRE = 0.017, 1.050
 OPEN_BETWEEN_TIERS = 0.050  # a taller space between two fronts is an open zone, not a gap
 SHELF_BOARD, SHELF = 0.030, 0.020   # open corner shelves: the bottom and top boards, and the shelf between
+LED_STRIP = (0.015, 0.006)          # under a shelf in an open niche: depth and thickness
+LED_INSET, LED_FROM_BACK = 0.040, 0.025   # from the niche's sides, and from its back to the strip's back edge
+GRILLE_PROUD = 0.006                # an AC grille in the strip stands this far in front of it
 
 # The vanity type: one design for every bathroom, so only position, widths and cabinets change between rooms.
 VANITY_DEPTH = 0.445        # wall to drawer face
@@ -122,6 +125,7 @@ RENDER_MATERIAL = {
     'opal diffuser': 'LED Diffuser Opal',
     'shadow': 'Gap Shadow',
     'black steel': 'Black Steel',
+    'led strip': 'LED Strip Opal',
 }
 
 
@@ -183,7 +187,7 @@ def strip_above(part, spec, ceiling, spans):
              to_suit=True, strip_height=strip_height(spec))
 
 
-FRONT_FACES = ('doors', 'drawers', 'flap')
+FRONT_FACES = ('doors', 'drawers', 'flap', 'fixed')     # fixed: a panel set in with the fronts that does not open
 FILLER_ENDS = ('filler', 'against fronts')
 # How far the plinth and the strip go past an end, to meet the plinth and strip of the run round the corner.
 PLINTH_REACH = {'corner': PLINTH_SETBACK + PLINTH_FACE, 'against fronts': PLINTH_SETBACK}
@@ -291,7 +295,8 @@ def tiered_parts(spec, ceiling):
         for unit, bottom, top in m['built']:
             back, face = back_of(unit), unit['face']
             varies = {'varies': True} if unit['top'] == 'door top' else {}
-            if face == 'open': continue
+            if face == 'open':
+                shelves_parts(part, names, unit, inside(m), depth, top); continue
             if face == 'appliance':
                 part('opening', named('opening', m, unit), 'shadow', inside(m), (back + FRONT, depth), (bottom, top), **in_room(m)); continue
             assert face in FRONT_FACES, f'unknown face {face}'
@@ -314,8 +319,9 @@ def tiered_parts(spec, ceiling):
     if back_face:
         for p in [p for p in parts if p['kind'] == 'front']:
             part('panel', names.get('back_face', names['door']), back_face, p['u'], (depth - FRONT, depth), p['z'])
-    for niche in open_niches(modules, at):
-        lining_parts(part, names['lining'], niche, depth)
+    for u0, u1, *rest in open_niches(modules):
+        u0, u1 = max(u0, PANEL if ends['left'] == 'panel' else 0), min(u1, length - PANEL if ends['right'] == 'panel' else length)
+        lining_parts(part, names['lining'], (u0, u1, *rest), depth)
     for side, m in (('left', modules[0]), ('right', modules[-1])):
         end = ends[side]
         if end == 'free': continue
@@ -335,10 +341,34 @@ def tiered_parts(spec, ceiling):
     for b in spec.get('back_panels', []):
         part('panel', names['end_panel'], finish['end_panel'], (b['from'] * MM, b['to'] * MM), (depth, depth + PANEL), (below_finish, ceiling), to_suit=True)
     corner_shelves(part, spec, at, length)
+    if 'grille' in spec:
+        grille(part, spec, ceiling, doors_top, length)
     if not freestanding:
         start, stop = -STRIP_REACH.get(ends['left'], 0), length + STRIP_REACH.get(ends['right'], 0)
         strip_above(part, spec, ceiling, [(start if m is modules[0] else m['u0'], stop if m is modules[-1] else m['u1'], m['top']) for m in modules])
     return parts, length
+
+
+def shelves_parts(part, names, unit, span, depth, top):
+    """Shelves in an open unit, `shelf_depth` deep from the wall, and an LED strip under each and under the niche's top board."""
+    a, b = span
+    deep = unit.get('shelf_depth', depth * 1000) * MM
+    varies = {'varies': True} if unit['top'] == 'door top' else {}
+    for bottom, shelf_top in unit.get('shelves', []):
+        part('carcass', names['lining'], unit['lining'], (a + LINING, b - LINING), (depth - deep, depth), (bottom * MM, shelf_top * MM))
+    if not unit.get('lights'): return
+    width, thick = LED_STRIP
+    led = lambda z, **more: part('fitting', names['lining'], 'led strip', (a + LED_INSET, b - LED_INSET),
+                                 (depth - LED_FROM_BACK - width, depth - LED_FROM_BACK), (z - thick, z), **more)
+    for bottom, _ in unit.get('shelves', []): led(bottom * MM)
+    led(top - LINING, **varies)
+
+
+def grille(part, spec, ceiling, doors_top, length):
+    """An AC grille cut into the strip, centred along the run and in the strip's height, which follows the ceiling."""
+    g = spec['grille']
+    w, h, middle = g['width'] * MM, g['height'] * MM, (doors_top + ceiling) / 2
+    part('shadow', g['object'], 'shadow', (length / 2 - w / 2, length / 2 + w / 2), (STRIP_SETBACK - GRILLE_PROUD, STRIP_SETBACK), (middle - h / 2, middle + h / 2), varies=True)
 
 
 def corner_shelves(part, spec, at, length):
@@ -366,32 +396,35 @@ def joined(tiers):
     return out
 
 
-def open_niches(modules, at):
-    """Open units in neighbouring modules at the same heights, as one niche: (u0, u1, bottom, top, lining finish, module edges inside it)."""
+def open_niches(modules):
+    """Open units in neighbouring modules at the same heights, as one niche: (u0, u1, bottom, top, lining finish, module edges inside it,
+    whether its top is the door line)."""
     niches = []
     for m in modules:
-        for unit in m['units']:
+        for unit, bottom, top in m['built']:
             if unit['face'] != 'open': continue
-            key = (at(unit['bottom']), at(unit['top']), unit['lining'])          # an open niche is never the top row
+            key = (bottom, top, unit['lining'])
             last = niches[-1] if niches else None
             if last and last[2:5] == key and abs(last[1] - m['u0']) < 1e-9:
-                niches[-1] = (last[0], m['u1'], *key, last[5] + [m['u0']])
+                niches[-1] = (last[0], m['u1'], *key, last[5] + [m['u0']], last[6])
             else:
-                niches.append((m['u0'], m['u1'], *key, []))
+                niches.append((m['u0'], m['u1'], *key, [], unit['top'] == 'door top'))
     return niches
 
 
 def lining_parts(part, name, niche, depth, front=0):
-    """Bottom, top, back and sides of a niche, open or behind a front that starts `front` back, and one divider on each module edge inside it."""
-    u0, u1, bottom, top, lining, edges = niche
+    """Bottom, top, back and sides of a niche, open or behind a front that starts `front` back, and one divider on each module edge inside it.
+    A niche up to the door line has its top board, back, sides and dividers follow the ceiling."""
+    u0, u1, bottom, top, lining, edges, *to_door_line = niche
+    varies = {'varies': True} if to_door_line and to_door_line[0] else {}
     inner = (bottom + LINING, top - LINING)
     part('panel', name, lining, (u0, u1), (front, depth), (bottom, bottom + LINING))
-    part('panel', name, lining, (u0, u1), (front, depth), (top - LINING, top))
-    part('panel', name, lining, (u0 + LINING, u1 - LINING), (depth - LINING, depth), inner)
+    part('panel', name, lining, (u0, u1), (front, depth), (top - LINING, top), **varies)
+    part('panel', name, lining, (u0 + LINING, u1 - LINING), (depth - LINING, depth), inner, **varies)
     for u in (u0, u1 - LINING):
-        part('panel', name, lining, (u, u + LINING), (front, depth), inner)
+        part('panel', name, lining, (u, u + LINING), (front, depth), inner, **varies)
     for e in edges:
-        part('panel', name, lining, (e - LINING / 2, e + LINING / 2), (front, depth - LINING), inner)
+        part('panel', name, lining, (e - LINING / 2, e + LINING / 2), (front, depth - LINING), inner, **varies)
 
 
 def vanity_parts(spec, ceiling=None):
@@ -601,8 +634,9 @@ def rule_breaks(spec, parts, length, ceiling):
             if gap < OPEN_BETWEEN_TIERS and not near(gap, GAP) and not handle: out.append(('gaps', f"{mm(gap)} between {a['name']} at {mm(a['z'][1])} and the front above"))
         elif with_door_line:
             top, line = a['z'][1] + half, door_top(spec, ceiling)
-            # a column may stop short of the door line only where its top box was too low to build
-            if not near(top, line) and not (top < line and line - top < MIN_TOP_BOX):
+            # a column may stop short of the door line only where its top box was too low to build, or under an open niche up to it
+            open_above = any(p['kind'] == 'panel' and overlap(p['u'], a['u']) > 1e-6 and p['z'][0] >= a['z'][1] - 1e-6 and near(p['z'][1], line) for p in parts)
+            if not near(top, line) and not (top < line and line - top < MIN_TOP_BOX) and not open_above:
                 out.append(('door top', f"{a['name']} tops out at {mm(top)}, not {mm(line)}"))
         if not below(a) and a['z'][0] < OPEN_BETWEEN_TIERS + PLINTH and not near(a['z'][0], PLINTH + half):
             out.append(('plinth', f"{a['name']} starts {mm(a['z'][0] - half)} above the floor"))

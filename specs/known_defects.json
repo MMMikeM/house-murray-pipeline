@@ -1,9 +1,4 @@
 [
- {"run": "media-wall", "rule": "door top", "reason": "frozen run: fixed when the run is ported"},
- {"run": "media-wall", "rule": "gaps", "reason": "frozen run: fixed when the run is ported"},
- {"run": "media-wall", "rule": "nominal size", "reason": "frozen run: fixed when the run is ported"},
- {"run": "media-wall", "rule": "plinth", "reason": "frozen run: fixed when the run is ported"},
- {"run": "media-wall", "rule": "strip", "reason": "the band above the fronts is modelled as carcass up to the slab, not a strip to suit: fixed when the run is ported"},
  {"run": "walk-in-west", "rule": "filler", "reason": "frozen run: fixed when the run is ported"},
  {"run": "walk-in-west", "rule": "nominal size", "reason": "frozen run: fixed when the run is ported"},
  {"run": "walk-in-west", "rule": "plinth", "reason": "frozen run: fixed when the run is ported"},
@@ -12,6 +7,5 @@
  {"run": "walk-in-east", "rule": "nominal size", "reason": "frozen run: fixed when the run is ported"},
  {"run": "walk-in-east", "rule": "strip", "reason": "frozen run: fixed when the run is ported"},
  {"run": "unassigned", "rule": "no run", "row": "V4 WC Shelf", "reason": "waiting on Mike: does the joiner supply the WC oak shelf?"},
- {"run": "media-wall", "rule": "AC grille", "source": "review", "reason": "the frozen grille row is drawn at fixed heights near the top of the band; the note says it is centred in the band, which is to suit"},
  {"run": "open decision", "rule": "plinth finish", "source": "review", "reason": "black in some runs, a grey shadow recess in others: waiting on Mike"}
 ]
