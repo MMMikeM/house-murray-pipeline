@@ -247,6 +247,29 @@ def carcass_finish_failures():
     return fails
 
 
+def covered_end_failures():
+    """An end covered by others' work (the island's stone waterfall ends) closes the carcass side: it stays carcass board. Open the
+    same ends and the carcass shows; leave out what covers them and the rule breaks."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import joinery_rows as G
+    spec = next(s for s in G.load_specs() if s['run'] == 'kitchen-island')
+    fails = []
+
+    def carcasses(spec):
+        parts, length = G.PARTS[spec['type']](spec, G.reference_ceiling(spec))
+        G.finish_visible_carcasses(spec, parts, length)
+        return [p for p in parts if p['kind'] == 'carcass'], parts, length
+    shut, _, _ = carcasses(spec)
+    fails += [f"{c['name']} is {c['finish']} with both ends covered" for c in shut if c['finish'] != spec['finish']['carcass']]
+    opened = dict(spec, ends={'left': 'free', 'right': 'free'})
+    if all(c['finish'] == spec['finish']['carcass'] for c in carcasses(opened)[0]): fails.append('free ends: no carcass took the front finish')
+    unnamed = {k: v for k, v in spec.items() if k != 'covered_by'}
+    _, parts, length = carcasses(unnamed)
+    if not any(rule == 'covered end' for rule, _ in G.rule_breaks(unnamed, parts, length, G.reference_ceiling(unnamed))):
+        fails.append('covered ends without covered_by broke no rule')
+    return fails
+
+
 def kitchen_lines_failures():
     """Every kitchen run takes its heights from the shared kitchen lines, so that the four runs line up: no unit, shelf or
     opening gives a height of its own."""
@@ -454,6 +477,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'door-top rule, {e}' for e in ceiling_rule_failures()]
         fails += [f'kitchen lines: {e}' for e in kitchen_lines_failures()]
         fails += [f'carcass finish: {e}' for e in carcass_finish_failures()]
+        fails += [f'covered end: {e}' for e in covered_end_failures()]
         fails += [f'joinery spec {e} (run generators/joinery_rows.py to rewrite the rows)' for e in data['generator']['differences']]
         fails += [f'joinery house rule broken: {e}' for e in data['generator']['breaks']]
         fails += [f'joinery {e}' for e in data['generator']['unused_exceptions']]

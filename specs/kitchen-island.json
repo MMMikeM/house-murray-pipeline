@@ -17,9 +17,10 @@
  "depth": 1080,
  "freestanding": true,
  "ends": {
-  "left": "free",
-  "right": "free"
+  "left": "covered",
+  "right": "covered"
  },
+ "covered_by": "the stone waterfall ends, by others",
  "plinth_setback": 100,
  "back_to_back": true,
  "modules": [

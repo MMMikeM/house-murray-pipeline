@@ -192,6 +192,7 @@ def strip_above(part, spec, ceiling, spans):
 
 FRONT_FACES = ('doors', 'drawers', 'flap', 'fixed')     # fixed: a panel set in with the fronts that does not open
 FILLER_ENDS = ('filler', 'against fronts')
+NOTHING_BUILT_AT = ('free', 'covered')    # covered: closed by something not ours, named in covered_by
 # How far the plinth and the strip go past an end, to meet the plinth and strip of the run round the corner.
 PLINTH_REACH = {'corner': PLINTH_SETBACK + PLINTH_FACE, 'against fronts': PLINTH_SETBACK}
 STRIP_REACH = {'corner': STRIP_SETBACK + STRIP, 'against fronts': STRIP_SETBACK}
@@ -202,7 +203,8 @@ def tiered_parts(spec, ceiling):
     lift-up flaps, appliance openings, open niches lined in their own finish.
 
     Each end is a filler at a wall, a corner strip where the run meets another run's door face, a filler against another run's
-    door face where that run has the corner strip, an end panel the last door laps, or free (a freestanding unit)."""
+    door face where that run has the corner strip, an end panel the last door laps, free (a freestanding unit), or covered by
+    something built by others (covered_by says what), which closes it."""
     (x0, y0), (x1, y1) = spec['front_line']['from'], spec['front_line']['to']
     length = (abs(x1 - x0) + abs(y1 - y0)) * MM
     depth, doors_top, at = spec['depth'] * MM, door_top(spec, ceiling), level(spec)
@@ -328,7 +330,7 @@ def tiered_parts(spec, ceiling):
         lining_parts(part, names['lining'], (u0, u1, *rest), depth)
     for side, m in (('left', modules[0]), ('right', modules[-1])):
         end = ends[side]
-        if end == 'free': continue
+        if end in NOTHING_BUILT_AT: continue
         if end == 'panel':
             u = (0, PANEL) if side == 'left' else (length - PANEL, length)
             for a, b, deep in depth_pieces(*u):
@@ -739,6 +741,9 @@ def rule_breaks(spec, parts, length, ceiling):
         if not fits: out.append((rule, f"{p['name']} is {mm(p['width'])} wide, not {mm(want)}" + ('' if rule == 'corner' else f' to {mm(MAX_FILLER)}')))
         doors_finish = front['finish'] if front is not None and 'group' not in p else spec['finish']['fronts']
         if p['finish'] != doors_finish: out.append((rule, f"{p['name']} is {p['finish']}, the doors beside it are {doors_finish}"))
+    for side in ('left', 'right'):
+        if spec['ends'][side] == 'covered' and not spec.get('covered_by'):
+            out.append(('covered end', f'the {side} end is covered, but covered_by does not say by what'))
     if spec['ends']['right'] == 'corner' and not spec.get('blind_corner'):
         out.append(('corner', 'the run ends at an internal corner without a blind corner unit'))
     return out + strip_breaks(spec, parts) + fit_breaks(spec, parts, length) + carcass_finish_breaks(spec, parts, length)

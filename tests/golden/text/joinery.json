@@ -1934,6 +1934,13 @@
     "rot": 0.0
    },
    {
+    "s": "- Both ends closed by the stone waterfall\n  ends (by others): the carcass ends stay\n  carcass board.",
+    "x": 346.55,
+    "y": 179.33,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "KEY",
     "x": 346.55,
     "y": 150.6,
