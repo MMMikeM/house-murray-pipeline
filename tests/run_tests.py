@@ -5,7 +5,7 @@ Rebuilds every sheet from the frozen inputs in tests/fixtures and compares the r
   - every joinery row belongs to a run that a joinery sheet draws
   - the rows on file for every run that has a spec in specs/ are the ones the generator makes from it
   - every generated run keeps the house rules, or names its exception with a reason (each exception is printed)
-  - every house-rule break in a frozen run, and every row without a run, is on specs/known_defects.json (the list is printed)
+  - every joinery row comes from a spec, and every row without a run is on specs/known_defects.json (the list is printed)
   - joinery sheet summaries (overall width, depth and height within 1 mm, or "to suit" exactly; row and front counts exactly)
   - every piece of text on every page: the string, size and rotation exactly, the position within 1 mm on the sheet
   - every sheet as an image, as a loose layout check: the joinery sheets, A-101, A-102, the ceiling plans and the elevations
@@ -18,7 +18,6 @@ Rebuilds every sheet from the frozen inputs in tests/fixtures and compares the r
 Usage:
   python tests/run_tests.py            run and compare; writes diff images to tests/_out/diff/
   python tests/run_tests.py --update   regenerate the golden files from the current scripts (do this only on purpose)
-  python tests/run_tests.py --update --accept-frozen   also accept changed rows in runs that no spec generates
   python tests/run_tests.py joinery    run one part only: joinery | plans | ceiling | elevations
 
 Needs: matplotlib, shapely, ezdxf, Pillow, numpy, pymupdf (to rasterise PDFs).
@@ -171,7 +170,7 @@ CEILINGS_TRIED = (2.600, 2.749, 2.750, 2.900, 3.200)     # either side of the 25
 def ceiling_rule_failures():
     """Every generated run at several ceilings: the house rules hold, every part marked to suit meets the ceiling, and nothing
     below the top row moves. At the reference ceiling, the fronts the generator marks as following the door line are the
-    ones whose tops are on it: the rule the sheets use, since frozen rows carry no such mark."""
+    ones whose tops are on it: the rule the sheets use."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
     import joinery_rows as G
     specs = {s['run']: s for s in G.load_specs()}
@@ -369,23 +368,7 @@ def golden_rows():
     return {f[:-5]: json.load(open(os.path.join(gj, f))) for f in os.listdir(gj) if f.endswith('.json')}
 
 
-def frozen_row_changes(golden, current, generated):
-    """Rows added to or taken from the runs no spec generates, the unassigned rows included."""
-    text = lambda r: f'{r.get("kind", "")} {r["o"]} {r["b"]}'.strip()
-    out = []
-    for run in sorted((set(golden) | set(current)) - set(generated)):
-        a, b = [text(r) for r in golden.get(run, [])], [text(r) for r in current.get(run, [])]
-        out += [f'{run}: removed {t}' for t in a if t not in b] + [f'{run}: added {t}' for t in b if t not in a]
-    return out
-
-
-def update_golden(part, imgs, data, accept_frozen=False):
-    if data.get('rows') is not None:
-        changed = frozen_row_changes(golden_rows(), data['rows'], data['generator']['generated'])
-        if changed and not accept_frozen:
-            sys.exit('Frozen joinery rows changed; nothing was updated for joinery:\n  ' + '\n  '.join(changed) +
-                     '\nFrozen runs are not edited by hand. If this change is meant, run --update again with --accept-frozen.')
-        for c in changed: print(f'accepted frozen row change: {c}')
+def update_golden(part, imgs, data):
     gimg = os.path.join(GOLD, 'images'); os.makedirs(gimg, exist_ok=True)
     for n, path in imgs.items(): shutil.copy(path, os.path.join(gimg, n))
     remove_stale(gimg, set(imgs), IMAGE_PREFIX[part])
@@ -428,9 +411,9 @@ def check(part, imgs, data, diff_dir):
 
 def main():
     args = sys.argv[1:]
-    unknown = [a for a in args if a not in ('--update', '--accept-frozen') and a not in PARTS]
+    unknown = [a for a in args if a != '--update' and a not in PARTS]
     if unknown:
-        sys.exit(f'Unknown argument: {" ".join(unknown)}. Parts are {", ".join(PARTS)}; the options are --update and --accept-frozen. Nothing was run.')
+        sys.exit(f'Unknown argument: {" ".join(unknown)}. Parts are {", ".join(PARTS)}; the option is --update. Nothing was run.')
     update = '--update' in args
     parts = [a for a in args if a in PARTS] or list(PARTS)
     meta_path = os.path.join(GOLD, 'meta.json')
@@ -445,7 +428,7 @@ def main():
     for p in parts:
         imgs, data = PARTS[p](cur_dir)
         if update:
-            update_golden(p, imgs, data, accept_frozen='--accept-frozen' in args)
+            update_golden(p, imgs, data)
             gold_env[p] = here_env
             json.dump(gold_env, open(meta_path, 'w'), indent=1)
             print(f'{p}: golden updated ({len(imgs)} images)'); continue

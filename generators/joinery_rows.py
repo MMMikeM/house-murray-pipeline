@@ -771,8 +771,14 @@ def load_specs():
     return [json.load(open(os.path.join(SPECS, f))) for f in sorted(os.listdir(SPECS)) if f.endswith('.json') and f != KNOWN_DEFECTS]
 
 
-def known_defects():
-    return json.load(open(os.path.join(SPECS, KNOWN_DEFECTS)))
+def against_known_defects(unassigned):
+    """The known-defects list as lines to print, the unassigned rows that are not on it, and the entries nothing needs any more."""
+    defects = json.load(open(os.path.join(SPECS, KNOWN_DEFECTS)))
+    listed = {d['row'] for d in defects}
+    found = {r['o'] for r in unassigned}
+    return {'known_defects': [f"unassigned: {d['row']}: {d['reason']}" for d in defects],
+            'unlisted_defects': sorted(f'unassigned row {o}' for o in found - listed),
+            'stale_defects': sorted(f'unassigned row {o}' for o in listed - found)}
 
 
 def generate(ceilings=None):
@@ -791,8 +797,9 @@ def generate(ceilings=None):
 
 
 def differences(generated, rows, tol=0.001):
-    """Where the rows on file differ from the generated ones: every generated box needs its own box on file, same run, kind, name and material."""
-    out = []
+    """Where the rows on file differ from the generated ones: every row on file belongs to a run that has a spec, and every generated
+    box needs its own box on file, same run, kind, name and material."""
+    out = [f'{run}: rows on file, but no spec generates the run' for run in sorted({r['run'] for r in rows} - set(generated))]
     for run, made in generated.items():
         unused = [r for r in rows if r['run'] == run]
         if len(unused) != len(made):
@@ -810,14 +817,8 @@ def differences(generated, rows, tol=0.001):
 
 def write_rows(doc, generated):
     lines = lambda items: '[\n' + ',\n'.join('  ' + json.dumps(i, ensure_ascii=False) for i in items) + '\n ]'
-    rows, written = [], set()
-    for r in doc['rows']:
-        if r['run'] not in generated:
-            rows.append(r)
-        elif r['run'] not in written:
-            rows += generated[r['run']]; written.add(r['run'])
-    for run in generated:
-        if run not in written: rows += generated[run]
+    order = list(dict.fromkeys([r['run'] for r in doc['rows'] if r['run'] in generated] + list(generated)))
+    rows = [row for run in order for row in generated[run]]
     with open(ROWS_FILE, 'w') as f:
         f.write('{\n "rows": ' + lines(rows) + ',\n "unassigned": ' + lines(doc['unassigned']) + '\n}\n')
 
@@ -826,8 +827,7 @@ if __name__ == '__main__':
     doc = json.load(open(ROWS_FILE))
     made, report = generate()
     if '--report' in sys.argv[1:]:
-        import frozen_rules
-        print(json.dumps(dict(report, differences=differences(made, doc['rows']), generated=sorted(made), **frozen_rules.against_known_defects()))); sys.exit(0)
+        print(json.dumps(dict(report, differences=differences(made, doc['rows']), **against_known_defects(doc['unassigned'])))); sys.exit(0)
     for kind, lines in report.items():
         for line in lines: print(f'{kind}: {line}')
     if '--check' in sys.argv[1:]:

@@ -20,7 +20,7 @@ Goal: one JSON spec per joinery run feeds one generator that (a) builds the run 
 - **Finish**: what a spec names (`matt white lacquer`, `solid oak`). `RENDER_MATERIAL` in `generators/joinery_rows.py` maps a finish to the Blender material.
 
 ## Approach
-Joinery is defined by specs, not filtered from the model. The J sheets are meant to draw only rows generated from `specs/`. Until a run is ported its rows are frozen: no new hand rows and no hand edits.
+Joinery is defined by specs, not filtered from the model. The J sheets draw only rows generated from `specs/`: no hand rows and no hand edits. A row with no run (the WC oak shelf, waiting on Mike) stays in `unassigned` and is listed in `specs/known_defects.json`.
 
 ## Scope
 The joinery data and the J sheets hold only what the joiner supplies. Stone, sinks, taps, basins, tiles, ceiling lights, appliances, towel bars and bought furniture stay in the Blender model for renders and are left out of the rows. An appliance opening is joinery: it is a row of kind `opening`, generated from the spec, with its label on the sheet. The strip above the doors keeps its design intent on the sheets and is by the joiner or the builder.
@@ -58,39 +58,12 @@ A run breaks a rule only through `exceptions` in its spec: `{"rule": "door top",
 
 Also fixed in the generator, as intended values: fronts 19 thick, end panels 20, pulls 17 from the door edge with their centre 1 050 above the finished floor.
 
-## Feature inventory: what the frozen runs need
-Read from the frozen rows and the sheet notes. Ported runs are struck from the list; a feature is done once no frozen run is left in its row.
-
-Every run is ported.
-
 ## Waiting on Mike
 
 - **wc-vanity**, oak shelf: does the joiner supply it? Its rows stay unassigned until then.
 - **kitchen-east**, tall unit: split on the 1 980 line (in the spec as `pending`).
 - **kitchen-east**, the 900 front over the fridge: a lift-up flap or two 450 doors (an exception until then).
 - **kitchen-north**, end fillers: the run is 3 320 between the side runs' door faces and its modules 3 300, leaving 10 at each end where the top doors want 30 to 50 (an exception until then).
-
-## Frozen runs against the house rules
-
-From `python generators/frozen_rules.py`. The rows carry no modules or face types, so they are read as best they can be: a front is a row of kind `front` in its own sheet view, a door is a front taller than it is wide, and a size within 1 mm of a rule keeps it. Kinds on frozen rows were assigned by rule, so some "fronts" here are backs or mirror parts. The exposed-end, panel-edge and internal-corner rules cannot be read from rows and are not checked. Door tops are checked against the 2 800 cap: the door line at the reference ceiling the drawings are made for. No run breaks the door-height rule.
-
-Every break below is on the known-defects list (`specs/known_defects.json`).
-
-### Counts by run and rule
-
-- **decision**: a real break that needs a choice when the run is ported.
-- **resolves on port**: within 3 mm of the rule (`RESOLVES_ON_PORT` in `generators/frozen_rules.py`). Not fixed in the frozen rows; it resolves when the run is generated. A filler is measured against both the 30 wall filler and the 45 corner strip, since a frozen row does not say which it is.
-- **class.**: exists only because a row's kind was guessed when the rows were migrated.
-
-| Run | gaps | filler | door width | door top | strip | plinth | nominal size | Total |
-|---|---|---|---|---|---|---|---|---|
-| **All** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 decision, 0 resolves on port, 0 class. |
-
-Classification breaks:
-
-Read these with care: a "door" is any front taller than it is wide, so the 551 wide media wall fronts may be flaps.
-
-### Every break, with its rows
 
 ## Output
 - Rows in `sheets/joinery_patched.json`: `run`, `room`, `kind`, `o` (object name), `m` (render material), `b` = [xmin, ymin, zmin, xmax, ymax, zmax] in model metres. `python generators/joinery_rows.py` rewrites the rows of every run that has a spec.
@@ -105,6 +78,6 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 1. Done: guest wardrobe, kids' wardrobe, office cupboards (single full-height doors, end panel one side, filler at the wall); laundry west and north (tiers of base, wall and tall units, corner strips, a blind corner, an appliance opening).
 2. Done: living west wall (open oak-lined niche across three modules, end panel at the right, black plinth). Hall cupboard (single full-height doors with the strip above to suit, back stepped around the column with `back_steps`).
 3. Done: the three vanities as one `vanity` type (heights, drawers, handle grooves and mirror cabinets are the type's; a spec gives widths, ends and cabinet spans), and the family bath tall unit as its own run, `family-bath-tall`, on the same sheet. The mirror cabinets' glass shelves are not generated: internal fittings are open for the joiner's recommendation.
-4. Unfreeze everything, in this order, one commit and push per run: (a) done: kitchen west, north, east and island as one system on the shared kitchen lines; (b) done: mudroom bench, as a `bench` type; (c) done: media wall (shelves and LED strips in open units, a `fixed` TV panel, the AC `grille` centred in a 200 strip, pending Mike); (d) done: walk-in west and east, as a `walk-in` type (`blender/v4_walkin.py` RUNS for the vocabulary, 30 fillers, the bridge over the en-suite doorway, the carcass top under the beam at 2 688); (e) done: regenerate the ported runs for Mike's later decisions: single full-height doors (no top boxes over them: wardrobes, office, hall), the laundry 575 door split on the top of the machine stack, black plinths everywhere. Then delete the frozen machinery: no hand rows, `frozen_rules.py` and the frozen known defects gone, no `--accept-frozen`, rounding gone from the sheets, and every row comes from a spec.
+4. Unfreeze everything, in this order, one commit and push per run: (a) done: kitchen west, north, east and island as one system on the shared kitchen lines; (b) done: mudroom bench, as a `bench` type; (c) done: media wall (shelves and LED strips in open units, a `fixed` TV panel, the AC `grille` centred in a 200 strip, pending Mike); (d) done: walk-in west and east, as a `walk-in` type (`blender/v4_walkin.py` RUNS for the vocabulary, 30 fillers, the bridge over the en-suite doorway, the carcass top under the beam at 2 688); (e) done: regenerate the ported runs for Mike's later decisions: single full-height doors (no top boxes over them: wardrobes, office, hall), the laundry 575 door split on the top of the machine stack, black plinths everywhere. Done: the frozen machinery is deleted: no hand rows, `frozen_rules.py` and the frozen known defects gone, no `--accept-frozen`, rounding gone from the sheets, and every row comes from a spec.
 5. Blender builder: `blender/joinery_builder.py` takes the render ceiling as an argument, a default plus optional per-zone overrides (`build(repo, 2.9, {'kitchen': 2.7})`; with no argument every zone stays as modelled). It sets each zone's dropped ceiling to it, underside only, with what hangs from it, following the restore and clean protocol of `blender/v4_clean_faces.py`; the slab zones cannot move. It then generates the joinery from the same ceilings with the door-top rule, so the two meet, and scribes each to-suit part to what is really above it: cut where a downstand beam steps it down or a slab steps it up (one BVH over the ceilings, slabs and beams; the scribing is `generators/to_suit.py`, tested without Blender). It reports, per run, the ceiling, door top and strip that result, and every clash with a downstand below the door line. `generators/model_assumptions.py` holds the defaults, the zones' objects and the run-to-zone table; only the builder reads it. Not yet run in Blender. Only replace a hand-made mesh once its run is ported; re-render the views that show it (shot ids in `blender/v4_contractor_set.py`).
 6. Rename the model's object names once, in one commit that also updates the goldens.
