@@ -222,8 +222,10 @@ def sheet(pdf, outdir, sh, rows):
     dim_h(ax, 0, W, -0.36, txt=mm(W), fs=8.5)
     # heights ladder (above floor)
     labelled = [(v, label, across) for v, label, across in named_lines(sh['runs']) if any(abs(e - v) < ON_DOOR_LINE for r in R for e in (r['v0'], r['v1']))]
+    # The floor of an open niche's lining rests on the unit below; its top is not a design line, the unit's top is.
+    lining_floor = lambda r: any(c['kind'] == 'carcass' and abs(c['v1'] - r['v0']) < 0.001 and c['h0'] < r['h1'] and r['h0'] < c['h1'] for c in R)
     prio = merge([r['v1'] for r in R if 0.015 <= r['v1'] - r['v0'] <= 0.065 and r['h1'] - r['h0'] >= 0.3 and r['kind'] not in NOT_SOLID and r['m'] != 'Black Steel'
-                  and visible(r)] + [V1] + [v for v, _, _ in labelled])
+                  and visible(r) and not lining_floor(r)] + [V1] + [v for v, _, _ in labelled])
     # a front's edge sits half a gap inside its design line: the levels are the lines, the middle of each gap
     norm = merge([v for r in fronts for v in (r['v0'] - GAP_MM / 2000, r['v1'] + GAP_MM / 2000)])
     _cab = [r for r in R if 'Cabinet' in r['o'] and 'Mirror' not in r['o'].replace('Mirror Cabinet', '') and r['kind'] != 'fitting']

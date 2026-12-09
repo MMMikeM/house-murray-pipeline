@@ -33,12 +33,6 @@
    "low": "shoes"
   }
  ],
- "exceptions": [
-  {
-   "rule": "plinth",
-   "reason": "the oak fillers at the walls run down to the floor, scribed to it like the oak uprights beside them; the fronts start at 100"
-  }
- ],
  "finish": {
   "fronts": "matt white lacquer",
   "drawers": "oak veneer",
@@ -48,5 +42,12 @@
  "object_names": {
   "joinery": "V4 Walk-in Joinery",
   "strip": "V4 Walk-in Joinery"
- }
+ },
+ "hat_shelf": 2090,
+ "exceptions": [
+  {
+   "rule": "plinth",
+   "reason": "the oak fillers at the walls run down to the floor, scribed to it like the oak uprights beside them; the fronts start at 100"
+  }
+ ]
 }

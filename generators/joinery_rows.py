@@ -76,7 +76,6 @@ HOOK_PLATE_OVER_ARM = 0.005
 WALKIN_PLINTH = 0.080       # under the oak bottom board, so that the low zone starts at 100
 WALKIN_BOARD, WALKIN_BACK = 0.020, 0.010
 WALKIN_SHOE_SHELF, WALKIN_LOW_SHELF = 0.400, 0.700     # tops of the boards
-WALKIN_HAT_BELOW_TOP = 0.600   # the hat shelf's top, below the carcass top
 WALKIN_RAIL, WALKIN_RAIL_DIAMETER = 1.840, 0.025       # centre above the floor; centred in the carcass's depth
 WALKIN_LED = (0.012, 0.008, 0.053, 0.020)   # depth, thickness, back from the door face, in from the uprights
 
@@ -587,8 +586,7 @@ def walkin_parts(spec, ceiling):
     floor = 0                   # the oak frame stands on the floor finish
     name, finish = spec['object_names']['joinery'], spec['finish']
     oak, white = finish['carcass'], finish['fronts']
-    top = spec['carcass_top'] * MM
-    hat = top - WALKIN_HAT_BELOW_TOP
+    top, hat = spec['carcass_top'] * MM, spec['hat_shelf'] * MM
     half, board = GAP / 2, WALKIN_BOARD
     parts = []
 
