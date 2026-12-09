@@ -28,7 +28,12 @@
    3.2185,
    6.1105
   ],
-  "height": "to suit"
+  "height": "to suit",
+  "out": [
+   1.0,
+   0.0
+  ],
+  "hinge": "right"
  },
  {
   "run": "family-bath-tall",

@@ -89,5 +89,17 @@
   "V4 Laundry Fit Gaps",
   "V4 Laundry Fit Joinery",
   "V4 Laundry Fit Machine Niche"
+ ],
+ "exceptions": [
+  {
+   "rule": "corner swing",
+   "reason": "the doors either side of the internal corner sweep the same floor area whichever side they hinge: they meet across the 45 corner strip, and are up to 600 wide. Open one at a time, they do not touch"
+  }
+ ],
+ "pending": [
+  {
+   "item": "corner doors",
+   "reason": "at the internal corner the doors sweep the same area whichever side they hinge; accept, or change the corner?"
+  }
  ]
 }

@@ -214,7 +214,11 @@
    5.0915,
    6.1105
   ],
-  "height": "to suit"
+  "height": "to suit",
+  "out": [
+   1.0,
+   0.0
+  ]
  },
  {
   "run": "walk-in-west",
@@ -230,7 +234,11 @@
    5.6065,
    6.1105
   ],
-  "height": "to suit"
+  "height": "to suit",
+  "out": [
+   1.0,
+   0.0
+  ]
  },
  {
   "run": "walk-in-west",
@@ -277,7 +285,11 @@
    6.1215,
    6.1105
   ],
-  "height": "to suit"
+  "height": "to suit",
+  "out": [
+   1.0,
+   0.0
+  ]
  },
  {
   "run": "walk-in-west",
@@ -293,7 +305,11 @@
    6.6365,
    6.1105
   ],
-  "height": "to suit"
+  "height": "to suit",
+  "out": [
+   1.0,
+   0.0
+  ]
  },
  {
   "run": "walk-in-west",
@@ -430,7 +446,11 @@
    7.1515,
    6.1105
   ],
-  "height": "to suit"
+  "height": "to suit",
+  "out": [
+   1.0,
+   0.0
+  ]
  },
  {
   "run": "walk-in-west",
@@ -446,7 +466,11 @@
    7.6665,
    6.1105
   ],
-  "height": "to suit"
+  "height": "to suit",
+  "out": [
+   1.0,
+   0.0
+  ]
  },
  {
   "run": "walk-in-west",

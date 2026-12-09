@@ -152,5 +152,11 @@
   "V4 Kitchen Fronts",
   "V4 Kitchen Strip",
   "V4 Kitchen Wall Units"
+ ],
+ "exceptions": [
+  {
+   "rule": "corner swing",
+   "reason": "the doors either side of the internal corner sweep the same floor area whichever side they hinge: they meet across the 45 corner strip, and are up to 600 wide. Open one at a time, they do not touch"
+  }
  ]
 }

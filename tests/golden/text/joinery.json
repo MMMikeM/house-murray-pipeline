@@ -883,6 +883,13 @@
     "rot": 0.0
    },
    {
+    "s": "Hinge side: the dashed lines meet\non the hinge side; a flap opens up",
+    "x": 355.57,
+    "y": 80.12,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
@@ -1357,6 +1364,13 @@
     "rot": 0.0
    },
    {
+    "s": "Hinge side: the dashed lines meet\non the hinge side",
+    "x": 355.57,
+    "y": 87.78,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
@@ -1743,6 +1757,13 @@
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 90.08,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Hinge side: the dashed lines meet\non the hinge side",
+    "x": 355.57,
+    "y": 82.42,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2198,6 +2219,13 @@
     "rot": 0.0
    },
    {
+    "s": "Hinge side: the dashed lines meet\non the hinge side",
+    "x": 355.57,
+    "y": 116.38,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
@@ -2504,6 +2532,13 @@
     "rot": 0.0
    },
    {
+    "s": "Hinge side: the dashed lines meet\non the hinge side",
+    "x": 355.57,
+    "y": 100.17,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
@@ -2796,6 +2831,13 @@
     "rot": 0.0
    },
    {
+    "s": "Hinge side: the dashed lines meet\non the hinge side; a flap opens up",
+    "x": 355.57,
+    "y": 100.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
@@ -3028,6 +3070,13 @@
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 112.94,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Hinge side: the dashed lines meet\non the hinge side",
+    "x": 355.57,
+    "y": 105.28,
     "size": 7.0,
     "rot": 0.0
    },
@@ -3296,6 +3345,13 @@
     "rot": 0.0
    },
    {
+    "s": "Hinge side: the dashed lines meet\non the hinge side",
+    "x": 355.57,
+    "y": 100.17,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
@@ -3539,6 +3595,13 @@
     "rot": 0.0
    },
    {
+    "s": "Hinge side: the dashed lines meet\non the hinge side",
+    "x": 355.57,
+    "y": 107.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
@@ -3778,6 +3841,13 @@
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 115.36,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Hinge side: the dashed lines meet\non the hinge side",
+    "x": 355.57,
+    "y": 107.7,
     "size": 7.0,
     "rot": 0.0
    },
@@ -5333,6 +5403,13 @@
     "rot": 0.0
    },
    {
+    "s": "Hinge side: the dashed lines meet\non the hinge side",
+    "x": 355.57,
+    "y": 92.25,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
@@ -5586,6 +5663,13 @@
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Hinge side: the dashed lines meet\non the hinge side",
+    "x": 355.57,
+    "y": 124.04,
     "size": 7.0,
     "rot": 0.0
    },
@@ -5850,6 +5934,13 @@
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 124.04,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Hinge side: the dashed lines meet\non the hinge side",
+    "x": 355.57,
+    "y": 116.38,
     "size": 7.0,
     "rot": 0.0
    },

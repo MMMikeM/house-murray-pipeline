@@ -28,7 +28,12 @@
    4.8435,
    2.7985
   ],
-  "height": "to suit"
+  "height": "to suit",
+  "out": [
+   1.0,
+   0.0
+  ],
+  "hinge": "right"
  },
  {
   "run": "hall-cupboard",
@@ -60,7 +65,12 @@
    5.2435,
    2.7985
   ],
-  "height": "to suit"
+  "height": "to suit",
+  "out": [
+   1.0,
+   0.0
+  ],
+  "hinge": "right"
  },
  {
   "run": "hall-cupboard",
@@ -108,7 +118,12 @@
    5.6435,
    2.7985
   ],
-  "height": "to suit"
+  "height": "to suit",
+  "out": [
+   1.0,
+   0.0
+  ],
+  "hinge": "right"
  },
  {
   "run": "hall-cupboard",

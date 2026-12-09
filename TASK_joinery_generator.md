@@ -55,11 +55,12 @@ No spec holds a door top or a ceiling. A wardrobe module is one single door from
 - only the top row follows the ceiling; a top box lower than 250 is left out (`MIN_TOP_BOX`). A top box's height keeps no 5 mm step
 - strip above set back 20, wall colour, 100 high unless the ceiling is above 2 900 (`strip_height` other than 100 is the `strip` rule's to excuse)
 - plinth 100, black (`PLINTH_FINISH`)
+- hinges (tiered, bench and wardrobe runs; vanity and walk-in to follow): every door has a hinge side, left or right as seen from in front, and a flap hinges at the top; drawers have none. A unit's `hinge` (one side, or a list per front) overrides the default: a pair in one module opens outward from its centre; a single door hinges away from an appliance opening, hob or sink beside it (a module marks a hob or sink with `fixture`), else on the side nearer a wall, corner or tall unit (one rising past the door, unbroken, where the door's own module has a worktop gap), else on the right. Rows carry `hinge` and `out` (the way the front faces, in plan); the elevations mark the hinge side with dashed lines meeting on it. Rules: `door swing` fails on a door hinged beside an opening, hob or sink; `corner swing` fails where doors of two runs sweep into each other (quarter circles opening to 90 degrees, at overlapping heights)
 - a carcass face seen from the room (a side at a free end, an underside above the plinth, with a line of sight past every other part; gaps under 5 between parts do not count) takes the finish of its fronts: the generator sets it, and the `carcass finish` rule fails on any white carcass board left showing beside fronts of another finish
 - nominal sizes on a 5 mm step
 - no panel edge showing between fronts
 
-A run breaks a rule only through `exceptions` in its spec: `{"rule": "door top", "reason": "..."}`. The tests print every exception, fail on a break with no exception, and fail on an exception that is no longer needed. Rule names: `carcass finish`, `covered end`, `front fit`, `gaps`, `filler`, `corner`, `exposed end`, `door width`, `door top`, `door height`, `strip`, `plinth`, `nominal size`, `panel edge`.
+A run breaks a rule only through `exceptions` in its spec: `{"rule": "door top", "reason": "..."}`. The tests print every exception, fail on a break with no exception, and fail on an exception that is no longer needed. Rule names: `carcass finish`, `corner swing`, `covered end`, `door swing`, `front fit`, `gaps`, `filler`, `corner`, `exposed end`, `door width`, `door top`, `door height`, `strip`, `plinth`, `nominal size`, `panel edge`.
 
 Also fixed in the generator, as intended values: fronts 19 thick, end panels 20, pulls 17 from the door edge with their centre 1 050 above the finished floor.
 

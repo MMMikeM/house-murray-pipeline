@@ -65,6 +65,7 @@
   },
   {
    "width": 900,
+   "fixture": "sink",
    "units": [
     {
      "face": "doors",
@@ -167,5 +168,25 @@
   "V4 Kitchen Fronts",
   "V4 Kitchen Strip",
   "V4 Kitchen Wall Units"
+ ],
+ "exceptions": [
+  {
+   "rule": "door swing",
+   "reason": "the sink unit's pair opens outward from its centre, so its west leaf hinges beside the dishwasher space"
+  },
+  {
+   "rule": "corner swing",
+   "reason": "the doors either side of the internal corner sweep the same floor area whichever side they hinge: they meet across the 45 corner strip, and are up to 600 wide. Open one at a time, they do not touch"
+  }
+ ],
+ "pending": [
+  {
+   "item": "sink unit doors",
+   "reason": "the pair opens outward from its centre, so its west leaf hinges beside the dishwasher space; hinge both east, or keep the pair?"
+  },
+  {
+   "item": "corner doors",
+   "reason": "at both internal corners the wall-unit doors sweep the same area whichever side they hinge; accept, or change the corners?"
+  }
  ]
 }

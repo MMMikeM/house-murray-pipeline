@@ -298,7 +298,12 @@
    3.869,
    2.7985
   ],
-  "height": "to suit"
+  "height": "to suit",
+  "out": [
+   0.0,
+   -1.0
+  ],
+  "hinge": "left"
  },
  {
   "run": "mudroom-bench",
@@ -314,7 +319,12 @@
    3.869,
    2.7985
   ],
-  "height": "to suit"
+  "height": "to suit",
+  "out": [
+   0.0,
+   -1.0
+  ],
+  "hinge": "right"
  },
  {
   "run": "mudroom-bench",

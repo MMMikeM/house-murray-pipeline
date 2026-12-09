@@ -110,6 +110,7 @@
   },
   {
    "width": 900,
+   "fixture": "hob",
    "units": [
     {
      "face": "drawers",

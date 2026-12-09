@@ -278,6 +278,32 @@ def words_not_on_joinery_sheets(text):
             if any(w in t['s'].lower() for w in NOT_ON_JOINERY_SHEETS)]
 
 
+def hinge_failures():
+    """Hinge sides as Mike set them for the kitchen: the 600 door east of the sink hinges east, away from it; the sink pair opens
+    outward; the microwave flap hinges at the top; drawers have none. Hinging that door on the sink side breaks the door-swing
+    rule, and doors at an internal corner are found sweeping into each other."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import joinery_rows as G
+    rows, _ = G.generate()
+    fails = []
+    north = [r for r in rows['kitchen-north'] if r['kind'] == 'front' and r['b'][2] < 0.2]
+    at = lambda x: next(r for r in north if abs(r['b'][0] - x) < 0.002)
+    for x, want in ((3.9115, 'right'), (3.0115, 'left'), (3.4615, 'right')):
+        if at(x).get('hinge') != want: fails.append(f"kitchen-north base front at x {x}: hinge {at(x).get('hinge')}, not {want}")
+    if any('hinge' in r for r in rows['kitchen-north'] if r['kind'] == 'front' and r['b'][5] - r['b'][2] < 0.5): fails.append('a drawer has a hinge')
+    flaps = [r for r in rows['kitchen-west'] if r['kind'] == 'front' and r.get('hinge') == 'top']
+    if len(flaps) != 1: fails.append(f'kitchen-west: {len(flaps)} fronts hinged at the top, not the microwave flap alone')
+    spec = next(s for s in G.load_specs() if s['run'] == 'kitchen-north')
+    wrong = json.loads(json.dumps(spec))
+    wrong['modules'][3]['units'][0]['hinge'] = 'left'
+    parts, length = G.PARTS[wrong['type']](wrong, G.reference_ceiling(wrong))
+    swings = [what for rule, what in G.rule_breaks(wrong, parts, length, G.reference_ceiling(wrong)) if rule == 'door swing']
+    if not any('sink' in what for what in swings): fails.append('the door east of the sink hinged on the sink side broke no rule')
+    corners = {(run, what.split(' and ')[1].split("'s")[0]) for run, rule, what in G.corner_swing_breaks(rows)}
+    if ('kitchen-north', 'kitchen-west') not in corners: fails.append('no door swing found at the kitchen north-west corner')
+    return fails
+
+
 def kitchen_lines_failures():
     """Every kitchen run takes its heights from the shared kitchen lines, so that the four runs line up: no unit, shelf or
     opening gives a height of its own."""
@@ -486,6 +512,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'kitchen lines: {e}' for e in kitchen_lines_failures()]
         fails += [f'carcass finish: {e}' for e in carcass_finish_failures()]
         fails += [f'covered end: {e}' for e in covered_end_failures()]
+        fails += [f'hinges: {e}' for e in hinge_failures()]
         fails += [f'stone printed on a joinery sheet, {e}' for e in words_not_on_joinery_sheets(data['text'])]
         fails += [f'joinery spec {e} (run generators/joinery_rows.py to rewrite the rows)' for e in data['generator']['differences']]
         fails += [f'joinery house rule broken: {e}' for e in data['generator']['breaks']]

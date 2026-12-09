@@ -44,6 +44,9 @@ PROJ = {
     'E': (lambda b: (-b[4], -b[1]), lambda b: (b[0], b[3])),
 }
 FACING = {'N': 'north', 'S': 'south', 'W': 'west', 'E': 'east'}
+LOOKING = {'N': (0, 1), 'S': (0, -1), 'W': (-1, 0), 'E': (1, 0)}
+HINGE_MARK = dict(color='#666', lw=0.5, ls=(0, (3, 2)))
+HINGE_KEY = 'Hinge side: the dashed lines meet\non the hinge side'
 
 
 def clip_to(xmin=-99, xmax=99, ymin=-99, ymax=99, zmin=-99, zmax=99):
@@ -119,6 +122,24 @@ def dim_v(ax, a, b, x, txt=None, fs=7.5, tick=0.02, side='left'):
             va='center', fontsize=fs, rotation=90)
 
 
+def hinge_seen(row, sh):
+    """The hinge side of a front of one of the sheet's own runs that faces the viewer: as seen from in front of it, which on an
+    elevation looking at its face is the side it is drawn on."""
+    if 'hinge' not in row or row['run'] not in sh['runs']: return None
+    (lx, ly), (ox, oy) = LOOKING[sh['facing']], row['out']
+    return row['hinge'] if lx * ox + ly * oy < -0.5 else None
+
+
+def hinge_mark(ax, r):
+    """Dashed lines from the corners of the opening edge to the middle of the hinge edge."""
+    h0, h1, v0, v1 = r['h0'], r['h1'], r['v0'], r['v1']
+    hm, vm = (h0 + h1) / 2, (v0 + v1) / 2
+    corners, apex = {'left': ([(h1, v0), (h1, v1)], (h0, vm)), 'right': ([(h0, v0), (h0, v1)], (h1, vm)),
+                     'top': ([(h0, v0), (h1, v0)], (hm, v1))}[r['hinge']]
+    for c in corners:
+        ax.plot([c[0], apex[0]], [c[1], apex[1]], **HINGE_MARK)
+
+
 def sheet(pdf, outdir, sh, rows):
     title, view, notes = sh['title'], sh['facing'], list(sh['notes'])
     clip = clip_to(**sh['clip'])
@@ -132,7 +153,7 @@ def sheet(pdf, outdir, sh, rows):
         h0, h1 = ph(b)
         d0, d1 = pd_(b)
         R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit',
-                      strip_height=x.get('strip_height')))
+                      strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh)))
     floor = FINISHED_FLOOR[sh['storey']]
     zmin = min(r['v0'] for r in R)
     z0 = sh.get('finished_floor', zmin if sh['storey'] == 'GF' and abs(zmin - floor) < 0.02 else floor)
@@ -206,6 +227,9 @@ def sheet(pdf, outdir, sh, rows):
         label = f"{nom(w_ * 1000)} x {'to suit' if on_door_line(r) else nom(h_ * 1000)}"
         ax.text((r['h0'] + r['h1']) / 2, (r['v0'] + r['v1']) / 2, label, ha='center', va='center',
                 fontsize=fs, color='white' if dark else '#333', rotation=rot)
+    hinged = [r for r in fronts if r['hinge']]
+    for r in hinged:
+        hinge_mark(ax, r)
     for (hh, vv, tx) in sh.get('elevation_labels', ()):
         ax.text(hh, vv, with_sheet_numbers(tx), fontsize=6.8, ha='center', va='center', color='#1b4f9c', weight='bold',
                 bbox=dict(boxstyle='round,pad=0.25', fc='white', ec='#1b4f9c', lw=0.6))
@@ -291,7 +315,7 @@ def sheet(pdf, outdir, sh, rows):
     tb.text(0.06, 0.985, SECTION_OF[sh['id']].upper(), fontsize=7, va='top', color='#555')
     wrapped = [textwrap.fill('- ' + with_sheet_numbers(n), 44, subsequent_indent='  ') for n in notes]
     used = {COL.get(r['m']) for r in R}
-    keys = sum(c in used for c, _ in LEGEND)
+    keys = sum(c in used for c, _ in LEGEND) + bool(hinged)
     notes_height = lambda line, gap: sum(line * (t.count('\n') + 1) + gap for t in wrapped)
     # Long notes would push the key into the fixed text below it (top at 0.2); only then are the notes set closer.
     line, gap = (0.0195, 0.010) if 0.75 - notes_height(0.0195, 0.010) - 0.035 - 0.03 * keys >= 0.215 else (0.015, 0.006)
@@ -306,6 +330,12 @@ def sheet(pdf, outdir, sh, rows):
             tb.add_patch(Rectangle((0.06, y - 0.018), 0.09, 0.018, fc=c, ec='k', lw=0.5))
             tb.text(0.19, y - 0.009, lab, fontsize=7, va='center')
             y -= 0.03
+    if hinged:
+        tb.add_patch(Rectangle((0.06, y - 0.018), 0.09, 0.018, fc='white', ec='k', lw=0.5))
+        for c in ((0.06, y - 0.018), (0.06, y)):
+            tb.plot([c[0], 0.15], [c[1], y - 0.009], **HINGE_MARK)
+        tb.text(0.19, y - 0.009, HINGE_KEY + ('; a flap opens up' if any(r['hinge'] == 'top' for r in hinged) else ''), fontsize=7, va='center')
+        y -= 0.03
     tb.text(0.06, 0.2, 'Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.', fontsize=7.2, va='top')
     tb.text(0.06, 0.085, 'Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.', fontsize=6.8, va='top', style='italic')
     tb.text(0.06, 0.018, f'House Murray, Geroskipou   |   {DATE}', fontsize=7, va='bottom')
