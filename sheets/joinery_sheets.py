@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
 from levels import FINISHED_FLOOR
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'generators'))
-from joinery_rows import DOOR_TOP_MAX, STRIP_HEIGHT  # noqa: E402
+from joinery_rows import DOOR_TOP_MAX, STRIP_HEIGHT, load_specs  # noqa: E402
 
 # Where the strip is drawn up to: the reference case of the door-top rule, the ceiling at which the doors reach their cap
 # with the strip at its height. No ceiling height is known, and this is never printed.
@@ -91,6 +91,33 @@ def mm(v):
     return f'{round(v * 1000):,}'.replace(',', ' ')
 
 
+GENERATED = {spec['run'] for spec in load_specs()}
+
+
+class Rounded:
+    """How a sheet with a run that has no spec yet prints its sizes. Those rows are the 3D model's, so exact sizes would print
+    the model's noise; they are rounded until the run is ported."""
+
+    @staticmethod
+    def nom(v_mm):
+        v = round(v_mm)
+        return v if v % 5 == 0 else int(round((v + 3) / 5.0) * 5)
+
+    @staticmethod
+    def chain(v_mm):
+        return int(round(v_mm / 5.0 + 1e-6) * 5)
+
+    @staticmethod
+    def mm(v):
+        return f'{int(round(v * 100) * 10):,}'.replace(',', ' ')
+
+
+class Exact:
+    nom = staticmethod(nom)
+    chain = staticmethod(round)
+    mm = staticmethod(mm)
+
+
 def dim_h(ax, a, b, y, txt=None, fs=7.5, tick=0.02):
     ax.plot([a, b], [y, y], color='k', lw=0.6)
     for x in (a, b):
@@ -108,6 +135,7 @@ def dim_v(ax, a, b, x, txt=None, fs=7.5, tick=0.02, side='left'):
 
 def sheet(pdf, outdir, sh, rows):
     title, view, notes = sh['title'], sh['facing'], list(sh['notes'])
+    size = Exact if set(sh['runs']) <= GENERATED else Rounded
     clip = clip_to(**sh['clip'])
     shown = sh['runs'] + sh.get('context', [])
     ph, pd_ = PROJ[view]
@@ -190,8 +218,8 @@ def sheet(pdf, outdir, sh, rows):
         fs = 7 if min(w_, h_) > 0.25 else 5.8
         dark = COL.get(r['m'], '#fff') == '#2b2b2b'
         rot = 90 if (w_ < 0.33 and h_ > w_) else 0
-        size = f"{nom(w_ * 1000)} x {'to suit' if on_door_line(r) else nom(h_ * 1000)}"
-        ax.text((r['h0'] + r['h1']) / 2, (r['v0'] + r['v1']) / 2, size, ha='center', va='center',
+        label = f"{size.nom(w_ * 1000)} x {'to suit' if on_door_line(r) else size.nom(h_ * 1000)}"
+        ax.text((r['h0'] + r['h1']) / 2, (r['v0'] + r['v1']) / 2, label, ha='center', va='center',
                 fontsize=fs, color='white' if dark else '#333', rotation=rot)
     for (hh, vv, tx) in sh.get('elevation_labels', ()):
         ax.text(hh, vv, with_sheet_numbers(tx), fontsize=6.8, ha='center', va='center', color='#1b4f9c', weight='bold',
@@ -205,8 +233,8 @@ def sheet(pdf, outdir, sh, rows):
     segs = [(a, b) for a, b in zip(br, br[1:]) if b - a >= 0.015]
     if len(segs) > 1 and sh.get('module_chain', True):
         for a, b in segs:
-            dim_h(ax, a, b, -0.17, txt=str(round((b - a) * 1000)), fs=6.8 if b - a > 0.2 else 5.5)
-    dim_h(ax, 0, W, -0.36, txt=mm(W), fs=8.5)
+            dim_h(ax, a, b, -0.17, txt=str(size.chain((b - a) * 1000)), fs=6.8 if b - a > 0.2 else 5.5)
+    dim_h(ax, 0, W, -0.36, txt=size.mm(W), fs=8.5)
     # heights ladder (above floor)
     prio = merge([r['v1'] for r in R if 0.015 <= r['v1'] - r['v0'] <= 0.065 and r['h1'] - r['h0'] >= 0.3 and r['kind'] not in NOT_SOLID and r['m'] != 'Black Steel'] + [V1])
     # a front's edge sits half a gap inside its design line: the levels are the lines, the middle of each gap
@@ -224,14 +252,14 @@ def sheet(pdf, outdir, sh, rows):
         ax.plot([W + 0.03, xl], [v, v], color='k', lw=0.5)
         to_ceiling = closure and v >= V1 - 1e-6
         tight = to_ceiling and last > 0 and v - last < 0.2
-        level = 'ceiling' if to_ceiling else 'door top' if closure and abs(v - HT) < ON_DOOR_LINE else mm(v)
+        level = 'ceiling' if to_ceiling else 'door top' if closure and abs(v - HT) < ON_DOOR_LINE else size.mm(v)
         ax.text(xl + 0.02, v + (0.035 if tight else 0), level, fontsize=6.8, va='center', ha='left')
         if to_ceiling and last > 0:
             ax.annotate('', xy=(xl + 0.09, v - 0.012), xytext=(xl + 0.09, last + 0.012), arrowprops=dict(arrowstyle='<->', lw=0.5, color='#b3261e'))
             ax.text(xl + (0.3 if tight else 0.12), (v + last) / 2, 'strip to suit,\nmeasure on site' if tight else 'to suit,\nmeasure on site', fontsize=6, va='center', ha='left', color='#b3261e')
         last = v
     ax.text(xl + 0.02, V1 + 0.07, 'height above\nfinished floor', fontsize=6, ha='left', va='bottom')
-    dim_v(ax, 0, HT, -0.25, txt='to suit' if closure else mm(HT), fs=8.5)
+    dim_v(ax, 0, HT, -0.25, txt='to suit' if closure else size.mm(HT), fs=8.5)
     ax.text(-0.25, V1 + 0.3, f'ELEVATION  (you are facing {FACING[view]})', fontsize=9, weight='bold', va='bottom')
 
     # plan
@@ -260,7 +288,7 @@ def sheet(pdf, outdir, sh, rows):
     tb.add_patch(Rectangle((0, 0), 1, 1, fc='none', ec='k', lw=1, clip_on=False))
     tb.text(0.06, 0.96, PRINTED[sh['id']], fontsize=22, weight='bold', va='top')
     tb.text(0.06, 0.895, title, fontsize=11, weight='bold', va='top', wrap=True)
-    tb.text(0.06, 0.80, f'Overall  {mm(W)} long x {mm(DJ)} deep' + (',\nheight to suit' if closure else f' x {mm(HT)} high'), fontsize=8, va='top')
+    tb.text(0.06, 0.80, f'Overall  {size.mm(W)} long x {size.mm(DJ)} deep' + (',\nheight to suit' if closure else f' x {size.mm(HT)} high'), fontsize=8, va='top')
     tb.texts[1].set_text(textwrap.fill(title, 30))
     tb.text(0.06, 0.985, SECTION_OF[sh['id']].upper(), fontsize=7, va='top', color='#555')
     wrapped = [textwrap.fill('- ' + with_sheet_numbers(n), 44, subsequent_indent='  ') for n in notes]
