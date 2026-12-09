@@ -17,7 +17,7 @@ TOL = 0.001
 RESOLVES_ON_PORT = 0.003
 SAME_PLANE = 0.003
 # The runs not yet ported that have a door line with a strip above it. The island and the vanities have none.
-WITH_DOOR_LINE = ('mudroom-bench', 'media-wall', 'walk-in-west', 'walk-in-east')
+WITH_DOOR_LINE = ('media-wall', 'walk-in-west', 'walk-in-east')
 # as joinery_sheets.PROJ: the horizontal and the depth of a box for each facing
 ACROSS = {'N': lambda b: (b[0], b[3]), 'S': lambda b: (-b[3], -b[0]), 'W': lambda b: (b[1], b[4]), 'E': lambda b: (-b[4], -b[1])}
 AWAY = {'N': lambda b: (b[1], b[4]), 'S': lambda b: (-b[4], -b[1]), 'W': lambda b: (-b[3], -b[0]), 'E': lambda b: (b[0], b[3])}

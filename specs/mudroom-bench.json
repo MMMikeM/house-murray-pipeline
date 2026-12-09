@@ -1,0 +1,61 @@
+{
+ "run": "mudroom-bench",
+ "type": "bench",
+ "room": "Mudroom",
+ "storey": "GF",
+ "front_line": {
+  "from": [
+   250,
+   3850
+  ],
+  "to": [
+   1200,
+   3850
+  ]
+ },
+ "depth": 600,
+ "ends": {
+  "left": "filler",
+  "right": "free"
+ },
+ "doors": [
+  460,
+  460
+ ],
+ "heights": {
+  "cubbies": [
+   100,
+   420
+  ],
+  "seat": [
+   420,
+   460
+  ],
+  "coat niche": [
+   460,
+   2400
+  ],
+  "shelf": [
+   2400,
+   2440
+  ]
+ },
+ "hooks": {
+  "count": 4,
+  "height": 1690
+ },
+ "finish": {
+  "fronts": "matt white lacquer",
+  "carcass": "white carcass board",
+  "cubbies": "matt white lacquer",
+  "bench": "oak veneer",
+  "hooks": "black steel",
+  "plinth": "black",
+  "strip": "wall colour"
+ },
+ "object_names": {
+  "bench": "V4 Mudroom Bench Unit",
+  "filler": "V4 Mudroom Filler",
+  "strip": "V4 Mudroom Bench Unit"
+ }
+}

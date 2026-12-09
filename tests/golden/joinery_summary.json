@@ -69,7 +69,7 @@
   "W": 3.245,
   "fronts": 20,
   "id": "kitchen-west",
-  "n": 52
+  "n": 51
  },
  "laundry-north": {
   "D": 0.7,
@@ -107,7 +107,7 @@
   "D": 0.6,
   "H": "to suit",
   "W": 0.95,
-  "fronts": 3,
+  "fronts": 2,
   "id": "mudroom-bench",
   "n": 24
  },

@@ -63,6 +63,11 @@ LIGHT_BAR = 0.045           # least width of the LED bar each side of the doors;
 LIGHT_BAR_DIFFUSER = 0.012
 UNDER_LIGHT = (0.030, 0.0035)
 
+# Coat hooks: a plate on an arm off the back panel. (width, depth, height) in metres.
+HOOK_PLATE, HOOK_ARM = (0.024, 0.015, 0.045), (0.016, 0.060, 0.016)
+HOOK_ARM_ABOVE = 0.007      # the arm's underside above the plate's
+HOOK_PLATE_OVER_ARM = 0.005
+
 def sheet_of(run):
     return next(sh for sh in json.load(open(SHEETS_FILE))['sheets'] if run in sh['runs'])
 
@@ -116,6 +121,7 @@ RENDER_MATERIAL = {
     'mirror': 'Mirror',
     'opal diffuser': 'LED Diffuser Opal',
     'shadow': 'Gap Shadow',
+    'black steel': 'Black Steel',
 }
 
 
@@ -478,6 +484,62 @@ def mirror_cabinet_parts(part, spec, named, c0, c1, doors):
     part('fitting', named(spec['object_names'].get('under_light', 'Under Light Strip')), 'opal diffuser', (first, first + doors * door), (front + width / 2, front + 1.5 * width), (bottom - thick, bottom))
 
 
+def bench_parts(spec, ceiling):
+    """A bench from wall to wall: open cubbies under an oak seat, a coat niche lined in oak with hooks on its back panel, an oak
+    shelf over it, and doors from the shelf to the door top. The doors take a filler at the wall; everything below them runs to it."""
+    (x0, y0), (x1, y1) = spec['front_line']['from'], spec['front_line']['to']
+    length = (abs(x1 - x0) + abs(y1 - y0)) * MM
+    depth, doors_top = spec['depth'] * MM, door_top(spec, ceiling)
+    below_finish = SLAB_TOP[spec['storey']] - FINISHED_FLOOR[spec['storey']]
+    names, finish, heights = spec['object_names'], spec['finish'], {k: (a * MM, b * MM) for k, (a, b) in spec['heights'].items()}
+    half = GAP / 2
+    parts = []
+
+    def part(kind, name, finish_name, u, d, z, **more):
+        parts.append(dict(kind=kind, name=name, finish=finish_name, u=u, d=d, z=z, **more))
+
+    ends = spec['ends']
+    assert ends == {'left': 'filler', 'right': 'free'}, 'only a filler at the left wall and nothing at the right are built so far'
+    filler = length - sum(spec['doors']) * MM
+    edges = [filler]
+    for w in spec['doors']: edges.append(edges[-1] + w * MM)
+    shelf_top = spec['heights']['shelf'][1]
+    built = top_row([{'bottom': 0, 'top': shelf_top}, {'bottom': shelf_top, 'top': 'door top'}], doors_top)
+    part('plinth', names['bench'], finish['plinth'], (0, length), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
+    c0, c1 = heights['cubbies']
+    boards = finish['cubbies']
+    part('panel', names['bench'], boards, (0, length), (0, depth), (c0, c0 + PANEL))
+    part('panel', names['bench'], boards, (0, length), (0, depth), (c1 - PANEL, c1))
+    part('panel', names['bench'], boards, (0, length), (depth - PANEL, depth), (c0 + PANEL, c1 - PANEL))
+    part('panel', names['bench'], boards, (0, LINING), (0, depth - PANEL), (c0 + PANEL, c1 - PANEL))
+    for e in edges[1:-1]:
+        part('panel', names['bench'], boards, (e - PANEL / 2, e + PANEL / 2), (0, depth - PANEL), (c0 + PANEL, c1 - PANEL))
+    for key in ('seat', 'shelf'):
+        part('carcass', names['bench'], finish['bench'], (0, length), (0, depth), heights[key])
+    n0, n1 = heights['coat niche']
+    part('panel', names['bench'], finish['bench'], (0, length), (depth - PANEL, depth), (n0, n1))
+    for u in ((0, LINING), (length - LINING, length)):
+        part('panel', names['bench'], finish['bench'], u, (0, depth - PANEL), (n0, n1))
+    hooks = spec['hooks']
+    bay = (length - 2 * LINING) / hooks['count']
+    (pw, pd, ph), (aw, ad, ah) = HOOK_PLATE, HOOK_ARM
+    plate = hooks['height'] * MM - ph / 2
+    arm_end = depth - PANEL - ad
+    for k in range(hooks['count']):
+        centre = LINING + (k + 0.5) * bay
+        part('fitting', names['bench'], finish['hooks'], (centre - pw / 2, centre + pw / 2), (arm_end + HOOK_PLATE_OVER_ARM - pd, arm_end + HOOK_PLATE_OVER_ARM), (plate, plate + ph))
+        part('fitting', names['bench'], finish['hooks'], (centre - aw / 2, centre + aw / 2), (depth - PANEL - ad, depth - PANEL),
+             (plate + HOOK_ARM_ABOVE, plate + HOOK_ARM_ABOVE + ah))
+    if len(built) > 1:
+        _, bottom, top = built[1]
+        for a, b in zip(edges, edges[1:]):
+            part('front', names['bench'], finish['fronts'], (a + half, b - half), (0, FRONT), (bottom + half, top - half), face='doors', varies=True)
+        part('carcass', names['bench'], finish['carcass'], (0, length), (FRONT, depth), (bottom, top), varies=True)
+        part('filler', names['filler'], finish['fronts'], (0, filler - half), (0, FRONT), (bottom + half, top - half), end='filler', width=filler, varies=True)
+    strip_above(part, spec, ceiling, [(0, length, built[-1][2])])
+    return parts, length
+
+
 def rows_from(spec, parts):
     (x0, y0), (x1, y1) = spec['front_line']['from'], spec['front_line']['to']
     length = (abs(x1 - x0) + abs(y1 - y0)) * MM
@@ -519,6 +581,7 @@ def rule_breaks(spec, parts, length, ceiling):
     def below(a):
         return any(b is not a and overlap(a['u'], b['u']) > 1e-6 and b['z'][1] <= a['z'][0] + 1e-6 for b in faces)
 
+    if not faces: return out + strip_breaks(parts)      # a bench whose doors were too low to build
     first, last = min(faces, key=lambda p: p['u'][0]), max(faces, key=lambda p: p['u'][1])
     if spec['ends']['left'] == 'panel' and not near(first['u'][0], half):
         out.append(('exposed end', f"the first front starts {mm(first['u'][0])} from the end, so it does not lap the end panel"))
@@ -572,9 +635,14 @@ def rule_breaks(spec, parts, length, ceiling):
         if p['finish'] != doors_finish: out.append((rule, f"{p['name']} is {p['finish']}, the doors beside it are {doors_finish}"))
     if spec['ends']['right'] == 'corner' and not spec.get('blind_corner'):
         out.append(('corner', 'the run ends at an internal corner without a blind corner unit'))
+    return out + strip_breaks(parts)
+
+
+def strip_breaks(parts):
+    out = []
     for p in parts:
         if p['kind'] == 'strip':
-            if not near(p['d'][0], STRIP_SETBACK): out.append(('strip', f"{p['name']} is set back {mm(p['d'][0])}"))
+            if abs(p['d'][0] - STRIP_SETBACK) > 1e-6: out.append(('strip', f"{p['name']} is set back {round(p['d'][0] * 1000, 1)}"))
             if p['finish'] != STRIP_FINISH: out.append(('strip', f"{p['name']} is {p['finish']}"))
     return out
 
@@ -589,8 +657,8 @@ def house_rules(spec, parts, length, ceiling):
             [f"{spec['run']}: exception for '{rule}' is not needed" for rule in excused if rule not in broken])
 
 
-PARTS = {'wardrobe': wardrobe_parts, 'tiered': tiered_parts, 'vanity': vanity_parts}
-TYPES_WITH_DOOR_TOP = ('wardrobe', 'tiered')    # a vanity and its mirror cabinets stand on their own heights
+PARTS = {'wardrobe': wardrobe_parts, 'tiered': tiered_parts, 'vanity': vanity_parts, 'bench': bench_parts}
+TYPES_WITH_DOOR_TOP = ('wardrobe', 'tiered', 'bench')    # a vanity and its mirror cabinets stand on their own heights
 KNOWN_DEFECTS = 'known_defects.json'
 
 

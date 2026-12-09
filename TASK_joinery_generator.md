@@ -31,6 +31,8 @@ Fittings are a closed list: pulls, hanging rails, LED profiles built into the jo
 Millimetres; heights above the finished floor of the storey (`sheets/levels.py`). A spec records intended values, never a copy of a model inconsistency.
 `type` (`wardrobe`, `tiered` or `vanity`: which builder in `generators/joinery_rows.py` reads it), `front_line` (the face of the doors, left to right as you face the run), `depth` to the wall, `back_steps` where the run is shallower over part of its length (`from`, `to`, `depth`, `reason`), `ends` (panel / filler / corner / `against fronts`, a filler against another run's door face where that run has the corner strip / `free`), `blind_corner` (behind the corner end), `modules` (width, then either hinge side and top door height, or `units`: face `doors`, `drawers`, `flap` (lift-up), `open` or `appliance`, hinge, bottom, top, an optional shallower depth, `fronts` (a count, splitting the module's width), a `lining` finish for an open niche or a niche behind a front, its own `finish`, `object` and `carcass: false` for an appliance that carries its front; a module can also give `side_panels`, its own `object` and `room`), `openings` for appliances placed by number, `back_panels`, `corner_shelves` (open shelves round an internal corner, over the blind corner of the run beside), `freestanding` with `plinth_setback` and `back_face` (the island), `finish` (including `plinth` for a solid plinth; without it the plinth is a shadow recess), `exceptions`, `pending` (a choice made as modelled that Mike has still to confirm, printed by the tests), and `object_names`, which keeps the model's object names until they are renamed once after the port.
 
+A `bench` spec (the mudroom) gives the door widths over the bench, the `heights` of its cubbies, seat, coat niche and shelf, and its `hooks` (count and height); the doors run from the shelf to the door top, with the filler at the wall beside them only.
+
 A `vanity` spec has no heights at all: `drawer_columns` (widths), `ends` (`free`, `panel` or `filler`) and `mirror_cabinets` (spans along the run, with a door count). The vanity type holds the design every bathroom shares: underside 200, two 270 drawers each with a 30 handle groove above, a 150 deep oak mirror cabinet from 1 200 to 2 000 with 755 mirror doors and an LED bar of at least 45 each side.
 
 `lines` names a shared set of heights, `specs/lines/<name>.json`: a unit's bottom and top may name one of them instead of giving a number. The kitchen runs give every height that way (a test checks it), so the four runs share one set of lines: plinth 100, drawers split at 480 (two) or 400 and 620 (three), top of base units 860, underside of wall units 1 460, extractor 1 460 to 1 600, top of the wall units 1 980. The set also says which lines the sheet labels and which it draws across the elevation.
@@ -59,10 +61,8 @@ Read from the frozen rows and the sheet notes. Ported runs are struck from the l
 
 | Feature | Runs |
 |---|---|
-| Black recessed plinth (`finish.plinth: black`; built) | mudroom bench; media wall |
-| Top row that follows the ceiling: wall units and tall-unit tops (built) | mudroom bench |
+| Black recessed plinth (`finish.plinth: black`; built) | media wall |
 | Drawer stacks (2 and 3 high; built) | walk-in east |
-| Bench, coat niche with an oak back panel and hooks, overhead doors | mudroom bench |
 | Recess (TV), open shelves with LED strips, top band with a grille cut-out | media wall |
 | Open oak modules: hat shelf, hanging rail, shoe shelves, LED profile | walk-in west and east |
 | Top box bridging a doorway | walk-in west |
@@ -71,7 +71,6 @@ Read from the frozen rows and the sheet notes. Ported runs are struck from the l
 
 From the visual review of all 18 sheets at `2cfe8d2`. No check finds these; each is on `specs/known_defects.json` with `"source": "review"` and is fixed when its run is ported.
 
-- **mudroom-bench**, panel labelled as a front: the oak back panel prints 950 x 1940 like a front: it is a panel and gets no size label.
 - **open decision**, plinth finish: black in some runs, a grey shadow recess in others. Mike has decided black everywhere; cleared when the ported runs are regenerated (plan step 5).
 
 ## Waiting on Mike
@@ -95,31 +94,17 @@ Every break below is on the known-defects list (`specs/known_defects.json`).
 
 | Run | gaps | filler | door width | door top | strip | plinth | nominal size | Total |
 |---|---|---|---|---|---|---|---|---|
-| mudroom-bench | - | - | 1 class. | 1 decision | 2 decision | 1 class. | 2 class. | 7 |
 | media-wall | 8 resolves on port | - | - | 1 decision | 1 decision | 1 resolves on port | 2 resolves on port | 13 |
 | walk-in-west | - | 2 resolves on port | - | - | 1 decision | 1 class. | 6 resolves on port | 10 |
 | walk-in-east | - | 2 resolves on port | - | - | 1 decision | - | 6 resolves on port | 9 |
-| **All** | 8 | 4 | 1 | 2 | 5 | 3 | 16 | 7 decision, 27 resolves on port, 5 class. |
+| **All** | 8 | 4 | 0 | 1 | 3 | 2 | 14 | 4 decision, 27 resolves on port, 1 class. |
 
 Classification breaks:
-- mudroom-bench, door width: the oak back panel read as a front.
-- mudroom-bench, nominal size: the oak back panel read as a front.
-- mudroom-bench, plinth: the oak back panel read as a front.
 - walk-in-west, plinth: the open modules have no low fronts, so a top door was read as the lowest front.
 
 Read these with care: a "door" is any front taller than it is wide, so the 551 wide media wall fronts may be flaps.
 
 ### Every break, with its rows
-
-**mudroom-bench**: 7 breaks
-
-- door width (class.): a door 953.0 wide: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
-- nominal size (class.): a front with a nominal size of 953.0: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
-- nominal size (class.): a front with a nominal size of 1943.0: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
-- plinth (class.): the lowest front starts 458.5 above the floor: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
-- door top (decision): the highest front tops out at 2700.0, not 2800.0: `V4 Mudroom Bench Unit` [0.2815, 3.85, 2.4415, 0.7385, 3.87, 2.6985]
-- strip (decision): the strip above is set back 0.0: `V4 Mudroom Bench Unit` [0.25, 3.85, 2.7, 1.2, 3.87, 3.0]
-- strip (decision): the strip above is Matt White Joinery: `V4 Mudroom Bench Unit` [0.25, 3.85, 2.7, 1.2, 3.87, 3.0]
 
 **media-wall**: 13 breaks
 
@@ -175,6 +160,6 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 1. Done: guest wardrobe, kids' wardrobe, office cupboards (full-height doors with top boxes, end panel one side, filler at the wall); laundry west and north (tiers of base, wall and tall units, corner strips, a blind corner, an appliance opening).
 2. Done: living west wall (open oak-lined niche across three modules, end panel at the right, black plinth). Hall cupboard (top boxes on the door line with the strip above to suit, back stepped around the column with `back_steps`).
 3. Done: the three vanities as one `vanity` type (heights, drawers, handle grooves and mirror cabinets are the type's; a spec gives widths, ends and cabinet spans), and the family bath tall unit as its own run, `family-bath-tall`, on the same sheet. The mirror cabinets' glass shelves are not generated: internal fittings are open for the joiner's recommendation.
-4. Unfreeze everything, in this order, one commit and push per run: (a) done: kitchen west, north, east and island as one system on the shared kitchen lines; (b) mudroom bench; (c) media wall; (d) walk-in west and east (`blender/v4_walkin.py` RUNS for the vocabulary, 30 fillers, the bridge over the en-suite doorway); (e) regenerate the ported runs for Mike's later decisions: single full-height doors (no top boxes over them: wardrobes, office, hall), the laundry 575 door split on the top of the machine stack, black plinths everywhere. Then delete the frozen machinery: no hand rows, `frozen_rules.py` and the frozen known defects gone, no `--accept-frozen`, rounding gone from the sheets, and every row comes from a spec.
+4. Unfreeze everything, in this order, one commit and push per run: (a) done: kitchen west, north, east and island as one system on the shared kitchen lines; (b) done: mudroom bench, as a `bench` type; (c) media wall; (d) walk-in west and east (`blender/v4_walkin.py` RUNS for the vocabulary, 30 fillers, the bridge over the en-suite doorway); (e) regenerate the ported runs for Mike's later decisions: single full-height doors (no top boxes over them: wardrobes, office, hall), the laundry 575 door split on the top of the machine stack, black plinths everywhere. Then delete the frozen machinery: no hand rows, `frozen_rules.py` and the frozen known defects gone, no `--accept-frozen`, rounding gone from the sheets, and every row comes from a spec.
 5. Blender builder: `blender/joinery_builder.py` takes the render ceiling as an argument, a default plus optional per-zone overrides (`build(repo, 2.9, {'kitchen': 2.7})`; with no argument every zone stays as modelled). It sets each zone's dropped ceiling to it, underside only, with what hangs from it, following the restore and clean protocol of `blender/v4_clean_faces.py`; the slab zones cannot move. It then generates the joinery from the same ceilings with the door-top rule, so the two meet, and scribes each to-suit part to what is really above it: cut where a downstand beam steps it down or a slab steps it up (one BVH over the ceilings, slabs and beams; the scribing is `generators/to_suit.py`, tested without Blender). It reports, per run, the ceiling, door top and strip that result, and every clash with a downstand below the door line. `generators/model_assumptions.py` holds the defaults, the zones' objects and the run-to-zone table; only the builder reads it. Not yet run in Blender. Only replace a hand-made mesh once its run is ported; re-render the views that show it (shot ids in `blender/v4_contractor_set.py`).
 6. Rename the model's object names once, in one commit that also updates the goldens.

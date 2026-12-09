@@ -48,7 +48,7 @@ ZONES = {
 # The zone each generated run stands under.
 RUN_ZONE = {
     'kitchen-west': 'kitchen', 'kitchen-north': 'kitchen', 'kitchen-east': 'kitchen', 'kitchen-island': 'kitchen',
-    'hall-cupboard': 'hall', 'living-west': 'ground floor slab', 'media-wall': 'ground floor slab',
+    'hall-cupboard': 'hall', 'living-west': 'ground floor slab', 'media-wall': 'ground floor slab', 'mudroom-bench': 'ground floor slab',
     'office-cupboards': 'office', 'wc-vanity': 'wc',
     'laundry-west': 'first floor slab', 'laundry-north': 'first floor slab', 'walk-in-west': 'first floor slab',
     'walk-in-east': 'first floor slab', 'guest-wardrobe': 'first floor slab', 'kids-wardrobe': 'first floor slab',
