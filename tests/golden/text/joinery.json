@@ -584,7 +584,14 @@
    {
     "s": "extractor above",
     "x": 206.59,
-    "y": 161.21,
+    "y": 172.49,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "HOB on the worktop",
+    "x": 204.78,
+    "y": 159.86,
     "size": 6.8,
     "rot": 0.0
    },
@@ -794,70 +801,77 @@
    {
     "s": "- Grey opening in the tall unit = built-in\n  oven niche.",
     "x": 346.55,
-    "y": 191.84,
+    "y": 196.31,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Integrated extractor, 900 wide, housed\n  under the oak wall units.",
     "x": 346.55,
-    "y": 179.33,
+    "y": 187.12,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Hob on the worktop over the 900 drawer\n  unit: the top drawer clears the underside\n  of the hob. If the hob vents down, its\n  duct runs through this unit. Hob model to\n  be confirmed.",
+    "x": 346.55,
+    "y": 177.92,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 166.82,
+    "y": 157.24,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
-    "y": 159.28,
+    "y": 151.88,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 136.81,
+    "y": 135.02,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 125.58,
+    "y": 123.79,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 117.92,
+    "y": 116.13,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 110.25,
+    "y": 108.47,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 102.59,
+    "y": 100.81,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Steel",
     "x": 355.57,
-    "y": 94.93,
+    "y": 93.15,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1038,6 +1052,20 @@
     "s": "WINDOW",
     "x": 176.45,
     "y": 184.75,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "SINK unit",
+    "x": 176.45,
+    "y": 149.59,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "DISHWASHER\nintegrated",
+    "x": 210.25,
+    "y": 149.59,
     "size": 6.8,
     "rot": 0.0
    },
@@ -1266,51 +1294,65 @@
     "rot": 0.0
    },
    {
-    "s": "- Depth shown = wall to door face.",
+    "s": "- 900 sink unit under the window: no back or\n  shelf, cut for the plumbing.",
     "x": 346.55,
     "y": 184.31,
     "size": 7.0,
     "rot": 0.0
    },
    {
+    "s": "- Integrated dishwasher, 600, beside the\n  sink: its front hangs on the appliance,\n  with no carcass behind it, and the plinth\n  clears the door. Model to be confirmed.",
+    "x": 346.55,
+    "y": 171.8,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Depth shown = wall to door face.",
+    "x": 346.55,
+    "y": 149.32,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
-    "y": 176.77,
+    "y": 141.79,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 150.6,
+    "y": 119.32,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 139.37,
+    "y": 108.08,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 131.7,
+    "y": 100.42,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 124.04,
+    "y": 92.76,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 116.38,
+    "y": 85.1,
     "size": 7.0,
     "rot": 0.0
    },
