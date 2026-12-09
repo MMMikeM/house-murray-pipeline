@@ -232,6 +232,21 @@ def ceiling_rule_failures():
     return fails
 
 
+def carcass_finish_failures():
+    """The carcass-finish rule finds the white board the generator would otherwise leave showing: the media wall's free end and the
+    kitchen's top-tier undersides over the shallower oak units. Without the generator's fix, each must break the rule."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import joinery_rows as G
+    fails = []
+    for run in ('media-wall', 'kitchen-west'):
+        spec = next(s for s in G.load_specs() if s['run'] == run)
+        parts, length = G.PARTS[spec['type']](spec, G.reference_ceiling(spec))
+        if not G.carcass_finish_breaks(spec, parts, length): fails.append(f'{run}: no white carcass board found showing before the fix')
+        G.finish_visible_carcasses(spec, parts, length)
+        fails += [f'{run}: {what}' for _, what in G.carcass_finish_breaks(spec, parts, length)]
+    return fails
+
+
 def kitchen_lines_failures():
     """Every kitchen run takes its heights from the shared kitchen lines, so that the four runs line up: no unit, shelf or
     opening gives a height of its own."""
@@ -438,6 +453,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'to-suit logic, {e}' for e in to_suit_failures()]
         fails += [f'door-top rule, {e}' for e in ceiling_rule_failures()]
         fails += [f'kitchen lines: {e}' for e in kitchen_lines_failures()]
+        fails += [f'carcass finish: {e}' for e in carcass_finish_failures()]
         fails += [f'joinery spec {e} (run generators/joinery_rows.py to rewrite the rows)' for e in data['generator']['differences']]
         fails += [f'joinery house rule broken: {e}' for e in data['generator']['breaks']]
         fails += [f'joinery {e}' for e in data['generator']['unused_exceptions']]

@@ -1,3 +1,5 @@
+# RETIRED: do not run. The kitchen is built by blender/joinery_builder.py from specs/; it rebuilds the hand-made kitchen wall units, now retired.
+# See docs/model_restructure.md.
 
 import bpy
 def build_wall_units(ns, mode='open'):

@@ -1,3 +1,5 @@
+# RETIRED: do not run. The kitchen is built by blender/joinery_builder.py from specs/; it drives v4_kitchen_lighting for the old kitchen; its lights now live in 'Kitchen - Lighting'.
+# See docs/model_restructure.md.
 
 import os, bpy
 EXP = {'working': 0.3, 'evening': 1.0, 'day': 0.8}

@@ -6,7 +6,8 @@ import bpy, json, os
 D = bpy.data
 SECTION_COLS = {'GF Furniture', 'Structural Columns (locked)', 'GF Windows & Doors', 'DV2 Windows & Doors', 'DV2 Kitchen', 'Stairs',
                 'Walls - Ground floor', 'V4 WC Refit', 'GF Bathrooms', 'FF Bathrooms', 'FF Furniture', 'FF Windows & Doors',
-                'Walls - First floor', 'Walls - Roof and stair tower', 'Balcony'}
+                'Walls - First floor', 'Walls - Roof and stair tower', 'Balcony',
+                'Kitchen - Joinery', 'Kitchen - Stone', 'Kitchen - Appliances', 'Kitchen - Sink and tap'}
 SECTION_SKIP = ('Curtain', 'Sheer', 'Plant', 'Olive', 'Leaf', 'Monstera', 'Strelitzia', 'Succulent', 'Tree', 'Handle', 'Vase', 'Book', 'Print', 'Tech', 'Styling', 'Towel', 'Bottle', 'Art ', 'Clothes')
 
 def _islands(me):
@@ -51,8 +52,9 @@ def section_export(z, path):
     objs = []
     for o in D.objects:
         if o.type != 'MESH': continue
-        col = o.users_collection[0].name if o.users_collection else ''
-        if col not in SECTION_COLS: continue
+        listed = [c.name for c in o.users_collection if c.name in SECTION_COLS]      # an object may sit in several collections
+        if not listed: continue
+        col = listed[0]
         if any(w in o.name for w in SECTION_SKIP): continue
         if o.hide_render and not col.startswith('Structural Columns') and not o.get('section_keep'): continue
         bb = [o.matrix_world @ __import__('mathutils').Vector(c) for c in o.bound_box]

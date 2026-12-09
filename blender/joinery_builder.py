@@ -19,7 +19,10 @@ None of this is a dimension; the drawings never see these ceilings.
 
 build() returns, and prints, per run the ceiling, door top and strip that result, and every clash or miss.
 
-Nothing is deleted: the runs go into their own collection, rebuilt on every call. Ceilings are set to absolute heights,
+Each run is one object, 'JG <run>'. A rebuild replaces only its mesh, so the object keeps every collection it was put in; a
+new one goes into '<Room> - Joinery' (made under '<Room>' if missing) and into 'Joinery (generated)', an index. The view
+layer's exclude flags are never touched. A material tagged with a finish role (finish_role) in the run's collections takes
+the place of the render material it stands for, so a rebuild keeps the room's look. Ceilings are set to absolute heights,
 so a second call with the same argument changes nothing. Replacing the hand-made meshes of a run stays a separate step
 (TASK_joinery_generator.md, plan step 5).
 """
@@ -28,7 +31,9 @@ import bpy, bmesh
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 
-COLLECTION = 'Joinery (generated)'
+INDEX = 'Joinery (generated)'      # every run's object, as an index; the view layer may exclude it
+# The render material each finish role stands in for: a material tagged finish_role takes its place in a run in that room.
+ROLE_STANDS_FOR = {'kitchen fronts': 'Matt White Joinery', 'kitchen stone': 'Calacatta Marble'}
 # The building fabric a strip closes against. Walls are left out: a ray straight up from inside a room does not need them.
 CEILING_COLLECTIONS = ('Ceilings and bulkheads', 'Slab - Ground floor', 'Slab - First floor', 'Slab - Roof',
                        'Beams GF ceiling (S.S.L +2.90)', 'Beams Roof (S.S.L +6.20)')
@@ -118,10 +123,38 @@ def fabric_tree(ignore=()):
     return BVHTree.FromPolygons(verts, polys)
 
 
-def run_object(name, rows, collection):
-    """One mesh per run, a box per row, a material slot per render material."""
-    old = bpy.data.objects.get(name)
-    if old: bpy.data.objects.remove(old, do_unlink=True)
+def room_collection(room):
+    """'<room> - Joinery', made under '<room>' when the file has neither."""
+    name = f'{room} - Joinery'
+    c = bpy.data.collections.get(name)
+    if c: return c
+    parent = bpy.data.collections.get(room)
+    if parent is None:
+        parent = bpy.data.collections.new(room); bpy.context.scene.collection.children.link(parent)
+    c = bpy.data.collections.new(name); parent.children.link(c)
+    return c
+
+
+def role_materials(collections):
+    """{render material: the material standing in for it} from the materials tagged with a finish role (finish_role) on the
+    objects in these collections: the look the room has now, which a rebuild keeps."""
+    found = {}
+    for c in collections:
+        if c.name == INDEX: continue
+        for o in c.all_objects:
+            for slot in o.material_slots:
+                role = slot.material.get('finish_role') if slot.material else None
+                if role in ROLE_STANDS_FOR: found.setdefault(ROLE_STANDS_FOR[role], slot.material)
+    return found
+
+
+def run_object(name, rows, room):
+    """One mesh per run, a box per row, a material slot per render material. An object already in the file keeps its place: only
+    its mesh is replaced, so the collections it was put in stay. A new one goes into '<room> - Joinery'. Returns the materials
+    missing from the file."""
+    o = bpy.data.objects.get(name)
+    collections = list(o.users_collection) if o else [room_collection(room)]
+    roles = role_materials(collections)
     materials = sorted({r['m'] for r in rows})
     me, bm = bpy.data.meshes.new(name), bmesh.new()
     for r in rows:
@@ -132,10 +165,20 @@ def run_object(name, rows, collection):
         for f in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
             bm.faces.new([vs[i] for i in f]).material_index = materials.index(r['m'])
     bm.to_mesh(me); bm.free()
-    missing = [m for m in materials if m not in bpy.data.materials]
-    for m in materials: me.materials.append(bpy.data.materials.get(m))
-    o = bpy.data.objects.new(name, me); collection.objects.link(o)
-    return missing
+    chosen = [roles.get(m) or bpy.data.materials.get(m) for m in materials]
+    for m in chosen: me.materials.append(m)
+    if o:
+        old, o.data = o.data, me
+        if old.users == 0: bpy.data.meshes.remove(old)
+        me.name = name
+        for slot, m in zip(o.material_slots, chosen):
+            if slot.link == 'OBJECT': slot.material = m
+    else:
+        o = bpy.data.objects.new(name, me)
+        for c in collections: c.objects.link(o)
+        index = bpy.data.collections.get(INDEX)
+        if index: index.objects.link(o)
+    return [m for m, c in zip(materials, chosen) if c is None]
 
 
 def run_report(run, zone, height, source, door_top, floor, rows, found):
@@ -181,8 +224,6 @@ def build(repo, default=None, zones=None):
         if lowest is None: report.append(f'{run}: nothing over the run; the door top follows the zone ceiling')
         elif lowest - floor < run_ceiling[run][0]: run_ceiling[run] = (lowest - floor, 'the lowest thing over the run')
     generated, _ = joinery_rows.generate({run: h for run, (h, _) in run_ceiling.items()})
-    collection = bpy.data.collections.get(COLLECTION) or bpy.data.collections.new(COLLECTION)
-    if collection.name not in bpy.context.scene.collection.children: bpy.context.scene.collection.children.link(collection)
     for run, rows in generated.items():
         spec, zone = specs[run], M.RUN_ZONE[run]
         slab = next(z for z, d in M.ZONES.items() if not d['ceiling'] and d['storey'] == spec['storey'])
@@ -190,7 +231,8 @@ def build(repo, default=None, zones=None):
         height, source = run_ceiling[run]
         door_top = joinery_rows.door_top(spec, height) if spec['type'] in joinery_rows.TYPES_WITH_DOOR_TOP else None
         report += run_report(run, zone, height, source, door_top, joinery_rows.finished_floor(spec), rows, found)
-        report += [f'{run}: no material {m} in the file' for m in run_object(f'JG {run}', rows, collection)]
+        report += [f'{run}: no material {m} in the file' for m in run_object(f'JG {run}', rows, spec['room'])]
+        report.append(f"{run}: JG {run} is in {', '.join(c.name for c in bpy.data.objects[f'JG {run}'].users_collection)}")
     for line in report: print(line)
     return report
 
@@ -240,9 +282,14 @@ def split_non_joinery(repo, dry_run=True):
     """Takes what is not joinery out of each mesh the specs replace, before any is hidden: each material to keep for the renders
     becomes its own object, '<mesh> - <material>', in the 'Not joinery (split)' collection; a part to delete goes. A copy keeps
     the mesh's UVs, modifiers and parent. With dry_run (the default) it only reports what it would do."""
+    import replaced_meshes as R
     lines, collection = [], None
     for name, o, faces, action in list(replaced_meshes(repo, lines)):
         todo = [(m, ps) + action(m) for m, ps in sorted(faces.items()) if action(m)[0] != 'keep']
+        done = sorted(ob.name for ob in bpy.data.objects if ob.name.startswith(f'{name} - '))
+        gone = [m for (mesh, m), (what, _) in R.OVERRIDES.items() if mesh == name and what == 'delete' and m not in faces]
+        if done or gone:
+            lines.append(f'{name}: already split' + (f": {', '.join(done)}" if done else '') + (f"; already deleted: {', '.join(gone)}" if gone else ''))
         if not todo: continue
         if 'clean_src' in o: lines.append(f'{name}: a cleaned mesh (v4_clean_faces): split its source instead; left as it is'); continue
         if o.data.users - o.data.use_fake_user > 1: lines.append(f'{name}: shares its mesh with another object; left as it is'); continue

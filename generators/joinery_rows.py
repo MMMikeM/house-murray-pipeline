@@ -741,7 +741,63 @@ def rule_breaks(spec, parts, length, ceiling):
         if p['finish'] != doors_finish: out.append((rule, f"{p['name']} is {p['finish']}, the doors beside it are {doors_finish}"))
     if spec['ends']['right'] == 'corner' and not spec.get('blind_corner'):
         out.append(('corner', 'the run ends at an internal corner without a blind corner unit'))
-    return out + strip_breaks(spec, parts) + fit_breaks(spec, parts, length)
+    return out + strip_breaks(spec, parts) + fit_breaks(spec, parts, length) + carcass_finish_breaks(spec, parts, length)
+
+
+SLOT = 0.005    # a gap this narrow between parts is not a view in
+
+
+def visible_carcass_faces(spec, parts, length):
+    """(carcass, face) for each carcass face seen from the room: a side, or an underside above the plinth, from which a straight line
+    reaches the room past every other part: forward past the fronts, sideways out of a free end, or out of the back of a freestanding
+    unit. Fronts and backs are left to the front-fit rule and the wall; tops sit under a worktop or the strip."""
+    eps, inset, n = SLOT + 0.001, 0.002, 6      # points start just clear of the widened parts beside the face
+    ends, free = spec['ends'], spec.get('freestanding', False)
+
+    def through(p, u, d, z, axis):
+        """Whether part p is on the line through (u, d, z) along axis. Across the line each part is taken SLOT wider, so a line
+        through the gap between two fronts does not count as seeing in."""
+        slot = 0 if axis is None else SLOT
+        return all(p[k][0] - slot <= v <= p[k][1] + slot for k, v in (('u', u), ('d', d), ('z', z)) if k != axis)
+
+    def seen(u, d, z, own, sideways):
+        if u < 0 and ends['left'] != 'free' or u > length and ends['right'] != 'free': return False     # the wall or the next run
+        others = [p for p in parts if p is not own]
+        if any(through(p, u, d, z, None) for p in others): return False
+        forward = not any(through(p, u, d, z, 'd') and p['d'][0] <= d for p in others)
+        back = free and not any(through(p, u, d, z, 'd') and p['d'][1] >= d for p in others)
+        side = sideways and ends['left' if sideways < 0 else 'right'] == 'free' and not any(
+            through(p, u, d, z, 'u') and (p['u'][0] <= u if sideways < 0 else p['u'][1] >= u) for p in others)
+        return forward or back or side
+
+    def grid(a, b):
+        return [a + inset + (b - a - 2 * inset) * k / (n - 1) for k in range(n)]
+    out = []
+    for c in (p for p in parts if p['kind'] == 'carcass'):
+        (u0, u1), (d0, d1), (z0, z1) = c['u'], c['d'], c['z']
+        faces = {'left': [(max(u0, 0) - eps, d, z, -1) for d in grid(d0, d1) for z in grid(z0, z1)] if u0 >= 0 else [],
+                 'right': [(min(u1, length) + eps, d, z, 1) for d in grid(d0, d1) for z in grid(z0, z1)] if u1 <= length else []}
+        if z0 > PLINTH + eps: faces['underside'] = [(u, d, z0 - eps, 0) for u in grid(max(u0, 0), min(u1, length)) for d in grid(d0, d1)]
+        out += [(c, face) for face, points in faces.items() if any(seen(u, d, z, c, side) for u, d, z, side in points)]
+    return out
+
+
+def front_beside(carcass, parts, spec):
+    """The finish of the fronts on a carcass, or the run's fronts where it has none."""
+    on = [f for f in parts if f['kind'] == 'front' and min(f['u'][1], carcass['u'][1]) > max(f['u'][0], carcass['u'][0]) and min(f['z'][1], carcass['z'][1]) > max(f['z'][0], carcass['z'][0])]
+    return on[0]['finish'] if on else spec['finish']['fronts']
+
+
+def finish_visible_carcasses(spec, parts, length):
+    """A carcass with a face seen from the room takes the finish of its fronts: a finished side or underside."""
+    for c, _ in visible_carcass_faces(spec, parts, length):
+        c['finish'] = front_beside(c, parts, spec)
+
+
+def carcass_finish_breaks(spec, parts, length):
+    board = 'white carcass board'
+    return [('carcass finish', f"{c['name']} at {round(c['u'][0] * 1000, 1)} along the run, {round(c['z'][0] * 1000)} to {round(c['z'][1] * 1000)} high, shows its {face} in {board}")
+            for c, face in visible_carcass_faces(spec, parts, length) if c['finish'] == board and front_beside(c, parts, spec) != board]
 
 
 def fit_breaks(spec, parts, length):
@@ -810,6 +866,7 @@ def generate(ceilings=None):
     for spec in load_specs():
         ceiling = (ceilings or {}).get(spec['run'], reference_ceiling(spec))
         parts, length = PARTS[spec['type']](spec, ceiling)
+        finish_visible_carcasses(spec, parts, length)
         rows[spec['run']] = rows_from(spec, parts) + (wall_shelf_rows(spec) if 'wall_shelf' in spec else [])
         for key, found in zip(report, house_rules(spec, parts, length, ceiling)): report[key] += found
         report['pending'] += [f"{spec['run']}: {p['item']}: {p['reason']}" for p in spec.get('pending', [])]

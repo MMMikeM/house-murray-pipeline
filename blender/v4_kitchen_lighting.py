@@ -1,7 +1,9 @@
+# RETIRED: do not run. The kitchen is built by blender/joinery_builder.py from specs/; its lights now live in 'Kitchen - Lighting' (COLL points there); it was written for the old units.
+# See docs/model_restructure.md.
 
 import bpy, bmesh, math
 from mathutils import Vector, Matrix
-COLL = 'V4 Kitchen Lighting'; LMW = 683.0; CEIL = 2.70; BOARD = 0.0125
+COLL = 'Kitchen - Lighting'; LMW = 683.0; CEIL = 2.70; BOARD = 0.0125
 VIS_K = 0.10          # camera rays see the diffusers at this fraction; the light they cast is unchanged
 GAP = 0.018; H = 0.01
 SX0, SY, SX1 = 1.80 + 0.275, 7.095 - 0.275, 5.12 - 0.275
