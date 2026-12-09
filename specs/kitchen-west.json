@@ -1,0 +1,192 @@
+{
+ "run": "kitchen-west",
+ "type": "tiered",
+ "room": "Kitchen",
+ "storey": "GF",
+ "lines": "kitchen",
+ "front_line": {
+  "from": [
+   1800,
+   3850
+  ],
+  "to": [
+   1800,
+   7095
+  ]
+ },
+ "depth": 600,
+ "ends": {
+  "left": "panel",
+  "right": "corner"
+ },
+ "blind_corner": 600,
+ "modules": [
+  {
+   "width": 600,
+   "room": "Mudroom",
+   "object": "V4 Mudroom Bench Unit",
+   "units": [
+    {
+     "face": "drawers",
+     "bottom": "plinth",
+     "top": "two drawers"
+    },
+    {
+     "face": "drawers",
+     "bottom": "two drawers",
+     "top": "base top"
+    },
+    {
+     "face": "flap",
+     "appliance": "microwave",
+     "bottom": "base top",
+     "top": "wall underside",
+     "lining": "oak veneer"
+    },
+    {
+     "face": "doors",
+     "bottom": "wall underside",
+     "top": "door top"
+    }
+   ]
+  },
+  {
+   "width": 600,
+   "side_panels": [
+    "right"
+   ],
+   "units": [
+    {
+     "face": "drawers",
+     "bottom": "plinth",
+     "top": "two drawers"
+    },
+    {
+     "face": "drawers",
+     "bottom": "two drawers",
+     "top": "base top"
+    },
+    {
+     "face": "appliance",
+     "appliance": "oven",
+     "bottom": "base top",
+     "top": "wall underside"
+    },
+    {
+     "face": "doors",
+     "bottom": "wall underside",
+     "top": "door top"
+    }
+   ]
+  },
+  {
+   "width": 600,
+   "units": [
+    {
+     "face": "drawers",
+     "bottom": "plinth",
+     "top": "two drawers"
+    },
+    {
+     "face": "drawers",
+     "bottom": "two drawers",
+     "top": "base top"
+    },
+    {
+     "face": "doors",
+     "bottom": "wall underside",
+     "top": "wall top",
+     "depth": 330,
+     "finish": "oak veneer",
+     "object": "V4 Kitchen Wall Units"
+    },
+    {
+     "face": "doors",
+     "bottom": "wall top",
+     "top": "door top",
+     "object": "V4 Kitchen Wall Units"
+    }
+   ]
+  },
+  {
+   "width": 900,
+   "units": [
+    {
+     "face": "drawers",
+     "bottom": "plinth",
+     "top": "two drawers"
+    },
+    {
+     "face": "drawers",
+     "bottom": "two drawers",
+     "top": "base top"
+    },
+    {
+     "face": "appliance",
+     "appliance": "extractor",
+     "bottom": "wall underside",
+     "top": "extractor top",
+     "depth": 330,
+     "object": "V4 Kitchen Wall Units"
+    },
+    {
+     "face": "doors",
+     "bottom": "extractor top",
+     "top": "wall top",
+     "depth": 330,
+     "finish": "oak veneer",
+     "object": "V4 Kitchen Wall Units",
+     "fronts": 2
+    },
+    {
+     "face": "doors",
+     "bottom": "wall top",
+     "top": "door top",
+     "object": "V4 Kitchen Wall Units",
+     "fronts": 2
+    }
+   ]
+  },
+  {
+   "width": 500,
+   "units": [
+    {
+     "face": "doors",
+     "bottom": "plinth",
+     "top": "base top"
+    },
+    {
+     "face": "doors",
+     "bottom": "wall underside",
+     "top": "wall top",
+     "depth": 330,
+     "finish": "oak veneer",
+     "object": "V4 Kitchen Wall Units"
+    },
+    {
+     "face": "doors",
+     "bottom": "wall top",
+     "top": "door top",
+     "object": "V4 Kitchen Wall Units"
+    }
+   ]
+  }
+ ],
+ "finish": {
+  "fronts": "matt white lacquer",
+  "filler": "matt white lacquer",
+  "carcass": "white carcass board",
+  "end_panel": "matt white lacquer",
+  "plinth": "black",
+  "strip": "wall colour"
+ },
+ "object_names": {
+  "door": "V4 Kitchen Fronts",
+  "filler": "V4 Kitchen Fronts",
+  "carcass": "V4 Kitchen Carcass",
+  "plinth": "V4 Kitchen Carcass",
+  "strip": "V4 Kitchen Strip",
+  "opening": "V4 Kitchen Carcass",
+  "end_panel": "V4 Kitchen Carcass"
+ }
+}

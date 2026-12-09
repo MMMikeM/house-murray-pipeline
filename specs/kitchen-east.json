@@ -1,0 +1,162 @@
+{
+ "run": "kitchen-east",
+ "type": "tiered",
+ "room": "Kitchen",
+ "storey": "GF",
+ "lines": "kitchen",
+ "front_line": {
+  "from": [
+   5120,
+   7095
+  ],
+  "to": [
+   5120,
+   4450
+  ]
+ },
+ "depth": 600,
+ "ends": {
+  "left": "corner",
+  "right": "panel"
+ },
+ "blind_corner": 600,
+ "back_steps": [
+  {
+   "from": 2065,
+   "to": 2645,
+   "depth": 480
+  }
+ ],
+ "back_panels": [
+  {
+   "from": -600,
+   "to": 1125
+  }
+ ],
+ "modules": [
+  {
+   "width": 500,
+   "units": [
+    {
+     "face": "doors",
+     "bottom": "plinth",
+     "top": "base top"
+    },
+    {
+     "face": "doors",
+     "bottom": "wall underside",
+     "top": "wall top",
+     "depth": 330,
+     "finish": "oak veneer",
+     "object": "V4 Kitchen Wall Units"
+    },
+    {
+     "face": "doors",
+     "bottom": "wall top",
+     "top": "door top",
+     "object": "V4 Kitchen Wall Units"
+    }
+   ]
+  },
+  {
+   "width": 600,
+   "side_panels": [
+    "right"
+   ],
+   "units": [
+    {
+     "face": "drawers",
+     "bottom": "plinth",
+     "top": "three drawers, lower"
+    },
+    {
+     "face": "drawers",
+     "bottom": "three drawers, lower",
+     "top": "three drawers, upper"
+    },
+    {
+     "face": "drawers",
+     "bottom": "three drawers, upper",
+     "top": "base top"
+    },
+    {
+     "face": "doors",
+     "bottom": "wall underside",
+     "top": "wall top",
+     "depth": 330,
+     "finish": "oak veneer",
+     "object": "V4 Kitchen Wall Units"
+    },
+    {
+     "face": "doors",
+     "bottom": "wall top",
+     "top": "door top",
+     "object": "V4 Kitchen Wall Units"
+    }
+   ]
+  },
+  {
+   "width": 900,
+   "units": [
+    {
+     "face": "appliance",
+     "appliance": "fridge-freezer",
+     "bottom": "floor",
+     "top": "wall top"
+    },
+    {
+     "face": "doors",
+     "bottom": "wall top",
+     "top": "door top"
+    }
+   ]
+  },
+  {
+   "width": 600,
+   "side_panels": [
+    "left"
+   ],
+   "units": [
+    {
+     "face": "doors",
+     "bottom": "plinth",
+     "top": "wall top"
+    },
+    {
+     "face": "doors",
+     "bottom": "wall top",
+     "top": "door top"
+    }
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "rule": "door width",
+   "reason": "the front over the fridge is 900 wide, as modelled. Pending Mike: a lift-up flap, or two 450 doors"
+  }
+ ],
+ "pending": [
+  {
+   "item": "tall unit split",
+   "reason": "the 600 tall unit is split on the 1 980 line, since a full-height door is at most 500 wide. Pending Mike: confirm the line"
+  }
+ ],
+ "finish": {
+  "fronts": "matt white lacquer",
+  "filler": "matt white lacquer",
+  "carcass": "white carcass board",
+  "end_panel": "matt white lacquer",
+  "plinth": "black",
+  "strip": "wall colour"
+ },
+ "object_names": {
+  "door": "V4 Kitchen Fronts",
+  "filler": "V4 Kitchen Fronts",
+  "carcass": "V4 Kitchen Carcass",
+  "plinth": "V4 Kitchen Carcass",
+  "strip": "V4 Kitchen Strip",
+  "opening": "V4 Kitchen Carcass",
+  "end_panel": "V4 Kitchen Carcass"
+ }
+}

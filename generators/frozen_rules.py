@@ -17,7 +17,7 @@ TOL = 0.001
 RESOLVES_ON_PORT = 0.003
 SAME_PLANE = 0.003
 # The runs not yet ported that have a door line with a strip above it. The island and the vanities have none.
-WITH_DOOR_LINE = ('kitchen-west', 'kitchen-north', 'kitchen-east', 'mudroom-bench', 'media-wall', 'walk-in-west', 'walk-in-east')
+WITH_DOOR_LINE = ('mudroom-bench', 'media-wall', 'walk-in-west', 'walk-in-east')
 # as joinery_sheets.PROJ: the horizontal and the depth of a box for each facing
 ACROSS = {'N': lambda b: (b[0], b[3]), 'S': lambda b: (-b[3], -b[0]), 'W': lambda b: (b[1], b[4]), 'E': lambda b: (-b[4], -b[1])}
 AWAY = {'N': lambda b: (b[1], b[4]), 'S': lambda b: (-b[4], -b[1]), 'W': lambda b: (-b[3], -b[0]), 'E': lambda b: (b[0], b[3])}
@@ -48,8 +48,9 @@ def frozen_breaks(run, rows, sheet):
     for p in fronts:
         w, h = p['u'][1] - p['u'][0], p['z'][1] - p['z'][0]
         if h > G.MAX_DOOR_HEIGHT + TOL: out.append(('door height', f'a front {mm(h)} tall', [p['r']], h - G.MAX_DOOR_HEIGHT))
-        if h > w and w + G.GAP > G.MAX_HINGED_WIDTH + TOL and p['r']['m'] not in ('Mirror', 'Glass'):
-            out.append(('door width', f'a door {mm(w + G.GAP)} wide', [p['r']], w + G.GAP - G.MAX_HINGED_WIDTH))
+        widest = G.MAX_FULL_HEIGHT_WIDTH if h + G.GAP > G.FULL_HEIGHT + TOL else G.MAX_HINGED_WIDTH
+        if h > w and w + G.GAP > widest + TOL and p['r']['m'] not in ('Mirror', 'Glass'):
+            out.append(('door width', f'a door {mm(w + G.GAP)} wide', [p['r']], w + G.GAP - widest))
         for size in (w + G.GAP, h + G.GAP):
             off = mm(size) % G.NOMINAL_STEP
             if min(off, G.NOMINAL_STEP - off) > mm(TOL) and p['r']['m'] not in ('Mirror', 'Glass'):

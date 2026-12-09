@@ -6,25 +6,100 @@
   "o": "V4 Kitchen Carcass",
   "m": "Black Glass",
   "b": [
-   1.74,
-   7.155,
+   1.75,
+   7.145,
    0.0,
-   5.18,
-   7.695,
+   5.17,
+   7.165,
    0.1
   ]
  },
  {
   "run": "kitchen-north",
   "room": "Kitchen",
-  "kind": "shadow",
-  "o": "V4 Kitchen Carcass",
-  "m": "Gap Shadow",
+  "kind": "front",
+  "o": "V4 Kitchen Fronts",
+  "m": "Matt White Joinery",
   "b": [
-   1.8,
-   7.115,
+   1.8115,
+   7.095,
+   0.1015,
+   2.4085,
+   7.114,
+   0.3985
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   1.81,
+   7.114,
    0.1,
-   5.12,
+   2.41,
+   7.695,
+   0.4
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Fronts",
+  "m": "Matt White Joinery",
+  "b": [
+   1.8115,
+   7.095,
+   0.4015,
+   2.4085,
+   7.114,
+   0.6185
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   1.81,
+   7.114,
+   0.4,
+   2.41,
+   7.695,
+   0.62
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Fronts",
+  "m": "Matt White Joinery",
+  "b": [
+   1.8115,
+   7.095,
+   0.6215,
+   2.4085,
+   7.114,
+   0.8585
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   1.81,
+   7.114,
+   0.62,
+   2.41,
    7.695,
    0.86
   ]
@@ -32,17 +107,389 @@
  {
   "run": "kitchen-north",
   "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Matt White Joinery",
+  "b": [
+   1.8115,
+   7.095,
+   1.9815,
+   2.4085,
+   7.114,
+   2.7985
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Wall Units",
+  "m": "White Matt Carcass",
+  "b": [
+   1.81,
+   7.114,
+   1.98,
+   2.41,
+   7.695,
+   2.8
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Fronts",
+  "m": "Matt White Joinery",
+  "b": [
+   2.4115,
+   7.095,
+   0.1015,
+   3.0085,
+   7.114,
+   0.8585
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   2.41,
+   7.114,
+   0.1,
+   3.01,
+   7.695,
+   0.86
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Matt White Joinery",
+  "b": [
+   2.4115,
+   7.095,
+   1.9815,
+   3.0085,
+   7.114,
+   2.7985
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Wall Units",
+  "m": "White Matt Carcass",
+  "b": [
+   2.41,
+   7.114,
+   1.98,
+   3.01,
+   7.695,
+   2.8
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Fronts",
+  "m": "Matt White Joinery",
+  "b": [
+   3.0115,
+   7.095,
+   0.1015,
+   3.4585,
+   7.114,
+   0.8585
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Fronts",
+  "m": "Matt White Joinery",
+  "b": [
+   3.4615,
+   7.095,
+   0.1015,
+   3.9085,
+   7.114,
+   0.8585
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   3.01,
+   7.114,
+   0.1,
+   3.91,
+   7.695,
+   0.86
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Matt White Joinery",
+  "b": [
+   3.0115,
+   7.095,
+   1.9815,
+   3.4585,
+   7.114,
+   2.7985
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Matt White Joinery",
+  "b": [
+   3.4615,
+   7.095,
+   1.9815,
+   3.9085,
+   7.114,
+   2.7985
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Wall Units",
+  "m": "White Matt Carcass",
+  "b": [
+   3.01,
+   7.114,
+   1.98,
+   3.91,
+   7.695,
+   2.8
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Fronts",
+  "m": "Matt White Joinery",
+  "b": [
+   3.9115,
+   7.095,
+   0.1015,
+   4.5085,
+   7.114,
+   0.8585
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Matt White Joinery",
+  "b": [
+   3.9115,
+   7.095,
+   1.9815,
+   4.5085,
+   7.114,
+   2.7985
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Wall Units",
+  "m": "White Matt Carcass",
+  "b": [
+   3.91,
+   7.114,
+   1.98,
+   4.51,
+   7.695,
+   2.8
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Fronts",
+  "m": "Matt White Joinery",
+  "b": [
+   4.5115,
+   7.095,
+   0.1015,
+   5.1085,
+   7.114,
+   0.3985
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   4.51,
+   7.114,
+   0.1,
+   5.11,
+   7.695,
+   0.4
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Fronts",
+  "m": "Matt White Joinery",
+  "b": [
+   4.5115,
+   7.095,
+   0.4015,
+   5.1085,
+   7.114,
+   0.6185
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   4.51,
+   7.114,
+   0.4,
+   5.11,
+   7.695,
+   0.62
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Fronts",
+  "m": "Matt White Joinery",
+  "b": [
+   4.5115,
+   7.095,
+   0.6215,
+   5.1085,
+   7.114,
+   0.8585
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   4.51,
+   7.114,
+   0.62,
+   5.11,
+   7.695,
+   0.86
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "front",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Matt White Joinery",
+  "b": [
+   4.5115,
+   7.095,
+   1.9815,
+   5.1085,
+   7.114,
+   2.7985
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Wall Units",
+  "m": "White Matt Carcass",
+  "b": [
+   4.51,
+   7.114,
+   1.98,
+   5.11,
+   7.695,
+   2.8
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
   "kind": "filler",
   "o": "V4 Kitchen Fronts",
   "m": "Matt White Joinery",
   "b": [
    1.8,
    7.095,
-   0.101,
+   0.1015,
    1.8085,
-   7.115,
-   0.859
+   7.114,
+   0.8585
   ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "filler",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Matt White Joinery",
+  "b": [
+   1.8,
+   7.095,
+   1.9815,
+   1.8085,
+   7.114,
+   2.7985
+  ],
+  "height": "to suit"
  },
  {
   "run": "kitchen-north",
@@ -53,355 +500,10 @@
   "b": [
    5.1115,
    7.095,
-   0.101,
+   0.1015,
    5.12,
-   7.115,
-   0.859
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   1.8115,
-   7.095,
-   0.101,
-   2.4085,
-   7.115,
-   0.398
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   1.8115,
-   7.095,
-   0.401,
-   2.4085,
-   7.115,
-   0.618
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   1.8115,
-   7.095,
-   0.622,
-   2.4085,
-   7.115,
-   0.859
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   2.4115,
-   7.095,
-   0.101,
-   3.0085,
-   7.115,
-   0.859
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   3.0115,
-   7.095,
-   0.101,
-   3.4585,
-   7.115,
-   0.859
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   3.4615,
-   7.095,
-   0.101,
-   3.9085,
-   7.115,
-   0.859
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   3.9115,
-   7.095,
-   0.101,
-   4.5085,
-   7.115,
-   0.859
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   4.5115,
-   7.095,
-   0.101,
-   5.1085,
-   7.115,
-   0.398
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   4.5115,
-   7.095,
-   0.401,
-   5.1085,
-   7.115,
-   0.618
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   4.5115,
-   7.095,
-   0.622,
-   5.1085,
-   7.115,
-   0.859
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   1.2,
-   7.095,
-   1.45,
-   1.53,
-   7.113,
-   1.984
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   1.51,
-   7.095,
-   1.43,
-   1.53,
-   7.113,
-   1.45
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   1.2,
-   7.113,
-   1.45,
-   1.53,
-   7.365,
-   1.48
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   1.2,
-   7.113,
-   1.954,
-   1.53,
-   7.365,
-   1.984
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   1.51,
-   7.113,
-   1.43,
-   1.53,
-   7.365,
-   1.45
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   1.2,
-   7.365,
-   1.45,
-   1.872,
-   7.695,
-   1.48
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   1.2,
-   7.365,
-   1.954,
-   1.872,
-   7.695,
-   1.984
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   1.2,
-   7.113,
-   1.707,
-   1.53,
-   7.365,
-   1.727
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   1.2,
-   7.365,
-   1.707,
-   1.872,
-   7.695,
-   1.727
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   1.51,
-   7.365,
-   1.43,
-   1.872,
-   7.385,
-   1.45
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Matt White Joinery",
-  "b": [
-   1.78,
-   7.115,
-   1.984,
-   5.14,
-   7.695,
-   1.992
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "shadow",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Gap Shadow",
-  "b": [
-   1.78,
-   7.115,
-   1.992,
-   5.14,
-   7.695,
-   2.7
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "filler",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Matt White Joinery",
-  "b": [
-   1.78,
-   7.095,
-   1.984,
-   1.8085,
-   7.115,
-   2.699
+   7.114,
+   0.8585
   ]
  },
  {
@@ -413,250 +515,238 @@
   "b": [
    5.1115,
    7.095,
-   1.984,
+   1.9815,
+   5.12,
+   7.114,
+   2.7985
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Oak",
+  "b": [
+   1.2,
+   7.095,
+   1.46,
+   1.53,
+   7.113,
+   1.98
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Oak",
+  "b": [
+   1.2,
+   7.113,
+   1.46,
+   1.53,
+   7.365,
+   1.49
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Oak",
+  "b": [
+   1.2,
+   7.365,
+   1.46,
+   1.872,
+   7.695,
+   1.49
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Oak",
+  "b": [
+   1.2,
+   7.113,
+   1.71,
+   1.53,
+   7.365,
+   1.73
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Oak",
+  "b": [
+   1.2,
+   7.365,
+   1.71,
+   1.872,
+   7.695,
+   1.73
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Oak",
+  "b": [
+   1.2,
+   7.113,
+   1.95,
+   1.53,
+   7.365,
+   1.98
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Oak",
+  "b": [
+   1.2,
+   7.365,
+   1.95,
+   1.872,
+   7.695,
+   1.98
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Oak",
+  "b": [
+   5.39,
+   7.095,
+   1.46,
+   5.72,
+   7.113,
+   1.98
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Oak",
+  "b": [
+   5.39,
+   7.113,
+   1.46,
+   5.72,
+   7.365,
+   1.49
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Oak",
+  "b": [
+   5.048,
+   7.365,
+   1.46,
+   5.72,
+   7.695,
+   1.49
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Oak",
+  "b": [
+   5.39,
+   7.113,
+   1.71,
+   5.72,
+   7.365,
+   1.73
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Oak",
+  "b": [
+   5.048,
+   7.365,
+   1.71,
+   5.72,
+   7.695,
+   1.73
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Oak",
+  "b": [
+   5.39,
+   7.113,
+   1.95,
+   5.72,
+   7.365,
+   1.98
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Wall Units",
+  "m": "Oak",
+  "b": [
+   5.048,
+   7.365,
+   1.95,
+   5.72,
+   7.695,
+   1.98
+  ]
+ },
+ {
+  "run": "kitchen-north",
+  "room": "Kitchen",
+  "kind": "strip",
+  "o": "V4 Kitchen Strip",
+  "m": "Render White",
+  "b": [
+   1.78,
+   7.115,
+   2.8,
    5.14,
-   7.115,
-   2.699
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Matt White Joinery",
-  "b": [
-   1.8115,
-   7.095,
-   1.984,
-   2.4085,
-   7.115,
-   2.699
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Matt White Joinery",
-  "b": [
-   2.4115,
-   7.095,
-   1.984,
-   3.0085,
-   7.115,
-   2.699
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Matt White Joinery",
-  "b": [
-   3.0115,
-   7.095,
-   1.984,
-   3.4585,
-   7.115,
-   2.699
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Matt White Joinery",
-  "b": [
-   3.4615,
-   7.095,
-   1.984,
-   3.9085,
-   7.115,
-   2.699
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Matt White Joinery",
-  "b": [
-   3.9115,
-   7.095,
-   1.984,
-   4.5085,
-   7.115,
-   2.699
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Matt White Joinery",
-  "b": [
-   4.5115,
-   7.095,
-   1.984,
-   5.1085,
-   7.115,
-   2.699
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   5.39,
-   7.095,
-   1.45,
-   5.72,
-   7.113,
-   1.984
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   5.39,
-   7.095,
-   1.43,
-   5.41,
-   7.113,
-   1.45
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   5.39,
-   7.113,
-   1.45,
-   5.72,
-   7.365,
-   1.48
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   5.39,
-   7.113,
-   1.954,
-   5.72,
-   7.365,
-   1.984
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   5.39,
-   7.113,
-   1.43,
-   5.41,
-   7.365,
-   1.45
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   5.048,
-   7.365,
-   1.45,
-   5.72,
-   7.695,
-   1.48
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   5.048,
-   7.365,
-   1.954,
-   5.72,
-   7.695,
-   1.984
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   5.39,
-   7.113,
-   1.707,
-   5.72,
-   7.365,
-   1.727
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   5.048,
-   7.365,
-   1.707,
-   5.72,
-   7.695,
-   1.727
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   5.048,
-   7.365,
-   1.43,
-   5.41,
-   7.385,
-   1.45
-  ]
+   7.117,
+   2.9
+  ],
+  "top": "to suit",
+  "strip_height": 0.1
  }
 ]

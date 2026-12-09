@@ -98,6 +98,7 @@ def build_joinery(dst):
     for r in joinery['rows']: rows.setdefault(r['run'], []).append(r)
     generator = json.loads(run([os.path.join(ROOT, 'generators', 'joinery_rows.py'), '--report']))
     for e in generator['exceptions']: print(f'joinery house-rule exception: {e}')
+    for e in generator['pending']: print(f'joinery pending: {e}')
     for e in generator['known_defects']: print(f'joinery known defect: {e}')
     return imgs, {'summary': summary, 'rows': rows, 'text': text, 'undrawn': undrawn_runs(joinery['rows']), 'generator': generator}
 
@@ -186,12 +187,30 @@ def ceiling_rule_failures():
             fails += [f"ceiling {round(c * 1000)}: {run}: {r['o']} stops at {r['b'][5]}, not at the ceiling" for r in rr
                       if r.get('top') == 'to suit' and abs(r['b'][5] - ceiling) > 1e-6]
     for run, rr in reference.items():
-        if specs[run]['type'] not in G.TYPES_WITH_DOOR_TOP: continue
+        if specs[run]['type'] not in G.TYPES_WITH_DOOR_TOP or specs[run].get('freestanding'): continue
         fronts = [r for r in rr if r['kind'] == 'front']
         line = max(r['b'][5] for r in fronts)
         on_line = {r['o'] + str(r['b']) for r in fronts if r['b'][5] > line - 0.003}
         if on_line != {r['o'] + str(r['b']) for r in fronts if r.get('height') == 'to suit'}:
             fails.append(f'{run}: the fronts marked to suit are not the ones on the door line')
+    return fails
+
+
+def kitchen_lines_failures():
+    """Every kitchen run takes its heights from the shared kitchen lines, so that the four runs line up: no unit, shelf or
+    opening gives a height of its own."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import joinery_rows as G
+    fails = []
+    for spec in G.load_specs():
+        if spec['room'] != 'Kitchen': continue
+        if spec.get('lines') != 'kitchen':
+            fails.append(f"{spec['run']} does not read the kitchen lines"); continue
+        heights = set(G.lines_of(spec)) | {'door top'}
+        given = [u[k] for m in spec['modules'] for u in m['units'] for k in ('bottom', 'top')]
+        given += [c[k] for c in spec.get('corner_shelves', []) for k in ('bottom', 'top')]
+        fails += [f"{spec['run']} gives a height of {v!r}, not one of the kitchen lines" for v in given if v not in heights]
+        if spec.get('openings'): fails.append(f"{spec['run']} places openings by number: give them as appliance units")
     return fails
 
 
@@ -398,6 +417,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'{path} names {MODEL_ASSUMPTIONS}: only the Blender builder may read it' for path in model_assumption_readers()]
         fails += [f'to-suit logic, {e}' for e in to_suit_failures()]
         fails += [f'door-top rule, {e}' for e in ceiling_rule_failures()]
+        fails += [f'kitchen lines: {e}' for e in kitchen_lines_failures()]
         fails += [f'joinery spec {e} (run generators/joinery_rows.py to rewrite the rows)' for e in data['generator']['differences']]
         fails += [f'joinery house rule broken: {e}' for e in data['generator']['breaks']]
         fails += [f'joinery {e}' for e in data['generator']['unused_exceptions']]

@@ -40,20 +40,20 @@
   "n": 17
  },
  "kitchen-east": {
-  "D": 0.61,
+  "D": 0.62,
   "H": "to suit",
-  "W": 2.644,
-  "fronts": 10,
+  "W": 2.645,
+  "fronts": 11,
   "id": "kitchen-east",
-  "n": 27
+  "n": 33
  },
  "kitchen-island": {
   "D": 1.08,
-  "H": 0.859,
-  "W": 1.485,
+  "H": 0.86,
+  "W": 1.48,
   "fronts": 6,
   "id": "kitchen-island",
-  "n": 14
+  "n": 19
  },
  "kitchen-north": {
   "D": 0.6,
@@ -61,15 +61,15 @@
   "W": 4.52,
   "fronts": 16,
   "id": "kitchen-north",
-  "n": 64
+  "n": 65
  },
  "kitchen-west": {
   "D": 0.6,
   "H": "to suit",
-  "W": 3.244,
+  "W": 3.245,
   "fronts": 20,
   "id": "kitchen-west",
-  "n": 49
+  "n": 52
  },
  "laundry-north": {
   "D": 0.7,
@@ -77,7 +77,7 @@
   "W": 1.9,
   "fronts": 3,
   "id": "laundry-north",
-  "n": 14
+  "n": 15
  },
  "laundry-west": {
   "D": 0.58,
@@ -85,7 +85,7 @@
   "W": 2.23,
   "fronts": 5,
   "id": "laundry-west",
-  "n": 17
+  "n": 18
  },
  "living-west": {
   "D": 0.6,

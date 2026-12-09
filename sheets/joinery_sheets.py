@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
 from levels import FINISHED_FLOOR
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'generators'))
-from joinery_rows import DOOR_TOP_MAX, STRIP_HEIGHT, load_specs  # noqa: E402
+from joinery_rows import DOOR_TOP_MAX, STRIP_HEIGHT, SPECS, load_specs  # noqa: E402
 
 # Where the strip is drawn up to: the reference case of the door-top rule, the ceiling at which the doors reach their cap
 # with the strip at its height. No ceiling height is known, and this is never printed.
@@ -92,6 +92,17 @@ def mm(v):
 
 
 GENERATED = {spec['run'] for spec in load_specs()}
+LINE_SET = {spec['run']: spec['lines'] for spec in load_specs() if 'lines' in spec}
+
+
+def named_lines(runs):
+    """(height in metres, label, drawn across the elevation) for each labelled line of the set the sheet's runs share."""
+    sets = {LINE_SET[run] for run in runs if run in LINE_SET}
+    out = []
+    for name in sets:
+        doc = json.load(open(os.path.join(SPECS, 'lines', name + '.json')))
+        out += [(doc['heights'][k] / 1000, label, k in doc.get('alignment', ())) for k, label in doc.get('labels', {}).items()]
+    return out
 
 
 class Rounded:
@@ -178,7 +189,7 @@ def sheet(pdf, outdir, sh, rows):
         r['h0'] -= H0; r['h1'] -= H0; r['d0'] -= D0; r['d1'] -= D0
     W, DP = H1 - H0, D1 - D0
     _unit = [r for r in R if not any(k in r['o'] for k in ('Pull', 'Handle', 'Towel'))]
-    _doors = [r for r in _unit if r['d1'] - r['d0'] <= 0.03 and r['h1'] - r['h0'] >= 0.2 and r['v1'] - r['v0'] >= 0.2 and r['kind'] not in NOT_SOLID and r['m'] not in ('Mirror', 'Glass')]
+    _doors = [r for r in _unit if r['d1'] - r['d0'] <= 0.03 and r['h1'] - r['h0'] >= 0.2 and r['v1'] - r['v0'] >= 0.2 and r['kind'] not in NOT_SOLID + ('carcass',) and r['m'] not in ('Mirror', 'Glass')]
     DJ = DP - min(r['d0'] for r in (_doors or _unit or R))   # unit depth: wall to the face of the doors (no pulls)
 
     def visible(r):
@@ -236,7 +247,9 @@ def sheet(pdf, outdir, sh, rows):
             dim_h(ax, a, b, -0.17, txt=str(size.chain((b - a) * 1000)), fs=6.8 if b - a > 0.2 else 5.5)
     dim_h(ax, 0, W, -0.36, txt=size.mm(W), fs=8.5)
     # heights ladder (above floor)
-    prio = merge([r['v1'] for r in R if 0.015 <= r['v1'] - r['v0'] <= 0.065 and r['h1'] - r['h0'] >= 0.3 and r['kind'] not in NOT_SOLID and r['m'] != 'Black Steel'] + [V1])
+    labelled = [(v, label, across) for v, label, across in named_lines(sh['runs']) if any(abs(e - v) < ON_DOOR_LINE for r in R for e in (r['v0'], r['v1']))]
+    prio = merge([r['v1'] for r in R if 0.015 <= r['v1'] - r['v0'] <= 0.065 and r['h1'] - r['h0'] >= 0.3 and r['kind'] not in NOT_SOLID and r['m'] != 'Black Steel'
+                  and visible(r)] + [V1] + [v for v, _, _ in labelled])
     # a front's edge sits half a gap inside its design line: the levels are the lines, the middle of each gap
     norm = merge([v for r in fronts for v in (r['v0'] - GAP_MM / 2000, r['v1'] + GAP_MM / 2000)])
     _cab = [r for r in R if 'Cabinet' in r['o'] and 'Mirror' not in r['o'].replace('Mirror Cabinet', '') and r['kind'] != 'fitting']
@@ -253,6 +266,10 @@ def sheet(pdf, outdir, sh, rows):
         to_ceiling = closure and v >= V1 - 1e-6
         tight = to_ceiling and last > 0 and v - last < 0.2
         level = 'ceiling' if to_ceiling else 'door top' if closure and abs(v - HT) < ON_DOOR_LINE else size.mm(v)
+        for line, label, across in labelled:
+            if abs(v - line) < ON_DOOR_LINE:
+                level += '  ' + label
+                if across: ax.plot([-0.1, W + 0.03], [v, v], color='#1b4f9c', lw=0.6, ls=(0, (6, 3)))
         ax.text(xl + 0.02, v + (0.035 if tight else 0), level, fontsize=6.8, va='center', ha='left')
         if to_ceiling and last > 0:
             ax.annotate('', xy=(xl + 0.09, v - 0.012), xytext=(xl + 0.09, last + 0.012), arrowprops=dict(arrowstyle='<->', lw=0.5, color='#b3261e'))

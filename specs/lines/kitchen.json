@@ -1,0 +1,20 @@
+{
+ "heights": {
+  "floor": 0,
+  "plinth": 100,
+  "two drawers": 480,
+  "three drawers, lower": 400,
+  "three drawers, upper": 620,
+  "base top": 860,
+  "wall underside": 1460,
+  "extractor top": 1600,
+  "wall top": 1980
+ },
+ "labels": {
+  "base top": "top of base units",
+  "wall underside": "underside of wall units"
+ },
+ "alignment": [
+  "wall underside"
+ ]
+}

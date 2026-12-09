@@ -47,7 +47,7 @@
  "sheets": [
   {
    "id": "kitchen-west",
-   "title": "Kitchen: west run with oven tower and pantry tall",
+   "title": "Kitchen: west run with oven and microwave towers",
    "runs": [
     "kitchen-west"
    ],
@@ -59,31 +59,32 @@
     "xmin": 1.2,
     "xmax": 1.83,
     "ymin": 3.85,
-    "ymax": 7.094
+    "ymax": 7.095
    },
    "storey": "GF",
    "notes": [
     "Above the doors a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail.",
     "Grey opening in the tall unit = built-in oven niche.",
-    "Integrated extractor, 900 wide, housed under the oak wall units.",
+    "Microwave in an oak-lined niche behind a lift-up flap, push to open (for example Blum Aventos with TIP-ON).",
+    "Integrated extractor, 900 wide, housed under the oak wall units, 1 460 to 1 600.",
     "Hob on the worktop over the 900 drawer unit: the top drawer clears the underside of the hob. If the hob vents down, its duct runs through this unit. Hob model to be confirmed.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [
     [
      0.92,
-     1.36,
+     1.16,
      "OVEN"
     ],
     [
      0.3,
-     1.36,
-     "microwave\nbehind door"
+     1.33,
+     "MICROWAVE\nbehind lift-up flap"
     ],
     [
-     2.29,
-     1.25,
-     "extractor above"
+     2.25,
+     1.53,
+     "EXTRACTOR"
     ],
     [
      2.25,
@@ -113,6 +114,7 @@
    "notes": [
     "Above the doors a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail.",
     "Window sits below the wall units.",
+    "Open oak shelves in both corners, from the underside of the wall units to their top, with a shelf midway.",
     "900 sink unit under the window: no back or shelf, cut for the plumbing.",
     "Integrated dishwasher, 600, beside the sink: its front hangs on the appliance, with no carcass behind it, and the plinth clears the door. Model to be confirmed.",
     "Depth shown = wall to door face."
@@ -165,14 +167,16 @@
    "facing": "E",
    "clip": {
     "xmin": 5.09,
-    "xmax": 5.73,
+    "xmax": 5.74,
     "ymin": 4.45,
-    "ymax": 7.094
+    "ymax": 7.095
    },
    "storey": "GF",
    "notes": [
     "Above the doors a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail.",
     "Open void between the two full-height panels = fridge-freezer space, 900 clear.",
+    "Tall unit doors split on the 1 980 line, level with the top of the wall units: to be confirmed.",
+    "Front over the fridge, 900 wide: a lift-up flap or two doors, to be confirmed.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [

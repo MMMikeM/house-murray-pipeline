@@ -1,0 +1,77 @@
+{
+ "run": "kitchen-island",
+ "type": "tiered",
+ "room": "Kitchen",
+ "storey": "GF",
+ "lines": "kitchen",
+ "front_line": {
+  "from": [
+   4000,
+   4472.5
+  ],
+  "to": [
+   4000,
+   5952.5
+  ]
+ },
+ "depth": 1080,
+ "freestanding": true,
+ "ends": {
+  "left": "free",
+  "right": "free"
+ },
+ "plinth_setback": 100,
+ "back_face": "oak veneer",
+ "modules": [
+  {
+   "width": 740,
+   "units": [
+    {
+     "face": "drawers",
+     "bottom": "plinth",
+     "top": "three drawers, lower"
+    },
+    {
+     "face": "drawers",
+     "bottom": "three drawers, lower",
+     "top": "three drawers, upper"
+    },
+    {
+     "face": "drawers",
+     "bottom": "three drawers, upper",
+     "top": "base top"
+    }
+   ]
+  },
+  {
+   "width": 740,
+   "units": [
+    {
+     "face": "drawers",
+     "bottom": "plinth",
+     "top": "three drawers, lower"
+    },
+    {
+     "face": "drawers",
+     "bottom": "three drawers, lower",
+     "top": "three drawers, upper"
+    },
+    {
+     "face": "drawers",
+     "bottom": "three drawers, upper",
+     "top": "base top"
+    }
+   ]
+  }
+ ],
+ "finish": {
+  "fronts": "oak veneer",
+  "carcass": "white carcass board",
+  "plinth": "black"
+ },
+ "object_names": {
+  "door": "V4 Island",
+  "carcass": "V4 Island",
+  "plinth": "V4 Island"
+ }
+}
