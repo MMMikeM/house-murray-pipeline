@@ -117,24 +117,34 @@ def model_assumption_readers():
 
 
 def to_suit_failures():
-    """The builder's to-suit logic against made-up ceilings; Blender is not needed for this part."""
+    """The builder's scribing against made-up ceilings, and its ceiling argument; Blender is not needed for these parts."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
-    import to_suit
-    strip = {'run': 'r', 'o': 'strip', 'kind': 'strip', 'top': 'to suit', 'min_clear_above': 0.020, 'b': [0.0, 0.0, 2.8, 1.0, 0.002, 2.8]}
-    beam = lambda x, y, z: 2.81 if 0.15 <= x <= 0.40 else 2.9       # a 250 beam hanging to 10 above the door line
+    import to_suit, model_assumptions as M, joinery_rows as G
+    strip = {'run': 'r', 'o': 'strip', 'kind': 'strip', 'top': 'to suit', 'b': [0.0, 0.0, 2.8, 1.0, 0.002, 2.9]}
+    beam = lambda x, y, z: 2.85 if 0.15 <= x <= 0.40 else 2.9        # a 250 beam hanging 50 below the ceiling
     cases = [
-        ('flat ceiling', lambda x, y, z: 2.9, {'r': 2.9}, 2.9, []),
-        ('beam', beam, {'r': 2.81}, 2.81, ['r: 10 clear above the door line (z 2800), needs at least 20']),
-        ('ceiling under the door line', lambda x, y, z: 2.65 if z < 2.65 else None, {}, 2.8, ['at or below the door line (z 2800)']),
-        ('nothing above', lambda x, y, z: None, {}, 2.8, ['no ceiling found above']),
-        ('assumption out of date', lambda x, y, z: 2.9, {'r': 3.0}, 2.9, ['the assumptions file says z 3000']),
+        ('flat ceiling', lambda x, y, z: 2.9, [(0.0, 1.0, 2.9)], []),
+        ('beam', beam, [(0.0, 0.15, 2.9), (0.15, 0.40, 2.85), (0.40, 1.0, 2.9)], []),
+        ('slab above the given ceiling', lambda x, y, z: 3.0, [(0.0, 1.0, 3.0)], []),
+        ('downstand below the door line', lambda x, y, z: (2.75 if z < 2.75 else None) if 0.5 <= x <= 0.7 else 2.9,
+         [(0.0, 0.5, 2.9), (0.5, 0.7, 2.8), (0.7, 1.0, 2.9)], ['clash']),
+        ('nothing above', lambda x, y, z: None, [(0.0, 1.0, 2.9)], ['miss']),
     ]
     fails = []
-    for name, cast_up, assumed, want_top, want_notes in cases:
-        (row,), notes = to_suit.resolve([strip], cast_up, assumed)
-        if abs(row['b'][5] - want_top) > 1e-9: fails.append(f'{name}: top {row["b"][5]}, expected {want_top}')
-        if len(notes) != len(want_notes) or not all(any(w in n for n in notes) for w in want_notes):
-            fails.append(f'{name}: reported {notes}, expected {want_notes}')
+    for name, cast_up, want, want_found in cases:
+        pieces, found = to_suit.resolve([strip], cast_up)
+        got = [(p['b'][0], p['b'][3], p['b'][5]) for p in pieces]
+        if len(got) != len(want) or any(abs(g - w) > 0.001 + 1e-9 for gp, wp in zip(got, want) for g, w in zip(gp, wp)):
+            fails.append(f'{name}: pieces {[tuple(round(v, 4) for v in g) for g in got]}, expected {want}')
+        if [f[1] for f in found] != want_found: fails.append(f'{name}: found {[f[1] for f in found]}, expected {want_found}')
+    if any(h != M.ZONE_CEILING[z] for z, (h, _) in M.ceilings().items()): fails.append('ceilings() with no argument is not the model as it is')
+    given = M.ceilings(3.0, {'kitchen': 2.7})
+    if given['kitchen'] != (2.7, 'override') or any(h != 3.0 for z, (h, _) in given.items() if z != 'kitchen'):
+        fails.append(f'ceilings(3.0, kitchen 2.7) gave {given}')
+    fails += [f'run {run} has no zone in model_assumptions.RUN_ZONE' for run in sorted({s['run'] for s in G.load_specs()} - set(M.RUN_ZONE))]
+    rcp = json.load(open(os.path.join(FIX, 'archive', '_previews', 'rcp.json')))
+    known = {c['n'] for c in rcp['ceil']} | {l['n'] for l in rcp['lights']}
+    fails += [f'zone {z}: no object {n} in the model' for z, zone in M.ZONES.items() for n in zone['ceiling'] + zone['hung'] if n not in known]
     return fails
 
 

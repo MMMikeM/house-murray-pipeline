@@ -1,18 +1,24 @@
-"""Builds the generated joinery runs in the model, from the same rows the joinery sheets draw. Run inside Blender:
+"""Builds the generated joinery runs in the model, to the ceiling the render assumes. Run inside Blender:
 
-    import sys; sys.path.insert(0, r'<repo>/blender'); import joinery_builder; joinery_builder.build(r'<repo>')
+    import sys; sys.path.insert(0, r'<repo>/blender'); import joinery_builder
+    joinery_builder.build(r'<repo>')                          # every zone as modelled: no ceiling moves
+    joinery_builder.build(r'<repo>', 2.9, {'kitchen': 2.7})   # every zone at 2.9 above its floor, the kitchen at 2.7
 
-A part marked "top": "to suit" (the strip above the doors, an end panel beside it) is raised to the model's own ceiling
-geometry above it: a render choice, not a dimension. build() returns, and prints, every run where the model's ceiling
-leaves less than the run's least clearance above the door line, finds nothing above a part, or disagrees with
-generators/model_assumptions.py.
+The ceiling is an argument, a default plus optional per-zone overrides, in metres above the zone's finished floor
+(generators/model_assumptions.py holds the defaults). build() sets each zone's dropped ceiling to it, then generates the
+joinery from the same ceiling with the door-top rule, so the two always meet in renders. A strip, or an end panel
+beside it, is then scribed to what is really above it: cut where a downstand beam steps it down or a slab steps it up.
+None of this is a dimension; the drawings never see these ceilings.
 
-Nothing in the model is deleted or relinked: the runs go into their own collection, rebuilt on every call. Replacing
-the hand-made meshes of a run stays a separate step (TASK_joinery_generator.md, plan step 5).
+build() returns, and prints, per run the ceiling, door top and strip that result, and every clash or miss.
+
+Nothing is deleted: the runs go into their own collection, rebuilt on every call. Ceilings are set to absolute heights,
+so a second call with the same argument changes nothing. Replacing the hand-made meshes of a run stays a separate step
+(TASK_joinery_generator.md, plan step 5).
 """
 import os, sys
 import bpy, bmesh
-from mathutils import Vector
+from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 
 COLLECTION = 'Joinery (generated)'
@@ -20,6 +26,63 @@ COLLECTION = 'Joinery (generated)'
 CEILING_COLLECTIONS = ('Ceilings and bulkheads', 'Slab - Ground floor', 'Slab - First floor', 'Slab - Roof',
                        'Beams GF ceiling (S.S.L +2.90)', 'Beams Roof (S.S.L +6.20)')
 UP = Vector((0, 0, 1))
+UNDERSIDE = 0.001       # vertices this close to an object's lowest point are its underside
+
+
+def mm(v):
+    return f'{round(v * 1000)}'
+
+
+def world_z(o):
+    return [(o.matrix_world @ v.co).z for v in o.data.vertices]
+
+
+def set_underside(o, z):
+    """Moves the underside of a ceiling object to world z and leaves its top where it is. Returns how far it moved,
+    or a reason it was not moved."""
+    if o.data.users > 1: return f'{o.name} shares its mesh with another object: not moved'
+    zs = world_z(o); low, high = min(zs), max(zs)
+    if abs(low - z) < 1e-6: return 0.0
+    if high - low > UNDERSIDE and z >= high - UNDERSIDE: return f'{o.name} is {mm(high - low)} deep: its underside cannot go up to its top'
+    inv = o.matrix_world.inverted()
+    for v, vz in zip(o.data.vertices, zs):
+        if vz < low + UNDERSIDE:
+            p = o.matrix_world @ v.co; v.co = inv @ Vector((p.x, p.y, z))
+    o.data.update()
+    return z - low
+
+
+def set_ceilings(zone_ceilings, zones, floor):
+    """Each zone's dropped ceiling to its height, with what hangs from it. Follows the protocol in v4_clean_faces: the
+    cleaned meshes go back to their sources before the edit and are cleaned again after it."""
+    import v4_clean_faces as clean
+    lines, plan = [], []
+    for zone, (height, source) in zone_ceilings.items():
+        z = floor[zones[zone]['storey']] + height
+        objects = [bpy.data.objects.get(n) for n in zones[zone]['ceiling']]
+        lines += [f'{zone}: no object {n} in the file' for n, o in zip(zones[zone]['ceiling'], objects) if o is None]
+        objects = [o for o in objects if o is not None]
+        if not zones[zone]['ceiling']:
+            lines.append(f'{zone}: ceiling {mm(height)} ({source}); it is the slab and cannot move: strips are scribed to it')
+            continue
+        if any(abs(min(world_z(o)) - z) > 1e-6 for o in objects): plan.append((zone, z, objects, height, source))
+    if not plan: return lines
+    restored = any('clean_src' in o for _, _, objects, _, _ in plan for o in objects)
+    if restored: clean.restore_sources()
+    for zone, z, objects, height, source in plan:
+        moved = [set_underside(o, z) for o in objects]
+        lines += [f'{zone}: {m}' for m in moved if isinstance(m, str)]
+        delta = next((m for m in moved if not isinstance(m, str) and m), 0.0)
+        hung = [bpy.data.objects.get(n) for n in zones[zone]['hung']]
+        lines += [f'{zone}: no object {n} in the file' for n, o in zip(zones[zone]['hung'], hung) if o is None]
+        hung = [o for o in hung if o is not None]
+        for o in hung:
+            if o.parent in hung: continue         # moves with its parent
+            o.matrix_world = Matrix.Translation((0, 0, delta)) @ o.matrix_world
+        lines.append(f'{zone}: ceiling set to {mm(height)} ({source}), {mm(delta)} from where it was')
+    if restored: clean.clean_all()
+    bpy.context.view_layer.update()
+    return lines
 
 
 def fabric_tree():
@@ -60,23 +123,46 @@ def run_object(name, rows, collection):
     return missing
 
 
-def build(repo):
+def run_report(run, zone, height, source, door_top, floor, rows, found):
+    """What the ceiling gives one run: its door top (None for a run with no door line) and strip, then every clash or miss."""
+    strips = sorted((r for r in rows if r['kind'] == 'strip'), key=lambda r: (r['b'][0], r['b'][1]))
+    pieces = '; '.join(f"{mm(r['b'][2] - floor)} to {mm(r['b'][5] - floor)} along {mm(max(r['b'][3] - r['b'][0], r['b'][4] - r['b'][1]))}"
+                       for r in strips)
+    lines = [f'{run}: zone {zone}, ceiling {mm(height)} ({source})' + (f'; door top {mm(door_top)}' if door_top is not None else '')
+             + (f'; strip {pieces}' if strips else '')]
+    for r, what, a, b, z in found:
+        where = f'{a:.3f} to {b:.3f} along {r["o"]}'
+        lines.append(f'{run}: nothing above {where}; left at the given ceiling' if what == 'miss' else
+                     f'{run}: something at {mm(z - floor)} comes down to the door line over {where}: the doors clash with it')
+    return lines
+
+
+def build(repo, default=None, zones=None):
+    """default: the ceiling of every zone, metres above its finished floor; zones: {zone: ceiling} where it differs.
+    With neither, every zone stays as modelled."""
     sys.path.insert(0, os.path.join(repo, 'generators'))
-    import joinery_rows, to_suit, model_assumptions
+    import joinery_rows, to_suit, model_assumptions as M
+    zone_ceilings = M.ceilings(default, zones)
+    report = set_ceilings(zone_ceilings, M.ZONES, joinery_rows.FINISHED_FLOOR)
     tree = fabric_tree()
 
     def cast_up(x, y, z):
         hit = tree.ray_cast(Vector((x, y, z)), UP)
         return None if hit[0] is None else hit[0].z
 
+    specs = {s['run']: s for s in joinery_rows.load_specs()}
+    missing_zone = sorted(set(specs) - set(M.RUN_ZONE))
+    if missing_zone: raise KeyError(f'no zone in model_assumptions.RUN_ZONE for {", ".join(missing_zone)}')
+    run_ceiling = {run: zone_ceilings[M.RUN_ZONE[run]][0] for run in specs}
+    generated, _ = joinery_rows.generate(run_ceiling)
     collection = bpy.data.collections.get(COLLECTION) or bpy.data.collections.new(COLLECTION)
     if collection.name not in bpy.context.scene.collection.children: bpy.context.scene.collection.children.link(collection)
-    generated, _ = joinery_rows.generate()
-    assumed = {run: model_assumptions.ASSUMED_CEILING_Z[zone] for run, zone in model_assumptions.RUN_ZONE.items()}
-    report = []
     for run, rows in generated.items():
-        rows, notes = to_suit.resolve(rows, cast_up, assumed)
-        report += notes
+        spec, zone = specs[run], M.RUN_ZONE[run]
+        rows, found = to_suit.resolve(rows, cast_up)
+        height, source = zone_ceilings[zone]
+        door_top = joinery_rows.door_top(spec, height) if spec['type'] in joinery_rows.TYPES_WITH_DOOR_TOP else None
+        report += run_report(run, zone, height, source, door_top, joinery_rows.finished_floor(spec), rows, found)
         report += [f'{run}: no material {m} in the file' for m in run_object(f'JG {run}', rows, collection)]
     for line in report: print(line)
     return report

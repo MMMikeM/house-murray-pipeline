@@ -1,30 +1,51 @@
-"""What the render model assumes where the drawings say nothing: for renders only.
+"""The ceilings the render model is built to: for renders only.
 
-Only the Blender builder (blender/joinery_builder.py) reads this file. The drawings, specs, generator and checks never
-do: no ceiling height is known, and nothing printed may rest on one. A test fails if anything else names this module.
+Only the Blender builder (blender/joinery_builder.py) reads this file, as the defaults of its ceiling argument. The
+drawings, specs, generator and checks never do: no ceiling height is known, and nothing printed may rest on one. A test
+fails if anything else names this module.
 
-Heights are model world z, in metres (ground-floor finished floor 0.00, first-floor slab top 3.30, as blender/README.py).
+Heights are above the zone's finished floor, in metres.
 """
 
-# The underside of each ceiling zone as the model builds it, read from its ceiling objects (the ceil list in
-# archive/_previews/rcp.json). The builder measures the real geometry above each part marked to suit, and reports where
-# that disagrees with this table: either the model or this table is out of date.
-ASSUMED_CEILING_Z = {
-    'kitchen': 2.700,             # KL Ceiling
-    'hall': 2.700,                # V4 Entrance Ceiling 2.70
-    'wc': 2.700,                  # V4 WC Ceiling 2.70
-    'office': 2.800,              # V4 Office Acoustic Ceiling Border
-    'living': 2.949,              # V4 Living Ceiling 2.95
-    'en-suite': 6.095,            # ES Ceiling
-    'family bathroom': 5.965,     # FB Ceiling
-    'passage': 6.000,             # V4 FF Corridor Ceiling
-    # The slabs are not in the rcp.json export: an earlier reading of the model, 3 000 above the ground floor and
-    # 2 988 above the first floor's finished floor.
+# Doors at their 2 800 cap with the 100 strip: the ceiling the drawings are generated for.
+DEFAULT_CEILING = 2.900
+
+# Each zone at the height the model has it today, so build() with no argument moves no ceiling. The slab zones have no
+# dropped ceiling to move: their strip is scribed up to the slab.
+ZONE_CEILING = {
+    'kitchen': 2.700,
+    'hall': 2.700,
+    'wc': 2.700,
+    'office': 2.800,
+    'living': 2.949,
+    'en-suite': 2.783,
+    'family bathroom': 2.653,
+    'passage': 2.688,
     'ground floor slab': 3.000,
-    'first floor slab': 6.300,
+    'first floor slab': 2.988,
 }
 
-# The zone each run stands under in the model. The mudroom has no ceiling object in the export, so it has no entry.
+# The objects whose underside is a zone's ceiling, and the ones hanging from it that move with it (names as in the
+# model, and in the ceil and lights lists of archive/_previews/rcp.json).
+ZONES = {
+    'kitchen': dict(storey='GF', ceiling=('KL Ceiling',), hung=('KL Ceiling Gaps', 'KL Slot')),
+    'hall': dict(storey='GF', ceiling=('V4 Entrance Ceiling 2.70',), hung=()),
+    'wc': dict(storey='GF', ceiling=('V4 WC Ceiling 2.70',),
+               hung=('WC Ceiling Light', 'WC Ceiling Light 2', 'WC Ceiling Light Source', 'WC Ceiling Light Source 2')),
+    'office': dict(storey='GF', ceiling=('V4 Office Acoustic Ceiling Border', 'V4 Office Acoustic Ceiling Field', 'V4 Office Curtain Recess'),
+                   hung=('PH Office Gym Disc Light',)),
+    'living': dict(storey='GF', ceiling=('V4 Living Ceiling 2.95',), hung=('PH Living Ceiling Light', 'PH Living Ceiling Light Source')),
+    'en-suite': dict(storey='FF', ceiling=('ES Ceiling',),
+                     hung=('ES Ceiling Light', 'ES Ceiling Light 2', 'ES Ceiling Light Source', 'ES Ceiling Light Source 2')),
+    'family bathroom': dict(storey='FF', ceiling=('FB Ceiling',),
+                            hung=('FB Ceiling Light', 'FB Ceiling Light 2', 'FB Ceiling Light Source', 'FB Ceiling Light Source 2')),
+    'passage': dict(storey='FF', ceiling=('V4 FF Corridor Ceiling',),
+                    hung=('PH FF Passage Disc 1 Light', 'PH FF Passage Disc 2 Light', 'PH FF Passage Disc 3 Light')),
+    'ground floor slab': dict(storey='GF', ceiling=(), hung=()),
+    'first floor slab': dict(storey='FF', ceiling=(), hung=()),
+}
+
+# The zone each generated run stands under.
 RUN_ZONE = {
     'kitchen-west': 'kitchen', 'kitchen-north': 'kitchen', 'kitchen-east': 'kitchen', 'kitchen-island': 'kitchen',
     'hall-cupboard': 'hall', 'living-west': 'ground floor slab', 'media-wall': 'ground floor slab',
@@ -33,3 +54,12 @@ RUN_ZONE = {
     'walk-in-east': 'first floor slab', 'guest-wardrobe': 'first floor slab', 'kids-wardrobe': 'first floor slab',
     'en-suite-vanity': 'en-suite', 'family-bath': 'family bathroom', 'family-bath-tall': 'family bathroom',
 }
+
+
+def ceilings(default=None, zones=None):
+    """{zone: (height, where it came from)}. With no argument, every zone as the model has it. Given a default, every zone
+    takes it except those named in `zones`."""
+    if default is None and zones is None:
+        return {z: (h, 'as modelled') for z, h in ZONE_CEILING.items()}
+    base = DEFAULT_CEILING if default is None else default
+    return {z: ((zones or {})[z], 'override') if z in (zones or {}) else (base, 'default') for z in ZONES}
