@@ -138,6 +138,37 @@ def to_suit_failures():
     return fails
 
 
+CEILINGS_TRIED = (2.600, 2.749, 2.750, 2.900, 3.200)     # either side of the 250 least top box, the reference, and a high one
+
+
+def ceiling_rule_failures():
+    """Every generated run at several ceilings: the house rules hold, every part marked to suit meets the ceiling, and nothing
+    below the top row moves. At the reference ceiling, the fronts the generator marks as following the door line are the
+    ones whose tops are on it: the rule the sheets use, since frozen rows carry no such mark."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import joinery_rows as G
+    specs = {s['run']: s for s in G.load_specs()}
+    fixed = lambda rows: sorted((r['kind'], r['o'], tuple(round(v, 6) for v in r['b'])) for r in rows if 'height' not in r and 'top' not in r)
+    reference, _ = G.generate()
+    fails = []
+    for c in CEILINGS_TRIED:
+        rows, report = G.generate({run: c for run in specs})
+        fails += [f'ceiling {round(c * 1000)}: {b}' for b in report['breaks']]
+        for run, rr in rows.items():
+            ceiling = G.finished_floor(specs[run]) + c
+            if fixed(rr) != fixed(reference[run]): fails.append(f'ceiling {round(c * 1000)}: {run}: a part below the top row moved')
+            fails += [f"ceiling {round(c * 1000)}: {run}: {r['o']} stops at {r['b'][5]}, not at the ceiling" for r in rr
+                      if r.get('top') == 'to suit' and abs(r['b'][5] - ceiling) > 1e-6]
+    for run, rr in reference.items():
+        if specs[run]['type'] not in G.TYPES_WITH_DOOR_TOP: continue
+        fronts = [r for r in rr if r['kind'] == 'front']
+        line = max(r['b'][5] for r in fronts)
+        on_line = {r['o'] + str(r['b']) for r in fronts if r['b'][5] > line - 0.003}
+        if on_line != {r['o'] + str(r['b']) for r in fronts if r.get('height') == 'to suit'}:
+            fails.append(f'{run}: the fronts marked to suit are not the ones on the door line')
+    return fails
+
+
 def undrawn_runs(rows):
     """Runs that have rows but that no joinery sheet lists as its own."""
     sheets = json.load(open(os.path.join(SHEETS, 'joinery_sheets.json')))['sheets']
@@ -340,6 +371,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'joinery run {run}: has rows but no sheet draws it' for run in data['undrawn']]
         fails += [f'{path} names {MODEL_ASSUMPTIONS}: only the Blender builder may read it' for path in model_assumption_readers()]
         fails += [f'to-suit logic, {e}' for e in to_suit_failures()]
+        fails += [f'door-top rule, {e}' for e in ceiling_rule_failures()]
         fails += [f'joinery spec {e} (run generators/joinery_rows.py to rewrite the rows)' for e in data['generator']['differences']]
         fails += [f'joinery house rule broken: {e}' for e in data['generator']['breaks']]
         fails += [f'joinery {e}' for e in data['generator']['unused_exceptions']]

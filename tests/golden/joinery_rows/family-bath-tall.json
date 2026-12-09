@@ -57,7 +57,8 @@
    8.55,
    3.2185,
    6.1105
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "family-bath-tall",
@@ -72,7 +73,8 @@
    8.531,
    3.22,
    6.112
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "family-bath-tall",
@@ -86,7 +88,7 @@
    3.3,
    8.531,
    2.79,
-   6.112
+   6.212
   ],
   "top": "to suit"
  },
@@ -103,7 +105,8 @@
    8.55,
    3.25,
    6.1105
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "family-bath-tall",
@@ -117,9 +120,9 @@
    6.112,
    8.53,
    3.25,
-   6.112
+   6.212
   ],
   "top": "to suit",
-  "min_clear_above": 0.02
+  "strip_height": 0.1
  }
 ]

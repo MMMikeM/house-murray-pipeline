@@ -2,10 +2,12 @@
 
 ## Correction: no ceiling height is known
 No ceiling height is known, including the dropped ceilings: earlier values were a developer error. So no ceiling height appears as a number in a spec, a rule, a check, `sheets/levels.py`, or on any sheet.
-- Door tops are a joinery design value per run, set in its spec as `door_top`: 2 800 by default, 2 700 in the kitchen, hall and mudroom.
-- Above every door top there is a strip or closure, "to suit, measure on site". No run meets the ceiling. In the rows, the strip and any end panel beside it stop at the door top and carry `"top": "to suit"`.
-- `TOP_LINE_PLACEHOLDER` in `sheets/joinery_sheets.py` only sets where the line above the strip is drawn. The generator and the checks never read it.
+- Door tops follow the ceiling: door top = ceiling - 100 (the strip), never higher than 2 800 above the finished floor. Under a ceiling above 2 900 the strip grows, not the doors.
+- Only the top row follows the ceiling: lower doors keep fixed sizes, and the top boxes take the difference. A top box that would be lower than 250 is left out, and the strip comes down to the row below.
+- The sheets print the rule and mark every size that depends on the ceiling "to suit"; fixed parts keep their numbers. No ceiling height is printed.
+- The drawings are generated at the reference ceiling, 2 800 + 100, where both rule values hold. It sets where the line above the strip is drawn and is never printed.
 - The ceiling plan shows zones and lights, with no heights.
+- The render model's ceilings are an argument of the Blender builder (`generators/model_assumptions.py` holds its defaults). Nothing a drawing comes from reads them.
 
 Goal: one JSON spec per joinery run feeds one generator that (a) builds the run in Blender and (b) writes the rows that `sheets/joinery_sheets.py` draws from, so the model and the joinery drawings cannot drift.
 
@@ -31,7 +33,7 @@ Millimetres; heights above the finished floor of the storey (`sheets/levels.py`)
 
 A `vanity` spec has no heights at all: `drawer_columns` (widths), `ends` (`free`, `panel` or `filler`) and `mirror_cabinets` (spans along the run, with a door count). The vanity type holds the design every bathroom shares: underside 200, two 270 drawers each with a 30 handle groove above, a 150 deep oak mirror cabinet from 1 200 to 2 000 with 755 mirror doors and an LED bar of at least 45 each side.
 
-`door_top` (mm) is the run's design door top, where it is not the 2 800 default. No ceiling is in the spec: the strip above the doors is to suit.
+No spec holds a door top or a ceiling. A wardrobe module gives `main_top`, the fixed top of its main doors; in a tiered module the top unit's `top` is `"door top"`, and only that unit follows the ceiling. `strip_height` (mm) overrides the 100 strip.
 
 ## House rules (in `generators/joinery_rows.py`, checked by the tests on every generated run)
 - full overlay, 3 mm gaps
@@ -39,9 +41,9 @@ A `vanity` spec has no heights at all: `drawer_columns` (widths), `ends` (`free`
 - exposed end: the last door laps the end panel
 - internal corner: blind corner unit and a 45 strip on each run
 - hinged doors no wider than 500
-- door tops at the run's design value: 2 800, or 2 700 in the kitchen, hall and mudroom; no door taller than 2 700. Checked on every column of a wardrobe or tiered run; a vanity and its mirror cabinets are exempt by type
-- strip above set back 20, wall colour
-- at least 20 clear above the door line for the strip (`min_clearance` in a spec, mm). It goes on each to-suit strip row as `min_clear_above`; the sheets print it, and the Blender builder reports a run where the model's ceiling leaves less
+- door top = ceiling - 100, at most 2 800 above the finished floor; no door taller than 2 700. Checked on every column of a wardrobe or tiered run; a column may stop below the door line only where its top box was left out. A vanity and its mirror cabinets are exempt by type
+- only the top row follows the ceiling; a top box lower than 250 is left out (`MIN_TOP_BOX`). A top box's height keeps no 5 mm step
+- strip above set back 20, wall colour, 100 high unless the ceiling is above 2 900
 - plinth 100
 - nominal sizes on a 5 mm step
 - no panel edge showing between fronts
@@ -56,7 +58,7 @@ Read from the frozen rows and the sheet notes. Ported runs are struck from the l
 | Feature | Runs |
 |---|---|
 | Black recessed plinth (`finish.plinth: black`; built) | kitchen west, north, east, island; mudroom bench; media wall |
-| Door top 2 700 (`door_top` in the spec; built) | kitchen west, north, east; mudroom bench |
+| Top row that follows the ceiling: wall units and tall-unit tops (built) | kitchen west, north, east; mudroom bench |
 | Filler at one wall, end panel lapped by the last door at the other (built) | kitchen runs |
 | Drawer stacks (2 and 3 high) | kitchen west, north, east, island; walk-in east |
 | Appliance opening: oven niche, fridge space between full-height panels, washer and dryer niche, extractor housing | kitchen west, kitchen east, laundry north |
@@ -85,12 +87,11 @@ From the visual review of all 18 sheets at `2cfe8d2`. No check finds these; each
 - **Plinth finish**: black in some runs, a grey shadow recess in others.
 - **kitchen-west**, steel bar on the microwave door: a pull, or do kitchen fronts have no handles?
 - **wc-vanity**, oak shelf: does the joiner supply it? Its rows stay unassigned until then.
-- **family-bath-tall**, door top: recommended 2 700 (it is 2 800 now, the default; the top door prints 450 x 845). Waiting on Mike to confirm. The render model's bathroom ceiling (`generators/model_assumptions.py`) is below either door line, so the builder will report it.
 - **Door width rule**: doors over 900 high no wider than 500, doors up to 900 high up to 600. Not applied until confirmed.
 
 ## Frozen runs against the house rules
 
-From `python generators/frozen_rules.py`. The rows carry no modules or face types, so they are read as best they can be: a front is a row of kind `front` in its own sheet view, a door is a front taller than it is wide, and a size within 1 mm of a rule keeps it. Kinds on frozen rows were assigned by rule, so some "fronts" here are backs or mirror parts. The exposed-end, panel-edge and internal-corner rules cannot be read from rows and are not checked. Door tops are checked against 2 800, or the ceiling of the sheet's zone in `sheets/levels.py` where it is lower. No run breaks the door-height rule.
+From `python generators/frozen_rules.py`. The rows carry no modules or face types, so they are read as best they can be: a front is a row of kind `front` in its own sheet view, a door is a front taller than it is wide, and a size within 1 mm of a rule keeps it. Kinds on frozen rows were assigned by rule, so some "fronts" here are backs or mirror parts. The exposed-end, panel-edge and internal-corner rules cannot be read from rows and are not checked. Door tops are checked against the 2 800 cap: the door line at the reference ceiling the drawings are made for. No run breaks the door-height rule.
 
 Every break below is on the known-defects list (`specs/known_defects.json`).
 
@@ -102,15 +103,15 @@ Every break below is on the known-defects list (`specs/known_defects.json`).
 
 | Run | gaps | filler | door width | door top | strip | plinth | nominal size | Total |
 |---|---|---|---|---|---|---|---|---|
-| kitchen-west | 5 resolves on port | 3 resolves on port | 3 decision | - | 1 decision | - | 4 resolves on port | 16 |
-| kitchen-north | 2 resolves on port | 2 decision | 6 decision | - | 1 decision | - | 6 resolves on port | 17 |
-| kitchen-east | 1 resolves on port | 3 resolves on port | 2 decision | - | 1 decision | - | 2 resolves on port | 9 |
+| kitchen-west | 5 resolves on port | 3 resolves on port | 3 decision | 1 decision | 1 decision | - | 4 resolves on port | 17 |
+| kitchen-north | 2 resolves on port | 2 decision | 6 decision | 1 decision | 1 decision | - | 6 resolves on port | 18 |
+| kitchen-east | 1 resolves on port | 3 resolves on port | 2 decision | 1 decision | 1 decision | - | 2 resolves on port | 10 |
 | kitchen-island | 2 resolves on port | - | - | - | - | - | 6 resolves on port | 8 |
-| mudroom-bench | - | - | 1 class. | - | 2 decision | 1 class. | 2 class. | 6 |
+| mudroom-bench | - | - | 1 class. | 1 decision | 2 decision | 1 class. | 2 class. | 7 |
 | media-wall | 8 resolves on port | - | 2 decision | 1 decision | 1 decision | 1 resolves on port | 2 resolves on port | 15 |
 | walk-in-west | - | 2 resolves on port | 6 decision | - | 1 decision | 1 class. | 6 resolves on port | 16 |
 | walk-in-east | - | 2 resolves on port | 6 decision | - | 1 decision | - | 6 resolves on port | 15 |
-| **All** | 18 | 12 | 26 | 1 | 8 | 3 | 34 | 36 decision, 61 resolves on port, 5 class. |
+| **All** | 18 | 12 | 26 | 5 | 8 | 3 | 34 | 40 decision, 61 resolves on port, 5 class. |
 
 Classification breaks:
 - mudroom-bench, door width: the oak back panel read as a front.
@@ -122,7 +123,7 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 
 ### Every break, with its rows
 
-**kitchen-west**: 16 breaks
+**kitchen-west**: 17 breaks
 
 - gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 4.4515, 0.101, 1.8, 5.0485, 0.478]; `V4 Kitchen Fronts` [1.78, 4.4515, 0.482, 1.8, 5.0485, 0.859]
 - gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [1.78, 5.0515, 0.101, 1.8, 5.6485, 0.478]; `V4 Kitchen Fronts` [1.78, 5.0515, 0.482, 1.8, 5.6485, 0.859]
@@ -136,12 +137,13 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 - nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 6.1015, 1.984, 1.8, 6.5485, 2.699]
 - nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [1.78, 6.5515, 1.984, 1.8, 7.0485, 2.699]
 - door width (decision): a door 600.0 wide: `V4 Mudroom Bench Unit` [1.78, 3.8515, 1.461, 1.8, 4.4485, 2.699]
+- door top (decision): the highest front tops out at 2700.5, not 2800.0: `V4 Kitchen Fronts` [1.78, 4.4515, 1.461, 1.8, 5.0485, 2.699]
 - strip (decision): no strip above the door tops: 
 - filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Fronts` [1.78, 7.0515, 0.101, 1.8, 7.0935, 0.859]
 - filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Wall Units` [1.51, 7.0515, 1.43, 1.53, 7.0935, 1.981]
 - filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Wall Units` [1.78, 7.0515, 1.984, 1.8, 7.0935, 2.699]
 
-**kitchen-north**: 17 breaks
+**kitchen-north**: 18 breaks
 
 - gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [1.8115, 7.095, 0.401, 2.4085, 7.115, 0.618]; `V4 Kitchen Fronts` [1.8115, 7.095, 0.622, 2.4085, 7.115, 0.859]
 - gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [4.5115, 7.095, 0.401, 5.1085, 7.115, 0.618]; `V4 Kitchen Fronts` [4.5115, 7.095, 0.622, 5.1085, 7.115, 0.859]
@@ -157,17 +159,19 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 - nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [3.9115, 7.095, 1.984, 4.5085, 7.115, 2.699]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Wall Units` [4.5115, 7.095, 1.984, 5.1085, 7.115, 2.699]
 - nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [4.5115, 7.095, 1.984, 5.1085, 7.115, 2.699]
+- door top (decision): the highest front tops out at 2700.5, not 2800.0: `V4 Kitchen Wall Units` [1.8115, 7.095, 1.984, 2.4085, 7.115, 2.699]
 - strip (decision): no strip above the door tops: 
 - filler (decision): a filler 8.5 wide: `V4 Kitchen Fronts` [1.8, 7.095, 0.101, 1.8085, 7.115, 0.859]
 - filler (decision): a filler 8.5 wide: `V4 Kitchen Fronts` [5.1115, 7.095, 0.101, 5.12, 7.115, 0.859]
 
-**kitchen-east**: 9 breaks
+**kitchen-east**: 10 breaks
 
 - gaps (resolves on port): 4.0 between two fronts: `V4 Kitchen Fronts` [5.12, 5.9515, 0.401, 5.14, 6.5485, 0.618]; `V4 Kitchen Fronts` [5.12, 5.9515, 0.622, 5.14, 6.5485, 0.859]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Fronts` [5.12, 4.4515, 0.101, 5.14, 5.0485, 2.699]
 - door width (decision): a door 600.0 wide: `V4 Kitchen Wall Units` [5.12, 5.9515, 1.984, 5.14, 6.5485, 2.699]
 - nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [5.12, 5.9515, 1.984, 5.14, 6.5485, 2.699]
 - nominal size (resolves on port): a front with a nominal size of 718.0: `V4 Kitchen Wall Units` [5.12, 6.5515, 1.984, 5.14, 7.0485, 2.699]
+- door top (decision): the highest front tops out at 2700.5, not 2800.0: `V4 Kitchen Fronts` [5.12, 4.4515, 0.101, 5.14, 5.0485, 2.699]
 - strip (decision): no strip above the door tops: 
 - filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Fronts` [5.12, 7.0515, 0.101, 5.14, 7.0935, 0.859]
 - filler (resolves on port): a filler 42.0 wide: `V4 Kitchen Wall Units` [5.39, 7.0515, 1.43, 5.41, 7.0935, 1.981]
@@ -184,12 +188,13 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 - nominal size (resolves on port): a front with a nominal size of 742.5: `V4 Island` [3.98, 5.214, 0.401, 4.0, 5.9535, 0.618]
 - nominal size (resolves on port): a front with a nominal size of 742.5: `V4 Island` [3.98, 5.214, 0.622, 4.0, 5.9535, 0.859]
 
-**mudroom-bench**: 6 breaks
+**mudroom-bench**: 7 breaks
 
 - door width (class.): a door 953.0 wide: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
 - nominal size (class.): a front with a nominal size of 953.0: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
 - nominal size (class.): a front with a nominal size of 1943.0: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
 - plinth (class.): the lowest front starts 458.5 above the floor: `V4 Mudroom Bench Unit` [0.25, 4.43, 0.46, 1.2, 4.45, 2.4]
+- door top (decision): the highest front tops out at 2700.0, not 2800.0: `V4 Mudroom Bench Unit` [0.2815, 3.85, 2.4415, 0.7385, 3.87, 2.6985]
 - strip (decision): the strip above is set back 0.0: `V4 Mudroom Bench Unit` [0.25, 3.85, 2.7, 1.2, 3.87, 3.0]
 - strip (decision): the strip above is Matt White Joinery: `V4 Mudroom Bench Unit` [0.25, 3.85, 2.7, 1.2, 3.87, 3.0]
 
@@ -259,8 +264,8 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 
 ## Plan
 1. Done: guest wardrobe, kids' wardrobe, office cupboards (full-height doors with top boxes, end panel one side, filler at the wall); laundry west and north (tiers of base, wall and tall units, corner strips, a blind corner, an appliance opening).
-2. Done: living west wall (open oak-lined niche across three modules, end panel at the right, black plinth). Hall cupboard (door tops at 2 700 with the strip above to suit, back stepped around the column with `back_steps`).
+2. Done: living west wall (open oak-lined niche across three modules, end panel at the right, black plinth). Hall cupboard (top boxes on the door line with the strip above to suit, back stepped around the column with `back_steps`).
 3. Done: the three vanities as one `vanity` type (heights, drawers, handle grooves and mirror cabinets are the type's; a spec gives widths, ends and cabinet spans), and the family bath tall unit as its own run, `family-bath-tall`, on the same sheet. The mirror cabinets' glass shelves are not generated: internal fittings are open for the joiner's recommendation.
-4. Next: the mudroom (door tops at 2 700); then the complex runs: kitchen west, north, east and island (start from `generators/v5_kitchen_runs_new.py`), walk-in west and east (`generators/v4_walkin_new.py`), the three vanities, the media wall, the mudroom bench.
+4. Next: the mudroom; then the complex runs: kitchen west, north, east and island (start from `generators/v5_kitchen_runs_new.py`), walk-in west and east (`generators/v4_walkin_new.py`), the three vanities, the media wall, the mudroom bench.
 5. Blender builder: `blender/joinery_builder.py` builds the generated runs into their own collection and raises each to-suit part to the model's ceiling geometry above it (one BVH over the ceilings, slabs and beams; the ray logic is `generators/to_suit.py`, tested without Blender). It reports runs where the model's ceiling leaves less than `min_clear_above`, finds nothing, or disagrees with `generators/model_assumptions.py`, the one file of assumed ceilings, which only the builder reads. Not yet run in Blender. Only replace a hand-made mesh once its run is ported; re-render the views that show it (shot ids in `blender/v4_contractor_set.py`). For renders, a part marked to suit (the strip above the doors, an end panel beside it) runs up to the model's slab: a render choice, not a dimension.
 6. Rename the model's object names once, in one commit that also updates the goldens.

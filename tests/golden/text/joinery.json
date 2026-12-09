@@ -360,44 +360,58 @@
     "rot": 0.0
    },
    {
-    "s": "No ceiling heights are given. The line at the top of an elevation only marks where the strip ends.",
+    "s": "Door tops sit 100 below the ceiling, at most 2 800 above the floor. Only the top row of",
     "x": 235.26,
     "y": 174.59,
     "size": 9.5,
     "rot": 0.0
    },
    {
-    "s": "Wall-to-wall sizes will move a little once the rooms are plastered and tiled. Our intent is to keep",
+    "s": "doors follows the ceiling, and its sizes are marked to suit. Measure on site.",
     "x": 235.26,
     "y": 166.87,
     "size": 9.5,
     "rot": 0.0
    },
    {
-    "s": "the module sizes and take up the difference in the end fillers. Happy to discuss alternatives.",
+    "s": "No ceiling heights are given. The line at the top of an elevation only marks where the strip ends.",
     "x": 235.26,
     "y": 159.15,
     "size": 9.5,
     "rot": 0.0
    },
    {
-    "s": "Plinths are recessed, 100 high; black in the kitchen.",
+    "s": "Wall-to-wall sizes will move a little once the rooms are plastered and tiled. Our intent is to keep",
+    "x": 235.26,
+    "y": 151.43,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
+    "s": "the module sizes and take up the difference in the end fillers. Happy to discuss alternatives.",
     "x": 235.26,
     "y": 143.71,
     "size": 9.5,
     "rot": 0.0
    },
    {
+    "s": "Plinths are recessed, 100 high; black in the kitchen.",
+    "x": 235.26,
+    "y": 128.27,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
     "s": "Openings for appliances are shown as voids.",
     "x": 235.26,
-    "y": 135.99,
+    "y": 120.55,
     "size": 9.5,
     "rot": 0.0
    },
    {
     "s": "Handles, hinges, drawer runners and internal fittings are open for your recommendation.",
     "x": 235.26,
-    "y": 128.27,
+    "y": 112.83,
     "size": 9.5,
     "rot": 0.0
    }
@@ -414,21 +428,21 @@
     "rot": 0.0
    },
    {
-    "s": "600 x 1240",
+    "s": "600 x to suit",
     "x": 116.8,
     "y": 209.93,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "600 x 1240",
+    "s": "600 x to suit",
     "x": 143.87,
     "y": 209.93,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "600 x 715",
+    "s": "600 x to suit",
     "x": 170.94,
     "y": 221.73,
     "size": 7.0,
@@ -449,7 +463,7 @@
     "rot": 0.0
    },
    {
-    "s": "500 x 715",
+    "s": "500 x to suit",
     "x": 236.36,
     "y": 221.73,
     "size": 7.0,
@@ -470,14 +484,14 @@
     "rot": 0.0
    },
    {
-    "s": "450 x 715",
+    "s": "450 x to suit",
     "x": 214.93,
     "y": 221.73,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "450 x 715",
+    "s": "450 x to suit",
     "x": 194.63,
     "y": 221.73,
     "size": 7.0,
@@ -673,7 +687,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 700",
+    "s": "door top",
     "x": 259.55,
     "y": 237.86,
     "size": 6.8,
@@ -701,7 +715,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 700",
+    "s": "to suit",
     "x": 91.31,
     "y": 177.0,
     "size": 8.5,
@@ -757,7 +771,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  3 240 long x 600 deep x 2 700 high\nStrip above to suit, measure on site",
+    "s": "Overall  3 240 long x 600 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -771,7 +785,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 700. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail.",
+    "s": "- Above the doors a strip set back 20, wall\n  colour, to suit, measure on site: by the\n  joiner or the builder, to your detail.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
@@ -780,70 +794,70 @@
    {
     "s": "- Grey opening in the tall unit = built-in\n  oven niche.",
     "x": 346.55,
-    "y": 186.86,
+    "y": 191.84,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Integrated extractor, 900 wide, housed\n  under the oak wall units.",
     "x": 346.55,
-    "y": 174.35,
+    "y": 179.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 161.84,
+    "y": 166.82,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
-    "y": 154.3,
+    "y": 159.28,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 131.83,
+    "y": 136.81,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 120.6,
+    "y": 125.58,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 112.94,
+    "y": 117.92,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 105.28,
+    "y": 110.25,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 97.61,
+    "y": 102.59,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Steel",
     "x": 355.57,
-    "y": 89.95,
+    "y": 94.93,
     "size": 7.0,
     "rot": 0.0
    },
@@ -895,28 +909,28 @@
     "rot": 0.0
    },
    {
-    "s": "600 x 715",
+    "s": "600 x to suit",
     "x": 237.3,
     "y": 221.78,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "600 x 715",
+    "s": "600 x to suit",
     "x": 115.6,
     "y": 221.78,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "600 x 715",
+    "s": "600 x to suit",
     "x": 142.64,
     "y": 221.78,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "600 x 715",
+    "s": "600 x to suit",
     "x": 210.25,
     "y": 221.78,
     "size": 7.0,
@@ -937,14 +951,14 @@
     "rot": 0.0
    },
    {
-    "s": "450 x 715",
+    "s": "450 x to suit",
     "x": 186.59,
     "y": 221.78,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "450 x 715",
+    "s": "450 x to suit",
     "x": 166.31,
     "y": 221.78,
     "size": 7.0,
@@ -1140,7 +1154,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 700",
+    "s": "door top",
     "x": 288.23,
     "y": 237.89,
     "size": 6.8,
@@ -1168,7 +1182,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 700",
+    "s": "to suit",
     "x": 62.64,
     "y": 177.06,
     "size": 8.5,
@@ -1224,7 +1238,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  4 520 long x 600 deep x 2 700 high\nStrip above to suit, measure on site",
+    "s": "Overall  4 520 long x 600 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -1238,7 +1252,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 700. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail.",
+    "s": "- Above the doors a strip set back 20, wall\n  colour, to suit, measure on site: by the\n  joiner or the builder, to your detail.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
@@ -1247,56 +1261,56 @@
    {
     "s": "- Window sits below the wall units.",
     "x": 346.55,
-    "y": 186.86,
+    "y": 191.84,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 179.33,
+    "y": 184.31,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
-    "y": 171.8,
+    "y": 176.77,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 149.32,
+    "y": 150.6,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 138.09,
+    "y": 139.37,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 130.43,
+    "y": 131.7,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 122.77,
+    "y": 124.04,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 115.11,
+    "y": 116.38,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1334,21 +1348,21 @@
     "rot": 0.0
    },
    {
-    "s": "600 x 2600",
+    "s": "600 x to suit",
     "x": 222.6,
     "y": 179.17,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "900 x 720",
+    "s": "900 x to suit",
     "x": 188.73,
     "y": 221.64,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "600 x 715",
+    "s": "600 x to suit",
     "x": 154.86,
     "y": 221.69,
     "size": 7.0,
@@ -1362,7 +1376,7 @@
     "rot": 0.0
    },
    {
-    "s": "500 x 715",
+    "s": "500 x to suit",
     "x": 130.02,
     "y": 221.69,
     "size": 7.0,
@@ -1495,7 +1509,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 700",
+    "s": "door top",
     "x": 246.09,
     "y": 237.83,
     "size": 6.8,
@@ -1523,7 +1537,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 700",
+    "s": "to suit",
     "x": 104.78,
     "y": 176.91,
     "size": 8.5,
@@ -1586,7 +1600,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  2 640 long x 610 deep x 2 700 high\nStrip above to suit, measure on site",
+    "s": "Overall  2 640 long x 610 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -1600,7 +1614,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 700. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail.",
+    "s": "- Above the doors a strip set back 20, wall\n  colour, to suit, measure on site: by the\n  joiner or the builder, to your detail.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
@@ -1609,56 +1623,56 @@
    {
     "s": "- Open void between the two full-height\n  panels = fridge-freezer space, 900 clear.",
     "x": 346.55,
-    "y": 186.86,
+    "y": 191.84,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 174.35,
+    "y": 179.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
-    "y": 166.82,
+    "y": 171.8,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 144.34,
+    "y": 149.32,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 133.11,
+    "y": 138.09,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 125.45,
+    "y": 130.43,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 117.79,
+    "y": 122.77,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 110.13,
+    "y": 115.11,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1911,14 +1925,14 @@
     "rot": 0.0
    },
    {
-    "s": "460 x 260",
+    "s": "460 x to suit",
     "x": 166.72,
     "y": 231.94,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "460 x 260",
+    "s": "460 x to suit",
     "x": 187.53,
     "y": 231.94,
     "size": 7.0,
@@ -1960,7 +1974,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 700",
+    "s": "door top",
     "x": 207.89,
     "y": 237.76,
     "size": 6.8,
@@ -1988,7 +2002,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 700",
+    "s": "to suit",
     "x": 142.97,
     "y": 176.72,
     "size": 8.5,
@@ -2044,7 +2058,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  950 long x 600 deep x 2 700 high\nStrip above to suit, measure on site",
+    "s": "Overall  950 long x 600 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -2072,7 +2086,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
     "y": 189.29,
     "size": 7.0,
@@ -2147,35 +2161,35 @@
     "rot": 0.0
    },
    {
-    "s": "480 x 2700",
+    "s": "480 x to suit",
     "x": 220.56,
     "y": 181.27,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "480 x 2700",
+    "s": "480 x to suit",
     "x": 198.85,
     "y": 181.27,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "480 x 1350",
+    "s": "480 x to suit",
     "x": 133.69,
     "y": 211.81,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "480 x 1350",
+    "s": "480 x to suit",
     "x": 155.41,
     "y": 211.81,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "480 x 1350",
+    "s": "480 x to suit",
     "x": 177.13,
     "y": 211.81,
     "size": 7.0,
@@ -2273,7 +2287,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "door top",
     "x": 241.38,
     "y": 242.28,
     "size": 6.8,
@@ -2301,7 +2315,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "to suit",
     "x": 109.48,
     "y": 179.0,
     "size": 8.5,
@@ -2357,7 +2371,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  2 430 long x 600 deep x 2 800 high\nStrip above to suit, measure on site",
+    "s": "Overall  2 430 long x 600 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -2385,14 +2399,14 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
+    "s": "- Above the doors a strip set back 20, wall\n  colour, to suit, measure on site: by the\n  joiner or the builder, to your detail. No\n  door taller than 2 700.",
     "x": 346.55,
     "y": 184.31,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
     "y": 161.84,
     "size": 7.0,
@@ -2467,14 +2481,14 @@
     "rot": 0.0
    },
    {
-    "s": "1000 x 800",
+    "s": "1000 x to suit",
     "x": 199.71,
     "y": 218.39,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "1000 x 800",
+    "s": "1000 x to suit",
     "x": 153.19,
     "y": 218.39,
     "size": 7.0,
@@ -2572,7 +2586,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 700",
+    "s": "door top",
     "x": 258.79,
     "y": 236.9,
     "size": 6.8,
@@ -2600,7 +2614,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 700",
+    "s": "to suit",
     "x": 92.01,
     "y": 174.19,
     "size": 8.5,
@@ -2656,7 +2670,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  3 100 long x 450 deep x 2 700 high\nStrip above to suit, measure on site",
+    "s": "Overall  3 100 long x 450 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -2684,7 +2698,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
     "y": 169.37,
     "size": 7.0,
@@ -2780,23 +2794,23 @@
     "rot": 0.0
    },
    {
-    "s": "400 x 300",
+    "s": "400 x to suit",
     "x": 175.75,
-    "y": 229.9,
+    "y": 232.23,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "400 x 300",
+    "s": "400 x to suit",
     "x": 194.42,
-    "y": 229.9,
+    "y": 232.23,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "400 x 300",
+    "s": "400 x to suit",
     "x": 157.08,
-    "y": 229.9,
+    "y": 232.23,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2850,23 +2864,23 @@
     "rot": 0.0
    },
    {
-    "s": "2 700",
+    "s": "door top",
     "x": 215.42,
-    "y": 236.83,
+    "y": 241.5,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "ceiling",
     "x": 215.42,
-    "y": 246.23,
+    "y": 247.87,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "to suit,\nmeasure on site",
-    "x": 220.08,
-    "y": 241.53,
+    "s": "strip to suit,\nmeasure on site",
+    "x": 228.48,
+    "y": 243.86,
     "size": 6.0,
     "rot": 0.0
    },
@@ -2878,9 +2892,9 @@
     "rot": 0.0
    },
    {
-    "s": "2 700",
+    "s": "to suit",
     "x": 135.38,
-    "y": 173.9,
+    "y": 176.23,
     "size": 8.5,
     "rot": 90.0
    },
@@ -2934,7 +2948,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  1 230 long x 440 deep x 2 700 high\nStrip above to suit, measure on site",
+    "s": "Overall  1 230 long x 440 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -2948,7 +2962,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 700. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail.",
+    "s": "- Above the doors a strip set back 20, wall\n  colour, to suit, measure on site: by the\n  joiner or the builder, to your detail.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
@@ -2957,49 +2971,49 @@
    {
     "s": "- 30 filler at the north (WC) wall.",
     "x": 346.55,
-    "y": 186.86,
+    "y": 191.84,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Back is stepped around the column: 290\n  deep for the first 605 at the left (south)\n  end, 440 deep for the rest.",
     "x": 346.55,
-    "y": 179.33,
+    "y": 184.31,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 161.84,
+    "y": 166.82,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
-    "y": 154.3,
+    "y": 159.28,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 131.83,
+    "y": 136.81,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 120.6,
+    "y": 125.58,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 112.94,
+    "y": 117.92,
     "size": 7.0,
     "rot": 0.0
    },
@@ -3072,35 +3086,35 @@
     "rot": 0.0
    },
    {
-    "s": "480 x 400",
+    "s": "480 x to suit",
     "x": 132.73,
     "y": 233.61,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "480 x 400",
+    "s": "480 x to suit",
     "x": 154.25,
     "y": 233.61,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "480 x 400",
+    "s": "480 x to suit",
     "x": 175.78,
     "y": 233.61,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "480 x 400",
+    "s": "480 x to suit",
     "x": 197.3,
     "y": 233.61,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "480 x 400",
+    "s": "480 x to suit",
     "x": 218.82,
     "y": 233.61,
     "size": 7.0,
@@ -3170,7 +3184,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "door top",
     "x": 240.79,
     "y": 242.51,
     "size": 6.8,
@@ -3198,7 +3212,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "to suit",
     "x": 110.09,
     "y": 179.8,
     "size": 8.5,
@@ -3247,7 +3261,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  2 430 long x 620 deep x 2 800 high\nStrip above to suit, measure on site",
+    "s": "Overall  2 430 long x 620 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -3275,14 +3289,14 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
+    "s": "- Above the doors a strip set back 20, wall\n  colour, to suit, measure on site: by the\n  joiner or the builder, to your detail. No\n  door taller than 2 700.",
     "x": 346.55,
     "y": 184.31,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
     "y": 161.84,
     "size": 7.0,
@@ -3378,28 +3392,28 @@
     "rot": 0.0
    },
    {
-    "s": "480 x 400",
+    "s": "480 x to suit",
     "x": 143.37,
     "y": 233.48,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "480 x 400",
+    "s": "480 x to suit",
     "x": 164.97,
     "y": 233.48,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "480 x 400",
+    "s": "480 x to suit",
     "x": 186.58,
     "y": 233.48,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "480 x 400",
+    "s": "480 x to suit",
     "x": 208.18,
     "y": 233.48,
     "size": 7.0,
@@ -3462,7 +3476,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "door top",
     "x": 230.23,
     "y": 242.41,
     "size": 6.8,
@@ -3490,7 +3504,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "to suit",
     "x": 120.64,
     "y": 179.47,
     "size": 8.5,
@@ -3539,7 +3553,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  1 950 long x 600 deep x 2 800 high\nStrip above to suit, measure on site",
+    "s": "Overall  1 950 long x 600 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -3560,14 +3574,14 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
+    "s": "- Above the doors a strip set back 20, wall\n  colour, to suit, measure on site: by the\n  joiner or the builder, to your detail. No\n  door taller than 2 700.",
     "x": 346.55,
     "y": 191.84,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
     "y": 169.37,
     "size": 7.0,
@@ -3663,28 +3677,28 @@
     "rot": 0.0
    },
    {
-    "s": "480 x 400",
+    "s": "480 x to suit",
     "x": 208.18,
     "y": 233.48,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "480 x 400",
+    "s": "480 x to suit",
     "x": 186.58,
     "y": 233.48,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "480 x 400",
+    "s": "480 x to suit",
     "x": 143.37,
     "y": 233.48,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "480 x 400",
+    "s": "480 x to suit",
     "x": 164.97,
     "y": 233.48,
     "size": 7.0,
@@ -3747,7 +3761,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "door top",
     "x": 230.23,
     "y": 242.41,
     "size": 6.8,
@@ -3775,7 +3789,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "to suit",
     "x": 120.64,
     "y": 179.47,
     "size": 8.5,
@@ -3824,7 +3838,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  1 950 long x 600 deep x 2 800 high\nStrip above to suit, measure on site",
+    "s": "Overall  1 950 long x 600 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -3845,14 +3859,14 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops at 2 800. Above them a strip set\n  back 20, wall colour, to suit, measure on\n  site: by the joiner or the builder, to\n  your detail. No door taller than 2 700.",
+    "s": "- Above the doors a strip set back 20, wall\n  colour, to suit, measure on site: by the\n  joiner or the builder, to your detail. No\n  door taller than 2 700.",
     "x": 346.55,
     "y": 191.84,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
     "y": 169.37,
     "size": 7.0,
@@ -3920,42 +3934,42 @@
     "rot": 0.0
    },
    {
-    "s": "515 x 710",
+    "s": "515 x to suit",
     "x": 164.75,
     "y": 226.24,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "515 x 710",
+    "s": "515 x to suit",
     "x": 211.36,
     "y": 226.24,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "515 x 710",
+    "s": "515 x to suit",
     "x": 234.66,
     "y": 226.24,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "515 x 710",
+    "s": "515 x to suit",
     "x": 118.15,
     "y": 226.24,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "515 x 710",
+    "s": "515 x to suit",
     "x": 141.45,
     "y": 226.24,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "515 x 710",
+    "s": "515 x to suit",
     "x": 188.05,
     "y": 226.24,
     "size": 7.0,
@@ -4067,7 +4081,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "door top",
     "x": 257.71,
     "y": 242.28,
     "size": 6.8,
@@ -4095,7 +4109,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "to suit",
     "x": 93.15,
     "y": 178.97,
     "size": 8.5,
@@ -4158,7 +4172,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  3 150 long x 600 deep x 2 800 high\nStrip above to suit, measure on site",
+    "s": "Overall  3 150 long x 600 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -4193,7 +4207,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Top boxes: matt white push-to-open doors\n  up to the 2 800 line. Their underside is\n  the en-suite door head.",
+    "s": "- Top boxes: matt white push-to-open doors\n  up to the door line. Their underside is\n  the en-suite door head.",
     "x": 346.55,
     "y": 177.92,
     "size": 7.0,
@@ -4207,7 +4221,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
     "y": 148.05,
     "size": 7.0,
@@ -4289,42 +4303,42 @@
     "rot": 0.0
    },
    {
-    "s": "515 x 710",
+    "s": "515 x to suit",
     "x": 188.14,
     "y": 226.24,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "515 x 710",
+    "s": "515 x to suit",
     "x": 141.54,
     "y": 226.24,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "515 x 710",
+    "s": "515 x to suit",
     "x": 118.24,
     "y": 226.24,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "515 x 710",
+    "s": "515 x to suit",
     "x": 234.75,
     "y": 226.24,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "515 x 710",
+    "s": "515 x to suit",
     "x": 211.45,
     "y": 226.24,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "515 x 710",
+    "s": "515 x to suit",
     "x": 164.84,
     "y": 226.24,
     "size": 7.0,
@@ -4513,7 +4527,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "door top",
     "x": 257.71,
     "y": 242.28,
     "size": 6.8,
@@ -4541,7 +4555,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "to suit",
     "x": 93.15,
     "y": 178.97,
     "size": 8.5,
@@ -4597,7 +4611,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  3 150 long x 600 deep x 2 800 high\nStrip above to suit, measure on site",
+    "s": "Overall  3 150 long x 600 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -4632,58 +4646,58 @@
     "rot": 0.0
    },
    {
-    "s": "- Top boxes: matt white push-to-open doors\n  up to the 2 800 line, same as the west\n  run.",
+    "s": "- Top boxes: matt white push-to-open doors\n  up to the door line, same as the west run.",
     "x": 346.55,
     "y": 166.82,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
-    "y": 149.32,
+    "y": 154.3,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 126.85,
+    "y": 131.83,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 115.62,
+    "y": 120.6,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 107.96,
+    "y": 112.94,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 100.3,
+    "y": 105.28,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 92.63,
+    "y": 97.61,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "LED strip",
     "x": 355.57,
-    "y": 84.97,
+    "y": 89.95,
     "size": 7.0,
     "rot": 0.0
    },
@@ -5242,7 +5256,7 @@
     "rot": 0.0
    },
    {
-    "s": "450 x 845",
+    "s": "450 x to suit",
     "x": 212.11,
     "y": 221.89,
     "size": 7.0,
@@ -5312,7 +5326,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "door top",
     "x": 234.26,
     "y": 241.52,
     "size": 6.8,
@@ -5340,7 +5354,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "to suit",
     "x": 116.54,
     "y": 176.32,
     "size": 8.5,
@@ -5396,7 +5410,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  2 040 long x 450 deep x 2 800 high\nStrip above to suit, measure on site",
+    "s": "Overall  2 040 long x 450 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -5438,7 +5452,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
     "y": 169.24,
     "size": 7.0,
@@ -5513,7 +5527,7 @@
     "rot": 0.0
    },
    {
-    "s": "450 x 2700",
+    "s": "450 x to suit",
     "x": 183.0,
     "y": 181.43,
     "size": 7.0,
@@ -5534,14 +5548,14 @@
     "rot": 0.0
    },
    {
-    "s": "500 x 1300",
+    "s": "500 x to suit",
     "x": 138.97,
     "y": 213.04,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "500 x 1300",
+    "s": "500 x to suit",
     "x": 161.55,
     "y": 213.04,
     "size": 7.0,
@@ -5618,7 +5632,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "door top",
     "x": 236.74,
     "y": 242.33,
     "size": 6.8,
@@ -5646,7 +5660,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "to suit",
     "x": 114.13,
     "y": 179.17,
     "size": 8.5,
@@ -5702,7 +5716,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  2 230 long x 580 deep x 2 800 high\nStrip above to suit, measure on site",
+    "s": "Overall  2 230 long x 580 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -5716,7 +5730,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
@@ -5777,21 +5791,21 @@
     "rot": 0.0
    },
    {
-    "s": "575 x 2700",
+    "s": "575 x to suit",
     "x": 174.79,
     "y": 183.03,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "335 x 950",
+    "s": "335 x to suit",
     "x": 209.8,
     "y": 221.81,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "335 x 950",
+    "s": "335 x to suit",
     "x": 194.95,
     "y": 221.81,
     "size": 7.0,
@@ -5868,7 +5882,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "door top",
     "x": 228.3,
     "y": 242.79,
     "size": 6.8,
@@ -5896,7 +5910,7 @@
     "rot": 0.0
    },
    {
-    "s": "2 800",
+    "s": "to suit",
     "x": 122.6,
     "y": 180.81,
     "size": 8.5,
@@ -5952,7 +5966,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  1 900 long x 700 deep x 2 800 high\nStrip above to suit, measure on site",
+    "s": "Overall  1 900 long x 700 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -5973,7 +5987,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Doors assume at least 20 clear above the\n  door line. If the ceiling is lower, the\n  door heights reduce: please confirm before\n  manufacture.",
+    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
     "x": 346.55,
     "y": 201.8,
     "size": 7.0,

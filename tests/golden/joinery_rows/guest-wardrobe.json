@@ -27,7 +27,8 @@
    12.4795,
    3.865,
    6.1105
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "guest-wardrobe",
@@ -57,7 +58,8 @@
    12.9595,
    3.865,
    6.1105
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "guest-wardrobe",
@@ -87,7 +89,8 @@
    13.4395,
    3.865,
    6.1105
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "guest-wardrobe",
@@ -117,7 +120,8 @@
    13.9195,
    3.865,
    6.1105
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "guest-wardrobe",
@@ -192,7 +196,8 @@
    13.951,
    4.446,
    6.112
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "guest-wardrobe",
@@ -206,7 +211,7 @@
    3.3,
    12.021,
    4.446,
-   6.112
+   6.212
   ],
   "top": "to suit"
  },
@@ -238,7 +243,8 @@
    13.951,
    3.865,
    6.1105
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "guest-wardrobe",
@@ -252,9 +258,9 @@
    6.112,
    13.951,
    3.868,
-   6.112
+   6.212
   ],
   "top": "to suit",
-  "min_clear_above": 0.02
+  "strip_height": 0.1
  }
 ]

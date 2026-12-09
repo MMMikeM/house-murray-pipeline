@@ -14,7 +14,6 @@
   ]
  },
  "depth": 440,
- "door_top": 2700,
  "back_steps": [
   {
    "from": 0,
@@ -39,7 +38,7 @@
     {
      "face": "doors",
      "bottom": 2400,
-     "top": 2700
+     "top": "door top"
     }
    ]
   },
@@ -54,7 +53,7 @@
     {
      "face": "doors",
      "bottom": 2400,
-     "top": 2700
+     "top": "door top"
     }
    ]
   },
@@ -69,7 +68,7 @@
     {
      "face": "doors",
      "bottom": 2400,
-     "top": 2700
+     "top": "door top"
     }
    ]
   }

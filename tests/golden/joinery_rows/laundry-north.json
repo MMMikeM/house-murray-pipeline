@@ -27,7 +27,8 @@
    9.6485,
    6.119,
    6.1105
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "laundry-north",
@@ -42,7 +43,8 @@
    9.65,
    6.8,
    6.112
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "laundry-north",
@@ -57,7 +59,8 @@
    9.9835,
    6.119,
    6.1105
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "laundry-north",
@@ -72,7 +75,8 @@
    9.985,
    6.8,
    6.112
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "laundry-north",
@@ -87,7 +91,8 @@
    10.3185,
    6.119,
    6.1105
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "laundry-north",
@@ -102,7 +107,8 @@
    10.32,
    6.8,
    6.112
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "laundry-north",
@@ -117,7 +123,8 @@
    9.0735,
    6.119,
    6.1105
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "laundry-north",
@@ -132,7 +139,8 @@
    10.35,
    6.119,
    6.1105
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "laundry-north",
@@ -161,9 +169,9 @@
    6.112,
    10.35,
    6.122,
-   6.112
+   6.212
   ],
   "top": "to suit",
-  "min_clear_above": 0.02
+  "strip_height": 0.1
  }
 ]

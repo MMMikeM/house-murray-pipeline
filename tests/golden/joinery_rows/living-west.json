@@ -57,7 +57,8 @@
    0.85,
    0.7585,
    2.7985
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "living-west",
@@ -72,7 +73,8 @@
    0.831,
    0.76,
    2.8
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "living-west",
@@ -117,7 +119,8 @@
    0.85,
    1.2385,
    2.7985
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "living-west",
@@ -132,7 +135,8 @@
    0.831,
    1.24,
    2.8
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "living-west",
@@ -177,7 +181,8 @@
    0.85,
    1.7185,
    2.7985
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "living-west",
@@ -192,7 +197,8 @@
    0.831,
    1.72,
    2.8
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "living-west",
@@ -207,7 +213,8 @@
    0.85,
    2.1985,
    2.7985
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "living-west",
@@ -222,7 +229,8 @@
    0.831,
    2.2,
    2.8
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "living-west",
@@ -237,7 +245,8 @@
    0.85,
    2.6785,
    2.7985
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "living-west",
@@ -252,7 +261,8 @@
    0.831,
    2.66,
    2.8
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "living-west",
@@ -372,7 +382,8 @@
    0.85,
    0.2785,
    2.7985
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "living-west",
@@ -386,7 +397,7 @@
    0.0,
    0.831,
    2.68,
-   2.8
+   2.9
   ],
   "top": "to suit"
  },
@@ -402,9 +413,9 @@
    2.8,
    0.83,
    2.68,
-   2.8
+   2.9
   ],
   "top": "to suit",
-  "min_clear_above": 0.02
+  "strip_height": 0.1
  }
 ]

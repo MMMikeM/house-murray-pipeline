@@ -33,7 +33,7 @@
      "face": "doors",
      "hinge": "left",
      "bottom": 1500,
-     "top": 2800,
+     "top": "door top",
      "depth": 350
     }
    ]
@@ -51,7 +51,7 @@
      "face": "doors",
      "hinge": "right",
      "bottom": 1500,
-     "top": 2800,
+     "top": "door top",
      "depth": 350
     }
    ]
@@ -63,7 +63,7 @@
      "face": "doors",
      "hinge": "left",
      "bottom": 100,
-     "top": 2800
+     "top": "door top"
     }
    ]
   }

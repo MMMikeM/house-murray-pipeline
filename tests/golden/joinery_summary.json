@@ -9,7 +9,7 @@
  },
  "family-bath": {
   "D": 0.445,
-  "H": 2.8,
+  "H": "to suit",
   "W": 2.04,
   "fronts": 6,
   "id": "family-bath",
@@ -17,7 +17,7 @@
  },
  "guest-wardrobe": {
   "D": 0.6,
-  "H": 2.8,
+  "H": "to suit",
   "W": 1.95,
   "fronts": 8,
   "id": "guest-wardrobe",
@@ -25,7 +25,7 @@
  },
  "hall-cupboard": {
   "D": 0.44,
-  "H": 2.7,
+  "H": "to suit",
   "W": 1.23,
   "fronts": 6,
   "id": "hall-cupboard",
@@ -33,7 +33,7 @@
  },
  "kids-wardrobe": {
   "D": 0.6,
-  "H": 2.8,
+  "H": "to suit",
   "W": 1.95,
   "fronts": 8,
   "id": "kids-wardrobe",
@@ -41,7 +41,7 @@
  },
  "kitchen-east": {
   "D": 0.61,
-  "H": 2.7,
+  "H": "to suit",
   "W": 2.644,
   "fronts": 10,
   "id": "kitchen-east",
@@ -57,7 +57,7 @@
  },
  "kitchen-north": {
   "D": 0.6,
-  "H": 2.699,
+  "H": "to suit",
   "W": 4.52,
   "fronts": 16,
   "id": "kitchen-north",
@@ -65,7 +65,7 @@
  },
  "kitchen-west": {
   "D": 0.6,
-  "H": 2.7,
+  "H": "to suit",
   "W": 3.244,
   "fronts": 20,
   "id": "kitchen-west",
@@ -73,7 +73,7 @@
  },
  "laundry-north": {
   "D": 0.7,
-  "H": 2.8,
+  "H": "to suit",
   "W": 1.9,
   "fronts": 3,
   "id": "laundry-north",
@@ -81,7 +81,7 @@
  },
  "laundry-west": {
   "D": 0.58,
-  "H": 2.8,
+  "H": "to suit",
   "W": 2.23,
   "fronts": 5,
   "id": "laundry-west",
@@ -89,7 +89,7 @@
  },
  "living-west": {
   "D": 0.6,
-  "H": 2.8,
+  "H": "to suit",
   "W": 2.43,
   "fronts": 8,
   "id": "living-west",
@@ -97,7 +97,7 @@
  },
  "media-wall": {
   "D": 0.45,
-  "H": 2.7,
+  "H": "to suit",
   "W": 3.1,
   "fronts": 7,
   "id": "media-wall",
@@ -105,7 +105,7 @@
  },
  "mudroom-bench": {
   "D": 0.6,
-  "H": 2.699,
+  "H": "to suit",
   "W": 0.95,
   "fronts": 3,
   "id": "mudroom-bench",
@@ -113,7 +113,7 @@
  },
  "office-cupboards": {
   "D": 0.62,
-  "H": 2.8,
+  "H": "to suit",
   "W": 2.43,
   "fronts": 10,
   "id": "office-cupboards",
@@ -121,7 +121,7 @@
  },
  "walk-in-east": {
   "D": 0.6,
-  "H": 2.799,
+  "H": "to suit",
   "W": 3.152,
   "fronts": 18,
   "id": "walk-in-east",
@@ -129,7 +129,7 @@
  },
  "walk-in-west": {
   "D": 0.6,
-  "H": 2.799,
+  "H": "to suit",
   "W": 3.152,
   "fronts": 6,
   "id": "walk-in-west",

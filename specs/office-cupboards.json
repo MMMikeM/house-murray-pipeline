@@ -23,31 +23,31 @@
    "width": 480,
    "face": "doors",
    "hinge": "left",
-   "top_door": 400
+   "main_top": 2400
   },
   {
    "width": 480,
    "face": "doors",
    "hinge": "right",
-   "top_door": 400
+   "main_top": 2400
   },
   {
    "width": 480,
    "face": "doors",
    "hinge": "left",
-   "top_door": 400
+   "main_top": 2400
   },
   {
    "width": 480,
    "face": "doors",
    "hinge": "right",
-   "top_door": 400
+   "main_top": 2400
   },
   {
    "width": 480,
    "face": "doors",
    "hinge": "right",
-   "top_door": 400
+   "main_top": 2400
   }
  ],
  "finish": {

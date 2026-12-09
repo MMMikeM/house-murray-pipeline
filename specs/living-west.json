@@ -36,7 +36,7 @@
     {
      "face": "doors",
      "bottom": 1450,
-     "top": 2800
+     "top": "door top"
     }
    ]
   },
@@ -57,7 +57,7 @@
     {
      "face": "doors",
      "bottom": 1450,
-     "top": 2800
+     "top": "door top"
     }
    ]
   },
@@ -78,7 +78,7 @@
     {
      "face": "doors",
      "bottom": 1450,
-     "top": 2800
+     "top": "door top"
     }
    ]
   },
@@ -88,7 +88,7 @@
     {
      "face": "doors",
      "bottom": 100,
-     "top": 2800
+     "top": "door top"
     }
    ]
   },
@@ -98,7 +98,7 @@
     {
      "face": "doors",
      "bottom": 100,
-     "top": 2800
+     "top": "door top"
     }
    ]
   }

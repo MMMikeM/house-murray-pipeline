@@ -31,7 +31,7 @@
     {
      "face": "doors",
      "bottom": 1955,
-     "top": 2800,
+     "top": "door top",
      "name": "FB Tall Unit Door High 1"
     }
    ]

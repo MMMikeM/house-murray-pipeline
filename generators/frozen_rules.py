@@ -16,9 +16,8 @@ TOL = 0.001
 # A break this close to its rule is left alone in the frozen rows: it resolves when the run is generated.
 RESOLVES_ON_PORT = 0.003
 SAME_PLANE = 0.003
-# Design door tops of the runs not yet ported; each moves into its spec as `door_top`. The island has no door line and is not checked.
-DOOR_TOP = {'kitchen-west': 2.700, 'kitchen-north': 2.700, 'kitchen-east': 2.700, 'mudroom-bench': 2.700,
-            'media-wall': 2.800, 'walk-in-west': 2.800, 'walk-in-east': 2.800}
+# The runs not yet ported that have a door line with a strip above it. The island and the vanities have none.
+WITH_DOOR_LINE = ('kitchen-west', 'kitchen-north', 'kitchen-east', 'mudroom-bench', 'media-wall', 'walk-in-west', 'walk-in-east')
 # as joinery_sheets.PROJ: the horizontal and the depth of a box for each facing
 ACROSS = {'N': lambda b: (b[0], b[3]), 'S': lambda b: (-b[3], -b[0]), 'W': lambda b: (b[1], b[4]), 'E': lambda b: (-b[4], -b[1])}
 AWAY = {'N': lambda b: (b[1], b[4]), 'S': lambda b: (-b[4], -b[1]), 'W': lambda b: (-b[3], -b[0]), 'E': lambda b: (b[0], b[3])}
@@ -60,12 +59,12 @@ def frozen_breaks(run, rows, sheet):
         low = min(fronts, key=lambda p: p['z'][0])
         if abs(low['z'][0] - G.GAP / 2 - G.PLINTH) > TOL:
             out.append(('plinth', f"the lowest front starts {mm(low['z'][0] - G.GAP / 2)} above the floor", [low['r']], abs(low['z'][0] - G.GAP / 2 - G.PLINTH)))
-    if fronts and run in DOOR_TOP:
-        door_top = DOOR_TOP[run]
+    if fronts and run in WITH_DOOR_LINE:
+        door_top = G.DOOR_TOP_MAX          # the rule at the reference ceiling the drawings are made for
         high = max(fronts, key=lambda p: p['z'][1])
         if abs(high['z'][1] + G.GAP / 2 - door_top) > TOL:
             out.append(('door top', f"the highest front tops out at {mm(high['z'][1] + G.GAP / 2)}, not {mm(door_top)}", [high['r']], abs(high['z'][1] + G.GAP / 2 - door_top)))
-    if fronts and run in DOOR_TOP and not any(p['r']['kind'] == 'strip' for p in view):
+    if fronts and run in WITH_DOOR_LINE and not any(p['r']['kind'] == 'strip' for p in view):
         out.append(('strip', 'no strip above the door tops', [], None))
     face = min((p['d'][0] for p in fronts), default=None)
     for p in view:
