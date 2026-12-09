@@ -4,6 +4,7 @@
     joinery_builder.build(r'<repo>')                          # every zone as modelled: no ceiling moves
     joinery_builder.build(r'<repo>', 2.9, {'kitchen': 2.7})   # every zone at 2.9 above its floor, the kitchen at 2.7
     joinery_builder.build(r'<repo>', zones={'hall': 2.8})     # the hall at 2.8, the rest as modelled
+    joinery_builder.build(r'<repo>', open={'kitchen-north': True, 'kitchen-west front 3': 60})   # fronts open for a render
     joinery_builder.replaced_faces(r'<repo>')                 # what else lives in the hand-made meshes the runs replace
     joinery_builder.split_non_joinery(r'<repo>')              # what the split would do; dry_run=False to do it
 
@@ -19,7 +20,11 @@ None of this is a dimension; the drawings never see these ceilings.
 
 build() returns, and prints, per run the ceiling, door top and strip that result, and every clash or miss.
 
-Each run is one object, 'JG <run>'. A rebuild replaces only its mesh, so the object keeps every collection it was put in; a
+Each run is an object, 'JG <run>', with children: its solid carcasses ('JG <run> carcass', hidden from renders, kept for the
+plan cut), the same carcasses as 18 mm panels with shelves ('JG <run> panels', render only), and each front on its own
+('<run> front <n>', numbered as generators/render_fronts.py says), its origin on its hinge axis, with a drawer box behind a
+drawer front. build(..., open={...}) opens fronts for a render: doors 90 degrees, flaps 100, drawers 400 out by default;
+every other front is closed. A rebuild replaces only meshes, so every object keeps the collections it was put in; a
 new one goes into '<Room> - Joinery' (made under '<Room>' if missing) and into 'Joinery (generated)', an index. The view
 layer's exclude flags are never touched. A material tagged with a finish role (finish_role) in the run's collections takes
 the place of the render material it stands for, so a rebuild keeps the room's look. Ceilings are set to absolute heights,
@@ -148,22 +153,20 @@ def role_materials(collections):
     return found
 
 
-def run_object(name, rows, room):
-    """One mesh per run, a box per row, a material slot per render material. An object already in the file keeps its place: only
-    its mesh is replaced, so the collections it was put in stay. A new one goes into '<room> - Joinery'. Returns the materials
-    missing from the file."""
+def mesh_object(name, boxes, collections, roles, origin=(0.0, 0.0, 0.0)):
+    """An object of boxes ((x0, y0, z0, x1, y1, z1), render material), its mesh relative to origin, a material slot per material.
+    One already in the file keeps its place and collections: only its mesh is replaced. A new one is linked into collections
+    and the index. Returns the object and the materials missing from the file."""
     o = bpy.data.objects.get(name)
-    collections = list(o.users_collection) if o else [room_collection(room)]
-    roles = role_materials(collections)
-    materials = sorted({r['m'] for r in rows})
+    materials = sorted({m for _, m in boxes})
     me, bm = bpy.data.meshes.new(name), bmesh.new()
-    for r in rows:
-        if r['kind'] == 'opening': continue          # an appliance opening is a void, not a box
-        x0, y0, z0, x1, y1, z1 = r['b']
+    ox, oy, oz = origin
+    for (x0, y0, z0, x1, y1, z1), m in boxes:
         if min(x1 - x0, y1 - y0, z1 - z0) < 1e-5: continue
+        x0, x1, y0, y1, z0, z1 = x0 - ox, x1 - ox, y0 - oy, y1 - oy, z0 - oz, z1 - oz
         vs = [bm.verts.new(p) for p in ((x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1))]
         for f in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
-            bm.faces.new([vs[i] for i in f]).material_index = materials.index(r['m'])
+            bm.faces.new([vs[i] for i in f]).material_index = materials.index(m)
     bm.to_mesh(me); bm.free()
     chosen = [roles.get(m) or bpy.data.materials.get(m) for m in materials]
     for m in chosen: me.materials.append(m)
@@ -177,8 +180,68 @@ def run_object(name, rows, room):
         o = bpy.data.objects.new(name, me)
         for c in collections: c.objects.link(o)
         index = bpy.data.collections.get(INDEX)
-        if index: index.objects.link(o)
-    return [m for m, c in zip(materials, chosen) if c is None]
+        if index and index not in collections: index.objects.link(o)
+    return o, [m for m, c in zip(materials, chosen) if c is None]
+
+
+def child_of(o, parent):
+    o.parent = parent
+    o.matrix_parent_inverse = Matrix.Identity(4)
+
+
+def set_open(o, at, move):
+    """Places a front object: its origin at its pivot, turned or slid by move (closed when move is None)."""
+    o.rotation_mode = 'AXIS_ANGLE'
+    o.rotation_axis_angle = (0.0, 0.0, 0.0, 1.0)
+    o.location = at
+    if move is None: return
+    if move[0] == 'turn':
+        o.rotation_axis_angle = (move[2], *move[1])
+    else:
+        o.location = tuple(a + d for a, d in zip(at, move[1]))
+
+
+def build_run(run, rows, room, open_fronts):
+    """A run's objects: 'JG <run>' (everything drawn but the fronts and carcasses), 'JG <run> carcass' (the solid carcasses,
+    for the plan cut only: not rendered), 'JG <run> panels' (the carcasses as 18 mm panels with shelves: render only), and a
+    child object per front, '<run> front <n>', on its pivot, opened as open_fronts says, with its drawer box (render only)
+    as its child. Returns (report lines, missing materials)."""
+    import render_fronts as F
+    o = bpy.data.objects.get(f'JG {run}')
+    collections = list(o.users_collection) if o else [room_collection(room)]
+    roles = role_materials(collections)
+    pieces = F.split(run, rows)
+    as_boxes = lambda rs: [(r['b'], r['m']) for r in rs if r['kind'] != 'opening']     # an appliance opening is a void
+    body, missing = mesh_object(f'JG {run}', as_boxes(pieces['body']), collections, roles)
+    collections = list(body.users_collection)
+    section, more = mesh_object(f'JG {run} carcass', as_boxes(pieces['section']), collections, roles)
+    section.hide_render, section.hide_viewport, section['section_keep'] = True, True, True
+    panels, extra = mesh_object(f'JG {run} panels', pieces['panels'], collections, roles)
+    panels['render_only'] = True
+    missing += more + extra
+    for piece in (section, panels): child_of(piece, body)
+    names, lines = set(), []
+    for f in pieces['fronts']:
+        row, at = f['row'], f['pivot']
+        front, extra = mesh_object(f['name'], [(row['b'], row['m'])], collections, roles, origin=at)
+        missing += extra
+        child_of(front, body)
+        amount = open_fronts.get(f['name'], open_fronts.get(run))
+        move = None if amount in (None, False) else F.motion(row, None if amount is True else amount / 1000 if row.get('face') == 'drawers' else amount)
+        set_open(front, at, move)
+        names.add(f['name'])
+        if f['drawer']:
+            box, extra = mesh_object(f"{f['name']} box", f['drawer'], collections, roles, origin=at)
+            box['render_only'] = True
+            child_of(box, front)
+            box.location, missing = (0.0, 0.0, 0.0), missing + extra
+            names.add(f"{f['name']} box")
+        how = {'left': 'door, hinge left', 'right': 'door, hinge right', 'top': 'flap'}.get(row.get('hinge'), row.get('face'))
+        lines.append(f"{f['name']}: {how}, {mm(row['b'][5] - row['b'][2])} high at {', '.join(mm(v) for v in row['b'][:3])}"
+                     + ('' if move is None else ', open'))
+    for stale in [x for x in bpy.data.objects if x.name.startswith(f'{run} front ') and x.name not in names]:
+        bpy.data.objects.remove(stale, do_unlink=True)
+    return lines, missing
 
 
 def run_report(run, zone, height, source, door_top, floor, rows, found):
@@ -196,9 +259,10 @@ def run_report(run, zone, height, source, door_top, floor, rows, found):
     return lines
 
 
-def build(repo, default=None, zones=None):
+def build(repo, default=None, zones=None, open=None):
     """default: the ceiling of every zone, metres above its finished floor; zones: {zone: ceiling} where it differs.
-    A zone given neither stays as modelled."""
+    A zone given neither stays as modelled. open: {run or front name: True for the default opening, or degrees for a door or
+    flap, or millimetres for a drawer}; a front's own entry wins over its run's. Every front not named is closed."""
     sys.path.insert(0, os.path.join(repo, 'generators'))
     import joinery_rows, to_suit, model_assumptions as M
     zone_ceilings = M.ceilings(default, zones, M.render_ceilings())
@@ -231,7 +295,8 @@ def build(repo, default=None, zones=None):
         height, source = run_ceiling[run]
         door_top = joinery_rows.door_top(spec, height) if spec['type'] in joinery_rows.TYPES_WITH_DOOR_TOP else None
         report += run_report(run, zone, height, source, door_top, joinery_rows.finished_floor(spec), rows, found)
-        report += [f'{run}: no material {m} in the file' for m in run_object(f'JG {run}', rows, spec['room'])]
+        fronts, missing = build_run(run, rows, spec['room'], open or {})
+        report += [f'{run}: no material {m} in the file' for m in sorted(set(missing))] + fronts
         report.append(f"{run}: JG {run} is in {', '.join(c.name for c in bpy.data.objects[f'JG {run}'].users_collection)}")
     for line in report: print(line)
     return report

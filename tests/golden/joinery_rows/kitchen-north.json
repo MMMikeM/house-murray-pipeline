@@ -43,6 +43,7 @@
    7.114,
    0.3985
   ],
+  "face": "drawers",
   "out": [
    0.0,
    -1.0
@@ -77,6 +78,7 @@
    7.114,
    0.6185
   ],
+  "face": "drawers",
   "out": [
    0.0,
    -1.0
@@ -111,6 +113,7 @@
    7.114,
    0.8585
   ],
+  "face": "drawers",
   "out": [
    0.0,
    -1.0
@@ -146,6 +149,7 @@
    2.7985
   ],
   "height": "to suit",
+  "face": "doors",
   "out": [
    0.0,
    -1.0
@@ -198,6 +202,7 @@
    2.7985
   ],
   "height": "to suit",
+  "face": "doors",
   "out": [
    0.0,
    -1.0
@@ -234,11 +239,13 @@
    7.114,
    0.8585
   ],
+  "face": "doors",
   "out": [
    0.0,
    -1.0
   ],
-  "hinge": "left"
+  "hinge": "left",
+  "fixture": "sink"
  },
  {
   "run": "kitchen-north",
@@ -254,11 +261,13 @@
    7.114,
    0.8585
   ],
+  "face": "doors",
   "out": [
    0.0,
    -1.0
   ],
-  "hinge": "right"
+  "hinge": "right",
+  "fixture": "sink"
  },
  {
   "run": "kitchen-north",
@@ -290,6 +299,7 @@
    2.7985
   ],
   "height": "to suit",
+  "face": "doors",
   "out": [
    0.0,
    -1.0
@@ -311,6 +321,7 @@
    2.7985
   ],
   "height": "to suit",
+  "face": "doors",
   "out": [
    0.0,
    -1.0
@@ -347,6 +358,7 @@
    7.114,
    0.8585
   ],
+  "face": "doors",
   "out": [
    0.0,
    -1.0
@@ -383,6 +395,7 @@
    2.7985
   ],
   "height": "to suit",
+  "face": "doors",
   "out": [
    0.0,
    -1.0
@@ -419,6 +432,7 @@
    7.114,
    0.3985
   ],
+  "face": "drawers",
   "out": [
    0.0,
    -1.0
@@ -453,6 +467,7 @@
    7.114,
    0.6185
   ],
+  "face": "drawers",
   "out": [
    0.0,
    -1.0
@@ -487,6 +502,7 @@
    7.114,
    0.8585
   ],
+  "face": "drawers",
   "out": [
    0.0,
    -1.0
@@ -522,6 +538,7 @@
    2.7985
   ],
   "height": "to suit",
+  "face": "doors",
   "out": [
    0.0,
    -1.0

@@ -296,6 +296,14 @@ def tiered_parts(spec, ceiling):
         for u0, u1 in plinths:
             part('plinth', names['plinth'], PLINTH_FINISH, (u0, u1), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
 
+    def under_fixture(m, unit):
+        """Whether the unit is in the stack under the module's hob or sink: from the floor up to the first gap."""
+        if 'fixture' not in m: return False
+        for (u, _, top), (_, bottom, _) in zip(m['built'], m['built'][1:] + [(None, None, None)]):
+            if u is unit: return True
+            if bottom is None or abs(bottom - top) > 1e-9: return False
+        return False
+
     for m in modules:
         for unit, bottom, top in m['built']:
             back, face = back_of(unit), unit['face']
@@ -314,7 +322,7 @@ def tiered_parts(spec, ceiling):
             for k in range(count):
                 u = (m['u0'] + k * width + half, m['u0'] + (k + 1) * width - half)
                 given = hinges[k] if isinstance(hinges, list) else hinges
-                leaf = {'module': i_of[id(m)], 'leaf': k, 'leaves': count} | ({'hinge': given} if given else {}) | ({'fixture': m['fixture']} if 'fixture' in m else {})
+                leaf = {'module': i_of[id(m)], 'leaf': k, 'leaves': count} | ({'hinge': given} if given else {}) | ({'fixture': m['fixture']} if under_fixture(m, unit) else {})
                 part('front', named('door', m, unit), fronts_finish, u, (back, back + FRONT), (bottom + half, top - half), face=face, **leaf, **fit, **varies, **in_room(m))
                 if back_to_back:
                     part('front', named('door', m, unit), fronts_finish, u, (depth - FRONT, depth), (bottom + half, top - half), face=face, side='back', **fit, **varies)
@@ -719,15 +727,16 @@ def walkin_parts(spec, ceiling):
 
 
 def front_facts(p, along):
-    """For a front: `out`, the way it faces in plan, and `hinge`, the side it hinges on as seen from in front of it (seen from
-    the far side, a back-bank front's left is the run's right)."""
+    """For a front: its face (doors, drawers, flap or fixed), `out`, the way it faces in plan, `hinge`, the side it hinges on as
+    seen from in front of it (seen from the far side, a back-bank front's left is the run's right), and the fixture over it."""
     if p['kind'] != 'front': return {}
     ax, ay = along
     back = p.get('side') == 'back'
     out = [-ay, ax] if back else [ay, -ax]
     hinge = p.get('hinge')
     if back and hinge in ('left', 'right'): hinge = {'left': 'right', 'right': 'left'}[hinge]
-    return {'out': [round(v, 6) + 0.0 for v in out]} | ({'hinge': hinge} if hinge else {})
+    return ({'face': p['face'], 'out': [round(v, 6) + 0.0 for v in out]} | ({'hinge': hinge} if hinge else {})
+            | ({'fixture': p['fixture']} if 'fixture' in p else {}))
 
 
 def hinge_axis(row):

@@ -56,6 +56,7 @@ def section_export(z, path):
         if not listed: continue
         col = listed[0]
         if any(w in o.name for w in SECTION_SKIP): continue
+        if o.get('render_only'): continue          # the builder's hollow carcasses and drawer boxes: the plan cuts its solid ones
         if o.hide_render and not col.startswith('Structural Columns') and not o.get('section_keep'): continue
         bb = [o.matrix_world @ __import__('mathutils').Vector(c) for c in o.bound_box]
         z0, z1 = min(v.z for v in bb), max(v.z for v in bb)

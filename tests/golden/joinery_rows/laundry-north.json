@@ -28,6 +28,7 @@
    6.119,
    5.1605
   ],
+  "face": "doors",
   "out": [
    0.0,
    -1.0
@@ -64,6 +65,7 @@
    6.1105
   ],
   "height": "to suit",
+  "face": "doors",
   "out": [
    0.0,
    -1.0
@@ -101,6 +103,7 @@
    6.1105
   ],
   "height": "to suit",
+  "face": "doors",
   "out": [
    0.0,
    -1.0
@@ -138,6 +141,7 @@
    6.1105
   ],
   "height": "to suit",
+  "face": "doors",
   "out": [
    0.0,
    -1.0

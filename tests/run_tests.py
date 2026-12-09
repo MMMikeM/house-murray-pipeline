@@ -304,6 +304,45 @@ def hinge_failures():
     return fails
 
 
+def render_front_failures():
+    """The builder's render pieces, without Blender: a door opened 90 degrees swings its free edge out into the room, a flap
+    lifts above its hinge, a drawer slides straight out; carcasses come hollow, the sink unit with no back or shelf; and splitting
+    a run changes none of its rows."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import copy, joinery_rows as G, render_fronts as F
+    rows, _ = G.generate()
+    fails = []
+    for run in ('kitchen-west', 'kitchen-north', 'kitchen-east', 'kitchen-island', 'mudroom-bench'):
+        before = copy.deepcopy(rows[run])
+        pieces = F.split(run, rows[run])
+        if rows[run] != before: fails.append(f'{run}: splitting changed the rows')
+        names = [f['name'] for f in pieces['fronts']]
+        if len(set(names)) != len(names): fails.append(f'{run}: two fronts share a name')
+        for f in pieces['fronts']:
+            row, at, move = f['row'], f['pivot'], F.motion(f['row'])
+            (x0, y0, z0, x1, y1, z1), (ox, oy) = row['b'], row['out']
+            if row.get('hinge') in ('left', 'right'):
+                (hx, hy), (lx, ly), w = G.hinge_axis(row)
+                free = F.turned((hx + lx * w, hy + ly * w, z0), at, move[1], move[2])
+                want = (hx + ox * w, hy + oy * w)
+                if max(abs(free[0] - want[0]), abs(free[1] - want[1])) > 1e-6: fails.append(f"{f['name']}: open, its free edge is at {free[:2]}, not {want}")
+            elif row.get('hinge') == 'top':
+                low = F.turned(((x0 + x1) / 2 if abs(oy) > 0.5 else at[0], (y0 + y1) / 2 if abs(ox) > 0.5 else at[1], z0), at, move[1], move[2])
+                if low[2] <= at[2] or (low[0] - at[0]) * ox + (low[1] - at[1]) * oy <= 0: fails.append(f"{f['name']}: open, the flap's lower edge is at {low}")
+            elif row.get('face') == 'drawers':
+                if move[0] != 'slide' or abs(move[1][0] - ox * 0.4) > 1e-9 or abs(move[1][1] - oy * 0.4) > 1e-9: fails.append(f"{f['name']}: slides {move}")
+                if not f['drawer']: fails.append(f"{f['name']}: no drawer box")
+        solid = sum((b[3] - b[0]) * (b[4] - b[1]) * (b[5] - b[2]) for b in (c['b'] for c in pieces['section']))
+        hollow = sum((b[3] - b[0]) * (b[4] - b[1]) * (b[5] - b[2]) for b, _ in pieces['panels'])
+        if pieces['section'] and hollow > 0.5 * solid: fails.append(f'{run}: the panels fill {hollow / solid:.0%} of the carcasses')
+    sink = [r for r in rows['kitchen-north'] if r['kind'] == 'front' and r.get('fixture') == 'sink']
+    under = [c for c in rows['kitchen-north'] if c['kind'] == 'carcass' and any(F.behind(f, c) for f in sink)]
+    if len(under) != 1 or len(F.carcass_panels(under[0], sink[0]['out'], back=False)) != 4: fails.append('the sink carcass is not four panels with no back')
+    sink_panels = [b for b, _ in F.split('kitchen-north', rows['kitchen-north'])['panels'] if under and all(under[0]['b'][i] - 1e-9 <= b[i] and b[i + 3] <= under[0]['b'][i + 3] + 1e-9 for i in range(3))]
+    if len(sink_panels) != 4: fails.append(f'the sink carcass has {len(sink_panels)} render pieces, not its four panels')
+    return fails
+
+
 def kitchen_lines_failures():
     """Every kitchen run takes its heights from the shared kitchen lines, so that the four runs line up: no unit, shelf or
     opening gives a height of its own."""
@@ -513,6 +552,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'carcass finish: {e}' for e in carcass_finish_failures()]
         fails += [f'covered end: {e}' for e in covered_end_failures()]
         fails += [f'hinges: {e}' for e in hinge_failures()]
+        fails += [f'render fronts: {e}' for e in render_front_failures()]
         fails += [f'stone printed on a joinery sheet, {e}' for e in words_not_on_joinery_sheets(data['text'])]
         fails += [f'joinery spec {e} (run generators/joinery_rows.py to rewrite the rows)' for e in data['generator']['differences']]
         fails += [f'joinery house rule broken: {e}' for e in data['generator']['breaks']]
