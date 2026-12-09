@@ -122,7 +122,7 @@
  "walk-in-east": {
   "D": 0.6,
   "H": "to suit",
-  "W": 3.152,
+  "W": 3.15,
   "fronts": 18,
   "id": "walk-in-east",
   "n": 52
@@ -130,7 +130,7 @@
  "walk-in-west": {
   "D": 0.6,
   "H": "to suit",
-  "W": 3.152,
+  "W": 3.15,
   "fronts": 6,
   "id": "walk-in-west",
   "n": 34

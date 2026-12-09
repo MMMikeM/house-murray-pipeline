@@ -1,0 +1,53 @@
+{
+ "run": "walk-in-east",
+ "type": "walk-in",
+ "room": "Walk-in",
+ "storey": "FF",
+ "front_line": {
+  "from": [
+   5150,
+   7698
+  ],
+  "to": [
+   5150,
+   4548
+  ]
+ },
+ "depth": 600,
+ "carcass_top": 2688,
+ "ends": {
+  "left": "filler",
+  "right": "filler"
+ },
+ "modules": [
+  {
+   "width": 1030,
+   "low": "drawers"
+  },
+  {
+   "width": 1030,
+   "low": "drawers"
+  },
+  {
+   "width": 1030,
+   "low": "drawers"
+  }
+ ],
+ "exceptions": [
+  {
+   "rule": "plinth",
+   "reason": "the oak fillers at the walls run down to the floor, scribed to it like the oak uprights beside them; the fronts start at 100"
+  }
+ ],
+ "finish": {
+  "fronts": "matt white lacquer",
+  "drawers": "oak veneer",
+  "carcass": "oak veneer",
+  "plinth": "black",
+  "strip": "wall colour"
+ },
+ "object_names": {
+  "joinery": "V4 Walk-in Joinery",
+  "strip": "V4 Walk-in Joinery"
+ }
+}

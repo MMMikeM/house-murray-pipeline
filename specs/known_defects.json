@@ -1,11 +1,4 @@
 [
- {"run": "walk-in-west", "rule": "filler", "reason": "frozen run: fixed when the run is ported"},
- {"run": "walk-in-west", "rule": "nominal size", "reason": "frozen run: fixed when the run is ported"},
- {"run": "walk-in-west", "rule": "plinth", "reason": "frozen run: fixed when the run is ported"},
- {"run": "walk-in-west", "rule": "strip", "reason": "frozen run: fixed when the run is ported"},
- {"run": "walk-in-east", "rule": "filler", "reason": "frozen run: fixed when the run is ported"},
- {"run": "walk-in-east", "rule": "nominal size", "reason": "frozen run: fixed when the run is ported"},
- {"run": "walk-in-east", "rule": "strip", "reason": "frozen run: fixed when the run is ported"},
  {"run": "unassigned", "rule": "no run", "row": "V4 WC Shelf", "reason": "waiting on Mike: does the joiner supply the WC oak shelf?"},
  {"run": "open decision", "rule": "plinth finish", "source": "review", "reason": "black in some runs, a grey shadow recess in others: waiting on Mike"}
 ]

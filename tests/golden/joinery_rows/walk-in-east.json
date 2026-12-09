@@ -6,52 +6,7 @@
   "o": "V4 Walk-in Joinery",
   "m": "Oak",
   "b": [
-   5.17,
-   4.578,
-   3.312,
-   5.75,
-   4.598,
-   6.0
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "panel",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.17,
-   5.598,
-   3.312,
-   5.75,
-   5.618,
-   6.0
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "panel",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.17,
-   6.628,
-   3.312,
-   5.75,
-   6.648,
-   6.0
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "panel",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.17,
+   5.169,
    7.648,
    3.312,
    5.75,
@@ -66,7 +21,52 @@
   "o": "V4 Walk-in Joinery",
   "m": "Oak",
   "b": [
-   5.17,
+   5.169,
+   6.628,
+   3.312,
+   5.75,
+   6.648,
+   6.0
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "panel",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.169,
+   5.598,
+   3.312,
+   5.75,
+   5.618,
+   6.0
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "panel",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.169,
+   4.578,
+   3.312,
+   5.75,
+   4.598,
+   6.0
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "panel",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.169,
    4.578,
    5.98,
    5.75,
@@ -77,434 +77,14 @@
  {
   "run": "walk-in-east",
   "room": "Walk-in",
-  "kind": "shadow",
+  "kind": "plinth",
   "o": "V4 Walk-in Joinery",
-  "m": "Gap Shadow",
+  "m": "Black Glass",
   "b": [
-   5.21,
-   4.598,
-   3.312,
-   5.75,
-   5.598,
-   3.392
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "panel",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.17,
-   4.598,
-   3.392,
-   5.75,
-   5.598,
-   3.412
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "panel",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.17,
-   4.598,
-   3.992,
-   5.75,
-   5.598,
-   4.012
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "panel",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.17,
-   4.598,
-   5.38,
-   5.75,
-   5.598,
-   5.4
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "panel",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.74,
-   4.598,
-   3.412,
-   5.75,
-   5.598,
-   5.98
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "fitting",
-  "o": "V4 Walk-in Joinery",
-  "m": "LED Diffuser Opal Low",
-  "b": [
-   5.203,
-   4.618,
-   5.372,
-   5.215,
-   5.578,
-   5.38
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "fitting",
-  "o": "V4 Walk-in Joinery",
-  "m": "Black Steel",
-  "b": [
-   5.4485,
-   4.598,
-   5.1375,
-   5.4735,
-   5.598,
-   5.1625
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "panel",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.17,
-   5.083,
-   3.412,
-   5.75,
-   5.103,
-   3.992
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "front",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.15,
-   4.5795,
-   3.4135,
-   5.17,
-   5.0915,
-   3.7105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "front",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.15,
-   4.5795,
-   3.7135,
-   5.17,
-   5.0915,
-   4.0105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "front",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.15,
-   5.0945,
-   3.4135,
-   5.17,
-   5.6065,
-   3.7105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "front",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.15,
-   5.0945,
-   3.7135,
-   5.17,
-   5.6065,
-   4.0105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "front",
-  "o": "V4 Walk-in Joinery",
-  "m": "Matt White Joinery",
-  "b": [
-   5.15,
-   4.5795,
-   5.4015,
-   5.17,
-   5.0915,
-   6.1105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "front",
-  "o": "V4 Walk-in Joinery",
-  "m": "Matt White Joinery",
-  "b": [
-   5.15,
-   5.0945,
-   5.4015,
-   5.17,
-   5.6065,
-   6.1105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "shadow",
-  "o": "V4 Walk-in Joinery",
-  "m": "Gap Shadow",
-  "b": [
-   5.21,
-   5.618,
-   3.312,
-   5.75,
-   6.628,
-   3.392
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "panel",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.17,
-   5.618,
-   3.392,
-   5.75,
-   6.628,
-   3.412
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "panel",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.17,
-   5.618,
-   3.992,
-   5.75,
-   6.628,
-   4.012
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "panel",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.17,
-   5.618,
-   5.38,
-   5.75,
-   6.628,
-   5.4
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "panel",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.74,
-   5.618,
-   3.412,
-   5.75,
-   6.628,
-   5.98
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "fitting",
-  "o": "V4 Walk-in Joinery",
-  "m": "LED Diffuser Opal Low",
-  "b": [
-   5.203,
-   5.638,
-   5.372,
-   5.215,
-   6.608,
-   5.38
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "fitting",
-  "o": "V4 Walk-in Joinery",
-  "m": "Black Steel",
-  "b": [
-   5.4485,
-   5.618,
-   5.1375,
-   5.4735,
-   6.628,
-   5.1625
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "panel",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.17,
-   6.113,
-   3.412,
-   5.75,
-   6.133,
-   3.992
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "front",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.15,
-   5.6095,
-   3.4135,
-   5.17,
-   6.1215,
-   3.7105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "front",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.15,
-   5.6095,
-   3.7135,
-   5.17,
-   6.1215,
-   4.0105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "front",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.15,
-   6.1245,
-   3.4135,
-   5.17,
-   6.6365,
-   3.7105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "front",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.15,
-   6.1245,
-   3.7135,
-   5.17,
-   6.6365,
-   4.0105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "front",
-  "o": "V4 Walk-in Joinery",
-  "m": "Matt White Joinery",
-  "b": [
-   5.15,
-   5.6095,
-   5.4015,
-   5.17,
-   6.1215,
-   6.1105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "front",
-  "o": "V4 Walk-in Joinery",
-  "m": "Matt White Joinery",
-  "b": [
-   5.15,
-   6.1245,
-   5.4015,
-   5.17,
-   6.6365,
-   6.1105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "shadow",
-  "o": "V4 Walk-in Joinery",
-  "m": "Gap Shadow",
-  "b": [
-   5.21,
+   5.2,
    6.648,
    3.312,
-   5.75,
+   5.22,
    7.648,
    3.392
   ]
@@ -516,7 +96,7 @@
   "o": "V4 Walk-in Joinery",
   "m": "Oak",
   "b": [
-   5.17,
+   5.169,
    6.648,
    3.392,
    5.75,
@@ -531,7 +111,7 @@
   "o": "V4 Walk-in Joinery",
   "m": "Oak",
   "b": [
-   5.17,
+   5.169,
    6.648,
    3.992,
    5.75,
@@ -546,7 +126,7 @@
   "o": "V4 Walk-in Joinery",
   "m": "Oak",
   "b": [
-   5.17,
+   5.169,
    6.648,
    5.38,
    5.75,
@@ -574,7 +154,7 @@
   "room": "Walk-in",
   "kind": "fitting",
   "o": "V4 Walk-in Joinery",
-  "m": "LED Diffuser Opal Low",
+  "m": "LED Diffuser Opal",
   "b": [
    5.203,
    6.668,
@@ -591,12 +171,12 @@
   "o": "V4 Walk-in Joinery",
   "m": "Black Steel",
   "b": [
-   5.4485,
+   5.447,
    6.648,
-   5.1375,
-   5.4735,
+   5.1395,
+   5.472,
    7.648,
-   5.1625
+   5.1645
   ]
  },
  {
@@ -606,7 +186,7 @@
   "o": "V4 Walk-in Joinery",
   "m": "Oak",
   "b": [
-   5.17,
+   5.169,
    7.143,
    3.412,
    5.75,
@@ -622,39 +202,9 @@
   "m": "Oak",
   "b": [
    5.15,
-   6.6395,
-   3.4135,
-   5.17,
-   7.1515,
-   3.7105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "front",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.15,
-   6.6395,
-   3.7135,
-   5.17,
-   7.1515,
-   4.0105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "front",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.15,
    7.1545,
    3.4135,
-   5.17,
+   5.169,
    7.6665,
    3.7105
   ]
@@ -669,7 +219,7 @@
    5.15,
    7.1545,
    3.7135,
-   5.17,
+   5.169,
    7.6665,
    4.0105
   ]
@@ -679,14 +229,29 @@
   "room": "Walk-in",
   "kind": "front",
   "o": "V4 Walk-in Joinery",
-  "m": "Matt White Joinery",
+  "m": "Oak",
   "b": [
    5.15,
    6.6395,
-   5.4015,
-   5.17,
+   3.4135,
+   5.169,
    7.1515,
-   6.1105
+   3.7105
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "front",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.15,
+   6.6395,
+   3.7135,
+   5.169,
+   7.1515,
+   4.0105
   ]
  },
  {
@@ -699,10 +264,482 @@
    5.15,
    7.1545,
    5.4015,
-   5.17,
+   5.169,
    7.6665,
    6.1105
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "front",
+  "o": "V4 Walk-in Joinery",
+  "m": "Matt White Joinery",
+  "b": [
+   5.15,
+   6.6395,
+   5.4015,
+   5.169,
+   7.1515,
+   6.1105
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "plinth",
+  "o": "V4 Walk-in Joinery",
+  "m": "Black Glass",
+  "b": [
+   5.2,
+   5.618,
+   3.312,
+   5.22,
+   6.628,
+   3.392
   ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "panel",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.169,
+   5.618,
+   3.392,
+   5.75,
+   6.628,
+   3.412
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "panel",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.169,
+   5.618,
+   3.992,
+   5.75,
+   6.628,
+   4.012
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "panel",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.169,
+   5.618,
+   5.38,
+   5.75,
+   6.628,
+   5.4
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "panel",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.74,
+   5.618,
+   3.412,
+   5.75,
+   6.628,
+   5.98
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "fitting",
+  "o": "V4 Walk-in Joinery",
+  "m": "LED Diffuser Opal",
+  "b": [
+   5.203,
+   5.638,
+   5.372,
+   5.215,
+   6.608,
+   5.38
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "fitting",
+  "o": "V4 Walk-in Joinery",
+  "m": "Black Steel",
+  "b": [
+   5.447,
+   5.618,
+   5.1395,
+   5.472,
+   6.628,
+   5.1645
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "panel",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.169,
+   6.113,
+   3.412,
+   5.75,
+   6.133,
+   3.992
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "front",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.15,
+   6.1245,
+   3.4135,
+   5.169,
+   6.6365,
+   3.7105
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "front",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.15,
+   6.1245,
+   3.7135,
+   5.169,
+   6.6365,
+   4.0105
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "front",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.15,
+   5.6095,
+   3.4135,
+   5.169,
+   6.1215,
+   3.7105
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "front",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.15,
+   5.6095,
+   3.7135,
+   5.169,
+   6.1215,
+   4.0105
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "front",
+  "o": "V4 Walk-in Joinery",
+  "m": "Matt White Joinery",
+  "b": [
+   5.15,
+   6.1245,
+   5.4015,
+   5.169,
+   6.6365,
+   6.1105
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "front",
+  "o": "V4 Walk-in Joinery",
+  "m": "Matt White Joinery",
+  "b": [
+   5.15,
+   5.6095,
+   5.4015,
+   5.169,
+   6.1215,
+   6.1105
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "plinth",
+  "o": "V4 Walk-in Joinery",
+  "m": "Black Glass",
+  "b": [
+   5.2,
+   4.598,
+   3.312,
+   5.22,
+   5.598,
+   3.392
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "panel",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.169,
+   4.598,
+   3.392,
+   5.75,
+   5.598,
+   3.412
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "panel",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.169,
+   4.598,
+   3.992,
+   5.75,
+   5.598,
+   4.012
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "panel",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.169,
+   4.598,
+   5.38,
+   5.75,
+   5.598,
+   5.4
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "panel",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.74,
+   4.598,
+   3.412,
+   5.75,
+   5.598,
+   5.98
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "fitting",
+  "o": "V4 Walk-in Joinery",
+  "m": "LED Diffuser Opal",
+  "b": [
+   5.203,
+   4.618,
+   5.372,
+   5.215,
+   5.578,
+   5.38
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "fitting",
+  "o": "V4 Walk-in Joinery",
+  "m": "Black Steel",
+  "b": [
+   5.447,
+   4.598,
+   5.1395,
+   5.472,
+   5.598,
+   5.1645
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "panel",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.169,
+   5.083,
+   3.412,
+   5.75,
+   5.103,
+   3.992
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "front",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.15,
+   5.0945,
+   3.4135,
+   5.169,
+   5.6065,
+   3.7105
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "front",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.15,
+   5.0945,
+   3.7135,
+   5.169,
+   5.6065,
+   4.0105
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "front",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.15,
+   4.5795,
+   3.4135,
+   5.169,
+   5.0915,
+   3.7105
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "front",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.15,
+   4.5795,
+   3.7135,
+   5.169,
+   5.0915,
+   4.0105
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "front",
+  "o": "V4 Walk-in Joinery",
+  "m": "Matt White Joinery",
+  "b": [
+   5.15,
+   5.0945,
+   5.4015,
+   5.169,
+   5.6065,
+   6.1105
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "front",
+  "o": "V4 Walk-in Joinery",
+  "m": "Matt White Joinery",
+  "b": [
+   5.15,
+   4.5795,
+   5.4015,
+   5.169,
+   5.0915,
+   6.1105
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "filler",
+  "o": "V4 Walk-in Joinery",
+  "m": "Oak",
+  "b": [
+   5.15,
+   7.6695,
+   3.312,
+   5.169,
+   7.698,
+   5.3985
+  ]
+ },
+ {
+  "run": "walk-in-east",
+  "room": "Walk-in",
+  "kind": "filler",
+  "o": "V4 Walk-in Joinery",
+  "m": "Matt White Joinery",
+  "b": [
+   5.15,
+   7.6695,
+   5.4015,
+   5.169,
+   7.698,
+   6.1105
+  ],
+  "height": "to suit"
  },
  {
   "run": "walk-in-east",
@@ -714,9 +751,9 @@
    5.15,
    4.548,
    3.312,
-   5.17,
+   5.169,
    4.5765,
-   5.4
+   5.3985
   ]
  },
  {
@@ -729,54 +766,27 @@
    5.15,
    4.548,
    5.4015,
-   5.17,
+   5.169,
    4.5765,
    6.1105
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "filler",
-  "o": "V4 Walk-in Joinery",
-  "m": "Oak",
-  "b": [
-   5.15,
-   7.6695,
-   3.312,
-   5.17,
-   7.7,
-   5.4
-  ]
- },
- {
-  "run": "walk-in-east",
-  "room": "Walk-in",
-  "kind": "filler",
-  "o": "V4 Walk-in Joinery",
-  "m": "Matt White Joinery",
-  "b": [
-   5.15,
-   7.6695,
-   5.4015,
-   5.17,
-   7.7,
-   6.1105
-  ]
+  ],
+  "height": "to suit"
  },
  {
   "run": "walk-in-east",
   "room": "Walk-in",
   "kind": "strip",
   "o": "V4 Walk-in Joinery",
-  "m": "Matt White Joinery",
+  "m": "Render White",
   "b": [
    5.17,
    4.548,
-   6.004,
-   5.6,
-   7.7,
-   6.3
-  ]
+   6.112,
+   5.172,
+   7.698,
+   6.212
+  ],
+  "top": "to suit",
+  "strip_height": 0.1
  }
 ]

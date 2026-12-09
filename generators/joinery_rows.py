@@ -71,6 +71,14 @@ HOOK_PLATE, HOOK_ARM = (0.024, 0.015, 0.045), (0.016, 0.060, 0.016)
 HOOK_ARM_ABOVE = 0.007      # the arm's underside above the plate's
 HOOK_PLATE_OVER_ARM = 0.005
 
+# The walk-in type: an oak frame of uprights to the floor, modules with open hanging space under a hat shelf, and white top doors.
+WALKIN_PLINTH = 0.080       # under the oak bottom board, so that the low zone starts at 100
+WALKIN_BOARD, WALKIN_BACK = 0.020, 0.010
+WALKIN_SHOE_SHELF, WALKIN_LOW_SHELF = 0.400, 0.700     # tops of the boards
+WALKIN_HAT_BELOW_TOP = 0.600   # the hat shelf's top, below the carcass top
+WALKIN_RAIL, WALKIN_RAIL_DIAMETER = 1.840, 0.025       # centre above the floor; centred in the carcass's depth
+WALKIN_LED = (0.012, 0.008, 0.053, 0.020)   # depth, thickness, back from the door face, in from the uprights
+
 def sheet_of(run):
     return next(sh for sh in json.load(open(SHEETS_FILE))['sheets'] if run in sh['runs'])
 
@@ -573,6 +581,74 @@ def bench_parts(spec, ceiling):
     return parts, length
 
 
+def walkin_parts(spec, ceiling):
+    """A walk-in wardrobe run: oak uprights from the floor to the carcass top, which sits under the beam; in each module an oak
+    bottom board, low shelf, back and hat shelf, with a rail and an LED strip under the hat shelf. The low zone holds shoe shelves
+    or drawers; a doorway module has only a bridge at the hat shelf line. White top doors run from the hat shelf to the door top, and
+    a filler at each wall goes from the floor to the hat shelf in oak and on up in white."""
+    (x0, y0), (x1, y1) = spec['front_line']['from'], spec['front_line']['to']
+    length = (abs(x1 - x0) + abs(y1 - y0)) * MM
+    depth, doors_top = spec['depth'] * MM, door_top(spec, ceiling)
+    floor = 0                   # the oak frame stands on the floor finish
+    name, finish = spec['object_names']['joinery'], spec['finish']
+    oak, white = finish['carcass'], finish['fronts']
+    top = spec['carcass_top'] * MM
+    hat = top - WALKIN_HAT_BELOW_TOP
+    half, board = GAP / 2, WALKIN_BOARD
+    parts = []
+
+    def part(kind, finish_name, u, d, z, **more):
+        parts.append(dict(kind=kind, name=name, finish=finish_name, u=u, d=d, z=z, **more))
+
+    assert spec['ends'] == {'left': 'filler', 'right': 'filler'}, 'a walk-in run has a filler at each wall'
+    filler = (length - sum(m['width'] for m in spec['modules']) * MM) / 2
+    edges = [filler]
+    for m in spec['modules']: edges.append(edges[-1] + m['width'] * MM)
+    frame = (FRONT, depth)
+    lows = [m['low'] for m in spec['modules']]
+    for k, e in enumerate(edges):
+        if k == 0: u = (e, e + board)
+        elif k == len(edges) - 1: u = (e - board, e)
+        elif lows[k] == 'doorway': u = (e - board, e)          # the doorway's cheeks stand in the modules beside it
+        elif lows[k - 1] == 'doorway': u = (e, e + board)
+        else: u = (e - board / 2, e + board / 2)
+        part('panel', oak, u, frame, (floor, top))
+    part('panel', oak, (edges[0], edges[-1]), frame, (top - board, top))
+    led_depth, led_thick, led_back, led_in = WALKIN_LED
+    rail = (FRONT + depth) / 2
+    for k, m in enumerate(spec['modules']):
+        a, b = edges[k], edges[k + 1]
+        middle = (a + b) / 2
+        if m['low'] == 'doorway':
+            part('panel', oak, (a, b), frame, (hat, hat + board))
+            part('panel', oak, (a, b), (depth - WALKIN_BACK, depth), (hat + board, top - board))
+        else:
+            inner = (a + (board if k == 0 or lows[k - 1] == 'doorway' else board / 2), b - (board if k == len(lows) - 1 or lows[k + 1] == 'doorway' else board / 2))
+            part('plinth', finish['plinth'], inner, (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (floor, WALKIN_PLINTH))
+            part('panel', oak, inner, frame, (WALKIN_PLINTH, WALKIN_PLINTH + board))
+            part('panel', oak, inner, frame, (WALKIN_LOW_SHELF - board, WALKIN_LOW_SHELF))
+            part('panel', oak, inner, frame, (hat - board, hat))
+            part('panel', oak, inner, (depth - WALKIN_BACK, depth), (WALKIN_PLINTH + board, top - board))
+            part('fitting', 'opal diffuser', (inner[0] + led_in, inner[1] - led_in), (led_back, led_back + led_depth), (hat - board - led_thick, hat - board))
+            r = WALKIN_RAIL_DIAMETER / 2
+            part('fitting', 'black steel', inner, (rail - r, rail + r), (WALKIN_RAIL - r, WALKIN_RAIL + r))
+            if m['low'] == 'shoes':
+                part('panel', oak, inner, frame, (WALKIN_SHOE_SHELF - board, WALKIN_SHOE_SHELF))
+            else:
+                assert m['low'] == 'drawers', f"unknown low zone {m['low']}"
+                part('panel', oak, (middle - board / 2, middle + board / 2), frame, (WALKIN_PLINTH + board, WALKIN_LOW_SHELF - board))
+                for p, q in ((a + half, middle - half), (middle + half, b - half)):
+                    for z0, z1 in ((WALKIN_PLINTH + board, WALKIN_SHOE_SHELF), (WALKIN_SHOE_SHELF, WALKIN_LOW_SHELF)):
+                        part('front', finish['drawers'], (p, q), (0, FRONT), (z0 + half, z1 - half), face='drawers')
+        for p, q in ((a + half, middle - half), (middle + half, b - half)):
+            part('front', white, (p, q), (0, FRONT), (hat + half, doors_top - half), face='doors', varies=True)
+    for u in ((0, edges[0] - half), (edges[-1] + half, length)):
+        part('filler', oak, u, (0, FRONT), (floor, hat - half), end='filler', width=filler)
+        part('filler', white, u, (0, FRONT), (hat + half, doors_top - half), end='filler', width=filler, varies=True)
+    strip_above(lambda kind, n, *a, **k: part(kind, *a, **k), spec, ceiling, [(0, length, doors_top)])
+    return parts, length
+
+
 def rows_from(spec, parts):
     (x0, y0), (x1, y1) = spec['front_line']['from'], spec['front_line']['to']
     length = (abs(x1 - x0) + abs(y1 - y0)) * MM
@@ -691,8 +767,8 @@ def house_rules(spec, parts, length, ceiling):
             [f"{spec['run']}: exception for '{rule}' is not needed" for rule in excused if rule not in broken])
 
 
-PARTS = {'wardrobe': wardrobe_parts, 'tiered': tiered_parts, 'vanity': vanity_parts, 'bench': bench_parts}
-TYPES_WITH_DOOR_TOP = ('wardrobe', 'tiered', 'bench')    # a vanity and its mirror cabinets stand on their own heights
+PARTS = {'wardrobe': wardrobe_parts, 'tiered': tiered_parts, 'vanity': vanity_parts, 'bench': bench_parts, 'walk-in': walkin_parts}
+TYPES_WITH_DOOR_TOP = ('wardrobe', 'tiered', 'bench', 'walk-in')    # a vanity and its mirror cabinets stand on their own heights
 KNOWN_DEFECTS = 'known_defects.json'
 
 
