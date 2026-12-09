@@ -11,21 +11,6 @@
    3.4135,
    7.57,
    0.7585,
-   5.7105
-  ]
- },
- {
-  "run": "kids-wardrobe",
-  "room": "Kids wardrobe",
-  "kind": "front",
-  "o": "WR Bedroom 2 Top Door 1",
-  "m": "Matt White Joinery",
-  "b": [
-   7.551,
-   0.2815,
-   5.7135,
-   7.57,
-   0.7585,
    6.1105
   ],
   "height": "to suit"
@@ -40,21 +25,6 @@
    7.551,
    0.7615,
    3.4135,
-   7.57,
-   1.2385,
-   5.7105
-  ]
- },
- {
-  "run": "kids-wardrobe",
-  "room": "Kids wardrobe",
-  "kind": "front",
-  "o": "WR Bedroom 2 Top Door 2",
-  "m": "Matt White Joinery",
-  "b": [
-   7.551,
-   0.7615,
-   5.7135,
    7.57,
    1.2385,
    6.1105
@@ -73,21 +43,6 @@
    3.4135,
    7.57,
    1.7185,
-   5.7105
-  ]
- },
- {
-  "run": "kids-wardrobe",
-  "room": "Kids wardrobe",
-  "kind": "front",
-  "o": "WR Bedroom 2 Top Door 3",
-  "m": "Matt White Joinery",
-  "b": [
-   7.551,
-   1.2415,
-   5.7135,
-   7.57,
-   1.7185,
    6.1105
   ],
   "height": "to suit"
@@ -102,21 +57,6 @@
    7.551,
    1.7215,
    3.4135,
-   7.57,
-   2.1985,
-   5.7105
-  ]
- },
- {
-  "run": "kids-wardrobe",
-  "room": "Kids wardrobe",
-  "kind": "front",
-  "o": "WR Bedroom 2 Top Door 4",
-  "m": "Matt White Joinery",
-  "b": [
-   7.551,
-   1.7215,
-   5.7135,
    7.57,
    2.1985,
    6.1105
@@ -218,9 +158,9 @@
  {
   "run": "kids-wardrobe",
   "room": "Kids wardrobe",
-  "kind": "shadow",
+  "kind": "plinth",
   "o": "WR Bedroom 2 Plinth",
-  "m": "Gap Shadow",
+  "m": "Black Glass",
   "b": [
    7.601,
    0.25,

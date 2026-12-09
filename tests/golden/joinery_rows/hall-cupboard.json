@@ -26,36 +26,6 @@
    0.1015,
    8.9,
    4.8435,
-   2.3985
-  ]
- },
- {
-  "run": "hall-cupboard",
-  "room": "Hall",
-  "kind": "carcass",
-  "o": "DV2 Hall Tall Unit",
-  "m": "White Matt Carcass",
-  "b": [
-   8.61,
-   4.465,
-   0.1,
-   8.881,
-   4.845,
-   2.4
-  ]
- },
- {
-  "run": "hall-cupboard",
-  "room": "Hall",
-  "kind": "front",
-  "o": "DV2 Hall Tall Unit",
-  "m": "Matt White Joinery",
-  "b": [
-   8.881,
-   4.4465,
-   2.4015,
-   8.9,
-   4.8435,
    2.7985
   ],
   "height": "to suit"
@@ -69,7 +39,7 @@
   "b": [
    8.61,
    4.465,
-   2.4,
+   0.1,
    8.881,
    4.845,
    2.8
@@ -88,51 +58,6 @@
    0.1015,
    8.9,
    5.2435,
-   2.3985
-  ]
- },
- {
-  "run": "hall-cupboard",
-  "room": "Hall",
-  "kind": "carcass",
-  "o": "DV2 Hall Tall Unit",
-  "m": "White Matt Carcass",
-  "b": [
-   8.61,
-   4.845,
-   0.1,
-   8.881,
-   5.05,
-   2.4
-  ]
- },
- {
-  "run": "hall-cupboard",
-  "room": "Hall",
-  "kind": "carcass",
-  "o": "DV2 Hall Tall Unit",
-  "m": "White Matt Carcass",
-  "b": [
-   8.46,
-   5.05,
-   0.1,
-   8.881,
-   5.245,
-   2.4
-  ]
- },
- {
-  "run": "hall-cupboard",
-  "room": "Hall",
-  "kind": "front",
-  "o": "DV2 Hall Tall Unit",
-  "m": "Matt White Joinery",
-  "b": [
-   8.881,
-   4.8465,
-   2.4015,
-   8.9,
-   5.2435,
    2.7985
   ],
   "height": "to suit"
@@ -146,7 +71,7 @@
   "b": [
    8.61,
    4.845,
-   2.4,
+   0.1,
    8.881,
    5.05,
    2.8
@@ -162,7 +87,7 @@
   "b": [
    8.46,
    5.05,
-   2.4,
+   0.1,
    8.881,
    5.245,
    2.8
@@ -181,36 +106,6 @@
    0.1015,
    8.9,
    5.6435,
-   2.3985
-  ]
- },
- {
-  "run": "hall-cupboard",
-  "room": "Hall",
-  "kind": "carcass",
-  "o": "DV2 Hall Tall Unit",
-  "m": "White Matt Carcass",
-  "b": [
-   8.46,
-   5.245,
-   0.1,
-   8.881,
-   5.645,
-   2.4
-  ]
- },
- {
-  "run": "hall-cupboard",
-  "room": "Hall",
-  "kind": "front",
-  "o": "DV2 Hall Tall Unit",
-  "m": "Matt White Joinery",
-  "b": [
-   8.881,
-   5.2465,
-   2.4015,
-   8.9,
-   5.6435,
    2.7985
   ],
   "height": "to suit"
@@ -224,7 +119,7 @@
   "b": [
    8.46,
    5.245,
-   2.4,
+   0.1,
    8.881,
    5.645,
    2.8

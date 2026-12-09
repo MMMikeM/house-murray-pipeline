@@ -2,9 +2,9 @@
  {
   "run": "laundry-west",
   "room": "Laundry",
-  "kind": "shadow",
+  "kind": "plinth",
   "o": "V4 Laundry Fit Gaps",
-  "m": "Gap Shadow",
+  "m": "Black Glass",
   "b": [
    8.96,
    4.605,

@@ -19,25 +19,25 @@
   "D": 0.6,
   "H": "to suit",
   "W": 1.95,
-  "fronts": 8,
+  "fronts": 4,
   "id": "guest-wardrobe",
-  "n": 17
+  "n": 13
  },
  "hall-cupboard": {
   "D": 0.44,
   "H": "to suit",
   "W": 1.23,
-  "fronts": 6,
+  "fronts": 3,
   "id": "hall-cupboard",
-  "n": 18
+  "n": 11
  },
  "kids-wardrobe": {
   "D": 0.6,
   "H": "to suit",
   "W": 1.95,
-  "fronts": 8,
+  "fronts": 4,
   "id": "kids-wardrobe",
-  "n": 17
+  "n": 13
  },
  "kitchen-east": {
   "D": 0.62,
@@ -75,9 +75,9 @@
   "D": 0.7,
   "H": "to suit",
   "W": 1.9,
-  "fronts": 3,
+  "fronts": 4,
   "id": "laundry-north",
-  "n": 15
+  "n": 17
  },
  "laundry-west": {
   "D": 0.58,
@@ -115,9 +115,9 @@
   "D": 0.62,
   "H": "to suit",
   "W": 2.43,
-  "fronts": 10,
+  "fronts": 5,
   "id": "office-cupboards",
-  "n": 20
+  "n": 15
  },
  "walk-in-east": {
   "D": 0.6,

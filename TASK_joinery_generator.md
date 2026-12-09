@@ -50,7 +50,7 @@ No spec holds a door top or a ceiling. A wardrobe module gives `main_top`, the f
 - door top = ceiling - 100, at most 2 800 above the finished floor; no door taller than 2 700. Checked on every column of a wardrobe or tiered run; a column may stop below the door line only where its top box was left out. A vanity and its mirror cabinets are exempt by type
 - only the top row follows the ceiling; a top box lower than 250 is left out (`MIN_TOP_BOX`). A top box's height keeps no 5 mm step
 - strip above set back 20, wall colour, 100 high unless the ceiling is above 2 900
-- plinth 100
+- plinth 100, black (`PLINTH_FINISH`)
 - nominal sizes on a 5 mm step
 - no panel edge showing between fronts
 
@@ -62,12 +62,6 @@ Also fixed in the generator, as intended values: fronts 19 thick, end panels 20,
 Read from the frozen rows and the sheet notes. Ported runs are struck from the list; a feature is done once no frozen run is left in its row.
 
 Every run is ported.
-
-## Found by eye on the sheets
-
-From the visual review of all 18 sheets at `2cfe8d2`. No check finds these; each is on `specs/known_defects.json` with `"source": "review"` and is fixed when its run is ported.
-
-- **open decision**, plinth finish: black in some runs, a grey shadow recess in others. Mike has decided black everywhere; cleared when the ported runs are regenerated (plan step 5).
 
 ## Waiting on Mike
 
@@ -108,9 +102,9 @@ Read these with care: a "door" is any front taller than it is wide, so the 551 w
 `python tests/run_tests.py`: the rows on file are the ones the specs make, every generated run keeps the house rules, and every row belongs to a drawn run. Porting a run changes its golden rows and sheet to the intended values; that change is committed with the port.
 
 ## Plan
-1. Done: guest wardrobe, kids' wardrobe, office cupboards (full-height doors with top boxes, end panel one side, filler at the wall); laundry west and north (tiers of base, wall and tall units, corner strips, a blind corner, an appliance opening).
-2. Done: living west wall (open oak-lined niche across three modules, end panel at the right, black plinth). Hall cupboard (top boxes on the door line with the strip above to suit, back stepped around the column with `back_steps`).
+1. Done: guest wardrobe, kids' wardrobe, office cupboards (single full-height doors, end panel one side, filler at the wall); laundry west and north (tiers of base, wall and tall units, corner strips, a blind corner, an appliance opening).
+2. Done: living west wall (open oak-lined niche across three modules, end panel at the right, black plinth). Hall cupboard (single full-height doors with the strip above to suit, back stepped around the column with `back_steps`).
 3. Done: the three vanities as one `vanity` type (heights, drawers, handle grooves and mirror cabinets are the type's; a spec gives widths, ends and cabinet spans), and the family bath tall unit as its own run, `family-bath-tall`, on the same sheet. The mirror cabinets' glass shelves are not generated: internal fittings are open for the joiner's recommendation.
-4. Unfreeze everything, in this order, one commit and push per run: (a) done: kitchen west, north, east and island as one system on the shared kitchen lines; (b) done: mudroom bench, as a `bench` type; (c) done: media wall (shelves and LED strips in open units, a `fixed` TV panel, the AC `grille` centred in a 200 strip, pending Mike); (d) done: walk-in west and east, as a `walk-in` type (`blender/v4_walkin.py` RUNS for the vocabulary, 30 fillers, the bridge over the en-suite doorway, the carcass top under the beam at 2 688); (e) regenerate the ported runs for Mike's later decisions: single full-height doors (no top boxes over them: wardrobes, office, hall), the laundry 575 door split on the top of the machine stack, black plinths everywhere. Then delete the frozen machinery: no hand rows, `frozen_rules.py` and the frozen known defects gone, no `--accept-frozen`, rounding gone from the sheets, and every row comes from a spec.
+4. Unfreeze everything, in this order, one commit and push per run: (a) done: kitchen west, north, east and island as one system on the shared kitchen lines; (b) done: mudroom bench, as a `bench` type; (c) done: media wall (shelves and LED strips in open units, a `fixed` TV panel, the AC `grille` centred in a 200 strip, pending Mike); (d) done: walk-in west and east, as a `walk-in` type (`blender/v4_walkin.py` RUNS for the vocabulary, 30 fillers, the bridge over the en-suite doorway, the carcass top under the beam at 2 688); (e) done: regenerate the ported runs for Mike's later decisions: single full-height doors (no top boxes over them: wardrobes, office, hall), the laundry 575 door split on the top of the machine stack, black plinths everywhere. Then delete the frozen machinery: no hand rows, `frozen_rules.py` and the frozen known defects gone, no `--accept-frozen`, rounding gone from the sheets, and every row comes from a spec.
 5. Blender builder: `blender/joinery_builder.py` takes the render ceiling as an argument, a default plus optional per-zone overrides (`build(repo, 2.9, {'kitchen': 2.7})`; with no argument every zone stays as modelled). It sets each zone's dropped ceiling to it, underside only, with what hangs from it, following the restore and clean protocol of `blender/v4_clean_faces.py`; the slab zones cannot move. It then generates the joinery from the same ceilings with the door-top rule, so the two meet, and scribes each to-suit part to what is really above it: cut where a downstand beam steps it down or a slab steps it up (one BVH over the ceilings, slabs and beams; the scribing is `generators/to_suit.py`, tested without Blender). It reports, per run, the ceiling, door top and strip that result, and every clash with a downstand below the door line. `generators/model_assumptions.py` holds the defaults, the zones' objects and the run-to-zone table; only the builder reads it. Not yet run in Blender. Only replace a hand-made mesh once its run is ported; re-render the views that show it (shot ids in `blender/v4_contractor_set.py`).
 6. Rename the model's object names once, in one commit that also updates the goldens.

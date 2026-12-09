@@ -66,8 +66,7 @@
  ],
  "finish": {
   "fronts": "oak veneer",
-  "carcass": "white carcass board",
-  "plinth": "black"
+  "carcass": "white carcass board"
  },
  "object_names": {
   "door": "V4 Island",

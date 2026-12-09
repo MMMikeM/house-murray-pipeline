@@ -33,11 +33,6 @@
     {
      "face": "doors",
      "bottom": 100,
-     "top": 2400
-    },
-    {
-     "face": "doors",
-     "bottom": 2400,
      "top": "door top"
     }
    ]
@@ -48,11 +43,6 @@
     {
      "face": "doors",
      "bottom": 100,
-     "top": 2400
-    },
-    {
-     "face": "doors",
-     "bottom": 2400,
      "top": "door top"
     }
    ]
@@ -63,11 +53,6 @@
     {
      "face": "doors",
      "bottom": 100,
-     "top": 2400
-    },
-    {
-     "face": "doors",
-     "bottom": 2400,
      "top": "door top"
     }
    ]
@@ -78,8 +63,7 @@
   "filler": "matt white lacquer",
   "end_panel": "matt white lacquer",
   "carcass": "white carcass board",
-  "strip": "wall colour",
-  "plinth": "black"
+  "strip": "wall colour"
  },
  "object_names": {
   "door": "DV2 Hall Tall Unit",

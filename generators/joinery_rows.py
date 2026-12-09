@@ -26,6 +26,7 @@ GAP = 0.003                 # between fronts; each front gives up half
 FILLER = 0.030              # at a wall, in the door finish; scribed on site, so it also takes what the modules leave over
 MAX_FILLER = 0.050
 PLINTH = 0.100
+PLINTH_FINISH = 'black'
 DOOR_TOP_MAX = 2.800        # door tops sit the strip below the ceiling, and never higher than this above the floor
 STRIP_HEIGHT = 0.100        # the strip above the doors; a spec sets its own with `strip_height` (mm). Under a high ceiling it grows
 MIN_TOP_BOX = 0.250         # a top box lower than this is left out, and the strip grows down to the row below it
@@ -138,8 +139,7 @@ RENDER_MATERIAL = {
 
 
 def wardrobe_parts(spec, ceiling):
-    """A straight run of main doors with top boxes over them: end panel at the left, filler at the right wall.
-    The main doors are fixed (`main_top`); the top boxes take what the ceiling leaves.
+    """A straight run of single full-height doors, from the plinth to the door top: end panel at the left, filler at the right wall.
 
     Parts are in the run's own frame, metres: u along the front line from the left end, d from the door face to the wall, z above the finished floor."""
     assert spec['ends'] == {'left': 'panel', 'right': 'filler'}, 'only a panel at the left and a filler at the right are built so far'
@@ -161,12 +161,8 @@ def wardrobe_parts(spec, ceiling):
     numbered = modules if names['number_from'] == 'left' else modules[::-1]
     fronts_bottom = PLINTH + half
     for n, m in enumerate(numbered, 1):
-        u = (m['u0'] + half, m['u1'] - half)
-        units = top_row([{'bottom': PLINTH * 1000, 'top': m['main_top']}, {'bottom': m['main_top'], 'top': 'door top'}], doors_top)
-        m['top'] = units[-1][2]
-        part('front', names['door'].format(n=n), finish['fronts'], u, (0, FRONT), (fronts_bottom, units[0][2] - half), face=m['face'])
-        if len(units) > 1:
-            part('front', names['top_door'].format(n=n), finish['fronts'], u, (0, FRONT), (units[1][1] + half, units[1][2] - half), face=m['face'], varies=True)
+        m['top'] = doors_top
+        part('front', names['door'].format(n=n), finish['fronts'], (m['u0'] + half, m['u1'] - half), (0, FRONT), (fronts_bottom, doors_top - half), face=m['face'], varies=True)
     pull_z = (PULL_CENTRE - PULL_LENGTH / 2, PULL_CENTRE + PULL_LENGTH / 2)
     for n, m in enumerate(numbered, 1):
         if m['hinge'] == 'left':
@@ -176,7 +172,7 @@ def wardrobe_parts(spec, ceiling):
         part('fitting', names['pull'].format(n=n), finish['pulls'], u, (-PULL_PROUD, 0), pull_z)
     part('carcass', names['carcass'], finish['carcass'], (PANEL, length), (FRONT, depth), (PLINTH, max(m['top'] for m in modules)), varies=True)
     part('panel', names['end_panel'], finish['end_panel'], (0, PANEL), (FRONT, depth), (below_finish, ceiling), to_suit=True)
-    part('shadow', names['plinth'], 'shadow', (PANEL, length), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
+    part('plinth', names['plinth'], PLINTH_FINISH, (PANEL, length), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
     part('filler', names['filler'], finish['filler'], (left + half, length), (0, FRONT), (fronts_bottom, modules[-1]['top'] - half), end='filler', width=length - left,
          varies=True)
     strip_above(part, spec, ceiling, [(0 if m is modules[0] else m['u0'], length if m is modules[-1] else m['u1'], m['top']) for m in modules])
@@ -283,10 +279,9 @@ def tiered_parts(spec, ceiling):
 
     back_face = spec.get('back_face')
     carcass_back = FRONT if back_face else 0
-    plinth_kind, plinth_finish = ('plinth', finish['plinth']) if 'plinth' in finish else ('shadow', 'shadow')
     if freestanding:
         setback = spec.get('plinth_setback', PLINTH_SETBACK * 1000) * MM
-        part(plinth_kind, names['plinth'], plinth_finish, (0, length), (setback, depth - setback), (below_finish, PLINTH))
+        part('plinth', names['plinth'], PLINTH_FINISH, (0, length), (setback, depth - setback), (below_finish, PLINTH))
     else:
         plinths = []
         for m in modules:
@@ -297,7 +292,7 @@ def tiered_parts(spec, ceiling):
             if plinths and abs(plinths[-1][1] - a) < 1e-9: plinths[-1] = (plinths[-1][0], b)
             else: plinths.append((a, b))
         for u0, u1 in plinths:
-            part(plinth_kind, names['plinth'], plinth_finish, (u0, u1), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
+            part('plinth', names['plinth'], PLINTH_FINISH, (u0, u1), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
 
     for m in modules:
         for unit, bottom, top in m['built']:
@@ -546,7 +541,7 @@ def bench_parts(spec, ceiling):
     for w in spec['doors']: edges.append(edges[-1] + w * MM)
     shelf_top = spec['heights']['shelf'][1]
     built = top_row([{'bottom': 0, 'top': shelf_top}, {'bottom': shelf_top, 'top': 'door top'}], doors_top)
-    part('plinth', names['bench'], finish['plinth'], (0, length), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
+    part('plinth', names['bench'], PLINTH_FINISH, (0, length), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
     c0, c1 = heights['cubbies']
     boards = finish['cubbies']
     part('panel', names['bench'], boards, (0, length), (0, depth), (c0, c0 + PANEL))
@@ -624,7 +619,7 @@ def walkin_parts(spec, ceiling):
             part('panel', oak, (a, b), (depth - WALKIN_BACK, depth), (hat + board, top - board))
         else:
             inner = (a + (board if k == 0 or lows[k - 1] == 'doorway' else board / 2), b - (board if k == len(lows) - 1 or lows[k + 1] == 'doorway' else board / 2))
-            part('plinth', finish['plinth'], inner, (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (floor, WALKIN_PLINTH))
+            part('plinth', PLINTH_FINISH, inner, (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (floor, WALKIN_PLINTH))
             part('panel', oak, inner, frame, (WALKIN_PLINTH, WALKIN_PLINTH + board))
             part('panel', oak, inner, frame, (WALKIN_LOW_SHELF - board, WALKIN_LOW_SHELF))
             part('panel', oak, inner, frame, (hat - board, hat))

@@ -2836,44 +2836,23 @@
     "rot": 0.0
    },
    {
-    "s": "400 x 2300",
-    "x": 175.75,
-    "y": 169.23,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "400 x 2300",
-    "x": 194.42,
-    "y": 169.23,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "400 x 2300",
-    "x": 157.08,
-    "y": 169.23,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "400 x to suit",
     "x": 175.75,
-    "y": 232.23,
+    "y": 178.56,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "400 x to suit",
     "x": 194.42,
-    "y": 232.23,
+    "y": 178.56,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "400 x to suit",
     "x": 157.08,
-    "y": 232.23,
+    "y": 178.56,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2920,13 +2899,6 @@
     "rot": 0.0
    },
    {
-    "s": "2 400",
-    "x": 215.42,
-    "y": 222.9,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
     "s": "door top",
     "x": 215.42,
     "y": 241.57,
@@ -2966,13 +2938,6 @@
     "x": 136.08,
     "y": 260.23,
     "size": 9.0,
-    "rot": 0.0
-   },
-   {
-    "s": "red dashed = units above 950",
-    "x": 205.15,
-    "y": 38.47,
-    "size": 6.5,
     "rot": 0.0
    },
    {
@@ -3114,72 +3079,37 @@
     "rot": 0.0
    },
    {
-    "s": "480 x 2300",
-    "x": 132.73,
-    "y": 173.08,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "480 x 2300",
-    "x": 154.25,
-    "y": 173.08,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "480 x 2300",
-    "x": 175.78,
-    "y": 173.08,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "480 x 2300",
-    "x": 197.3,
-    "y": 173.08,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "480 x 2300",
-    "x": 218.82,
-    "y": 173.08,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "480 x to suit",
     "x": 132.73,
-    "y": 233.61,
+    "y": 182.05,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "480 x to suit",
     "x": 154.25,
-    "y": 233.61,
+    "y": 182.05,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "480 x to suit",
     "x": 175.78,
-    "y": 233.61,
+    "y": 182.05,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "480 x to suit",
     "x": 197.3,
-    "y": 233.61,
+    "y": 182.05,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "480 x to suit",
     "x": 218.82,
-    "y": 233.61,
+    "y": 182.05,
     "size": 7.0,
     "rot": 0.0
    },
@@ -3236,13 +3166,6 @@
     "s": "100",
     "x": 240.79,
     "y": 121.52,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "2 400",
-    "x": 240.79,
-    "y": 224.64,
     "size": 6.8,
     "rot": 0.0
    },
@@ -3387,7 +3310,7 @@
     "rot": 0.0
    },
    {
-    "s": "Recess, shadow gap or open niche",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 112.81,
     "size": 7.0,
@@ -3427,58 +3350,30 @@
     "rot": 0.0
    },
    {
-    "s": "480 x 2300",
-    "x": 143.37,
-    "y": 172.72,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "480 x 2300",
-    "x": 164.97,
-    "y": 172.72,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "480 x 2300",
-    "x": 186.58,
-    "y": 172.72,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "480 x 2300",
-    "x": 208.18,
-    "y": 172.72,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "480 x to suit",
     "x": 143.37,
-    "y": 233.48,
+    "y": 181.72,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "480 x to suit",
     "x": 164.97,
-    "y": 233.48,
+    "y": 181.72,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "480 x to suit",
     "x": 186.58,
-    "y": 233.48,
+    "y": 181.72,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "480 x to suit",
     "x": 208.18,
-    "y": 233.48,
+    "y": 181.72,
     "size": 7.0,
     "rot": 0.0
    },
@@ -3528,13 +3423,6 @@
     "s": "100",
     "x": 230.23,
     "y": 120.96,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "2 400",
-    "x": 230.23,
-    "y": 224.48,
     "size": 6.8,
     "rot": 0.0
    },
@@ -3630,7 +3518,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Four 480 doors with top boxes over. West\n  end exposed: door laps the end panel. East\n  end: 30 filler to the wall.",
+    "s": "- Four 480 single full-height doors. West\n  end exposed: door laps the end panel. East\n  end: 30 filler to the wall.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
@@ -3672,7 +3560,7 @@
     "rot": 0.0
    },
    {
-    "s": "Recess, shadow gap or open niche",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 120.34,
     "size": 7.0,
@@ -3712,58 +3600,30 @@
     "rot": 0.0
    },
    {
-    "s": "480 x 2300",
-    "x": 208.18,
-    "y": 172.72,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "480 x 2300",
-    "x": 186.58,
-    "y": 172.72,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "480 x 2300",
-    "x": 143.37,
-    "y": 172.72,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "480 x 2300",
-    "x": 164.97,
-    "y": 172.72,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "480 x to suit",
     "x": 208.18,
-    "y": 233.48,
+    "y": 181.72,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "480 x to suit",
     "x": 186.58,
-    "y": 233.48,
+    "y": 181.72,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "480 x to suit",
     "x": 143.37,
-    "y": 233.48,
+    "y": 181.72,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "480 x to suit",
     "x": 164.97,
-    "y": 233.48,
+    "y": 181.72,
     "size": 7.0,
     "rot": 0.0
    },
@@ -3813,13 +3673,6 @@
     "s": "100",
     "x": 230.23,
     "y": 120.96,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "2 400",
-    "x": 230.23,
-    "y": 224.48,
     "size": 6.8,
     "rot": 0.0
    },
@@ -3915,7 +3768,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Four 480 doors with top boxes over. North\n  end exposed: door laps the end panel.\n  South end: 30 filler to the wall.",
+    "s": "- Four 480 single full-height doors. North\n  end exposed: door laps the end panel.\n  South end: 30 filler to the wall.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
@@ -3957,7 +3810,7 @@
     "rot": 0.0
    },
    {
-    "s": "Recess, shadow gap or open niche",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 120.34,
     "size": 7.0,
@@ -5529,16 +5382,23 @@
     "rot": 0.0
    },
    {
-    "s": "Mirror",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 120.21,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "LED strip",
+    "s": "Mirror",
     "x": 355.57,
     "y": 112.55,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "LED strip",
+    "x": 355.57,
+    "y": 104.89,
     "size": 7.0,
     "rot": 0.0
    },
@@ -5800,7 +5660,7 @@
     "rot": 0.0
    },
    {
-    "s": "Recess, shadow gap or open niche",
+    "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 131.7,
     "size": 7.0,
@@ -5840,9 +5700,16 @@
     "rot": 0.0
    },
    {
+    "s": "575 x 1750",
+    "x": 174.79,
+    "y": 161.98,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "575 x to suit",
     "x": 174.79,
-    "y": 183.03,
+    "y": 221.81,
     "size": 7.0,
     "rot": 0.0
    },
@@ -6060,6 +5927,13 @@
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
     "y": 131.7,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recessed plinth, black steel rail or hooks",
+    "x": 355.57,
+    "y": 124.04,
     "size": 7.0,
     "rot": 0.0
    },

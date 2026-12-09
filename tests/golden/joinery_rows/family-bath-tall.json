@@ -2,9 +2,9 @@
  {
   "run": "family-bath-tall",
   "room": "Family bath",
-  "kind": "shadow",
+  "kind": "plinth",
   "o": "FB Tall Unit Plinth",
-  "m": "Gap Shadow",
+  "m": "Black Glass",
   "b": [
    8.48,
    2.79,

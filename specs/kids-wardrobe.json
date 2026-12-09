@@ -22,26 +22,22 @@
   {
    "width": 480,
    "face": "doors",
-   "hinge": "left",
-   "main_top": 2400
+   "hinge": "left"
   },
   {
    "width": 480,
    "face": "doors",
-   "hinge": "right",
-   "main_top": 2400
+   "hinge": "right"
   },
   {
    "width": 480,
    "face": "doors",
-   "hinge": "left",
-   "main_top": 2400
+   "hinge": "left"
   },
   {
    "width": 480,
    "face": "doors",
-   "hinge": "right",
-   "main_top": 2400
+   "hinge": "right"
   }
  ],
  "finish": {
@@ -55,7 +51,6 @@
  "object_names": {
   "number_from": "right",
   "door": "WR Bedroom 2 Door {n}",
-  "top_door": "WR Bedroom 2 Top Door {n}",
   "pull": "WR Bedroom 2 Pull {n}",
   "carcass": "WR Bedroom 2 Carcass",
   "end_panel": "WR Bedroom 2 End Panel",
