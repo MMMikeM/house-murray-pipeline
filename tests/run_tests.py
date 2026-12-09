@@ -6,11 +6,14 @@ Rebuilds every sheet from the frozen inputs in tests/fixtures and compares the r
   - the rows on file for every run that has a spec in specs/ are the ones the generator makes from it
   - every generated run keeps the house rules, or names its exception with a reason (each exception is printed)
   - every house-rule break in a frozen run, and every row without a run, is on specs/known_defects.json (the list is printed)
-  - joinery sheet summaries (overall width, depth and height within 1 mm; row and front counts exactly)
+  - joinery sheet summaries (overall width, depth and height within 1 mm, or "to suit" exactly; row and front counts exactly)
   - every piece of text on every page: the string, size and rotation exactly, the position within 1 mm on the sheet
   - every sheet as an image, as a loose layout check: the joinery sheets, A-101, A-102, the ceiling plans and the elevations
   - only the Blender builder reads generators/model_assumptions.py: nothing a drawing comes from may rest on an assumed ceiling
-  - the builder's to-suit logic (generators/to_suit.py) against made-up ceilings: a beam, a ceiling under the door line, nothing above
+  - the door-top rule on every generated run at several ceilings: the house rules hold, parts marked to suit meet the ceiling,
+    nothing below the top row moves, and the fronts marked to suit are the ones on the door line
+  - the builder's scribing (generators/to_suit.py) against made-up ceilings: a beam, a slab above, a downstand below the door
+    line, nothing above; its ceiling argument; and its zone objects and defaults against the model export in the fixtures
 
 Usage:
   python tests/run_tests.py            run and compare; writes diff images to tests/_out/diff/
@@ -141,10 +144,23 @@ def to_suit_failures():
     given = M.ceilings(3.0, {'kitchen': 2.7})
     if given['kitchen'] != (2.7, 'override') or any(h != 3.0 for z, (h, _) in given.items() if z != 'kitchen'):
         fails.append(f'ceilings(3.0, kitchen 2.7) gave {given}')
+    given = M.ceilings(zones={'hall': 2.8})
+    if given['hall'] != (2.8, 'override') or any(h != M.ZONE_CEILING[z] for z, (h, _) in given.items() if z != 'hall'):
+        fails.append(f'ceilings(hall 2.8) moved other zones: {given}')
+    try:
+        M.ceilings(zones={'kitchn': 2.7}); fails.append('ceilings() took an unknown zone')
+    except KeyError:
+        pass
     fails += [f'run {run} has no zone in model_assumptions.RUN_ZONE' for run in sorted({s['run'] for s in G.load_specs()} - set(M.RUN_ZONE))]
     rcp = json.load(open(os.path.join(FIX, 'archive', '_previews', 'rcp.json')))
     known = {c['n'] for c in rcp['ceil']} | {l['n'] for l in rcp['lights']}
     fails += [f'zone {z}: no object {n} in the model' for z, zone in M.ZONES.items() for n in zone['ceiling'] + zone['hung'] if n not in known]
+    # with no argument the builder must find every dropped ceiling where it already is, or it would move them all
+    underside = {c['n']: c['b'][2] for c in rcp['ceil']}
+    for z, zone in M.ZONES.items():
+        lows = [underside[n] for n in zone['ceiling'] if n in underside]
+        if lows and abs(min(lows) - G.FINISHED_FLOOR[zone['storey']] - M.ZONE_CEILING[z]) > 0.0005:
+            fails.append(f"zone {z}: modelled at {round(min(lows) - G.FINISHED_FLOOR[zone['storey']], 4)}, ZONE_CEILING says {M.ZONE_CEILING[z]}")
     return fails
 
 

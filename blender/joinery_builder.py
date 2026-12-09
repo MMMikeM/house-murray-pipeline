@@ -3,6 +3,7 @@
     import sys; sys.path.insert(0, r'<repo>/blender'); import joinery_builder
     joinery_builder.build(r'<repo>')                          # every zone as modelled: no ceiling moves
     joinery_builder.build(r'<repo>', 2.9, {'kitchen': 2.7})   # every zone at 2.9 above its floor, the kitchen at 2.7
+    joinery_builder.build(r'<repo>', zones={'hall': 2.8})     # the hall at 2.8, the rest as modelled
 
 The ceiling is an argument, a default plus optional per-zone overrides, in metres above the zone's finished floor
 (generators/model_assumptions.py holds the defaults). build() sets each zone's dropped ceiling to it, then generates the
@@ -27,6 +28,7 @@ CEILING_COLLECTIONS = ('Ceilings and bulkheads', 'Slab - Ground floor', 'Slab - 
                        'Beams GF ceiling (S.S.L +2.90)', 'Beams Roof (S.S.L +6.20)')
 UP = Vector((0, 0, 1))
 UNDERSIDE = 0.001       # vertices this close to an object's lowest point are its underside
+IN_PLACE = 0.001        # a ceiling this close to its height is not moved: the defaults were read to the millimetre
 
 
 def mm(v):
@@ -40,15 +42,17 @@ def world_z(o):
 def set_underside(o, z):
     """Moves the underside of a ceiling object to world z and leaves its top where it is. Returns how far it moved,
     or a reason it was not moved."""
-    if o.data.users > 1: return f'{o.name} shares its mesh with another object: not moved'
+    if o.data.users - o.data.use_fake_user > 1: return f'{o.name} shares its mesh with another object: not moved'
     zs = world_z(o); low, high = min(zs), max(zs)
-    if abs(low - z) < 1e-6: return 0.0
+    if abs(low - z) < IN_PLACE: return 0.0
     if high - low > UNDERSIDE and z >= high - UNDERSIDE: return f'{o.name} is {mm(high - low)} deep: its underside cannot go up to its top'
     inv = o.matrix_world.inverted()
     for v, vz in zip(o.data.vertices, zs):
         if vz < low + UNDERSIDE:
             p = o.matrix_world @ v.co; v.co = inv @ Vector((p.x, p.y, z))
     o.data.update()
+    landed = min(world_z(o))
+    if abs(landed - z) > 1e-6: return f'{o.name} was set to {mm(z)} but its underside is at {mm(landed)}'
     return z - low
 
 
@@ -65,7 +69,7 @@ def set_ceilings(zone_ceilings, zones, floor):
         if not zones[zone]['ceiling']:
             lines.append(f'{zone}: ceiling {mm(height)} ({source}); it is the slab and cannot move: strips are scribed to it')
             continue
-        if any(abs(min(world_z(o)) - z) > 1e-6 for o in objects): plan.append((zone, z, objects, height, source))
+        if any(abs(min(world_z(o)) - z) >= IN_PLACE for o in objects): plan.append((zone, z, objects, height, source))
     if not plan: return lines
     restored = any('clean_src' in o for _, _, objects, _, _ in plan for o in objects)
     if restored: clean.restore_sources()
@@ -139,7 +143,7 @@ def run_report(run, zone, height, source, door_top, floor, rows, found):
 
 def build(repo, default=None, zones=None):
     """default: the ceiling of every zone, metres above its finished floor; zones: {zone: ceiling} where it differs.
-    With neither, every zone stays as modelled."""
+    A zone given neither stays as modelled."""
     sys.path.insert(0, os.path.join(repo, 'generators'))
     import joinery_rows, to_suit, model_assumptions as M
     zone_ceilings = M.ceilings(default, zones)

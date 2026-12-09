@@ -57,9 +57,10 @@ RUN_ZONE = {
 
 
 def ceilings(default=None, zones=None):
-    """{zone: (height, where it came from)}. With no argument, every zone as the model has it. Given a default, every zone
-    takes it except those named in `zones`."""
-    if default is None and zones is None:
-        return {z: (h, 'as modelled') for z, h in ZONE_CEILING.items()}
-    base = DEFAULT_CEILING if default is None else default
-    return {z: ((zones or {})[z], 'override') if z in (zones or {}) else (base, 'default') for z in ZONES}
+    """{zone: (height, where it came from)}. A zone named in `zones` takes its value; every other zone takes `default`,
+    or stays as the model has it when no default is given."""
+    zones = zones or {}
+    unknown = sorted(set(zones) - set(ZONES))
+    if unknown: raise KeyError(f'no zone {", ".join(unknown)}: the zones are {", ".join(ZONES)}')
+    return {z: (zones[z], 'override') if z in zones else (ZONE_CEILING[z], 'as modelled') if default is None else (default, 'default')
+            for z in ZONES}

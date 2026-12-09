@@ -135,7 +135,7 @@ def sheet(pdf, outdir, sh, rows):
         r['v0'] -= z0
         r['v1'] -= z0
     R = [r for r in R if r['v0'] < TOP_LINE - 1e-6]
-    # Overall height: the top of what is designed. A part marked to suit, or one the model runs past the placeholder, goes on up to the line.
+    # Overall height: the top of what is designed. A part marked to suit, or a frozen row the model runs past the line, goes on up to the line.
     up_to_line = [r for r in R if r['to_suit'] or r['v1'] >= TOP_LINE - 1e-6]
     HT = max(r['v1'] for r in R if r not in up_to_line and r['kind'] not in NOT_SOLID)
     closure = bool(up_to_line) or sh.get('closure_above', False)
