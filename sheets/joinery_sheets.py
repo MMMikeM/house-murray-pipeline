@@ -22,6 +22,7 @@ ROWS_FILE = os.path.join(HERE, 'joinery_patched.json')
 SHEETS_FILE = os.path.join(HERE, 'joinery_sheets.json')
 DATE = '07.12.2026'
 NOT_SOLID = ('shadow', 'opening')
+GAP_MM = 3
 
 COL = {
     'Matt White Joinery': '#ffffff', 'White Matt Carcass': '#f3f3f1', 'Render White': '#ececec',
@@ -66,9 +67,8 @@ def merge(vals, tol=0.012):
 
 
 def nom(v_mm):
-    """Nominal size of a front: the front plus its 3 mm gap, to the nearest 5 mm (fronts already on a 5 mm step are kept)."""
-    v = round(v_mm)
-    return v if v % 5 == 0 else int(round((v + 3) / 5.0) * 5)
+    """Nominal size of a front: the front plus its 3 mm gap."""
+    return round(v_mm + GAP_MM)
 
 
 def load_sheets():
@@ -87,16 +87,8 @@ def with_sheet_numbers(text):
     return re.sub(r'\{([a-z-]+)\}', lambda m: PRINTED[m.group(1)], text)
 
 
-def chain_nom(v):
-    return int(round(v / 5.0 + 1e-6) * 5)
-
-
-def r10(v):
-    return f'{int(round(v * 100) * 10):,}'.replace(',', ' ')
-
-
 def mm(v):
-    return f'{round(v * 1000):,}'.replace(',', ' ') if abs(v) >= 10 else f'{round(v * 1000)}'
+    return f'{round(v * 1000):,}'.replace(',', ' ')
 
 
 def dim_h(ax, a, b, y, txt=None, fs=7.5, tick=0.02):
@@ -146,7 +138,7 @@ def sheet(pdf, outdir, sh, rows):
     V1 = TOP_LINE if closure else HT
     if closure:
         strip = min((r['strip_height'] for r in R if r['strip_height'] is not None), default=STRIP_HEIGHT)
-        cap = r10(DOOR_TOP_MAX).replace(' ', '\u00a0')       # textwrap must not split the number
+        cap = mm(DOOR_TOP_MAX).replace(' ', '\u00a0')       # textwrap must not split the number
         notes.append(f'Door tops {mm(strip)} below the ceiling, at most {cap} above the floor. Measure on site. '
                      'Sizes marked to suit follow the ceiling; the others are fixed.')
 
@@ -213,12 +205,13 @@ def sheet(pdf, outdir, sh, rows):
     segs = [(a, b) for a, b in zip(br, br[1:]) if b - a >= 0.015]
     if len(segs) > 1 and sh.get('module_chain', True):
         for a, b in segs:
-            dim_h(ax, a, b, -0.17, txt=str(chain_nom((b - a) * 1000)), fs=6.8 if b - a > 0.2 else 5.5)
-    dim_h(ax, 0, W, -0.36, txt=r10(W), fs=8.5)
+            dim_h(ax, a, b, -0.17, txt=str(round((b - a) * 1000)), fs=6.8 if b - a > 0.2 else 5.5)
+    dim_h(ax, 0, W, -0.36, txt=mm(W), fs=8.5)
     # heights ladder (above floor)
     prio = merge([r['v1'] for r in R if 0.015 <= r['v1'] - r['v0'] <= 0.065 and r['h1'] - r['h0'] >= 0.3 and r['kind'] not in NOT_SOLID and r['m'] != 'Black Steel'] + [V1])
-    norm = merge([v for r in fronts for v in (r['v0'], r['v1'])])
-    _cab = [r for r in R if 'Cabinet' in r['o'] and 'Mirror' not in r['o'].replace('Mirror Cabinet', '')]
+    # a front's edge sits half a gap inside its design line: the levels are the lines, the middle of each gap
+    norm = merge([v for r in fronts for v in (r['v0'] - GAP_MM / 2000, r['v1'] + GAP_MM / 2000)])
+    _cab = [r for r in R if 'Cabinet' in r['o'] and 'Mirror' not in r['o'].replace('Mirror Cabinet', '') and r['kind'] != 'fitting']
     if _cab:
         prio = merge(prio + [min(r['v0'] for r in _cab), max(r['v1'] for r in _cab)])   # mirror cabinet: always show its bottom and top
     lv = sorted(prio + [n for n in norm if all(abs(n - p) >= 0.045 for p in prio)])
@@ -231,14 +224,14 @@ def sheet(pdf, outdir, sh, rows):
         ax.plot([W + 0.03, xl], [v, v], color='k', lw=0.5)
         to_ceiling = closure and v >= V1 - 1e-6
         tight = to_ceiling and last > 0 and v - last < 0.2
-        level = 'ceiling' if to_ceiling else 'door top' if closure and abs(v - HT) < ON_DOOR_LINE else r10(v)
+        level = 'ceiling' if to_ceiling else 'door top' if closure and abs(v - HT) < ON_DOOR_LINE else mm(v)
         ax.text(xl + 0.02, v + (0.035 if tight else 0), level, fontsize=6.8, va='center', ha='left')
         if to_ceiling and last > 0:
             ax.annotate('', xy=(xl + 0.09, v - 0.012), xytext=(xl + 0.09, last + 0.012), arrowprops=dict(arrowstyle='<->', lw=0.5, color='#b3261e'))
             ax.text(xl + (0.3 if tight else 0.12), (v + last) / 2, 'strip to suit,\nmeasure on site' if tight else 'to suit,\nmeasure on site', fontsize=6, va='center', ha='left', color='#b3261e')
         last = v
     ax.text(xl + 0.02, V1 + 0.07, 'height above\nfinished floor', fontsize=6, ha='left', va='bottom')
-    dim_v(ax, 0, HT, -0.25, txt='to suit' if closure else r10(HT), fs=8.5)
+    dim_v(ax, 0, HT, -0.25, txt='to suit' if closure else mm(HT), fs=8.5)
     ax.text(-0.25, V1 + 0.3, f'ELEVATION  (you are facing {FACING[view]})', fontsize=9, weight='bold', va='bottom')
 
     # plan
@@ -267,7 +260,7 @@ def sheet(pdf, outdir, sh, rows):
     tb.add_patch(Rectangle((0, 0), 1, 1, fc='none', ec='k', lw=1, clip_on=False))
     tb.text(0.06, 0.96, PRINTED[sh['id']], fontsize=22, weight='bold', va='top')
     tb.text(0.06, 0.895, title, fontsize=11, weight='bold', va='top', wrap=True)
-    tb.text(0.06, 0.80, f'Overall  {r10(W)} long x {r10(DJ)} deep' + (',\nheight to suit' if closure else f' x {r10(HT)} high'), fontsize=8, va='top')
+    tb.text(0.06, 0.80, f'Overall  {mm(W)} long x {mm(DJ)} deep' + (',\nheight to suit' if closure else f' x {mm(HT)} high'), fontsize=8, va='top')
     tb.texts[1].set_text(textwrap.fill(title, 30))
     tb.text(0.06, 0.985, SECTION_OF[sh['id']].upper(), fontsize=7, va='top', color='#555')
     wrapped = [textwrap.fill('- ' + with_sheet_numbers(n), 44, subsequent_indent='  ') for n in notes]
@@ -322,7 +315,7 @@ if __name__ == '__main__':
                       '',
                       'Heights are measured from the finished floor of each room.',
                       'Above every door top there is a strip or closure, to suit, measure on site: by the joiner or the builder, to your detail.',
-                      f'Door tops sit {mm(STRIP_HEIGHT)} below the ceiling, at most {r10(DOOR_TOP_MAX)} above the floor. Only the top row of',
+                      f'Door tops sit {mm(STRIP_HEIGHT)} below the ceiling, at most {mm(DOOR_TOP_MAX)} above the floor. Only the top row of',
                       'doors follows the ceiling, and its sizes are marked to suit. Measure on site.',
                       'No ceiling heights are given. The line at the top of an elevation only marks where the strip ends.',
                       'Wall-to-wall sizes will move a little once the rooms are plastered and tiled. Our intent is to keep',
