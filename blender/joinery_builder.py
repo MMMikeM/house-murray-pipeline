@@ -99,7 +99,8 @@ def set_ceilings(zone_ceilings, zones, floor):
 
 def fabric_tree(ignore=()):
     """One BVH over the ceilings, slabs and beams, in world space, so each ray is a tree lookup and not a scene ray_cast.
-    ignore: the hand-made meshes the runs replace, which a strip must not close against."""
+    ignore: the hand-made meshes the runs replace, which a strip must not close against. A mesh cleaned by v4_clean_faces is
+    read from its untouched source: cleaning removes a slab's underside wherever something is pressed against it."""
     depsgraph = bpy.context.evaluated_depsgraph_get()
     verts, polys = [], []
     for name in CEILING_COLLECTIONS:
@@ -107,12 +108,13 @@ def fabric_tree(ignore=()):
         if c is None: continue
         for o in c.all_objects:
             if o.type != 'MESH' or o.hide_render or o.name in ignore: continue
-            ev = o.evaluated_get(depsgraph)
-            me = ev.to_mesh()
+            source = bpy.data.meshes.get(o.get('clean_src') or '')
+            ev = None if source else o.evaluated_get(depsgraph)
+            me = source or ev.to_mesh()
             base = len(verts)
-            verts += [ev.matrix_world @ v.co for v in me.vertices]
+            verts += [o.matrix_world @ v.co for v in me.vertices]
             polys += [[base + i for i in p.vertices] for p in me.polygons]
-            ev.to_mesh_clear()
+            if ev: ev.to_mesh_clear()
     return BVHTree.FromPolygons(verts, polys)
 
 
@@ -146,6 +148,7 @@ def run_report(run, zone, height, source, door_top, floor, rows, found):
     for r, what, a, b, z in found:
         where = f'{a:.3f} to {b:.3f} along {r["o"]}'
         lines.append(f'{run}: nothing above {where}; left at the given ceiling' if what == 'miss' else
+                     f'{run}: the first surface over {where} is at {mm(z - floor)}, above the slab underside: stopped there; the slab has a hole' if what == 'capped' else
                      f'{run}: something at {mm(z - floor)} comes down to the door line over {where}: the doors clash with it')
     return lines
 
@@ -176,13 +179,14 @@ def build(repo, default=None, zones=None):
         floor = joinery_rows.finished_floor(spec)
         lowest = to_suit.lowest_over(plan, cast_up, floor + RAY_START)
         if lowest is None: report.append(f'{run}: nothing over the run; the door top follows the zone ceiling')
-        else: run_ceiling[run] = (lowest - floor, 'the lowest thing over the run')
+        elif lowest - floor < run_ceiling[run][0]: run_ceiling[run] = (lowest - floor, 'the lowest thing over the run')
     generated, _ = joinery_rows.generate({run: h for run, (h, _) in run_ceiling.items()})
     collection = bpy.data.collections.get(COLLECTION) or bpy.data.collections.new(COLLECTION)
     if collection.name not in bpy.context.scene.collection.children: bpy.context.scene.collection.children.link(collection)
     for run, rows in generated.items():
         spec, zone = specs[run], M.RUN_ZONE[run]
-        rows, found = to_suit.resolve(rows, cast_up)
+        slab = next(z for z, d in M.ZONES.items() if not d['ceiling'] and d['storey'] == spec['storey'])
+        rows, found = to_suit.resolve(rows, cast_up, cap=joinery_rows.FINISHED_FLOOR[spec['storey']] + M.ZONE_CEILING[slab])
         height, source = run_ceiling[run]
         door_top = joinery_rows.door_top(spec, height) if spec['type'] in joinery_rows.TYPES_WITH_DOOR_TOP else None
         report += run_report(run, zone, height, source, door_top, joinery_rows.finished_floor(spec), rows, found)

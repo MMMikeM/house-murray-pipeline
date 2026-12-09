@@ -402,16 +402,30 @@
     "rot": 0.0
    },
    {
-    "s": "Openings for appliances are shown as voids.",
+    "s": "Doors and drawers cover the carcass edges, with 3 mm gaps between fronts. Push-to-open unless noted.",
     "x": 235.26,
     "y": 120.55,
     "size": 9.5,
     "rot": 0.0
    },
    {
-    "s": "Handles, hinges, drawer runners and internal fittings are open for your recommendation.",
+    "s": "Carcass construction (separate boxes or shared dividers) and hinge type are open for your recommendation.",
     "x": 235.26,
     "y": 112.83,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Openings for appliances are shown as voids.",
+    "x": 235.26,
+    "y": 105.11,
+    "size": 9.5,
+    "rot": 0.0
+   },
+   {
+    "s": "Handles, drawer runners and internal fittings are open for your recommendation.",
+    "x": 235.26,
+    "y": 97.39,
     "size": 9.5,
     "rot": 0.0
    }
@@ -722,7 +736,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing west)",
+    "s": "ELEVATION, looking west",
     "x": 91.73,
     "y": 260.45,
     "size": 9.0,
@@ -750,7 +764,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 103.04,
     "y": 77.98,
     "size": 9.0,
@@ -1203,7 +1217,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing north)",
+    "s": "ELEVATION, looking north",
     "x": 63.31,
     "y": 260.47,
     "size": 9.0,
@@ -1231,7 +1245,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 74.58,
     "y": 78.69,
     "size": 9.0,
@@ -1586,7 +1600,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing east)",
+    "s": "ELEVATION, looking east",
     "x": 105.57,
     "y": 260.47,
     "size": 9.0,
@@ -1621,7 +1635,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 116.84,
     "y": 78.69,
     "size": 9.0,
@@ -1857,7 +1871,7 @@
     "rot": 90.0
    },
    {
-    "s": "ELEVATION  (you are facing west)",
+    "s": "ELEVATION, looking west",
     "x": 112.72,
     "y": 257.58,
     "size": 9.0,
@@ -1871,7 +1885,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, drawers both long sides",
     "x": 128.81,
     "y": 129.92,
     "size": 9.0,
@@ -2065,7 +2079,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing north)",
+    "s": "ELEVATION, looking north",
     "x": 143.65,
     "y": 260.45,
     "size": 9.0,
@@ -2093,7 +2107,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 154.96,
     "y": 77.98,
     "size": 9.0,
@@ -2364,7 +2378,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing west)",
+    "s": "ELEVATION, looking west",
     "x": 110.16,
     "y": 260.45,
     "size": 9.0,
@@ -2392,7 +2406,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 121.47,
     "y": 77.98,
     "size": 9.0,
@@ -2656,7 +2670,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing east)",
+    "s": "ELEVATION, looking east",
     "x": 92.61,
     "y": 260.25,
     "size": 9.0,
@@ -2684,7 +2698,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 104.25,
     "y": 72.46,
     "size": 9.0,
@@ -2899,7 +2913,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing west)",
+    "s": "ELEVATION, looking west",
     "x": 136.08,
     "y": 260.23,
     "size": 9.0,
@@ -2920,7 +2934,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 147.75,
     "y": 72.08,
     "size": 9.0,
@@ -3163,7 +3177,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing north)",
+    "s": "ELEVATION, looking north",
     "x": 110.76,
     "y": 260.51,
     "size": 9.0,
@@ -3184,7 +3198,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 121.97,
     "y": 79.68,
     "size": 9.0,
@@ -3413,7 +3427,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing north)",
+    "s": "ELEVATION, looking north",
     "x": 121.32,
     "y": 260.48,
     "size": 9.0,
@@ -3434,7 +3448,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 132.57,
     "y": 78.97,
     "size": 9.0,
@@ -3656,7 +3670,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing east)",
+    "s": "ELEVATION, looking east",
     "x": 121.32,
     "y": 260.48,
     "size": 9.0,
@@ -3677,7 +3691,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 132.57,
     "y": 78.97,
     "size": 9.0,
@@ -3962,7 +3976,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing west)",
+    "s": "ELEVATION, looking west",
     "x": 93.88,
     "y": 260.45,
     "size": 9.0,
@@ -3997,7 +4011,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 105.19,
     "y": 77.98,
     "size": 9.0,
@@ -4387,7 +4401,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing east)",
+    "s": "ELEVATION, looking east",
     "x": 93.88,
     "y": 260.45,
     "size": 9.0,
@@ -4415,7 +4429,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 105.19,
     "y": 77.98,
     "size": 9.0,
@@ -4637,7 +4651,7 @@
     "rot": 90.0
    },
    {
-    "s": "ELEVATION  (you are facing west)",
+    "s": "ELEVATION, looking west",
     "x": 139.93,
     "y": 258.74,
     "size": 9.0,
@@ -4665,7 +4679,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 154.08,
     "y": 81.72,
     "size": 9.0,
@@ -4908,7 +4922,7 @@
     "rot": 90.0
    },
    {
-    "s": "ELEVATION  (you are facing west)",
+    "s": "ELEVATION, looking west",
     "x": 112.07,
     "y": 258.74,
     "size": 9.0,
@@ -4936,7 +4950,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 126.22,
     "y": 81.72,
     "size": 9.0,
@@ -5172,7 +5186,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing west)",
+    "s": "ELEVATION, looking west",
     "x": 117.24,
     "y": 260.24,
     "size": 9.0,
@@ -5200,7 +5214,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 128.89,
     "y": 72.27,
     "size": 9.0,
@@ -5478,7 +5492,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing west)",
+    "s": "ELEVATION, looking west",
     "x": 114.81,
     "y": 260.46,
     "size": 9.0,
@@ -5506,7 +5520,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 126.1,
     "y": 78.34,
     "size": 9.0,
@@ -5728,7 +5742,7 @@
     "rot": 0.0
    },
    {
-    "s": "ELEVATION  (you are facing north)",
+    "s": "ELEVATION, looking north",
     "x": 123.27,
     "y": 260.59,
     "size": 9.0,
@@ -5756,7 +5770,7 @@
     "rot": 90.0
    },
    {
-    "s": "PLAN  (front of the unit at the bottom)",
+    "s": "PLAN, fronts at the bottom",
     "x": 134.35,
     "y": 81.83,
     "size": 9.0,

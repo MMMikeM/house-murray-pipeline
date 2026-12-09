@@ -254,7 +254,7 @@ def sheet(pdf, outdir, sh, rows):
     ax.text(xl + 0.02, V1 + 0.07, 'height above\nfinished floor', fontsize=6, ha='left', va='bottom')
     if not closure:      # an overall height to suit would only repeat the heights column
         dim_v(ax, 0, HT, -0.25, txt=mm(HT), fs=8.5)
-    ax.text(-0.25, V1 + 0.3, f'ELEVATION  (you are facing {FACING[view]})', fontsize=9, weight='bold', va='bottom')
+    ax.text(-0.25, V1 + 0.3, f'ELEVATION, looking {FACING[view]}', fontsize=9, weight='bold', va='bottom')
 
     # plan
     ax2 = fig.add_axes([x_left, 0.90 - eh - ph_ - 0.005, pw, ph_])
@@ -271,11 +271,15 @@ def sheet(pdf, outdir, sh, rows):
     for (hh, dd, tx) in sh.get('plan_labels', ()):
         ax2.text(hh, DP - dd, with_sheet_numbers(tx), fontsize=6.8, ha='center', va='center', color='#1b4f9c', weight='bold',
                  bbox=dict(boxstyle='round,pad=0.2', fc='white', ec='#1b4f9c', lw=0.6))
-    if not sh.get('freestanding'):
+    if sh.get('freestanding'):      # its kickplate is set back on every side: show where, under the carcass
+        for r in R:
+            if r['kind'] == 'plinth':
+                ax2.add_patch(Rectangle((r['h0'], DP - r['d1']), r['h1'] - r['h0'], r['d1'] - r['d0'], fc='none', ec='k', lw=0.6, ls=(0, (4, 3))))
+    else:
         ax2.plot([-0.1, W + 0.1], [0, 0], color='k', lw=1.6)
         ax2.text(-0.12, 0, 'wall', fontsize=6.5, ha='right', va='center')
     dim_v(ax2, 0, DJ, -0.25, fs=8)
-    ax2.text(0, -0.2, 'PLAN  (front of the unit at the bottom)', fontsize=9, weight='bold', va='bottom')
+    ax2.text(0, -0.2, sh.get('plan_heading', 'PLAN, fronts at the bottom'), fontsize=9, weight='bold', va='bottom')
 
     # title block
     tb = fig.add_axes([0.815, 0.06, 0.165, 0.86]); tb.axis('off'); tb.set_xlim(0, 1); tb.set_ylim(0, 1)
@@ -344,8 +348,10 @@ if __name__ == '__main__':
                       'the module sizes and take up the difference in the end fillers. Happy to discuss alternatives.',
                       '',
                       'Plinths are recessed, 100 high; black throughout.',
+                      'Doors and drawers cover the carcass edges, with 3 mm gaps between fronts. Push-to-open unless noted.',
+                      'Carcass construction (separate boxes or shared dividers) and hinge type are open for your recommendation.',
                       'Openings for appliances are shown as voids.',
-                      'Handles, hinges, drawer runners and internal fittings are open for your recommendation.']:
+                      'Handles, drawer runners and internal fittings are open for your recommendation.']:
                 fig.text(x, y, t, fontsize=9.5); y -= 0.026
             pdf.savefig(fig); plt.close(fig)
         for sheet_id in sorted(SHEETS, key=PRINTED.get):

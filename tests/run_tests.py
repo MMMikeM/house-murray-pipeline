@@ -173,6 +173,10 @@ def to_suit_failures():
     pieces, found = to_suit.resolve([strip], lambda x, y, z: 2.6 if x >= 0.99 else 2.9)
     if [(round(p['b'][0], 4), round(p['b'][3], 4), p['b'][5]) for p in pieces] != [(0.0, 1.0, 2.9)] or found:
         fails.append(f'a 10 edge at the end of a strip was not ignored: {pieces}, {found}')
+    hole = lambda x, y, z: 3.3 if 0.2 <= x <= 0.6 else 3.0              # a hole in the slab: the ray finds the floor above
+    pieces, found = to_suit.resolve([strip], hole, cap=3.0)
+    if max(p['b'][5] for p in pieces) > 3.0 + 1e-9 or [f[1] for f in found] != ['capped']:
+        fails.append(f'a strip under a hole in the slab was not stopped at the slab underside: {[p["b"] for p in pieces]}, {found}')
     import replaced_meshes as RM
     joinery = set(G.RENDER_MATERIAL.values())
     for mesh, material, want in (('V4 Walk-in Joinery', 'LED Diffuser Opal', 'keep'), ('V4 Walk-in Joinery', 'LED Strip Warm', 'keep'),

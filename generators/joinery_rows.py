@@ -276,8 +276,8 @@ def tiered_parts(spec, ceiling):
             return -(blind if back_of(unit) == 0 else 0), m['u1']
         return inside(m)
 
-    back_face = spec.get('back_face')
-    carcass_back = FRONT if back_face else 0
+    back_to_back = spec.get('back_to_back', False)     # a second bank of the same fronts facing the other way, each on its own carcass
+    carcass_back = FRONT if back_to_back else 0
     if freestanding:
         setback = spec.get('plinth_setback', PLINTH_SETBACK * 1000) * MM
         part('plinth', names['plinth'], PLINTH_FINISH, (0, length), (setback, depth - setback), (below_finish, PLINTH))
@@ -305,22 +305,24 @@ def tiered_parts(spec, ceiling):
             fronts_finish = unit.get('finish', finish['fronts'])
             count = unit.get('fronts', 1)
             width = (m['u1'] - m['u0']) / count
+            fit = {'fit': unit['fit']} if 'fit' in unit else {}
             for k in range(count):
-                part('front', named('door', m, unit), fronts_finish, (m['u0'] + k * width + half, m['u0'] + (k + 1) * width - half), (back, back + FRONT),
-                     (bottom + half, top - half), face=face, **varies, **in_room(m))
+                u = (m['u0'] + k * width + half, m['u0'] + (k + 1) * width - half)
+                part('front', named('door', m, unit), fronts_finish, u, (back, back + FRONT), (bottom + half, top - half), face=face, **fit, **varies, **in_room(m))
+                if back_to_back:
+                    part('front', named('door', m, unit), fronts_finish, u, (depth - FRONT, depth), (bottom + half, top - half), face=face, side='back', **fit, **varies)
             if 'lining' in unit:
                 lining_parts(lambda *a, **k: part(*a, **k, **in_room(m)), named('lining', m, unit), (*inside(m), bottom, top, unit['lining'], []), depth, back + FRONT)
             elif unit.get('carcass', True):
                 for a, b, deep in depth_pieces(*carcass_span(m, unit)):
-                    part('carcass', named('carcass', m, unit), unit.get('finish', finish['carcass']), (a, b), (back + FRONT, deep - carcass_back), (bottom, top), **varies, **in_room(m))
+                    banks = [(back + FRONT, (back + deep) / 2), ((back + deep) / 2, deep - carcass_back)] if back_to_back else [(back + FRONT, deep - carcass_back)]
+                    for d in banks:
+                        part('carcass', named('carcass', m, unit), unit.get('finish', finish['carcass']), (a, b), d, (bottom, top), **varies, **in_room(m))
         for side in m.get('side_panels', ()):
             u = (m['u0'], m['u0'] + PANEL) if side == 'left' else (m['u1'] - PANEL, m['u1'])
             for a, b, deep in depth_pieces(*u):
                 part('panel', named('side_panel', m), finish['end_panel'], (a, b), (FRONT, deep), (side_panel_bottom(m, side), m['top']),
                      **({'varies': True} if m['units'][-1]['top'] == 'door top' else {}), **in_room(m))
-    if back_face:
-        for p in [p for p in parts if p['kind'] == 'front']:
-            part('panel', names.get('back_face', names['door']), back_face, p['u'], (depth - FRONT, depth), p['z'])
     for u0, u1, *rest in open_niches(modules):
         u0, u1 = max(u0, PANEL if ends['left'] == 'panel' else 0), min(u1, length - PANEL if ends['right'] == 'panel' else length)
         lining_parts(part, names['lining'], (u0, u1, *rest), depth)
@@ -739,7 +741,27 @@ def rule_breaks(spec, parts, length, ceiling):
         if p['finish'] != doors_finish: out.append((rule, f"{p['name']} is {p['finish']}, the doors beside it are {doors_finish}"))
     if spec['ends']['right'] == 'corner' and not spec.get('blind_corner'):
         out.append(('corner', 'the run ends at an internal corner without a blind corner unit'))
-    return out + strip_breaks(spec, parts)
+    return out + strip_breaks(spec, parts) + fit_breaks(spec, parts, length)
+
+
+def fit_breaks(spec, parts, length):
+    """Where the fronts leave a carcass edge showing: each carcass behind fronts must have its edges covered to within half a gap,
+    by the fronts, the fillers beside them, or a handle groove. A run or a unit set to another `fit` (e.g. inset) is not checked."""
+    if spec.get('fit', 'overlay') != 'overlay': return []
+    near = lambda a, b: abs(a - b) < 1e-6
+    overlap = lambda a, b: min(a[1], b[1]) - max(a[0], b[0])
+    half = GAP / 2
+    covers = [p for p in parts if p['kind'] in ('front', 'filler') or p.get('groove')]
+    out = []
+    for c in (p for p in parts if p['kind'] == 'carcass'):
+        u = (max(c['u'][0], 0), min(c['u'][1], length))      # a blind corner runs on behind the next run's fronts
+        facing = lambda f: f.get('groove') or near(f['d'][1], c['d'][0]) or near(f['d'][0], c['d'][1])      # a handle groove is routed into the carcass front
+        on = [f for f in covers if facing(f) and overlap(f['u'], u) > half and overlap(f['z'], c['z']) > half]
+        if not on or any(f.get('fit', 'overlay') != 'overlay' for f in on): continue
+        shows = [edge for edge, ok in (('left', min(f['u'][0] for f in on) <= u[0] + half + 1e-6), ('right', max(f['u'][1] for f in on) >= u[1] - half - 1e-6),
+                                       ('bottom', min(f['z'][0] for f in on) <= c['z'][0] + half + 1e-6), ('top', max(f['z'][1] for f in on) >= c['z'][1] - half - 1e-6)) if not ok]
+        if shows: out.append(('front fit', f"{c['name']} at {round(u[0] * 1000, 1)} along the run, {round(c['z'][0] * 1000)} to {round(c['z'][1] * 1000)} high, shows its {' and '.join(shows)} edge"))
+    return out
 
 
 def strip_breaks(spec, parts):

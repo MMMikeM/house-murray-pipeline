@@ -21,7 +21,7 @@
   "right": "free"
  },
  "plinth_setback": 100,
- "back_face": "oak veneer",
+ "back_to_back": true,
  "modules": [
   {
    "width": 740,

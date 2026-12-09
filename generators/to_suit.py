@@ -68,9 +68,10 @@ def lowest_over(box, cast_up, start):
     return min(found, default=None)
 
 
-def scribe(row, cast_up):
+def scribe(row, cast_up, cap=None):
     """The pieces of one to-suit part, cut where the surface above it steps, and what went wrong as (what, a, b, z):
-    'miss' where nothing is above, 'clash' where a strip's surface comes down to its bottom (the door line)."""
+    'miss' where nothing is above, 'clash' where a strip's surface comes down to its bottom (the door line), 'capped' where
+    the surface found is above `cap` (the slab underside), so the ray went through a hole in the slab: the piece stops at cap."""
     b = row['b']
     ax = 0 if b[3] - b[0] >= b[4] - b[1] else 1
     across = ((b[1] + b[4]) if ax == 0 else (b[0] + b[3])) / 2
@@ -85,6 +86,8 @@ def scribe(row, cast_up):
             found.append(('miss', e0, e1, None)); top = b[5]
         elif row['kind'] == 'strip' and h <= b[2] + 1e-6:
             found.append(('clash', e0, e1, h)); top = b[2]
+        elif cap is not None and h > cap + SAME_HEIGHT:
+            found.append(('capped', e0, e1, h)); top = cap
         else:
             top = h
         if pieces and abs(pieces[-1]['b'][5] - top) < 1e-9:
@@ -94,12 +97,12 @@ def scribe(row, cast_up):
     return pieces, found
 
 
-def resolve(rows, cast_up):
+def resolve(rows, cast_up, cap=None):
     """Rows with every to-suit part scribed to the surfaces above it, and (row, what, a, b, z) for each miss or clash."""
     out, found = [], []
     for r in rows:
         if r.get('top') != 'to suit':
             out.append(r); continue
-        pieces, problems = scribe(r, cast_up)
+        pieces, problems = scribe(r, cast_up, cap)
         out += pieces; found += [(r,) + p for p in problems]
     return out, found
