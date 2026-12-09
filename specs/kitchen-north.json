@@ -50,8 +50,9 @@
    "width": 600,
    "units": [
     {
-     "face": "doors",
-     "bottom": "plinth",
+     "face": "appliance",
+     "appliance": "dishwasher, freestanding",
+     "bottom": "floor",
      "top": "base top"
     },
     {
@@ -86,8 +87,7 @@
     {
      "face": "doors",
      "bottom": "plinth",
-     "top": "base top",
-     "carcass": false
+     "top": "base top"
     },
     {
      "face": "doors",

@@ -116,7 +116,7 @@
     "Window sits below the wall units.",
     "Open oak shelves in both corners, from the underside of the wall units to their top, with a shelf midway.",
     "900 sink unit under the window: no back or shelf, cut for the plumbing.",
-    "Integrated dishwasher, 600, beside the sink: its front hangs on the appliance, with no carcass behind it, and the plinth clears the door. Model to be confirmed.",
+    "Space for a freestanding dishwasher, 600 wide, open from the floor; the units either side close it.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [
@@ -151,9 +151,9 @@
      "SINK unit"
     ],
     [
-     3.01,
-     0.74,
-     "DISHWASHER\nintegrated"
+     1.51,
+     0.48,
+     "DISHWASHER space,\nfreestanding,\n600 wide"
     ]
    ],
    "closure_above": true

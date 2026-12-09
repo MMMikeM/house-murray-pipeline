@@ -59,9 +59,9 @@
   "D": 0.6,
   "H": "to suit",
   "W": 4.52,
-  "fronts": 16,
+  "fronts": 15,
   "id": "kitchen-north",
-  "n": 65
+  "n": 66
  },
  "kitchen-west": {
   "D": 0.6,

@@ -945,13 +945,6 @@
    },
    {
     "s": "600 x 760",
-    "x": 142.64,
-    "y": 137.87,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x 760",
     "x": 210.25,
     "y": 137.87,
     "size": 7.0,
@@ -1070,9 +1063,9 @@
     "rot": 0.0
    },
    {
-    "s": "DISHWASHER\nintegrated",
-    "x": 210.25,
-    "y": 149.59,
+    "s": "DISHWASHER space,\nfreestanding,\n600 wide",
+    "x": 142.64,
+    "y": 137.87,
     "size": 6.8,
     "rot": 0.0
    },
@@ -1308,7 +1301,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Integrated dishwasher, 600, beside the\n  sink: its front hangs on the appliance,\n  with no carcass behind it, and the plinth\n  clears the door. Model to be confirmed.",
+    "s": "- Space for a freestanding dishwasher, 600\n  wide, open from the floor; the units\n  either side close it.",
     "x": 346.55,
     "y": 168.73,
     "size": 7.0,
@@ -1317,42 +1310,49 @@
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 151.88,
+    "y": 155.71,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
-    "y": 146.52,
+    "y": 150.35,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 125.83,
+    "y": 129.66,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 114.6,
+    "y": 118.43,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 106.93,
+    "y": 110.77,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Recess, shadow gap or open niche",
+    "x": 355.57,
+    "y": 103.1,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 99.27,
+    "y": 95.44,
     "size": 7.0,
     "rot": 0.0
    },
