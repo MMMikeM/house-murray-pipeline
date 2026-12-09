@@ -592,11 +592,13 @@ def mirror_cabinet_parts(part, spec, named, c0, c1, doors):
     door_z = ((bottom + top - MIRROR_DOOR_HEIGHT) / 2, (bottom + top + MIRROR_DOOR_HEIGHT) / 2)
     first = c0 + CABINET_SIDE + bar
     numbers = range(1, doors + 1) if sides[0] == 'L' else range(doors, 0, -1)
+    assert doors % 2 == 0, 'only mirror cabinets with pairs of doors are built so far'
     half = GAP / 2
     for k, n in zip(range(doors), numbers):
         u = (first + k * door + half, first + (k + 1) * door - half)
         z = (door_z[0] + half, door_z[1] - half)
-        part('front', named(f'Door Mirror {n}'), 'mirror', u, (front, front + MIRROR), z, face='doors', group='mirror cabinet')
+        part('front', named(f'Door Mirror {n}'), 'mirror', u, (front, front + MIRROR), z, face='doors', group='mirror cabinet',
+             hinge='left' if k < doors / 2 else 'right')      # pairs open outward from the middle
         part('panel', named(f'Door {n}'), finish['cabinet_inside'], u, (front + MIRROR, front + MIRROR + DOOR_BOARD), z)
     width, thick = UNDER_LIGHT
     part('fitting', named(spec['object_names'].get('under_light', 'Under Light Strip')), 'opal diffuser', (first, first + doors * door), (front + width / 2, front + 1.5 * width), (bottom - thick, bottom))
@@ -977,11 +979,14 @@ def house_rules(spec, parts, length, ceiling, across=()):
     """The rule breaks the spec does not excuse, the exceptions it uses, and the exceptions it no longer needs. across: the
     (rule, what) breaks found between this run and others."""
     breaks = rule_breaks(spec, parts, length, ceiling) + list(across)
-    excused = {e['rule']: e['reason'] for e in spec.get('exceptions', [])}
-    broken = {rule for rule, _ in breaks}
-    return ([f"{spec['run']}: {rule}: {what}" for rule, what in breaks if rule not in excused],
-            [f"{spec['run']}: {rule}: {what}. Reason: {excused[rule]}" for rule, what in breaks if rule in excused],
-            [f"{spec['run']}: exception for '{rule}' is not needed" for rule in excused if rule not in broken])
+    exceptions = spec.get('exceptions', [])
+    # An exception with `where` excuses only the breaks whose text contains it; without, every break of its rule.
+    excuse = lambda rule, what: next((e for e in exceptions if e['rule'] == rule and e.get('where', '') in what), None)
+    used = [excuse(rule, what) for rule, what in breaks]
+    return ([f"{spec['run']}: {rule}: {what}" for (rule, what), e in zip(breaks, used) if e is None],
+            [f"{spec['run']}: {rule}: {what}. Reason: {e['reason']}" for (rule, what), e in zip(breaks, used) if e is not None],
+            [f"{spec['run']}: exception for '{e['rule']}'" + (f" at '{e['where']}'" if 'where' in e else '') + ' is not needed'
+             for e in exceptions if not any(e is u for u in used)])
 
 
 PARTS = {'wardrobe': wardrobe_parts, 'tiered': tiered_parts, 'vanity': vanity_parts, 'bench': bench_parts, 'walk-in': walkin_parts}

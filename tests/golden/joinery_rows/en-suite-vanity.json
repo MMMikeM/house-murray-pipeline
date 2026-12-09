@@ -322,7 +322,8 @@
   "out": [
    1.0,
    0.0
-  ]
+  ],
+  "hinge": "left"
  },
  {
   "run": "en-suite-vanity",
@@ -357,7 +358,8 @@
   "out": [
    1.0,
    0.0
-  ]
+  ],
+  "hinge": "right"
  },
  {
   "run": "en-suite-vanity",
@@ -542,7 +544,8 @@
   "out": [
    1.0,
    0.0
-  ]
+  ],
+  "hinge": "left"
  },
  {
   "run": "en-suite-vanity",
@@ -577,7 +580,8 @@
   "out": [
    1.0,
    0.0
-  ]
+  ],
+  "hinge": "right"
  },
  {
   "run": "en-suite-vanity",

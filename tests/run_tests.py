@@ -297,8 +297,8 @@ def hinge_failures():
     wrong = json.loads(json.dumps(spec))
     wrong['modules'][3]['units'][0]['hinge'] = 'left'
     parts, length = G.PARTS[wrong['type']](wrong, G.reference_ceiling(wrong))
-    swings = [what for rule, what in G.rule_breaks(wrong, parts, length, G.reference_ceiling(wrong)) if rule == 'door swing']
-    if not any('sink' in what for what in swings): fails.append('the door east of the sink hinged on the sink side broke no rule')
+    breaks, _, _ = G.house_rules(wrong, parts, length, G.reference_ceiling(wrong))
+    if not any('door swing' in b and 'sink' in b for b in breaks): fails.append("the door east of the sink hinged on the sink side broke no rule the spec does not excuse")
     corners = {(run, what.split(' and ')[1].split("'s")[0]) for run, rule, what in G.corner_swing_breaks(rows)}
     if ('kitchen-north', 'kitchen-west') not in corners: fails.append('no door swing found at the kitchen north-west corner')
     return fails

@@ -298,6 +298,9 @@ def build(repo, default=None, zones=None, open=None):
         fronts, missing = build_run(run, rows, spec['room'], open or {})
         report += [f'{run}: no material {m} in the file' for m in sorted(set(missing))] + fronts
         report.append(f"{run}: JG {run} is in {', '.join(c.name for c in bpy.data.objects[f'JG {run}'].users_collection)}")
+    named = {line.split(':')[0] for line in report} | set(specs)
+    report += [f'open: nothing is called {key}' for key in sorted(open or {}) if key not in named]
+    bpy.context.view_layer.update()       # the fronts' world matrices, for a plan cut in the same script
     for line in report: print(line)
     return report
 

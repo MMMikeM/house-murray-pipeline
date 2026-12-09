@@ -4854,6 +4854,13 @@
     "rot": 0.0
    },
    {
+    "s": "Hinge side: the dashed lines meet\non the hinge side",
+    "x": 355.57,
+    "y": 107.45,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.",
     "x": 346.55,
     "y": 68.89,
@@ -5114,6 +5121,13 @@
     "s": "LED strip",
     "x": 355.57,
     "y": 116.38,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "Hinge side: the dashed lines meet\non the hinge side",
+    "x": 355.57,
+    "y": 108.72,
     "size": 7.0,
     "rot": 0.0
    },

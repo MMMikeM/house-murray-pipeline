@@ -237,7 +237,8 @@
   "out": [
    1.0,
    0.0
-  ]
+  ],
+  "hinge": "left"
  },
  {
   "run": "wc-vanity",
@@ -272,7 +273,8 @@
   "out": [
    1.0,
    0.0
-  ]
+  ],
+  "hinge": "right"
  },
  {
   "run": "wc-vanity",

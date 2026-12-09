@@ -172,7 +172,8 @@
  "exceptions": [
   {
    "rule": "door swing",
-   "reason": "the sink unit's pair opens outward from its centre, so its west leaf hinges beside the dishwasher space"
+   "reason": "the sink unit's pair opens outward from its centre, so its west leaf hinges beside the dishwasher space",
+   "where": "at 1211.5 along the run"
   },
   {
    "rule": "corner swing",
