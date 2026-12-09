@@ -152,7 +152,7 @@ def sheet(pdf, outdir, sh, rows):
     if closure:
         strip = min((r['strip_height'] for r in R if r['strip_height'] is not None), default=STRIP_HEIGHT)
         cap = mm(DOOR_TOP_MAX).replace(' ', '\u00a0')       # textwrap must not split the number
-        notes.append(f'Door tops {mm(strip)} below the ceiling, at most {cap} above the floor. Measure on site. '
+        notes.append(f'Door tops {mm(strip)} below the ceiling or any beam over the unit, at most {cap} above the floor. Measure on site. '
                      'Sizes marked to suit follow the ceiling; the others are fixed.')
 
     def on_door_line(r):
@@ -337,7 +337,7 @@ if __name__ == '__main__':
                       '',
                       'Heights are measured from the finished floor of each room.',
                       'Above every door top there is a strip or closure, to suit, measure on site: by the joiner or the builder, to your detail.',
-                      f'Door tops sit {mm(STRIP_HEIGHT)} below the ceiling, at most {mm(DOOR_TOP_MAX)} above the floor. Only the top row of',
+                      f'Door tops sit {mm(STRIP_HEIGHT)} below the ceiling or any beam over the unit, at most {mm(DOOR_TOP_MAX)} above the floor. Only the top row of',
                       'doors follows the ceiling, and its sizes are marked to suit. Measure on site.',
                       'No ceiling heights are given. The line at the top of an elevation only marks where the strip ends.',
                       'Wall-to-wall sizes will move a little once the rooms are plastered and tiled. Our intent is to keep',

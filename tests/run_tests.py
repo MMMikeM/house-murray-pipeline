@@ -162,6 +162,27 @@ def to_suit_failures():
             M.ceilings(**bad); fails.append(f'ceilings() took an unknown zone: {bad}')
         except KeyError:
             pass
+    run_box = [0.0, 0.0, 0, 3.0, 0.6, 0]
+    beam_south = lambda x, y, z: 2.688 if x <= 0.152 else 2.9
+    edge = lambda x, y, z: 2.6 if x >= 2.99 else 2.9                  # a beam edge over the last 10 of the run
+    back_beam = lambda x, y, z: 2.7 if y >= 0.5 else 2.9              # a beam over the back of the run only
+    for name, cast_up, want in (('beam over the south end', beam_south, 2.688), ('edge under 20 at the end', edge, 2.9),
+                                ('beam over the back only', back_beam, 2.7), ('nothing above', lambda x, y, z: None, None)):
+        got = to_suit.lowest_over(run_box, cast_up, 1.5)
+        if (got is None) != (want is None) or got is not None and abs(got - want) > 1e-9: fails.append(f'lowest over the run, {name}: {got}, expected {want}')
+    pieces, found = to_suit.resolve([strip], lambda x, y, z: 2.6 if x >= 0.99 else 2.9)
+    if [(round(p['b'][0], 4), round(p['b'][3], 4), p['b'][5]) for p in pieces] != [(0.0, 1.0, 2.9)] or found:
+        fails.append(f'a 10 edge at the end of a strip was not ignored: {pieces}, {found}')
+    import replaced_meshes as RM
+    joinery = set(G.RENDER_MATERIAL.values())
+    for mesh, material, want in (('V4 Walk-in Joinery', 'LED Diffuser Opal', 'keep'), ('V4 Walk-in Joinery', 'LED Strip Warm', 'keep'),
+                                 ('V4 Walk-in Joinery', 'Black Steel', 'keep'), ('V4 Kitchen Carcass', 'Black Glass', 'keep'),
+                                 ('V4 Kitchen Fronts', 'Black Glass', 'split'), ('V4 Island', 'Calacatta Marble', 'split'),
+                                 ('ES L Cabinet Bottom', 'Glass', 'split'), ('V4 Mudroom Bench Unit', 'Appliance Steel', 'delete'),
+                                 ('V4 Kitchen Wall Units', 'Appliance Steel', 'split')):
+        if RM.action(mesh, material, joinery)[0] != want: fails.append(f'{mesh}, {material}: {RM.action(mesh, material, joinery)}, expected {want}')
+    replaced = {n for s in G.load_specs() for n in s.get('replaces', [])}
+    fails += [f'replaced_meshes names {mesh}, which no spec replaces' for mesh, _ in RM.OVERRIDES if mesh not in replaced]
     if M.render_ceilings() != {'default': None, 'zones': {}}: fails.append(f'{M.RENDER_CEILINGS_FILE} moves a ceiling: {M.render_ceilings()}')
     fails += [f'run {run} has no zone in model_assumptions.RUN_ZONE' for run in sorted({s['run'] for s in G.load_specs()} - set(M.RUN_ZONE))]
     rcp = json.load(open(os.path.join(FIX, 'archive', '_previews', 'rcp.json')))

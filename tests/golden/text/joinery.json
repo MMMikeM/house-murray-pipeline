@@ -360,7 +360,7 @@
     "rot": 0.0
    },
    {
-    "s": "Door tops sit 100 below the ceiling, at most 2 800 above the floor. Only the top row of",
+    "s": "Door tops sit 100 below the ceiling or any beam over the unit, at most 2 800 above the floor. Only the top row of",
     "x": 235.26,
     "y": 174.59,
     "size": 9.5,
@@ -827,7 +827,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 138.85,
     "size": 7.0,
@@ -836,35 +836,35 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 122.0,
+    "y": 118.17,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 110.77,
+    "y": 106.93,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 103.1,
+    "y": 99.27,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 95.44,
+    "y": 91.61,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 87.78,
+    "y": 83.95,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1308,7 +1308,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 146.52,
     "size": 7.0,
@@ -1317,28 +1317,28 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 129.66,
+    "y": 125.83,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 118.43,
+    "y": 114.6,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 110.77,
+    "y": 106.93,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 103.1,
+    "y": 99.27,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1691,7 +1691,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 151.75,
     "size": 7.0,
@@ -1700,35 +1700,35 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 129.28,
+    "y": 124.3,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 118.04,
+    "y": 113.06,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 110.38,
+    "y": 105.4,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 102.72,
+    "y": 97.74,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 95.06,
+    "y": 90.08,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2142,7 +2142,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 189.29,
     "size": 7.0,
@@ -2448,7 +2448,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 161.84,
     "size": 7.0,
@@ -2457,28 +2457,28 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 139.37,
+    "y": 134.39,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 128.13,
+    "y": 123.15,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 120.47,
+    "y": 115.49,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 112.81,
+    "y": 107.83,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2733,7 +2733,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 200 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 200 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 169.37,
     "size": 7.0,
@@ -2742,35 +2742,35 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 146.9,
+    "y": 141.92,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 135.66,
+    "y": 130.68,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 128.0,
+    "y": 123.02,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 120.34,
+    "y": 115.36,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "LED strip",
     "x": 355.57,
-    "y": 112.68,
+    "y": 107.7,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2983,7 +2983,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 159.28,
     "size": 7.0,
@@ -2992,21 +2992,21 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 136.81,
+    "y": 131.83,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 125.58,
+    "y": 120.6,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 117.92,
+    "y": 112.94,
     "size": 7.0,
     "rot": 0.0
    },
@@ -3240,7 +3240,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 161.84,
     "size": 7.0,
@@ -3249,28 +3249,28 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 139.37,
+    "y": 134.39,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 128.13,
+    "y": 123.15,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 120.47,
+    "y": 115.49,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 112.81,
+    "y": 107.83,
     "size": 7.0,
     "rot": 0.0
    },
@@ -3483,7 +3483,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 169.37,
     "size": 7.0,
@@ -3492,28 +3492,28 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 146.9,
+    "y": 141.92,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 135.66,
+    "y": 130.68,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 128.0,
+    "y": 123.02,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 120.34,
+    "y": 115.36,
     "size": 7.0,
     "rot": 0.0
    },
@@ -3726,7 +3726,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 169.37,
     "size": 7.0,
@@ -3735,28 +3735,28 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 146.9,
+    "y": 141.92,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 135.66,
+    "y": 130.68,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 128.0,
+    "y": 123.02,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 120.34,
+    "y": 115.36,
     "size": 7.0,
     "rot": 0.0
    },
@@ -4067,7 +4067,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 148.05,
     "size": 7.0,
@@ -4076,35 +4076,35 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 131.19,
+    "y": 127.36,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 119.96,
+    "y": 116.13,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 112.3,
+    "y": 108.47,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 104.64,
+    "y": 100.81,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "LED strip",
     "x": 355.57,
-    "y": 96.98,
+    "y": 93.15,
     "size": 7.0,
     "rot": 0.0
    },
@@ -4478,7 +4478,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 154.3,
     "size": 7.0,
@@ -4487,35 +4487,35 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 131.83,
+    "y": 126.85,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 120.6,
+    "y": 115.62,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 112.94,
+    "y": 107.96,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 105.28,
+    "y": 100.3,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "LED strip",
     "x": 355.57,
-    "y": 97.61,
+    "y": 92.63,
     "size": 7.0,
     "rot": 0.0
    },
@@ -4721,7 +4721,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Oak shelf, 25 thick, top 1 188 above the\n  finished floor, along the north wall (190\n  deep) and the east wall (200 deep): not in\n  this view.",
+    "s": "- Oak shelf, 25 thick, top 1 200 above the\n  finished floor, level with the mirror\n  cabinet's bottom, along the north wall\n  (190 deep) and the east wall (200 deep):\n  not in this view.",
     "x": 346.55,
     "y": 176.77,
     "size": 7.0,
@@ -4730,35 +4730,35 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 150.6,
+    "y": 149.32,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 139.37,
+    "y": 138.09,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 131.7,
+    "y": 130.43,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Mirror",
     "x": 355.57,
-    "y": 124.04,
+    "y": 122.77,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "LED strip",
     "x": 355.57,
-    "y": 116.38,
+    "y": 115.11,
     "size": 7.0,
     "rot": 0.0
    },
@@ -5263,7 +5263,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 169.24,
     "size": 7.0,
@@ -5272,42 +5272,42 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 146.77,
+    "y": 141.79,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 135.53,
+    "y": 130.56,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 127.87,
+    "y": 122.89,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 120.21,
+    "y": 115.23,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Mirror",
     "x": 355.57,
-    "y": 112.55,
+    "y": 107.57,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "LED strip",
     "x": 355.57,
-    "y": 104.89,
+    "y": 99.91,
     "size": 7.0,
     "rot": 0.0
    },
@@ -5541,7 +5541,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
@@ -5798,7 +5798,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling, at most\n  2 800 above the floor. Measure on site.\n  Sizes marked to suit follow the ceiling;\n  the others are fixed.",
+    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
     "y": 201.8,
     "size": 7.0,

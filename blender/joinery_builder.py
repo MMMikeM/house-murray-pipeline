@@ -5,14 +5,16 @@
     joinery_builder.build(r'<repo>', 2.9, {'kitchen': 2.7})   # every zone at 2.9 above its floor, the kitchen at 2.7
     joinery_builder.build(r'<repo>', zones={'hall': 2.8})     # the hall at 2.8, the rest as modelled
     joinery_builder.replaced_faces(r'<repo>')                 # what else lives in the hand-made meshes the runs replace
+    joinery_builder.split_non_joinery(r'<repo>')              # what the split would do; dry_run=False to do it
 
 With no argument, build() takes the ceilings in specs/render_ceilings.json, and a zone the file gives no height stays as
 modelled; arguments override the file for that call.
 
 The ceiling is an argument, a default plus optional per-zone overrides, in metres above the zone's finished floor
 (generators/model_assumptions.py holds the defaults). build() sets each zone's dropped ceiling to it, then generates the
-joinery from the same ceiling with the door-top rule, so the two always meet in renders. A strip, or an end panel
-beside it, is then scribed to what is really above it: cut where a downstand beam steps it down or a slab steps it up.
+joinery with the door-top rule: the door top is 100 below the lowest thing over the run, ceiling or beam, at most 2 800,
+one level line per run. A strip, or an end panel beside it, is then scribed to what is really above it: cut where a
+downstand beam steps it down or a slab steps it up.
 None of this is a dimension; the drawings never see these ceilings.
 
 build() returns, and prints, per run the ceiling, door top and strip that result, and every clash or miss.
@@ -33,6 +35,8 @@ CEILING_COLLECTIONS = ('Ceilings and bulkheads', 'Slab - Ground floor', 'Slab - 
 UP = Vector((0, 0, 1))
 UNDERSIDE = 0.001       # vertices this close to an object's lowest point are its underside
 IN_PLACE = 0.001        # a ceiling this close to its height is not moved: the defaults were read to the millimetre
+RAY_START = 1.500       # above the finished floor: under every ceiling and beam, over the joinery's lower parts
+SPLIT_COLLECTION = 'Not joinery (split)'
 
 
 def mm(v):
@@ -162,14 +166,24 @@ def build(repo, default=None, zones=None):
     specs = {s['run']: s for s in joinery_rows.load_specs()}
     missing_zone = sorted(set(specs) - set(M.RUN_ZONE))
     if missing_zone: raise KeyError(f'no zone in model_assumptions.RUN_ZONE for {", ".join(missing_zone)}')
-    run_ceiling = {run: zone_ceilings[M.RUN_ZONE[run]][0] for run in specs}
-    generated, _ = joinery_rows.generate(run_ceiling)
+    run_ceiling = {run: zone_ceilings[M.RUN_ZONE[run]] for run in specs}
+    reference, _ = joinery_rows.generate()
+    for run, rows in reference.items():
+        spec = specs[run]
+        if spec['type'] not in joinery_rows.TYPES_WITH_DOOR_TOP or spec.get('freestanding'): continue
+        boxes = [r['b'] for r in rows]
+        plan = [min(b[0] for b in boxes), min(b[1] for b in boxes), 0, max(b[3] for b in boxes), max(b[4] for b in boxes), 0]
+        floor = joinery_rows.finished_floor(spec)
+        lowest = to_suit.lowest_over(plan, cast_up, floor + RAY_START)
+        if lowest is None: report.append(f'{run}: nothing over the run; the door top follows the zone ceiling')
+        else: run_ceiling[run] = (lowest - floor, 'the lowest thing over the run')
+    generated, _ = joinery_rows.generate({run: h for run, (h, _) in run_ceiling.items()})
     collection = bpy.data.collections.get(COLLECTION) or bpy.data.collections.new(COLLECTION)
     if collection.name not in bpy.context.scene.collection.children: bpy.context.scene.collection.children.link(collection)
     for run, rows in generated.items():
         spec, zone = specs[run], M.RUN_ZONE[run]
         rows, found = to_suit.resolve(rows, cast_up)
-        height, source = zone_ceilings[zone]
+        height, source = run_ceiling[run]
         door_top = joinery_rows.door_top(spec, height) if spec['type'] in joinery_rows.TYPES_WITH_DOOR_TOP else None
         report += run_report(run, zone, height, source, door_top, joinery_rows.finished_floor(spec), rows, found)
         report += [f'{run}: no material {m} in the file' for m in run_object(f'JG {run}', rows, collection)]
@@ -181,22 +195,69 @@ def replaced_faces(repo):
     """Per hand-made mesh a spec replaces, its faces by material, marking each material that is not a joinery finish: the stone,
     appliances, sinks and taps that must be split into their own objects before the mesh is hidden. Changes nothing.
     'Black Glass' is the plinth's finish and also an oven's door: check those faces by eye."""
-    sys.path.insert(0, os.path.join(repo, 'generators'))
-    import joinery_rows
-    joinery = set(joinery_rows.RENDER_MATERIAL.values())
     lines = []
-    for spec in joinery_rows.load_specs():
-        for name in spec.get('replaces', []):
-            o = bpy.data.objects.get(name)
-            if o is None or o.type != 'MESH':
-                lines.append(f"{spec['run']}: {name}: no mesh of that name in the file"); continue
-            faces = {}
-            for p in o.data.polygons:
-                m = o.material_slots[p.material_index].material if p.material_index < len(o.material_slots) else None
-                faces.setdefault(m.name if m else '(no material)', []).append(p)
-            for m, ps in sorted(faces.items()):
-                zs = [(o.matrix_world @ o.data.vertices[i].co).z for p in ps for i in p.vertices]
-                mark = '' if m in joinery else '  NOT JOINERY: split out before hiding'
-                lines.append(f"{spec['run']}: {name}: {m}: {len(ps)} faces, {mm(min(zs))} to {mm(max(zs))} high{mark}")
+    for name, o, faces, action in replaced_meshes(repo, lines):
+        for m, ps in sorted(faces.items()):
+            what, why = action(m)
+            mark = '' if what == 'keep' else f'  {what.upper()}: {why}'
+            lines.append(f'{name}: {m}: {len(ps)} faces, {z_range(o, ps)} high{mark}')
+    for line in lines: print(line)
+    return lines
+
+
+def replaced_meshes(repo, lines):
+    """(name, object, {material: [faces]}, action(material)) for each mesh the specs replace, once each."""
+    sys.path.insert(0, os.path.join(repo, 'generators'))
+    import joinery_rows, replaced_meshes as R
+    joinery = set(joinery_rows.RENDER_MATERIAL.values())
+    for name in sorted({n for s in joinery_rows.load_specs() for n in s.get('replaces', [])}):
+        o = bpy.data.objects.get(name)
+        if o is None or o.type != 'MESH':
+            lines.append(f'{name}: no mesh of that name in the file'); continue
+        faces = {}
+        for p in o.data.polygons:
+            m = o.material_slots[p.material_index].material if p.material_index < len(o.material_slots) else None
+            faces.setdefault(m.name if m else '(no material)', []).append(p)
+        yield name, o, faces, lambda m, name=name: R.action(name, m, joinery)
+
+
+def z_range(o, faces):
+    zs = [(o.matrix_world @ o.data.vertices[i].co).z for p in faces for i in p.vertices]
+    return f'{mm(min(zs))} to {mm(max(zs))}'
+
+
+def drop_faces(me, drop):
+    bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if drop(f)], context='FACES')
+    bm.to_mesh(me); bm.free(); me.update()
+
+
+def split_non_joinery(repo, dry_run=True):
+    """Takes what is not joinery out of each mesh the specs replace, before any is hidden: each material to keep for the renders
+    becomes its own object, '<mesh> - <material>', in the 'Not joinery (split)' collection; a part to delete goes. A copy keeps
+    the mesh's UVs, modifiers and parent. With dry_run (the default) it only reports what it would do."""
+    lines, collection = [], None
+    for name, o, faces, action in list(replaced_meshes(repo, lines)):
+        todo = [(m, ps) + action(m) for m, ps in sorted(faces.items()) if action(m)[0] != 'keep']
+        if not todo: continue
+        if 'clean_src' in o: lines.append(f'{name}: a cleaned mesh (v4_clean_faces): split its source instead; left as it is'); continue
+        if o.data.users - o.data.use_fake_user > 1: lines.append(f'{name}: shares its mesh with another object; left as it is'); continue
+        slots = {m: {i for i, s in enumerate(o.material_slots) if (s.material.name if s.material else '(no material)') == m} for m, *_ in todo}
+        for m, ps, what, why in todo:
+            target = f'{name} - {m}'
+            if what == 'split' and bpy.data.objects.get(target):
+                lines.append(f'{target}: already split; left as it is'); slots.pop(m); continue
+            verb = ('would ' if dry_run else '') + ('split out' if what == 'split' else 'delete')
+            lines.append(f'{name}: {m} ({why}): {verb} {len(ps)} faces, {z_range(o, ps)} high' + (f' as {target}' if what == 'split' else ''))
+            if dry_run or what != 'split': continue
+            if collection is None:
+                collection = bpy.data.collections.get(SPLIT_COLLECTION) or bpy.data.collections.new(SPLIT_COLLECTION)
+                if collection.name not in bpy.context.scene.collection.children: bpy.context.scene.collection.children.link(collection)
+            part = o.copy(); part.data = o.data.copy(); part.name = part.data.name = target
+            collection.objects.link(part)
+            drop_faces(part.data, lambda f, keep=slots[m]: f.material_index not in keep)
+        if not dry_run:
+            gone = set().union(*slots.values()) if slots else set()
+            drop_faces(o.data, lambda f: f.material_index in gone)
     for line in lines: print(line)
     return lines
