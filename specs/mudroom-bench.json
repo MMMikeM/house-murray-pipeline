@@ -6,14 +6,14 @@
  "front_line": {
   "from": [
    250,
-   3850
+   4000
   ],
   "to": [
    1200,
-   3850
+   4000
   ]
  },
- "depth": 600,
+ "depth": 450,
  "ends": {
   "left": "filler",
   "right": "free"

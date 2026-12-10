@@ -6,15 +6,15 @@
  "lines": "kitchen",
  "front_line": {
   "from": [
-   4000,
-   4472.5
+   3320,
+   5952.5
   ],
   "to": [
-   4000,
-   5952.5
+   3320,
+   4020.5
   ]
  },
- "depth": 1080,
+ "depth": 680,
  "freestanding": true,
  "ends": {
   "left": "covered",
@@ -25,7 +25,7 @@
  "back_to_back": true,
  "modules": [
   {
-   "width": 740,
+   "width": 644,
    "units": [
     {
      "face": "drawers",
@@ -45,7 +45,27 @@
    ]
   },
   {
-   "width": 740,
+   "width": 644,
+   "units": [
+    {
+     "face": "drawers",
+     "bottom": "plinth",
+     "top": "three drawers, lower"
+    },
+    {
+     "face": "drawers",
+     "bottom": "three drawers, lower",
+     "top": "three drawers, upper"
+    },
+    {
+     "face": "drawers",
+     "bottom": "three drawers, upper",
+     "top": "base top"
+    }
+   ]
+  },
+  {
+   "width": 644,
    "units": [
     {
      "face": "drawers",
@@ -76,5 +96,18 @@
  },
  "replaces": [
   "V4 Island"
+ ],
+ "exceptions": [
+  {
+   "rule": "nominal size",
+   "reason": "Mike, 10 Dec 2026: three equal modules between the waterfall ends, 1 932 between them",
+   "where": "nominal size of 644.0"
+  }
+ ],
+ "pending": [
+  {
+   "item": "island depth",
+   "reason": "680 deep with drawers on both long sides gives two banks about 320 deep, and the stools stand on the west side. Proposed: one bank of 600 deep drawers facing east, with a finished back under the overhang on the west; the overhang for the stools depends on the width of the top, by others"
+  }
  ]
 }

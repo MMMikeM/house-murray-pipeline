@@ -7,7 +7,7 @@
  "front_line": {
   "from": [
    1800,
-   3850
+   4000
   ],
   "to": [
    1800,
@@ -22,39 +22,47 @@
  "blind_corner": 600,
  "modules": [
   {
-   "width": 600,
-   "room": "Mudroom",
-   "object": "V4 Mudroom Bench Unit",
+   "width": 900,
    "units": [
     {
-     "face": "drawers",
-     "bottom": "plinth",
-     "top": "two drawers"
+     "face": "appliance",
+     "appliance": "fridge-freezer",
+     "bottom": "floor",
+     "top": "wall top"
     },
     {
-     "face": "drawers",
-     "bottom": "two drawers",
-     "top": "base top"
+     "face": "doors",
+     "bottom": "wall top",
+     "top": "door top",
+     "fronts": 2
+    }
+   ]
+  },
+  {
+   "width": 600,
+   "units": [
+    {
+     "face": "doors",
+     "bottom": "plinth",
+     "top": "wall underside",
+     "hinge": "left"
     },
     {
      "face": "flap",
      "appliance": "microwave",
-     "bottom": "base top",
-     "top": "wall underside",
+     "bottom": "wall underside",
+     "top": "wall top",
      "lining": "oak veneer"
     },
     {
      "face": "doors",
-     "bottom": "wall underside",
+     "bottom": "wall top",
      "top": "door top"
     }
    ]
   },
   {
    "width": 600,
-   "side_panels": [
-    "right"
-   ],
    "units": [
     {
      "face": "drawers",
@@ -75,12 +83,20 @@
     {
      "face": "doors",
      "bottom": "wall underside",
+     "top": "wall top"
+    },
+    {
+     "face": "doors",
+     "bottom": "wall top",
      "top": "door top"
     }
+   ],
+   "side_panels": [
+    "right"
    ]
   },
   {
-   "width": 600,
+   "width": 450,
    "units": [
     {
      "face": "drawers",
@@ -105,46 +121,6 @@
      "bottom": "wall top",
      "top": "door top",
      "object": "V4 Kitchen Wall Units"
-    }
-   ]
-  },
-  {
-   "width": 900,
-   "fixture": "hob",
-   "units": [
-    {
-     "face": "drawers",
-     "bottom": "plinth",
-     "top": "two drawers"
-    },
-    {
-     "face": "drawers",
-     "bottom": "two drawers",
-     "top": "base top"
-    },
-    {
-     "face": "appliance",
-     "appliance": "extractor",
-     "bottom": "wall underside",
-     "top": "extractor top",
-     "depth": 330,
-     "object": "V4 Kitchen Wall Units"
-    },
-    {
-     "face": "doors",
-     "bottom": "extractor top",
-     "top": "wall top",
-     "depth": 330,
-     "finish": "oak veneer",
-     "object": "V4 Kitchen Wall Units",
-     "fronts": 2
-    },
-    {
-     "face": "doors",
-     "bottom": "wall top",
-     "top": "door top",
-     "object": "V4 Kitchen Wall Units",
-     "fronts": 2
     }
    ]
   },
@@ -193,7 +169,13 @@
   "V4 Kitchen Carcass",
   "V4 Kitchen Fronts",
   "V4 Kitchen Strip",
-  "V4 Kitchen Wall Units",
-  "V4 Mudroom Bench Unit"
+  "V4 Kitchen Wall Units"
+ ],
+ "exceptions": [
+  {
+   "rule": "door swing",
+   "reason": "Mike, 10 Dec 2026: the tall door beside the fridge space hinges south, so it opens clear of the oven",
+   "where": "at 901.5 along the run"
+  }
  ]
 }

@@ -17,7 +17,7 @@
  "depth": 600,
  "ends": {
   "left": "corner",
-  "right": "panel"
+  "right": "free"
  },
  "blind_corner": 600,
  "back_steps": [
@@ -59,10 +59,47 @@
    ]
   },
   {
+   "width": 900,
+   "fixture": "hob",
+   "units": [
+    {
+     "face": "drawers",
+     "bottom": "plinth",
+     "top": "two drawers"
+    },
+    {
+     "face": "drawers",
+     "bottom": "two drawers",
+     "top": "base top"
+    },
+    {
+     "face": "appliance",
+     "appliance": "extractor",
+     "bottom": "wall underside",
+     "top": "extractor top",
+     "depth": 330,
+     "object": "V4 Kitchen Wall Units"
+    },
+    {
+     "face": "doors",
+     "bottom": "extractor top",
+     "top": "wall top",
+     "depth": 330,
+     "finish": "oak veneer",
+     "object": "V4 Kitchen Wall Units",
+     "fronts": 2
+    },
+    {
+     "face": "doors",
+     "bottom": "wall top",
+     "top": "door top",
+     "object": "V4 Kitchen Wall Units",
+     "fronts": 2
+    }
+   ]
+  },
+  {
    "width": 600,
-   "side_panels": [
-    "right"
-   ],
    "units": [
     {
      "face": "drawers",
@@ -96,27 +133,7 @@
    ]
   },
   {
-   "width": 900,
-   "units": [
-    {
-     "face": "appliance",
-     "appliance": "fridge-freezer",
-     "bottom": "floor",
-     "top": "wall top"
-    },
-    {
-     "face": "doors",
-     "bottom": "wall top",
-     "top": "door top",
-     "fronts": 2
-    }
-   ]
-  },
-  {
    "width": 600,
-   "side_panels": [
-    "left"
-   ],
    "units": [
     {
      "face": "doors",

@@ -47,7 +47,7 @@
  "sheets": [
   {
    "id": "kitchen-west",
-   "title": "Kitchen: west run with oven and microwave towers",
+   "title": "Kitchen: west run with fridge housing, microwave and oven towers",
    "runs": [
     "kitchen-west"
    ],
@@ -58,41 +58,43 @@
    "clip": {
     "xmin": 1.2,
     "xmax": 1.83,
-    "ymin": 3.85,
+    "ymin": 4.0,
     "ymax": 7.095
    },
    "storey": "GF",
    "notes": [
     "Above the doors a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail.",
-    "Grey opening in the tall unit = built-in oven niche.",
+    "Open void between the end panel and the microwave tower = fridge-freezer space, 880 clear.",
+    "Over the fridge, two 450 doors.",
     "Microwave in an oak-lined niche behind a lift-up flap, up and over (for example Blum AVENTOS HS with SERVO-DRIVE).",
-    "Integrated extractor, 900 wide, housed under the oak wall units, 1 460 to 1 600.",
-    "Hob over the 900 drawer unit: the top drawer clears the underside of the hob. If the hob vents down, its duct runs through this unit. Hob model to be confirmed.",
+    "Grey opening in the tall unit = built-in oven niche.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [
     [
-     0.92,
-     1.16,
-     "OVEN"
+     0.46,
+     1.0,
+     "FRIDGE-FREEZER\nspace, 880 clear"
     ],
     [
-     0.3,
-     1.33,
+     1.2,
+     1.72,
      "MICROWAVE\nbehind lift-up flap"
     ],
     [
-     2.25,
-     1.53,
-     "EXTRACTOR"
-    ],
-    [
-     2.25,
-     0.97,
-     "HOB"
+     1.8,
+     1.16,
+     "OVEN"
     ]
    ],
-   "closure_above": true
+   "closure_above": true,
+   "plan_labels": [
+    [
+     0.46,
+     0.3,
+     "fridge-freezer"
+    ]
+   ]
   },
   {
    "id": "kitchen-north",
@@ -160,7 +162,7 @@
   },
   {
    "id": "kitchen-east",
-   "title": "Kitchen: east run with fridge housing",
+   "title": "Kitchen: east run with hob and tall unit",
    "runs": [
     "kitchen-east"
    ],
@@ -174,23 +176,21 @@
    "storey": "GF",
    "notes": [
     "Above the doors a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail.",
-    "Open void between the two full-height panels = fridge-freezer space, 900 clear.",
+    "Integrated extractor, 900 wide, housed under the oak wall units, 1 460 to 1 600.",
+    "Hob over the 900 drawer unit: the top drawer clears the underside of the hob. If the hob vents down, its duct runs through this unit. Hob model to be confirmed.",
     "Tall unit doors split on the 1 980 line, level with the top of the wall units.",
-    "Over the fridge, two 450 doors.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [
     [
-     1.585,
-     1.3,
-     "FRIDGE-FREEZER\nspace, 900 clear"
-    ]
-   ],
-   "plan_labels": [
+     0.995,
+     1.53,
+     "EXTRACTOR"
+    ],
     [
-     1.585,
-     0.3,
-     "fridge-freezer"
+     0.995,
+     0.97,
+     "HOB"
     ]
    ],
    "closure_above": true
@@ -204,9 +204,9 @@
    ],
    "facing": "W",
    "clip": {
-    "xmin": 2.9,
+    "xmin": 3.3,
     "xmax": 4.01,
-    "ymin": 4.44,
+    "ymin": 4.0,
     "ymax": 5.98,
     "zmax": 1.0
    },
