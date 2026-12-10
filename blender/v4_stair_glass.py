@@ -20,19 +20,19 @@ OLD = ['Stair Balustrade', 'FF Stair Balustrade', 'FF Stair Guards', 'V4 Stair L
        'Stair Handrails', 'FF Stair Handrails', 'Landing Rail GF', 'Landing Rail FF']
 # nosing lines z(y) = z0 + s * (y - y0); soffit = that many metres below the nosing line (measured from the model)
 FLIGHTS = {
-    1: dict(plane=GE, y0=4.235, z0=0.174, s=0.5790, ya=4.25,  yb=6.99,  soff=0.366, side=XE, first_pin=4.75),
-    2: dict(plane=GW, y0=5.245, z0=2.953, s=-0.5790, ya=4.852, yb=6.99, soff=0.353, side=XW, kink=(5.245, 4.852, 3.30 + GUARD)),
+    1: dict(plane=GE, y0=3.85, z0=0.1737, s=0.5790, ya=3.848, yb=6.82, soff=0.366, side=XE, first_pin=4.75),
+    2: dict(plane=GW, y0=6.87, z0=2.0842, s=-0.5790, ya=4.83, yb=6.82, soff=0.353, side=XW, kink=(5.35, 4.83, 3.30 + GUARD)),
     3: dict(plane=GE, y0=4.795, z0=3.483, s=0.6110, ya=4.852, yb=7.192, soff=0.382, side=XE),
     4: dict(plane=GW, y0=7.245, z0=5.133, s=-0.6110, ya=4.852, yb=7.192, soff=0.379, side=XW),
 }
-RAILS = {1: (4.235, 7.005), 2: (4.90, 7.045), 3: (4.795, 7.195), 4: (4.90, 7.245)}
+RAILS = {1: (3.85, 6.87), 2: (4.85, 6.90), 3: (4.795, 7.195), 4: (4.90, 7.245)}
 # level edges: (axis the glass runs along, fixed coord of the concrete edge, which side the glass sits (+1/-1), run from, run to, floor z, glass bottom z, pin rows below floor, panels)
 LEVEL = [
-    ('x', 7.020, -1, 6.9015, 7.3285, 1.737, 1.567, (0.055, 0.125), 1),   # half landing, edge to the well
+    ('x', 6.850, -1, 6.9015, 7.3285, 1.9105, 1.7405, (0.055, 0.125), 1),   # half landing, edge to the well
     ('x', 7.222, -1, 6.9015, 7.3285, 4.950, 4.750, (0.060, 0.140), 1),   # upper half landing, edge to the well
-    ('x', 4.822, +1, 6.9015, 7.3285, 3.300, 3.040, (0.090, 0.190), 1),   # first floor slab edge, end of the well
+    ('x', 4.750, +1, 6.9015, 7.3285, 3.300, 3.040, (0.090, 0.190), 1),   # first floor slab edge, end of the well
     ('x', 4.822, +1, 6.9015, 8.3340, 6.600, 6.340, (0.090, 0.190), 2),   # roof slab edge
-    ('x', 8.090, +1, 5.8700, 8.3300, 1.737, 1.567, (0.055, 0.125), 2),   # half landing, edge to the glazing
+    ('x', 8.090, +1, 5.8700, 8.3300, 1.9105, 1.7405, (0.055, 0.125), 2),   # half landing, edge to the glazing
     ('x', 8.090, +1, 5.8700, 8.3300, 4.950, 4.750, (0.060, 0.140), 2),   # upper half landing, edge to the glazing
 ]
 
