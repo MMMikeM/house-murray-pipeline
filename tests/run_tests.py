@@ -276,15 +276,25 @@ def ceiling_rule_failures():
 
 
 def carcass_finish_failures():
-    """The carcass-finish rule finds the white board the generator would otherwise leave showing: the side of the kitchen's tall
-    unit beside the shallower oak wall units. Without the generator's fix, it must break the rule."""
+    """The carcass-finish rule finds the white board the generator would otherwise leave showing: the sides of the kitchen's tall
+    unit beside the shallower oak wall units, the side at a free end (the media wall, opened), and the underside of a deep top
+    box over a shallow wall unit (kitchen-west with one white top box). Without the generator's fix, each must break the rule."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
     import joinery_rows as G
     fails = []
-    for run in ('kitchen-east',):
-        spec = next(s for s in G.load_specs() if s['run'] == run)
+
+    def opened(spec):
+        spec['ends']['right'] = 'free'
+
+    def deep_top_box(spec):
+        top = spec['modules'][3]['units'][-1]
+        top.pop('depth'); top.pop('finish')
+    for run, change, face in (('kitchen-east', None, 'left'), ('media-wall', opened, 'right'), ('kitchen-west', deep_top_box, 'underside')):
+        spec = json.loads(json.dumps(next(s for s in G.load_specs() if s['run'] == run)))
+        if change: change(spec)
         parts, length = G.PARTS[spec['type']](spec, G.reference_ceiling(spec))
-        if not G.carcass_finish_breaks(spec, parts, length): fails.append(f'{run}: no white carcass board found showing before the fix')
+        if not any(f'shows its {face}' in what for _, what in G.carcass_finish_breaks(spec, parts, length)):
+            fails.append(f'{run}: no white carcass {face} found showing before the fix')
         G.finish_visible_carcasses(spec, parts, length)
         fails += [f'{run}: {what}' for _, what in G.carcass_finish_breaks(spec, parts, length)]
     return fails
