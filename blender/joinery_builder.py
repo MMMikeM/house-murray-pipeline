@@ -113,10 +113,11 @@ def set_ceilings(zone_ceilings, zones, floor):
 
 
 def structure(collection, name, dropped):
-    """What a surface is, for the check against the recorded levels: 'slab', 'beam' (a beam or bulkhead), or None for a
-    dropped ceiling or what hangs from it."""
+    """What a surface is, for the check against the recorded levels: 'slab', 'beam' (a beam, or an object named as a bulkhead),
+    or None for a dropped ceiling, what hangs from it, and any other finish in 'Ceilings and bulkheads' (soffits, coves)."""
     if name in dropped: return None
-    return 'slab' if collection.startswith('Slab') else 'beam'
+    if collection.startswith('Slab'): return 'slab'
+    return 'beam' if collection.startswith('Beams') or 'Bulkhead' in name else None
 
 
 def fabric_tree(ignore=(), dropped=()):
@@ -137,7 +138,7 @@ def fabric_tree(ignore=(), dropped=()):
             base = len(verts)
             verts += [o.matrix_world @ v.co for v in me.vertices]
             polys += [[base + i for i in p.vertices] for p in me.polygons]
-            kinds += [structure(name, o.name, dropped)] * len(me.polygons)
+            kinds += [(structure(name, o.name, dropped), o.name)] * len(me.polygons)
             if ev: ev.to_mesh_clear()
     return BVHTree.FromPolygons(verts, polys), kinds
 
@@ -305,7 +306,7 @@ def build(repo, default=None, zones=None, open=None):
 
     def structure_up(x, y, z):
         hit = tree.ray_cast(Vector((x, y, z)), UP)
-        return None if hit[0] is None else (hit[0].z, kinds[hit[2]])
+        return None if hit[0] is None else (hit[0].z, *kinds[hit[2]])
 
     specs = {s['run']: s for s in joinery_rows.load_specs()}
     missing_zone = sorted(set(specs) - set(M.RUN_ZONE))

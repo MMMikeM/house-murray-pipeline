@@ -197,12 +197,18 @@ def to_suit_failures():
     if [[round(v, 4) for v in b] for b in walls] != [[0.4, 0.0, 2.9, 1.0, 0.002, 3.0]]:
         fails.append(f'the bulkhead by others over a strip half under the slab: {walls}')
     levels = {'beam': 2.7, 'slab': 3.0}
-    under = lambda x, y, z: (2.7, 'beam') if x < 1.0 else (3.0, 'slab') if x < 2.0 else (2.95, None)     # beam, slab, a dropped ceiling
+    under = lambda x, y, z: (2.7, 'beam', 'b') if x < 1.0 else (3.0, 'slab', 's') if x < 2.0 else (2.95, None, 'c')     # beam, slab, a dropped ceiling
     if to_suit.level_breaks(to_suit.structure_over(run_box, under, 1.5), levels, 0.0):
         fails.append(f'structure at the recorded levels was found to disagree: {to_suit.structure_over(run_box, under, 1.5)}')
-    low_beam = lambda x, y, z: (2.66, 'beam') if x < 1.0 else (3.0, 'slab')
+    low_beam = lambda x, y, z: (2.66, 'beam', 'Beam 4') if x < 1.0 else (3.0, 'slab', 'Slab')
     if len(to_suit.level_breaks(to_suit.structure_over(run_box, low_beam, 1.5), levels, 0.0)) != 1:
         fails.append('a beam 40 under its recorded level was not found')
+    flush = lambda x, y, z: (2.6, 'beam', 'Beam 5') if x >= 2.99 else (2.7, 'beam', 'Beam 4')       # a low beam's edge over the last 10
+    hole = lambda x, y, z: (3.3, 'slab', 'Slab FF') if 1.0 <= x <= 1.5 else (3.0, 'slab', 'Slab')
+    for name, cast in (('a beam edge flush with the end', flush), ('a hole in the slab', hole)):
+        if to_suit.level_breaks(to_suit.structure_over(run_box, cast, 1.5), levels, 0.0): fails.append(f'{name} was found to disagree')
+    pieces, found = to_suit.resolve([strip], lambda x, y, z: 2.903)
+    if [p['b'][5] for p in pieces] != [2.903] or found: fails.append(f'a surface 3 above the strip was not scribed to: {pieces}, {found}')
     import replaced_meshes as RM
     joinery = set(G.RENDER_MATERIAL.values())
     for mesh, material, want in (('V4 Walk-in Joinery', 'LED Diffuser Opal', 'keep'), ('V4 Walk-in Joinery', 'LED Strip Warm', 'keep'),

@@ -16,6 +16,7 @@ START_BELOW = 1.000     # rays start this far under the given ceiling, so a down
 SAME_HEIGHT = 0.002     # two surfaces closer than this are one
 STEP_FOUND = 0.001      # how closely the edge of a step is found
 LEAST_OVERLAP = 0.020   # a surface over less of a run than this is an edge flush with its end, not over it
+SCRIBE_UP = 0.005       # a surface this little above a part's top is scribed to, not closed with a bulkhead by others
 
 
 def same(h, k):
@@ -88,11 +89,11 @@ def scribe(row, cast_up, cap=None):
             found.append(('miss', e0, e1, None)); top = b[5]
         elif row['kind'] == 'strip' and h <= b[2] + 1e-6:
             found.append(('clash', e0, e1, h)); top = b[2]
-        elif h > b[5] + SAME_HEIGHT:
+        elif h > b[5] + SCRIBE_UP:
             found.append(('by others', e0, e1, h if cap is None else min(h, cap))); top = b[5]
             if cap is not None and h > cap + SAME_HEIGHT: found.append(('capped', e0, e1, h))
         else:
-            top = min(h, b[5])
+            top = h
         if pieces and abs(pieces[-1]['b'][5] - top) < 1e-9:
             pieces[-1]['b'][ax + 3] = e1; continue
         piece = dict(row, b=list(b)); piece['b'][ax], piece['b'][ax + 3], piece['b'][5] = e0, e1, top
@@ -127,25 +128,27 @@ LEVEL_TOLERANCE = 0.010     # the recorded levels are "about": a surface this cl
 
 
 def structure_over(box, cast, start):
-    """{(what, height)} for each surface of the structure over a run's plan box, sampled as lowest_over samples it. cast(x, y, z)
-    gives (height, what) for the first surface straight above, what being 'beam' (a beam or bulkhead) or 'slab', or None for
+    """{(what, height, object): (x, y)} for each surface of the structure over a run's plan box, sampled as lowest_over samples
+    it, so a surface over less than LEAST_OVERLAP of the run (an edge flush with its end) does not count. cast(x, y, z) gives
+    (height, what, object) for the first surface straight above, what being 'beam' (a beam or bulkhead), 'slab', or None for
     anything else (a dropped ceiling), or None when nothing is above."""
     x0, y0, _, x1, y1, _ = box
     ax = 0 if x1 - x0 >= y1 - y0 else 1
     lo, hi = (y0, y1) if ax == 0 else (x0, x1)
-    a0, a1 = ((x0, x1) if ax == 0 else (y0, y1))
-    n = max(1, math.ceil((a1 - a0) / SAMPLE_STEP))
-    found = set()
+    found = {}
     for across in (lo + INSET, (lo + hi) / 2, hi - INSET):
-        for i in range(n + 1):
-            t = a0 + INSET + (a1 - a0 - 2 * INSET) * i / n
-            hit = cast(t, across, start) if ax == 0 else cast(across, t, start)
-            if hit is not None and hit[1] is not None: found.add((hit[1], round(hit[0], 4)))
+        at = (lambda t: (t, across)) if ax == 0 else (lambda t: (across, t))
+        height = lambda t: (lambda hit: None if hit is None else hit[0])(cast(*at(t), start))
+        for e0, e1, h in surfaces_along(*((x0, x1) if ax == 0 else (y0, y1)), height):
+            hit = None if h is None else cast(*at((e0 + e1) / 2), start)
+            if hit is not None and hit[1] is not None: found.setdefault((hit[1], round(hit[0], 4), hit[2]), at((e0 + e1) / 2))
     return found
 
 
 def level_breaks(found, recorded, floor):
     """The surfaces of `found` (structure_over's) not within LEVEL_TOLERANCE of the level recorded for what they are, as text.
-    recorded: {'beam': height, 'slab': height} above the finished floor `floor`."""
-    return [f'a {what} at {round((z - floor) * 1000)} over the run, recorded at about {round(recorded[what] * 1000)}'
-            for what, z in sorted(found) if abs(z - floor - recorded[what]) > LEVEL_TOLERANCE]
+    recorded: {'beam': height, 'slab': height} above the finished floor `floor`. A surface above the recorded slab is the floor
+    above, seen through a hole in the slab: scribe() reports it as capped."""
+    return [f'{name} ({what}) at {round((z - floor) * 1000)} over the run at {x:.3f}, {y:.3f}, recorded at about {round(recorded[what] * 1000)}'
+            for (what, z, name), (x, y) in sorted(found.items())
+            if abs(z - floor - recorded[what]) > LEVEL_TOLERANCE and z - floor <= recorded['slab'] + LEVEL_TOLERANCE]
