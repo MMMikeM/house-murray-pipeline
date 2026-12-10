@@ -28,8 +28,9 @@ MAX_FILLER = 0.050
 PLINTH = 0.100
 PLINTH_FINISH = 'black'
 DOOR_TOP_MAX = 2.800        # door tops sit the strip below the ceiling, and never higher than this above the floor
-STRIP_HEIGHT = 0.100        # the strip above the doors; a spec sets its own with `strip_height` (mm). Under a high ceiling it grows
-MIN_TOP_BOX = 0.250         # a top box lower than this is left out, and the strip grows down to the row below it
+STRIP_HEIGHT = 0.100        # the strip above the doors; a spec sets its own with `strip_height` (mm). Mike: never taller
+STRIP_TOLERANCE = 0.005     # "about" 100: a strip taller than its height by more than this breaks the strip rule
+MIN_TOP_BOX = 0.250         # a top box lower than this is left out: the strip comes down to the row below it and breaks the strip rule
 MAX_DOOR_HEIGHT = 2.700
 MAX_HINGED_WIDTH = 0.600     # a side-hinged door; lift-up flaps and drawers have no limit
 FULL_HEIGHT = 2.000          # a door taller than this is full height, and narrower:
@@ -94,6 +95,12 @@ def strip_height(spec):
 
 def door_top(spec, ceiling):
     return min(ceiling - strip_height(spec), DOOR_TOP_MAX)
+
+
+def joinery_top(spec, ceiling):
+    """Where the joinery stops: the strip's height over the door top. Under a ceiling higher than that, the rest up to it is
+    a plasterboard bulkhead by others, never a taller strip."""
+    return door_top(spec, ceiling) + strip_height(spec)
 
 
 def reference_ceiling(spec):
@@ -171,7 +178,7 @@ def wardrobe_parts(spec, ceiling):
             edge = m['u0'] + half + PULL_INSET; u = (edge, edge + PULL_WIDTH)
         part('fitting', names['pull'].format(n=n), finish['pulls'], u, (-PULL_PROUD, 0), pull_z)
     part('carcass', names['carcass'], finish['carcass'], (PANEL, length), (FRONT, depth), (PLINTH, max(m['top'] for m in modules)), varies=True)
-    part('panel', names['end_panel'], finish['end_panel'], (0, PANEL), (FRONT, depth), (below_finish, ceiling), to_suit=True)
+    part('panel', names['end_panel'], finish['end_panel'], (0, PANEL), (FRONT, depth), (below_finish, joinery_top(spec, ceiling)), to_suit=True)
     part('plinth', names['plinth'], PLINTH_FINISH, (PANEL, length), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
     part('filler', names['filler'], finish['filler'], (left + half, length), (0, FRONT), (fronts_bottom, modules[-1]['top'] - half), end='filler', width=length - left,
          varies=True)
@@ -192,19 +199,19 @@ def return_span(side, length, setback, thick):
 
 
 def strip_above(part, spec, ceiling, spans):
-    """The strip from the top of the joinery to the ceiling, one piece per stretch at the same height: where a top box is
-    left out the strip comes down to the row below. Its top is to suit; the builder scribes it to the model's ceiling."""
+    """The strip from the top of the units to the joinery top, one piece per stretch at the same height: where a top box is
+    left out the strip comes down to the row below. Its top is to suit; the builder scribes it under a beam."""
     pieces = []
     for u0, u1, bottom in spans:
         if pieces and abs(pieces[-1][2] - bottom) < 1e-9 and abs(pieces[-1][1] - u0) < 1e-9: pieces[-1] = (pieces[-1][0], u1, bottom)
         else: pieces.append((u0, u1, bottom))
     for u0, u1, bottom in pieces:
-        part('strip', spec['object_names']['strip'], spec['finish']['strip'], (u0, u1), (STRIP_SETBACK, STRIP_SETBACK + STRIP), (bottom, ceiling),
+        part('strip', spec['object_names']['strip'], spec['finish']['strip'], (u0, u1), (STRIP_SETBACK, STRIP_SETBACK + STRIP), (bottom, joinery_top(spec, ceiling)),
              to_suit=True, strip_height=strip_height(spec))
 
 
 def strip_return(part, spec, ceiling, u, deep, bottom):
-    part('strip', spec['object_names']['strip'], spec['finish']['strip'], u, (STRIP_SETBACK, deep), (bottom, ceiling), to_suit=True,
+    part('strip', spec['object_names']['strip'], spec['finish']['strip'], u, (STRIP_SETBACK, deep), (bottom, joinery_top(spec, ceiling)), to_suit=True,
          strip_height=strip_height(spec))
 
 
@@ -373,7 +380,7 @@ def tiered_parts(spec, ceiling):
         if end == 'panel':
             u = (0, PANEL) if side == 'left' else (length - PANEL, length)
             for a, b, deep in depth_pieces(*u):
-                part('panel', named('end_panel', m), finish['end_panel'], (a, b), (FRONT, deep), (below_finish, ceiling), to_suit=True, **in_room(m))
+                part('panel', named('end_panel', m), finish['end_panel'], (a, b), (FRONT, deep), (below_finish, joinery_top(spec, ceiling)), to_suit=True, **in_room(m))
             continue
         u = (0, m['u0'] - half) if side == 'left' else (m['u1'] + half, length)
         line = m['u0'] if side == 'left' else length - m['u1']
@@ -384,7 +391,7 @@ def tiered_parts(spec, ceiling):
     for o in spec.get('openings', []):
         part('opening', names['opening'], 'shadow', (o['left'] * MM, o['right'] * MM), (FRONT, depth), (o['bottom'] * MM, o['top'] * MM), appliance=o['appliance'])
     for b in spec.get('back_panels', []):
-        part('panel', names['end_panel'], finish['end_panel'], (b['from'] * MM, b['to'] * MM), (depth, depth + PANEL), (below_finish, ceiling), to_suit=True)
+        part('panel', names['end_panel'], finish['end_panel'], (b['from'] * MM, b['to'] * MM), (depth, depth + PANEL), (below_finish, joinery_top(spec, ceiling)), to_suit=True)
     corner_shelves(part, spec, at, length)
     if 'grille' in spec:
         grille(part, spec, ceiling, doors_top, length)
@@ -482,9 +489,9 @@ def shelves_parts(part, names, unit, span, depth, top):
 
 
 def grille(part, spec, ceiling, doors_top, length):
-    """An AC grille cut into the strip, centred along the run and in the strip's height, which follows the ceiling."""
+    """An AC grille cut into the strip, centred along the run and in the strip's height."""
     g = spec['grille']
-    w, h, middle = g['width'] * MM, g['height'] * MM, (doors_top + ceiling) / 2
+    w, h, middle = g['width'] * MM, g['height'] * MM, (doors_top + joinery_top(spec, ceiling)) / 2
     part('shadow', g['object'], 'shadow', (length / 2 - w / 2, length / 2 + w / 2), (STRIP_SETBACK - GRILLE_PROUD, STRIP_SETBACK), (middle - h / 2, middle + h / 2), varies=True)
 
 
@@ -1008,6 +1015,9 @@ def strip_breaks(spec, parts):
         if p['kind'] == 'strip':
             if abs(p['d'][0] - STRIP_SETBACK) > 1e-6: out.append(('strip', f"{p['name']} is set back {round(p['d'][0] * 1000, 1)}"))
             if p['finish'] != STRIP_FINISH: out.append(('strip', f"{p['name']} is {p['finish']}"))
+            high = p['z'][1] - p['z'][0]
+            if high > strip_height(spec) + STRIP_TOLERANCE:
+                out.append(('strip', f"{p['name']} at {round(p['u'][0] * 1000, 1)} along the run is {round(high * 1000)} high, over its {round(strip_height(spec) * 1000)}"))
     return out
 
 

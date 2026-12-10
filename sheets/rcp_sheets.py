@@ -13,7 +13,7 @@ D = json.load(open(f'{B.PREV}/rcp.json'))
 LABEL_ROT = {'HALL and ENTRANCE dropped ceiling': (8.80, 5.19)}
 MM = 1 / 25.4; W, H = 420, 297
 BEAM = '#b3261e'; LIGHT = '#e08a00'
-# (label, box x0 y0 x1 y1, hatch colour, note). No ceiling height is known, so none is given.
+# (label, box x0 y0 x1 y1, hatch colour, note). No ceiling height is given.
 GF = dict(no='A-301', title='Ground floor: ceilings, beams and lights', tag='GF',
   zones=[('KITCHEN dropped ceiling', (1.2, 4.45, 5.6, 7.08), '#cfe0f5', 'LED slot set in'),
          ('BULKHEAD around beam', (3.7, 0.25, 4.7, 4.45), '#cfe0f5', ''),

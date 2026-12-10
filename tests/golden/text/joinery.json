@@ -771,86 +771,93 @@
     "rot": 0.0
    },
    {
-    "s": "- Open void between the end panel and the\n  microwave tower = fridge-freezer space,\n  880 clear.",
+    "s": "- Above the strip, where the soffit is\n  higher: plasterboard bulkhead by others.",
     "x": 346.55,
     "y": 196.31,
     "size": 7.0,
     "rot": 0.0
    },
    {
+    "s": "- Open void between the end panel and the\n  microwave tower = fridge-freezer space,\n  880 clear.",
+    "x": 346.55,
+    "y": 187.12,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "- Over the fridge, two 450 doors.",
     "x": 346.55,
-    "y": 183.29,
+    "y": 174.09,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Microwave in an oak-lined niche behind a\n  lift-up flap, up and over (for example\n  Blum AVENTOS HS with SERVO-DRIVE).",
     "x": 346.55,
-    "y": 177.92,
+    "y": 168.73,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Grey opening in the tall unit = built-in\n  oven niche.",
     "x": 346.55,
-    "y": 164.9,
+    "y": 155.71,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 155.71,
+    "y": 146.52,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
-    "y": 150.35,
+    "y": 141.15,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 129.66,
+    "y": 120.47,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 118.43,
+    "y": 109.23,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 110.77,
+    "y": 101.57,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 103.1,
+    "y": 93.91,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 95.44,
+    "y": 86.25,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side; a flap opens up",
     "x": 355.57,
-    "y": 87.78,
+    "y": 78.59,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1252,86 +1259,93 @@
     "rot": 0.0
    },
    {
-    "s": "- Window sits below the wall units.",
+    "s": "- Above the strip, where the soffit is\n  higher: plasterboard bulkhead by others.",
     "x": 346.55,
     "y": 196.31,
     "size": 7.0,
     "rot": 0.0
    },
    {
+    "s": "- Window sits below the wall units.",
+    "x": 346.55,
+    "y": 187.12,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "- Open oak shelves in both corners, from the\n  underside of the wall units to their top,\n  with a shelf midway.",
     "x": 346.55,
-    "y": 190.95,
+    "y": 181.75,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- 900 sink unit under the window: no back or\n  shelf, cut for the plumbing.",
     "x": 346.55,
-    "y": 177.92,
+    "y": 168.73,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Space for a freestanding dishwasher, 600\n  wide, open from the floor; the units\n  either side close it.",
     "x": 346.55,
-    "y": 168.73,
+    "y": 159.54,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 155.71,
+    "y": 146.52,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
-    "y": 150.35,
+    "y": 141.15,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 129.66,
+    "y": 120.47,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 118.43,
+    "y": 109.23,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 110.77,
+    "y": 101.57,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 103.1,
+    "y": 93.91,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 95.44,
+    "y": 86.25,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side",
     "x": 355.57,
-    "y": 87.78,
+    "y": 78.59,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1698,79 +1712,86 @@
     "rot": 0.0
    },
    {
-    "s": "- Integrated extractor, 900 wide, housed\n  under the oak wall units, 1 460 to 1 600.",
+    "s": "- Above the strip, where the soffit is\n  higher: plasterboard bulkhead by others.",
     "x": 346.55,
     "y": 196.31,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Hob over the 900 drawer unit: the top\n  drawer clears the underside of the hob. If\n  the hob vents down, its duct runs through\n  this unit. Hob model to be confirmed.",
+    "s": "- Integrated extractor, 900 wide, housed\n  under the oak wall units, 1 460 to 1 600.",
     "x": 346.55,
     "y": 187.12,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Tall unit doors split on the 1 980 line,\n  level with the top of the wall units.",
+    "s": "- Hob over the 900 drawer unit: the top\n  drawer clears the underside of the hob. If\n  the hob vents down, its duct runs through\n  this unit. Hob model to be confirmed.",
     "x": 346.55,
-    "y": 170.26,
+    "y": 177.92,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Depth shown = wall to door face.",
+    "s": "- Tall unit doors split on the 1 980 line,\n  level with the top of the wall units.",
     "x": 346.55,
     "y": 161.07,
     "size": 7.0,
     "rot": 0.0
    },
    {
+    "s": "- Depth shown = wall to door face.",
+    "x": 346.55,
+    "y": 151.88,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
     "x": 346.55,
-    "y": 155.71,
+    "y": 146.52,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 135.02,
+    "y": 125.83,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 123.79,
+    "y": 114.6,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 116.13,
+    "y": 106.93,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 108.47,
+    "y": 99.27,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 100.81,
+    "y": 91.61,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side",
     "x": 355.57,
-    "y": 93.15,
+    "y": 83.95,
     "size": 7.0,
     "rot": 0.0
    },

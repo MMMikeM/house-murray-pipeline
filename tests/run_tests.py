@@ -107,6 +107,22 @@ MODEL_ASSUMPTION_READERS = {os.path.join('blender', 'joinery_builder.py'), os.pa
                             os.path.join('tests', 'run_tests.py')}
 
 
+SOFFIT = 'SOFFIT'
+SOFFIT_READERS = {os.path.join('sheets', 'levels.py'), os.path.join('generators', 'model_assumptions.py'),
+                  os.path.join('blender', 'joinery_builder.py'), os.path.join('tests', 'run_tests.py')}
+
+
+def soffit_readers():
+    """Files other than the builder's that name the recorded soffits: Mike, never printed on the builder's drawings."""
+    found = []
+    for folder, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in ('.git', '_out', 'golden', 'fixtures', '__pycache__')]
+        for f in files:
+            path = os.path.relpath(os.path.join(folder, f), ROOT)
+            if f.endswith('.py') and path not in SOFFIT_READERS and SOFFIT in open(os.path.join(ROOT, path), errors='replace').read(): found.append(path)
+    return found
+
+
 def model_assumption_readers():
     """Files other than the builder that name the model assumptions module, and files under sheets/ that name the render ceilings."""
     found = []
@@ -130,7 +146,7 @@ def to_suit_failures():
     cases = [
         ('flat ceiling', lambda x, y, z: 2.9, [(0.0, 1.0, 2.9)], []),
         ('beam', beam, [(0.0, 0.15, 2.9), (0.15, 0.40, 2.85), (0.40, 1.0, 2.9)], []),
-        ('slab above the given ceiling', lambda x, y, z: 3.0, [(0.0, 1.0, 3.0)], []),
+        ('slab above the joinery top', lambda x, y, z: 3.0, [(0.0, 1.0, 2.9)], ['by others']),
         ('downstand below the door line', lambda x, y, z: (2.75 if z < 2.75 else None) if 0.5 <= x <= 0.7 else 2.9,
          [(0.0, 0.5, 2.9), (0.5, 0.7, 2.8), (0.7, 1.0, 2.9)], ['clash']),
         ('nothing above', lambda x, y, z: None, [(0.0, 1.0, 2.9)], ['miss']),
@@ -175,8 +191,18 @@ def to_suit_failures():
         fails.append(f'a 10 edge at the end of a strip was not ignored: {pieces}, {found}')
     hole = lambda x, y, z: 3.3 if 0.2 <= x <= 0.6 else 3.0              # a hole in the slab: the ray finds the floor above
     pieces, found = to_suit.resolve([strip], hole, cap=3.0)
-    if max(p['b'][5] for p in pieces) > 3.0 + 1e-9 or [f[1] for f in found] != ['capped']:
+    if max(p['b'][5] for p in pieces) > 2.9 + 1e-9 or 'capped' not in [f[1] for f in found] or max(b[5] for b in to_suit.bulkheads(found)) > 3.0 + 1e-9:
         fails.append(f'a strip under a hole in the slab was not stopped at the slab underside: {[p["b"] for p in pieces]}, {found}')
+    walls = to_suit.bulkheads(to_suit.resolve([strip], lambda x, y, z: 3.0 if x >= 0.4 else 2.9)[1])
+    if [[round(v, 4) for v in b] for b in walls] != [[0.4, 0.0, 2.9, 1.0, 0.002, 3.0]]:
+        fails.append(f'the bulkhead by others over a strip half under the slab: {walls}')
+    levels = {'beam': 2.7, 'slab': 3.0}
+    under = lambda x, y, z: (2.7, 'beam') if x < 1.0 else (3.0, 'slab') if x < 2.0 else (2.95, None)     # beam, slab, a dropped ceiling
+    if to_suit.level_breaks(to_suit.structure_over(run_box, under, 1.5), levels, 0.0):
+        fails.append(f'structure at the recorded levels was found to disagree: {to_suit.structure_over(run_box, under, 1.5)}')
+    low_beam = lambda x, y, z: (2.66, 'beam') if x < 1.0 else (3.0, 'slab')
+    if len(to_suit.level_breaks(to_suit.structure_over(run_box, low_beam, 1.5), levels, 0.0)) != 1:
+        fails.append('a beam 40 under its recorded level was not found')
     import replaced_meshes as RM
     joinery = set(G.RENDER_MATERIAL.values())
     for mesh, material, want in (('V4 Walk-in Joinery', 'LED Diffuser Opal', 'keep'), ('V4 Walk-in Joinery', 'LED Strip Warm', 'keep'),
@@ -205,8 +231,9 @@ CEILINGS_TRIED = (2.600, 2.749, 2.750, 2.900, 3.200)     # either side of the 25
 
 
 def ceiling_rule_failures():
-    """Every generated run at several ceilings: the house rules hold, every part marked to suit meets the ceiling, and nothing
-    below the top row moves. At the reference ceiling, the fronts the generator marks as following the door line are the
+    """Every generated run at several ceilings: the house rules hold, every part marked to suit meets the joinery top (the
+    ceiling, or the strip's height over the capped door top under a higher one), and nothing below the top row moves. A strip
+    over its height where a top box is left out is a finding at a real ceiling, so the sweep leaves it to the build. At the reference ceiling, the fronts the generator marks as following the door line are the
     ones whose tops are on it: the rule the sheets use."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
     import joinery_rows as G
@@ -216,12 +243,12 @@ def ceiling_rule_failures():
     fails = []
     for c in CEILINGS_TRIED:
         rows, report = G.generate({run: c for run in specs})
-        fails += [f'ceiling {round(c * 1000)}: {b}' for b in report['breaks']]
+        fails += [f'ceiling {round(c * 1000)}: {b}' for b in report['breaks'] if ': strip: ' not in b or ' high, over its ' not in b]
         for run, rr in rows.items():
-            ceiling = G.finished_floor(specs[run]) + c
+            top = G.finished_floor(specs[run]) + G.joinery_top(specs[run], c)
             if fixed(rr) != fixed(reference[run]): fails.append(f'ceiling {round(c * 1000)}: {run}: a part below the top row moved')
-            fails += [f"ceiling {round(c * 1000)}: {run}: {r['o']} stops at {r['b'][5]}, not at the ceiling" for r in rr
-                      if r.get('top') == 'to suit' and abs(r['b'][5] - ceiling) > 1e-6]
+            fails += [f"ceiling {round(c * 1000)}: {run}: {r['o']} stops at {r['b'][5]}, not at the joinery top" for r in rr
+                      if r.get('top') == 'to suit' and abs(r['b'][5] - top) > 1e-6]
     for run, rr in reference.items():
         if specs[run]['type'] not in G.TYPES_WITH_DOOR_TOP or specs[run].get('freestanding'): continue
         fronts = [r for r in rr if r['kind'] == 'front']
@@ -563,6 +590,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'joinery summary {e}' for e in compare_summaries(gs, data['summary'])]
         fails += [f'joinery run {run}: has rows but no sheet draws it' for run in data['undrawn']]
         fails += [f'{path} names {MODEL_ASSUMPTIONS} or {RENDER_CEILINGS}: only the Blender builder may read them' for path in model_assumption_readers()]
+        fails += [f'{path} names {SOFFIT}: only the Blender builder may read the recorded soffits' for path in soffit_readers()]
         fails += [f'to-suit logic, {e}' for e in to_suit_failures()]
         fails += [f'door-top rule, {e}' for e in ceiling_rule_failures()]
         fails += [f'kitchen lines: {e}' for e in kitchen_lines_failures()]

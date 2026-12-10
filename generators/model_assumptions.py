@@ -1,19 +1,25 @@
 """The ceilings the render model is built to: for renders only.
 
 Only the Blender builder (blender/joinery_builder.py) reads this file and specs/render_ceilings.json, as the defaults of its ceiling argument. The
-drawings, specs, generator and checks never do: no ceiling height is known, and nothing printed may rest on one. A test
-fails if anything else names this module.
+drawings, specs, generator and checks never do: nothing printed may rest on a ceiling height. A test fails if anything else
+names this module.
 
-Heights are above the zone's finished floor, in metres.
+Heights are above the zone's finished floor, in metres. The kitchen and the ground floor slab read the structure's levels
+recorded in sheets/levels.py (SOFFIT): the kitchen's joinery stops under the beams, and a bulkhead by others closes up to the
+slab where it is higher.
 """
+import os, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sheets'))
+from levels import SOFFIT  # noqa: E402
 
 # Doors at their 2 800 cap with the 100 strip: the ceiling the drawings are generated for.
 DEFAULT_CEILING = 2.900
 
 # Each zone at the height the model has it today, so build() with no argument moves no ceiling. The slab zones have no
-# dropped ceiling to move: their strip is scribed up to the slab.
+# dropped ceiling to move: their joinery stops at the strip's height over the door top, with a bulkhead by others above.
 ZONE_CEILING = {
-    'kitchen': 2.700,
+    'kitchen': SOFFIT['GF']['beam'],
     'hall': 2.700,
     'wc': 2.700,
     'office': 2.800,
@@ -21,7 +27,7 @@ ZONE_CEILING = {
     'en-suite': 2.783,
     'family bathroom': 2.653,
     'passage': 2.688,
-    'ground floor slab': 3.000,
+    'ground floor slab': SOFFIT['GF']['slab'],
     'first floor slab': 2.988,
 }
 

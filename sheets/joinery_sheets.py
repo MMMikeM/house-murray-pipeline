@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 from joinery_rows import DOOR_TOP_MAX, STRIP_HEIGHT, SPECS, load_specs  # noqa: E402
 
 # Where the strip is drawn up to: the reference case of the door-top rule, the ceiling at which the doors reach their cap
-# with the strip at its height. No ceiling height is known, and this is never printed.
+# with the strip at its height. This is never printed.
 TOP_LINE = DOOR_TOP_MAX + STRIP_HEIGHT
 ON_DOOR_LINE = 0.003
 from matplotlib.patches import Rectangle

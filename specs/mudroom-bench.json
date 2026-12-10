@@ -60,5 +60,11 @@
  "replaces": [
   "V4 Mudroom Bench Unit",
   "V4 Mudroom Filler"
+ ],
+ "pending": [
+  {
+   "item": "overhead doors",
+   "reason": "the bench now stands under the bulkhead south of beam Δ4, at the beam soffit: its overhead doors come out under the 250 least, so they are left out and the strip comes down to the shelf, taller than 100, which the builder reports as an error. Lower the shelf, or no overhead doors?"
+  }
  ]
 }

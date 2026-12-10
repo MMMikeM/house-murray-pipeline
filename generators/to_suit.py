@@ -1,8 +1,9 @@
 """Scribing the parts marked "top": "to suit" to the model's ceilings, without Blender.
 
 The builder first finds the lowest surface over each run, ceiling or beam (`lowest_over`): the run's door top is 100 below
-it, at most 2 800, one level line along the run. The generator brings each to-suit part up to that surface; this cuts it
-wherever the surface above it steps, a downstand beam or a slab above a dropped ceiling, and takes each piece up to it.
+it, at most 2 800, one level line along the run, and the joinery stops at the strip's height over it. The generator brings
+each to-suit part up to that top; this cuts it where a downstand beam comes lower, and never takes it higher. Where the
+surface above is higher (a slab over a run whose ceiling is a beam), the rest is a plasterboard bulkhead by others.
 
 The Blender builder passes `cast_up(x, y, z)`: the height of the first surface straight above (x, y, z), or None when
 there is none. Everything here is plain arithmetic on rows, so it is tested outside Blender (tests/run_tests.py).
@@ -69,9 +70,10 @@ def lowest_over(box, cast_up, start):
 
 
 def scribe(row, cast_up, cap=None):
-    """The pieces of one to-suit part, cut where the surface above it steps, and what went wrong as (what, a, b, z):
-    'miss' where nothing is above, 'clash' where a strip's surface comes down to its bottom (the door line), 'capped' where
-    the surface found is above `cap` (the slab underside), so the ray went through a hole in the slab: the piece stops at cap."""
+    """The pieces of one to-suit part, cut where the surface above it comes lower than its top, and what was found as
+    (what, a, b, z): 'miss' where nothing is above, 'clash' where a strip's surface comes down to its bottom (the door line),
+    'by others' where the surface is higher than the part's top: a bulkhead by others from the top up to z, and 'capped' where
+    the surface found is above `cap` (the slab underside), so the ray went through a hole in the slab: the bulkhead stops at cap."""
     b = row['b']
     ax = 0 if b[3] - b[0] >= b[4] - b[1] else 1
     across = ((b[1] + b[4]) if ax == 0 else (b[0] + b[3])) / 2
@@ -86,10 +88,11 @@ def scribe(row, cast_up, cap=None):
             found.append(('miss', e0, e1, None)); top = b[5]
         elif row['kind'] == 'strip' and h <= b[2] + 1e-6:
             found.append(('clash', e0, e1, h)); top = b[2]
-        elif cap is not None and h > cap + SAME_HEIGHT:
-            found.append(('capped', e0, e1, h)); top = cap
+        elif h > b[5] + SAME_HEIGHT:
+            found.append(('by others', e0, e1, h if cap is None else min(h, cap))); top = b[5]
+            if cap is not None and h > cap + SAME_HEIGHT: found.append(('capped', e0, e1, h))
         else:
-            top = h
+            top = min(h, b[5])
         if pieces and abs(pieces[-1]['b'][5] - top) < 1e-9:
             pieces[-1]['b'][ax + 3] = e1; continue
         piece = dict(row, b=list(b)); piece['b'][ax], piece['b'][ax + 3], piece['b'][5] = e0, e1, top
@@ -106,3 +109,43 @@ def resolve(rows, cast_up, cap=None):
         pieces, problems = scribe(r, cast_up, cap)
         out += pieces; found += [(r,) + p for p in problems]
     return out, found
+
+
+def bulkheads(found):
+    """A box per stretch found 'by others': in the plan of the part under it, from the part's top up to the surface."""
+    out = []
+    for row, what, a, b, z in found:
+        if what != 'by others': continue
+        box = list(row['b'])
+        ax = 0 if box[3] - box[0] >= box[4] - box[1] else 1
+        box[ax], box[ax + 3], box[2], box[5] = a, b, box[5], z
+        out.append(box)
+    return out
+
+
+LEVEL_TOLERANCE = 0.010     # the recorded levels are "about": a surface this close to one agrees with it
+
+
+def structure_over(box, cast, start):
+    """{(what, height)} for each surface of the structure over a run's plan box, sampled as lowest_over samples it. cast(x, y, z)
+    gives (height, what) for the first surface straight above, what being 'beam' (a beam or bulkhead) or 'slab', or None for
+    anything else (a dropped ceiling), or None when nothing is above."""
+    x0, y0, _, x1, y1, _ = box
+    ax = 0 if x1 - x0 >= y1 - y0 else 1
+    lo, hi = (y0, y1) if ax == 0 else (x0, x1)
+    a0, a1 = ((x0, x1) if ax == 0 else (y0, y1))
+    n = max(1, math.ceil((a1 - a0) / SAMPLE_STEP))
+    found = set()
+    for across in (lo + INSET, (lo + hi) / 2, hi - INSET):
+        for i in range(n + 1):
+            t = a0 + INSET + (a1 - a0 - 2 * INSET) * i / n
+            hit = cast(t, across, start) if ax == 0 else cast(across, t, start)
+            if hit is not None and hit[1] is not None: found.add((hit[1], round(hit[0], 4)))
+    return found
+
+
+def level_breaks(found, recorded, floor):
+    """The surfaces of `found` (structure_over's) not within LEVEL_TOLERANCE of the level recorded for what they are, as text.
+    recorded: {'beam': height, 'slab': height} above the finished floor `floor`."""
+    return [f'a {what} at {round((z - floor) * 1000)} over the run, recorded at about {round(recorded[what] * 1000)}'
+            for what, z in sorted(found) if abs(z - floor - recorded[what]) > LEVEL_TOLERANCE]
