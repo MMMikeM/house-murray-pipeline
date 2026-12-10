@@ -7,10 +7,25 @@
   "m": "Black Glass",
   "b": [
    8.4,
-   0.25,
+   0.32,
    0.0,
    8.42,
    3.33,
+   0.1
+  ]
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "plinth",
+  "o": "Alt Media Wall",
+  "m": "Black Glass",
+  "b": [
+   8.4,
+   0.3,
+   0.0,
+   8.8,
+   0.32,
    0.1
   ]
  },
@@ -584,7 +599,24 @@
   "m": "Render White",
   "b": [
    8.37,
-   0.25,
+   0.27,
+   2.8,
+   8.8,
+   0.272,
+   3.0
+  ],
+  "top": "to suit",
+  "strip_height": 0.2
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "strip",
+  "o": "Alt Media Wall",
+  "m": "Render White",
+  "b": [
+   8.37,
+   0.272,
    2.8,
    8.372,
    3.35,

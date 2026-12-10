@@ -270,6 +270,23 @@ def covered_end_failures():
     return fails
 
 
+def free_end_failures():
+    """A free end of a fitted run (kitchen-east's south end, the bench's open end) has its plinth and strip turn the corner and run
+    back to the wall; with close_free_ends false nothing crosses the end."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import joinery_rows as G
+    fails = []
+
+    def across_end(spec):
+        parts, length = G.PARTS[spec['type']](spec, G.reference_ceiling(spec))
+        return {p['kind'] for p in parts if p['kind'] in ('plinth', 'strip') and p['u'][1] > length - 0.1 and p['d'][1] - p['d'][0] > 0.1}
+    for run in ('kitchen-east', 'mudroom-bench'):
+        spec = next(s for s in G.load_specs() if s['run'] == run)
+        if across_end(spec) != {'plinth', 'strip'}: fails.append(f'{run}: the free end has {sorted(across_end(spec))} across it, not a plinth and a strip')
+        if across_end(dict(spec, close_free_ends=False)): fails.append(f'{run}: close_free_ends false still closes the end')
+    return fails
+
+
 NOT_ON_JOINERY_SHEETS = ('stone', 'marble', 'granite', 'quartz', 'worktop')    # Mike: stone is by others, never on these sheets
 
 
@@ -551,6 +568,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'kitchen lines: {e}' for e in kitchen_lines_failures()]
         fails += [f'carcass finish: {e}' for e in carcass_finish_failures()]
         fails += [f'covered end: {e}' for e in covered_end_failures()]
+        fails += [f'free end: {e}' for e in free_end_failures()]
         fails += [f'hinges: {e}' for e in hinge_failures()]
         fails += [f'render fronts: {e}' for e in render_front_failures()]
         fails += [f'stone printed on a joinery sheet, {e}' for e in words_not_on_joinery_sheets(data['text'])]

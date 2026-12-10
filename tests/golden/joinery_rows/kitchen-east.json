@@ -7,10 +7,25 @@
   "m": "Black Glass",
   "b": [
    5.17,
-   4.45,
+   4.52,
    0.0,
    5.19,
    7.165,
+   0.1
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "plinth",
+  "o": "V4 Kitchen Carcass",
+  "m": "Black Glass",
+  "b": [
+   5.17,
+   4.5,
+   0.0,
+   5.6,
+   4.52,
    0.1
   ]
  },
@@ -682,7 +697,24 @@
   "m": "Render White",
   "b": [
    5.14,
-   4.45,
+   4.47,
+   2.8,
+   5.6,
+   4.472,
+   2.9
+  ],
+  "top": "to suit",
+  "strip_height": 0.1
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "strip",
+  "o": "V4 Kitchen Strip",
+  "m": "Render White",
+  "b": [
+   5.14,
+   4.472,
    2.8,
    5.142,
    7.117,

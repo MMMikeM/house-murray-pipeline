@@ -179,6 +179,18 @@ def wardrobe_parts(spec, ceiling):
     return parts, length
 
 
+def closed_free_ends(spec):
+    """The free ends whose plinth and strip turn the corner and run back to the wall, so the end does not stand on legs or
+    show the space over the units: every free end unless the spec sets close_free_ends to false."""
+    return [side for side in ('left', 'right') if spec['ends'][side] == 'free' and spec.get('close_free_ends', True)]
+
+
+def return_span(side, length, setback, thick):
+    """The u span of a plinth or strip return across an end, set back from it as the plinth or strip is from the fronts.
+    The piece along the front stops at the return's inner face."""
+    return (setback, setback + thick) if side == 'left' else (length - setback - thick, length - setback)
+
+
 def strip_above(part, spec, ceiling, spans):
     """The strip from the top of the joinery to the ceiling, one piece per stretch at the same height: where a top box is
     left out the strip comes down to the row below. Its top is to suit; the builder scribes it to the model's ceiling."""
@@ -189,6 +201,11 @@ def strip_above(part, spec, ceiling, spans):
     for u0, u1, bottom in pieces:
         part('strip', spec['object_names']['strip'], spec['finish']['strip'], (u0, u1), (STRIP_SETBACK, STRIP_SETBACK + STRIP), (bottom, ceiling),
              to_suit=True, strip_height=strip_height(spec))
+
+
+def strip_return(part, spec, ceiling, u, deep, bottom):
+    part('strip', spec['object_names']['strip'], spec['finish']['strip'], u, (STRIP_SETBACK, deep), (bottom, ceiling), to_suit=True,
+         strip_height=strip_height(spec))
 
 
 FRONT_FACES = ('doors', 'drawers', 'flap', 'fixed')     # fixed: a panel set in with the fronts that does not open
@@ -204,7 +221,8 @@ def tiered_parts(spec, ceiling):
     lift-up flaps, appliance openings, open niches lined in their own finish.
 
     Each end is a filler at a wall, a corner strip where the run meets another run's door face, a filler against another run's
-    door face where that run has the corner strip, an end panel the last door laps, free (a freestanding unit), or covered by
+    door face where that run has the corner strip, an end panel the last door laps, free (open to the room: on a fitted run its
+    plinth and strip return to the wall, unless close_free_ends is false), or covered by
     something built by others (covered_by says what), which closes it."""
     (x0, y0), (x1, y1) = spec['front_line']['from'], spec['front_line']['to']
     length = (abs(x1 - x0) + abs(y1 - y0)) * MM
@@ -285,16 +303,24 @@ def tiered_parts(spec, ceiling):
         setback = spec.get('plinth_setback', PLINTH_SETBACK * 1000) * MM
         part('plinth', names['plinth'], PLINTH_FINISH, (0, length), (setback, depth - setback), (below_finish, PLINTH))
     else:
-        plinths = []
+        plinths, returns = [], []
         for m in modules:
             if not on_plinth(m): continue
             a, b = inside(m, floor_only=True)
             if m is modules[0] and ends['left'] in PLINTH_REACH: a = -PLINTH_REACH[ends['left']]
             if m is modules[-1] and ends['right'] in PLINTH_REACH: b = length + PLINTH_REACH[ends['right']]
+            for side in closed_free_ends(spec):
+                if m is not (modules[0] if side == 'left' else modules[-1]): continue
+                span = return_span(side, length, PLINTH_SETBACK, PLINTH_FACE)
+                if side == 'left': a = span[1]
+                else: b = span[0]
+                returns.append(span)
             if plinths and abs(plinths[-1][1] - a) < 1e-9: plinths[-1] = (plinths[-1][0], b)
             else: plinths.append((a, b))
         for u0, u1 in plinths:
             part('plinth', names['plinth'], PLINTH_FINISH, (u0, u1), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
+        for u in returns:
+            part('plinth', names['plinth'], PLINTH_FINISH, u, (PLINTH_SETBACK, depth_pieces(*u)[0][2]), (below_finish, PLINTH))
 
     def under_fixture(m, unit):
         """Whether the unit is in the stack under the module's hob or sink: from the floor up to the first gap."""
@@ -364,6 +390,12 @@ def tiered_parts(spec, ceiling):
         grille(part, spec, ceiling, doors_top, length)
     if not freestanding:
         start, stop = -STRIP_REACH.get(ends['left'], 0), length + STRIP_REACH.get(ends['right'], 0)
+        for side in closed_free_ends(spec):
+            m = modules[0] if side == 'left' else modules[-1]
+            u = return_span(side, length, STRIP_SETBACK, STRIP)
+            if side == 'left': start = u[1]
+            else: stop = u[0]
+            strip_return(part, spec, ceiling, u, depth_pieces(*u)[0][2], m['top'])
         strip_above(part, spec, ceiling, [(start if m is modules[0] else m['u0'], stop if m is modules[-1] else m['u1'], m['top']) for m in modules])
     hinge_fronts(parts, modules, ends, length)
     return parts, length
@@ -625,7 +657,10 @@ def bench_parts(spec, ceiling):
     for w in spec['doors']: edges.append(edges[-1] + w * MM)
     shelf_top = spec['heights']['shelf'][1]
     built = top_row([{'bottom': 0, 'top': shelf_top}, {'bottom': shelf_top, 'top': 'door top'}], doors_top)
-    part('plinth', names['bench'], PLINTH_FINISH, (0, length), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
+    closed = 'right' in closed_free_ends(spec)
+    plinth_return, strip_end = return_span('right', length, PLINTH_SETBACK, PLINTH_FACE), return_span('right', length, STRIP_SETBACK, STRIP)
+    part('plinth', names['bench'], PLINTH_FINISH, (0, plinth_return[0] if closed else length), (PLINTH_SETBACK, PLINTH_SETBACK + PLINTH_FACE), (below_finish, PLINTH))
+    if closed: part('plinth', names['bench'], PLINTH_FINISH, plinth_return, (PLINTH_SETBACK, depth), (below_finish, PLINTH))
     c0, c1 = heights['cubbies']
     boards = finish['cubbies']
     part('panel', names['bench'], boards, (0, length), (0, depth), (c0, c0 + PANEL))
@@ -657,7 +692,8 @@ def bench_parts(spec, ceiling):
             part('front', names['bench'], finish['fronts'], (a + half, b - half), (0, FRONT), (bottom + half, top - half), face='doors', varies=True, hinge=hinge)
         part('carcass', names['bench'], finish['carcass'], (0, length), (FRONT, depth), (bottom, top), varies=True)
         part('filler', names['filler'], finish['fronts'], (0, filler - half), (0, FRONT), (bottom + half, top - half), end='filler', width=filler, varies=True)
-    strip_above(part, spec, ceiling, [(0, length, built[-1][2])])
+    if closed: strip_return(part, spec, ceiling, strip_end, depth, built[-1][2])
+    strip_above(part, spec, ceiling, [(0, strip_end[0] if closed else length, built[-1][2])])
     return parts, length
 
 

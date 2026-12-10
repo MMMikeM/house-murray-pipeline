@@ -9,8 +9,23 @@
    0.25,
    4.05,
    0.0,
-   1.2,
+   1.13,
    4.07,
+   0.1
+  ]
+ },
+ {
+  "run": "mudroom-bench",
+  "room": "Mudroom",
+  "kind": "plinth",
+  "o": "V4 Mudroom Bench Unit",
+  "m": "Black Glass",
+  "b": [
+   1.13,
+   4.05,
+   0.0,
+   1.15,
+   4.45,
    0.1
   ]
  },
@@ -367,10 +382,27 @@
   "o": "V4 Mudroom Bench Unit",
   "m": "Render White",
   "b": [
+   1.178,
+   4.02,
+   2.8,
+   1.18,
+   4.45,
+   2.9
+  ],
+  "top": "to suit",
+  "strip_height": 0.1
+ },
+ {
+  "run": "mudroom-bench",
+  "room": "Mudroom",
+  "kind": "strip",
+  "o": "V4 Mudroom Bench Unit",
+  "m": "Render White",
+  "b": [
    0.25,
    4.02,
    2.8,
-   1.2,
+   1.178,
    4.022,
    2.9
   ],

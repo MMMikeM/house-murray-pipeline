@@ -45,7 +45,7 @@
   "W": 2.645,
   "fronts": 16,
   "id": "kitchen-east",
-  "n": 39
+  "n": 41
  },
  "kitchen-island": {
   "D": 0.68,
@@ -101,7 +101,7 @@
   "W": 3.1,
   "fronts": 7,
   "id": "media-wall",
-  "n": 36
+  "n": 38
  },
  "mudroom-bench": {
   "D": 0.45,
@@ -109,7 +109,7 @@
   "W": 0.95,
   "fronts": 2,
   "id": "mudroom-bench",
-  "n": 24
+  "n": 26
  },
  "office-cupboards": {
   "D": 0.62,
