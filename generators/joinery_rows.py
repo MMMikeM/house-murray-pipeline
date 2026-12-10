@@ -310,6 +310,9 @@ def tiered_parts(spec, ceiling):
     if freestanding:
         setback = spec.get('plinth_setback', PLINTH_SETBACK * 1000) * MM
         part('plinth', names['plinth'], PLINTH_FINISH, (0, length), (setback, depth - setback), (below_finish, PLINTH))
+        if 'back_panel' in spec:      # the island's west side, under the overhang for the stools: from the floor to the top of the units
+            part('panel', names['carcass'], spec['back_panel'], (0, length), (depth, depth + PANEL),
+                 (below_finish, max(at(m['units'][-1]['top']) for m in spec['modules'])))
     else:
         plinths, returns = [], []
         for m in modules:
@@ -646,7 +649,8 @@ def mirror_cabinet_parts(part, spec, named, c0, c1, doors):
 
 def bench_parts(spec, ceiling):
     """A bench from wall to wall: open cubbies under an oak seat, a coat niche lined in oak with hooks on its back panel, an oak
-    shelf over it, and doors from the shelf to the door top. The doors take a filler at the wall; everything below them runs to it."""
+    shelf over it, and over the shelf doors to the door top, or with `overhead: fascia` a fixed panel up to the joinery top. The
+    doors take a filler at the wall; everything below them runs to it. `bays` sets the doors' widths and the cubby dividers."""
     (x0, y0), (x1, y1) = spec['front_line']['from'], spec['front_line']['to']
     length = (abs(x1 - x0) + abs(y1 - y0)) * MM
     depth, doors_top = spec['depth'] * MM, door_top(spec, ceiling)
@@ -660,9 +664,10 @@ def bench_parts(spec, ceiling):
 
     ends = spec['ends']
     assert ends == {'left': 'filler', 'right': 'free'}, 'only a filler at the left wall and nothing at the right are built so far'
-    filler = length - sum(spec['doors']) * MM
+    filler = length - sum(spec['bays']) * MM
     edges = [filler]
-    for w in spec['doors']: edges.append(edges[-1] + w * MM)
+    for w in spec['bays']: edges.append(edges[-1] + w * MM)
+    fascia = spec.get('overhead', 'doors') == 'fascia'
     shelf_top = spec['heights']['shelf'][1]
     built = top_row([{'bottom': 0, 'top': shelf_top}, {'bottom': shelf_top, 'top': 'door top'}], doors_top)
     closed = 'right' in closed_free_ends(spec)
@@ -693,9 +698,14 @@ def bench_parts(spec, ceiling):
         part('fitting', names['bench'], finish['hooks'], (centre - pw / 2, centre + pw / 2), (arm_end + HOOK_PLATE_OVER_ARM - pd, arm_end + HOOK_PLATE_OVER_ARM), (plate, plate + ph))
         part('fitting', names['bench'], finish['hooks'], (centre - aw / 2, centre + aw / 2), (depth - PANEL - ad, depth - PANEL),
              (plate + HOOK_ARM_ABOVE, plate + HOOK_ARM_ABOVE + ah))
+    if fascia:
+        top, bottom = joinery_top(spec, ceiling), shelf_top * MM
+        part('panel', names['bench'], finish['fronts'], (0, length - PANEL if closed else length), (0, PANEL), (bottom, top), to_suit=True)
+        if closed: part('panel', names['bench'], finish['fronts'], (length - PANEL, length), (0, depth), (bottom, top), to_suit=True)
+        return parts, length
     if len(built) > 1:
         _, bottom, top = built[1]
-        assert len(spec['doors']) == 2, 'only a pair of doors over the bench is built so far'
+        assert len(spec['bays']) == 2, 'only a pair of doors over the bench is built so far'
         for (a, b), hinge in zip(zip(edges, edges[1:]), ('left', 'right')):
             part('front', names['bench'], finish['fronts'], (a + half, b - half), (0, FRONT), (bottom + half, top - half), face='doors', varies=True, hinge=hinge)
         part('carcass', names['bench'], finish['carcass'], (0, length), (FRONT, depth), (bottom, top), varies=True)

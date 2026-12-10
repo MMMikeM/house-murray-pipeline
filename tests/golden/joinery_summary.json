@@ -48,12 +48,12 @@
   "n": 41
  },
  "kitchen-island": {
-  "D": 0.68,
+  "D": 0.62,
   "H": 0.9,
   "W": 1.932,
   "fronts": 9,
   "id": "kitchen-island",
-  "n": 37
+  "n": 20
  },
  "kitchen-north": {
   "D": 0.6,
@@ -107,9 +107,9 @@
   "D": 0.45,
   "H": "to suit",
   "W": 0.95,
-  "fronts": 2,
+  "fronts": 0,
   "id": "mudroom-bench",
-  "n": 26
+  "n": 22
  },
  "office-cupboards": {
   "D": 0.62,

@@ -65,7 +65,7 @@
    "notes": [
     "Above the doors a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail.",
     "Above the strip, where the soffit is higher: plasterboard bulkhead by others.",
-    "Open void between the end panel and the microwave tower = fridge-freezer space, 880 clear.",
+    "Open void between the end panel and the microwave tower = fridge-freezer space, 880 clear. Fridge model to be confirmed: it stands proud of the fronts by design, so its doors clear them.",
     "Over the fridge, two 450 doors.",
     "Microwave in an oak-lined niche behind a lift-up flap, up and over (for example Blum AVENTOS HS with SERVO-DRIVE).",
     "Grey opening in the tall unit = built-in oven niche.",
@@ -95,7 +95,8 @@
      0.3,
      "fridge-freezer"
     ]
-   ]
+   ],
+   "door_top_rule": "Top of doors 100 mm below finished bulkhead soffit, measure on site before manufacture."
   },
   {
    "id": "kitchen-north",
@@ -160,7 +161,8 @@
      "DISHWASHER space,\nfreestanding,\n600 wide"
     ]
    ],
-   "closure_above": true
+   "closure_above": true,
+   "door_top_rule": "Top of doors 100 mm below finished bulkhead soffit, measure on site before manufacture."
   },
   {
    "id": "kitchen-east",
@@ -196,18 +198,19 @@
      "HOB"
     ]
    ],
-   "closure_above": true
+   "closure_above": true,
+   "door_top_rule": "Top of doors 100 mm below finished bulkhead soffit, measure on site before manufacture."
   },
   {
    "id": "kitchen-island",
-   "plan_heading": "PLAN, drawers both long sides",
+   "plan_heading": "PLAN, drawers on the east side",
    "title": "Kitchen island",
    "runs": [
     "kitchen-island"
    ],
    "facing": "W",
    "clip": {
-    "xmin": 3.3,
+    "xmin": 3.37,
     "xmax": 4.01,
     "ymin": 4.0,
     "ymax": 5.98,
@@ -216,9 +219,11 @@
    "storey": "GF",
    "freestanding": true,
    "notes": [
-    "Drawer fronts both long sides (same on the far side).",
-    "Kickplate runs the full length of the unit, set back 100 from the drawer fronts on the long sides.",
-    "Carcass ends: carcass board."
+    "Drawers on the east side only, facing the kitchen.",
+    "Oak back panel on the west side, from the floor to the top of the units, under the overhang for the stools.",
+    "Kickplate runs the full length of the unit, set back 100 from the drawer fronts.",
+    "Carcass ends: carcass board.",
+    "Concealed steel support to the overhang over the stools: by others."
    ]
   },
   {
@@ -234,7 +239,7 @@
    "storey": "GF",
    "notes": [
     "Coat hooks on the oak back panel.",
-    "30 filler at the west wall beside the overhead doors."
+    "Fixed fascia panel over the shelf, joinery white, from the shelf up to the bulkhead: to suit, measure on site."
    ]
   },
   {

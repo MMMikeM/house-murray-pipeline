@@ -258,6 +258,7 @@ def ceiling_rule_failures():
     for run, rr in reference.items():
         if specs[run]['type'] not in G.TYPES_WITH_DOOR_TOP or specs[run].get('freestanding'): continue
         fronts = [r for r in rr if r['kind'] == 'front']
+        if not fronts: continue      # the mudroom bench: a fixed fascia over the shelf, no doors
         line = max(r['b'][5] for r in fronts)
         on_line = {r['o'] + str(r['b']) for r in fronts if r['b'][5] > line - 0.003}
         if on_line != {r['o'] + str(r['b']) for r in fronts if r.get('height') == 'to suit'}:
@@ -312,10 +313,11 @@ def free_end_failures():
 
     def across_end(spec):
         parts, length = G.PARTS[spec['type']](spec, G.reference_ceiling(spec))
-        return {p['kind'] for p in parts if p['kind'] in ('plinth', 'strip') and p['u'][1] > length - 0.1 and p['d'][1] - p['d'][0] > 0.1}
-    for run in ('kitchen-east', 'mudroom-bench'):
+        return {p['kind'] for p in parts if p['kind'] in ('plinth', 'strip', 'panel') and p['u'][1] > length - 0.1 and p['d'][1] - p['d'][0] > 0.1
+                and (p['kind'] != 'panel' or p.get('to_suit'))}
+    for run, want in (('kitchen-east', {'plinth', 'strip'}), ('mudroom-bench', {'plinth', 'panel'})):     # the bench's fascia returns as a panel
         spec = next(s for s in G.load_specs() if s['run'] == run)
-        if across_end(spec) != {'plinth', 'strip'}: fails.append(f'{run}: the free end has {sorted(across_end(spec))} across it, not a plinth and a strip')
+        if across_end(spec) != want: fails.append(f'{run}: the free end has {sorted(across_end(spec))} across it, not {sorted(want)}')
         if across_end(dict(spec, close_free_ends=False)): fails.append(f'{run}: close_free_ends false still closes the end')
     return fails
 
@@ -362,7 +364,7 @@ def render_front_failures():
     import copy, joinery_rows as G, render_fronts as F
     rows, _ = G.generate()
     fails = []
-    for run in ('kitchen-west', 'kitchen-north', 'kitchen-east', 'kitchen-island', 'mudroom-bench'):
+    for run in ('kitchen-west', 'kitchen-north', 'kitchen-east', 'kitchen-island'):
         before = copy.deepcopy(rows[run])
         pieces = F.split(run, rows[run])
         if rows[run] != before: fails.append(f'{run}: splitting changed the rows')

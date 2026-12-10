@@ -177,5 +177,11 @@
    "reason": "Mike, 10 Dec 2026: the tall door beside the fridge space hinges south, so it opens clear of the oven",
    "where": "at 901.5 along the run"
   }
+ ],
+ "pending": [
+  {
+   "item": "fridge",
+   "reason": "fridge model to be confirmed (830 wide, 650 deep given): it stands proud of the fronts by design, so its doors clear them; the 880 x 1 980 housing stays until Mike sends the model and its install sheet"
+  }
  ]
 }

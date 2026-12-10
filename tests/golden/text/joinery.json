@@ -778,7 +778,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Open void between the end panel and the\n  microwave tower = fridge-freezer space,\n  880 clear.",
+    "s": "- Open void between the end panel and the\n  microwave tower = fridge-freezer space,\n  880 clear. Fridge model to be confirmed:\n  it stands proud of the fronts by design,\n  so its doors clear them.",
     "x": 346.55,
     "y": 187.12,
     "size": 7.0,
@@ -787,77 +787,77 @@
    {
     "s": "- Over the fridge, two 450 doors.",
     "x": 346.55,
-    "y": 174.09,
+    "y": 166.43,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Microwave in an oak-lined niche behind a\n  lift-up flap, up and over (for example\n  Blum AVENTOS HS with SERVO-DRIVE).",
     "x": 346.55,
-    "y": 168.73,
+    "y": 161.07,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Grey opening in the tall unit = built-in\n  oven niche.",
     "x": 346.55,
-    "y": 155.71,
+    "y": 148.05,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 146.52,
+    "y": 138.85,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
+    "s": "- Top of doors 100 mm below finished\n  bulkhead soffit, measure on site before\n  manufacture. Sizes marked to suit follow\n  the ceiling; the others are fixed.",
     "x": 346.55,
-    "y": 141.15,
+    "y": 133.49,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 120.47,
+    "y": 116.64,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 109.23,
+    "y": 105.4,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 101.57,
+    "y": 97.74,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 93.91,
+    "y": 90.08,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 86.25,
+    "y": 82.42,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side; a flap opens up",
     "x": 355.57,
-    "y": 78.59,
+    "y": 74.76,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1301,7 +1301,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
+    "s": "- Top of doors 100 mm below finished\n  bulkhead soffit, measure on site before\n  manufacture. Sizes marked to suit follow\n  the ceiling; the others are fixed.",
     "x": 346.55,
     "y": 141.15,
     "size": 7.0,
@@ -1310,42 +1310,42 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 120.47,
+    "y": 124.3,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 109.23,
+    "y": 113.06,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 101.57,
+    "y": 105.4,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 93.91,
+    "y": 97.74,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 86.25,
+    "y": 90.08,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side",
     "x": 355.57,
-    "y": 78.59,
+    "y": 82.42,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1740,7 +1740,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
+    "s": "- Top of doors 100 mm below finished\n  bulkhead soffit, measure on site before\n  manufacture. Sizes marked to suit follow\n  the ceiling; the others are fixed.",
     "x": 346.55,
     "y": 146.52,
     "size": 7.0,
@@ -1749,42 +1749,42 @@
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 125.83,
+    "y": 129.66,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 114.6,
+    "y": 118.43,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 106.93,
+    "y": 110.77,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 99.27,
+    "y": 103.1,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 91.61,
+    "y": 95.44,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side",
     "x": 355.57,
-    "y": 83.95,
+    "y": 87.78,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1816,162 +1816,162 @@
   "texts": [
    {
     "s": "finished floor",
-    "x": 76.15,
-    "y": 172.36,
+    "x": 74.31,
+    "y": 170.62,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "644 x 310",
-    "x": 222.39,
-    "y": 211.24,
+    "x": 129.67,
+    "y": 210.21,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "644 x 310",
     "x": 176.45,
-    "y": 211.24,
+    "y": 210.21,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "644 x 310",
-    "x": 130.51,
-    "y": 211.24,
+    "x": 223.23,
+    "y": 210.21,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "644 x 310",
-    "x": 222.39,
-    "y": 189.12,
+    "x": 129.67,
+    "y": 187.69,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "644 x 310",
     "x": 176.45,
-    "y": 189.12,
+    "y": 187.69,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "644 x 310",
-    "x": 130.51,
-    "y": 189.12,
+    "x": 223.23,
+    "y": 187.69,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "644 x 180",
-    "x": 222.39,
-    "y": 228.71,
+    "x": 129.67,
+    "y": 228.01,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "644 x 180",
     "x": 176.45,
-    "y": 228.71,
+    "y": 228.01,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "644 x 180",
-    "x": 130.51,
-    "y": 228.71,
+    "x": 223.23,
+    "y": 228.01,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "644",
-    "x": 130.51,
-    "y": 159.88,
+    "x": 129.67,
+    "y": 157.91,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "644",
     "x": 176.45,
-    "y": 159.88,
+    "y": 157.91,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "644",
-    "x": 222.39,
-    "y": 159.88,
+    "x": 223.23,
+    "y": 157.91,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "1 932",
     "x": 176.45,
-    "y": 146.32,
+    "y": 144.1,
     "size": 8.5,
     "rot": 0.0
    },
    {
     "s": "100",
-    "x": 261.05,
-    "y": 178.07,
+    "x": 262.6,
+    "y": 176.43,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "410",
-    "x": 261.05,
-    "y": 200.18,
+    "x": 262.6,
+    "y": 198.95,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "720",
-    "x": 261.05,
-    "y": 222.29,
+    "x": 262.6,
+    "y": 221.47,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "900  top of base units",
-    "x": 261.05,
-    "y": 235.13,
+    "x": 262.6,
+    "y": 234.54,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "height above\nfinished floor",
-    "x": 261.05,
-    "y": 240.13,
+    "x": 262.6,
+    "y": 239.63,
     "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "900",
-    "x": 88.64,
-    "y": 203.03,
+    "x": 87.03,
+    "y": 201.86,
     "size": 8.5,
     "rot": 90.0
    },
    {
     "s": "ELEVATION, looking west",
-    "x": 89.71,
-    "y": 256.53,
+    "x": 88.12,
+    "y": 256.34,
     "size": 9.0,
     "rot": 0.0
    },
    {
-    "s": "680",
-    "x": 88.64,
-    "y": 73.86,
+    "s": "620",
+    "x": 87.03,
+    "y": 72.52,
     "size": 8.0,
     "rot": 90.0
    },
    {
-    "s": "PLAN, drawers both long sides",
-    "x": 107.54,
-    "y": 112.38,
+    "s": "PLAN, drawers on the east side",
+    "x": 106.28,
+    "y": 109.57,
     "size": 9.0,
     "rot": 0.0
    },
@@ -1990,7 +1990,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  1 932 long x 680 deep x 900 high",
+    "s": "Overall  1 932 long x 620 deep x 900 high",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -2004,44 +2004,58 @@
     "rot": 0.0
    },
    {
-    "s": "- Drawer fronts both long sides (same on the\n  far side).",
+    "s": "- Drawers on the east side only, facing the\n  kitchen.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Kickplate runs the full length of the\n  unit, set back 100 from the drawer fronts\n  on the long sides.",
+    "s": "- Oak back panel on the west side, from the\n  floor to the top of the units, under the\n  overhang for the stools.",
     "x": 346.55,
     "y": 196.82,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Carcass ends: carcass board.",
+    "s": "- Kickplate runs the full length of the\n  unit, set back 100 from the drawer fronts.",
     "x": 346.55,
     "y": 179.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
+    "s": "- Carcass ends: carcass board.",
+    "x": 346.55,
+    "y": 166.82,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Concealed steel support to the overhang\n  over the stools: by others.",
+    "x": 346.55,
+    "y": 159.28,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "KEY",
     "x": 346.55,
-    "y": 150.6,
+    "y": 146.77,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 139.37,
+    "y": 135.53,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 131.7,
+    "y": 127.87,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2079,38 +2093,24 @@
     "rot": 0.0
    },
    {
-    "s": "460 x to suit",
-    "x": 166.43,
-    "y": 233.23,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "460 x to suit",
-    "x": 187.86,
-    "y": 233.23,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "30",
-    "x": 155.02,
+    "s": "18",
+    "x": 154.74,
     "y": 103.98,
     "size": 5.5,
     "rot": 0.0
    },
    {
-    "s": "460",
-    "x": 166.43,
+    "s": "914",
+    "x": 176.45,
     "y": 103.98,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "460",
-    "x": 187.86,
+    "s": "18",
+    "x": 198.15,
     "y": 103.98,
-    "size": 6.8,
+    "size": 5.5,
     "rot": 0.0
    },
    {
@@ -2142,23 +2142,16 @@
     "rot": 0.0
    },
    {
-    "s": "door top",
-    "x": 208.82,
-    "y": 241.62,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
     "s": "ceiling",
     "x": 208.82,
-    "y": 247.9,
+    "y": 246.27,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "strip to suit,\nmeasure on site",
-    "x": 221.86,
-    "y": 243.95,
+    "s": "to suit,\nmeasure on site",
+    "x": 213.48,
+    "y": 235.56,
     "size": 6.0,
     "rot": 0.0
    },
@@ -2240,16 +2233,9 @@
     "rot": 0.0
    },
    {
-    "s": "- 30 filler at the west wall beside the\n  overhead doors.",
+    "s": "- Fixed fascia panel over the shelf, joinery\n  white, from the shelf up to the bulkhead:\n  to suit, measure on site.",
     "x": 346.55,
     "y": 201.8,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "- Door tops 100 below the ceiling or any\n  beam over the unit, at most 2 800 above\n  the floor. Measure on site. Sizes marked\n  to suit follow the ceiling; the others are\n  fixed.",
-    "x": 346.55,
-    "y": 189.29,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2278,13 +2264,6 @@
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
     "y": 124.04,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "Hinge side: the dashed lines meet\non the hinge side",
-    "x": 355.57,
-    "y": 116.38,
     "size": 7.0,
     "rot": 0.0
    },

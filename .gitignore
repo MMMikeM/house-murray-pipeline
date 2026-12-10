@@ -2,3 +2,11 @@ tests/_out/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Handover material from Mike, kept out of this public repo
+/Joinery generator handover - *.md
+/Ground floor plan - *.png
+/kitchen-east.json
+/kitchen-island.json
+/kitchen-west.json
+/mudroom-bench.json

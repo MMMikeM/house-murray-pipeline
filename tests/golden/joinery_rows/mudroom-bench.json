@@ -302,111 +302,33 @@
  {
   "run": "mudroom-bench",
   "room": "Mudroom",
-  "kind": "front",
-  "o": "V4 Mudroom Bench Unit",
-  "m": "Matt White Joinery",
-  "b": [
-   0.2815,
-   4.0,
-   2.4415,
-   0.7385,
-   4.019,
-   2.7985
-  ],
-  "height": "to suit",
-  "face": "doors",
-  "out": [
-   0.0,
-   -1.0
-  ],
-  "hinge": "left"
- },
- {
-  "run": "mudroom-bench",
-  "room": "Mudroom",
-  "kind": "front",
-  "o": "V4 Mudroom Bench Unit",
-  "m": "Matt White Joinery",
-  "b": [
-   0.7415,
-   4.0,
-   2.4415,
-   1.1985,
-   4.019,
-   2.7985
-  ],
-  "height": "to suit",
-  "face": "doors",
-  "out": [
-   0.0,
-   -1.0
-  ],
-  "hinge": "right"
- },
- {
-  "run": "mudroom-bench",
-  "room": "Mudroom",
-  "kind": "carcass",
+  "kind": "panel",
   "o": "V4 Mudroom Bench Unit",
   "m": "Matt White Joinery",
   "b": [
    0.25,
-   4.019,
+   4.0,
+   2.44,
+   1.18,
+   4.02,
+   2.9
+  ],
+  "top": "to suit"
+ },
+ {
+  "run": "mudroom-bench",
+  "room": "Mudroom",
+  "kind": "panel",
+  "o": "V4 Mudroom Bench Unit",
+  "m": "Matt White Joinery",
+  "b": [
+   1.18,
+   4.0,
    2.44,
    1.2,
    4.45,
-   2.8
-  ],
-  "height": "to suit"
- },
- {
-  "run": "mudroom-bench",
-  "room": "Mudroom",
-  "kind": "filler",
-  "o": "V4 Mudroom Filler",
-  "m": "Matt White Joinery",
-  "b": [
-   0.25,
-   4.0,
-   2.4415,
-   0.2785,
-   4.019,
-   2.7985
-  ],
-  "height": "to suit"
- },
- {
-  "run": "mudroom-bench",
-  "room": "Mudroom",
-  "kind": "strip",
-  "o": "V4 Mudroom Bench Unit",
-  "m": "Render White",
-  "b": [
-   1.178,
-   4.02,
-   2.8,
-   1.18,
-   4.45,
    2.9
   ],
-  "top": "to suit",
-  "strip_height": 0.1
- },
- {
-  "run": "mudroom-bench",
-  "room": "Mudroom",
-  "kind": "strip",
-  "o": "V4 Mudroom Bench Unit",
-  "m": "Render White",
-  "b": [
-   0.25,
-   4.02,
-   2.8,
-   1.178,
-   4.022,
-   2.9
-  ],
-  "top": "to suit",
-  "strip_height": 0.1
+  "top": "to suit"
  }
 ]

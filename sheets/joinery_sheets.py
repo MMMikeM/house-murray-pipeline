@@ -170,11 +170,12 @@ def sheet(pdf, outdir, sh, rows):
     body = [r for r in R if r['kind'] != 'fitting']     # a towel bar or pull is not part of the overall length
     H0, H1 = min(r['h0'] for r in body), max(r['h1'] for r in body)
     V1 = TOP_LINE if closure else HT
-    if closure:
+    door_line = any(r['kind'] == 'front' and abs(r['v1'] - HT) < 0.01 for r in R)      # the mudroom bench has a fascia, no doors
+    if closure and door_line:
         strip = min((r['strip_height'] for r in R if r['strip_height'] is not None), default=STRIP_HEIGHT)
         cap = mm(DOOR_TOP_MAX).replace(' ', '\u00a0')       # textwrap must not split the number
-        notes.append(f'Door tops {mm(strip)} below the ceiling or any beam over the unit, at most {cap} above the floor. Measure on site. '
-                     'Sizes marked to suit follow the ceiling; the others are fixed.')
+        rule = sh.get('door_top_rule', f'Door tops {mm(strip)} below the ceiling or any beam over the unit, at most {cap} above the floor. Measure on site.')
+        notes.append(f'{rule} Sizes marked to suit follow the ceiling; the others are fixed.')
 
     def on_door_line(r):
         """A front whose top is the door line: only the top row follows the ceiling, so its height is to suit."""
@@ -265,7 +266,7 @@ def sheet(pdf, outdir, sh, rows):
         ax.plot([W + 0.03, xl], [v, v], color='k', lw=0.5)
         to_ceiling = closure and v >= V1 - 1e-6
         tight = to_ceiling and last > 0 and v - last < 0.2
-        level = 'ceiling' if to_ceiling else 'door top' if closure and abs(v - HT) < ON_DOOR_LINE else mm(v)
+        level = 'ceiling' if to_ceiling else 'door top' if closure and door_line and abs(v - HT) < ON_DOOR_LINE else mm(v)
         for line, label, across in labelled:
             if abs(v - line) < ON_DOOR_LINE:
                 level += '  ' + label
