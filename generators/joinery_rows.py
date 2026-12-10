@@ -30,7 +30,8 @@ PLINTH = 0.100
 PLINTH_FINISH = 'black'
 DOOR_TOP_MAX = 2.800        # door tops sit the strip below the ceiling, and never higher than this above the floor
 STRIP_HEIGHT = 0.100        # the strip above the doors; a spec sets its own with `strip_height` (mm). Mike: never taller
-STRIP_TOLERANCE = 0.005     # "about" 100: a strip taller than its height by more than this breaks the strip rule
+STRIP_MAX = 0.200           # Mike: a gap this high or less over the door top is all strip; above it, a strip at its height and a bulkhead by others
+STRIP_TOLERANCE = 0.005     # a strip taller than STRIP_MAX (or its own height, if more) by more than this breaks the strip rule
 MIN_TOP_BOX = 0.250         # a top box lower than this is left out: the strip comes down to the row below it and breaks the strip rule
 MAX_DOOR_HEIGHT = 2.700
 MAX_HINGED_WIDTH = 0.600     # a side-hinged door; lift-up flaps and drawers have no limit
@@ -99,9 +100,14 @@ def door_top(spec, ceiling):
 
 
 def joinery_top(spec, ceiling):
-    """Where the joinery stops: the strip's height over the door top. Under a ceiling higher than that, the rest up to it is
-    a plasterboard bulkhead by others, never a taller strip."""
-    return door_top(spec, ceiling) + strip_height(spec)
+    """Where the joinery stops: at the ceiling where it is at most STRIP_MAX over the door top, so the strip takes the whole gap;
+    under a higher ceiling at the strip's height over the door top, with a plasterboard bulkhead by others above it."""
+    top = door_top(spec, ceiling)
+    return ceiling if ceiling - top <= STRIP_MAX + 1e-9 else top + strip_height(spec)
+
+
+def tallest_strip(spec):
+    return max(STRIP_MAX, strip_height(spec))
 
 
 def reference_ceiling(spec):
@@ -1075,8 +1081,8 @@ def strip_breaks(spec, parts):
             if abs(p['d'][0] - STRIP_SETBACK) > 1e-6: out.append(('strip', f"{p['name']} is set back {round(p['d'][0] * 1000, 1)}"))
             if p['finish'] != STRIP_FINISH: out.append(('strip', f"{p['name']} is {p['finish']}"))
             high = p['z'][1] - p['z'][0]
-            if high > strip_height(spec) + STRIP_TOLERANCE:
-                out.append(('strip', f"{p['name']} at {round(p['u'][0] * 1000, 1)} along the run is {round(high * 1000)} high, over its {round(strip_height(spec) * 1000)}"))
+            if high > tallest_strip(spec) + STRIP_TOLERANCE:
+                out.append(('strip', f"{p['name']} at {round(p['u'][0] * 1000, 1)} along the run is {round(high * 1000)} high, over its {round(tallest_strip(spec) * 1000)}"))
     return out
 
 

@@ -207,6 +207,13 @@ def to_suit_failures():
     hole = lambda x, y, z: (3.3, 'slab', 'Slab FF') if 1.0 <= x <= 1.5 else (3.0, 'slab', 'Slab')
     for name, cast in (('a beam edge flush with the end', flush), ('a hole in the slab', hole)):
         if to_suit.level_breaks(to_suit.structure_over(run_box, cast, 1.5), levels, 0.0): fails.append(f'{name} was found to disagree')
+    for name, reach, slab, want_top, want_walls in (
+            ('gap of 200 over the door line: the strip takes it', (3.0, 2.9), 3.0, 3.0, []),
+            ('kitchen under the beams, slab 400 over the door line', (2.8, 2.7), 3.0, 2.7, [[0.0, 0.0, 2.7, 1.0, 0.002, 3.0]])):
+        low = dict(strip, b=[0.0, 0.0, reach[0] - 0.2, 1.0, 0.002, reach[1]])
+        pieces, found = to_suit.resolve([low], lambda x, y, z: slab, reach=reach)
+        walls = [[round(v, 4) for v in b] for b in to_suit.bulkheads(found)]
+        if [p['b'][5] for p in pieces] != [want_top] or walls != want_walls: fails.append(f'{name}: tops {[p["b"][5] for p in pieces]}, by others {walls}')
     pieces, found = to_suit.resolve([strip], lambda x, y, z: 2.903)
     if [p['b'][5] for p in pieces] != [2.903] or found: fails.append(f'a surface 3 above the strip was not scribed to: {pieces}, {found}')
     import replaced_meshes as RM
@@ -255,6 +262,8 @@ def ceiling_rule_failures():
             if fixed(rr) != fixed(reference[run]): fails.append(f'ceiling {round(c * 1000)}: {run}: a part below the top row moved')
             fails += [f"ceiling {round(c * 1000)}: {run}: {r['o']} stops at {r['b'][5]}, not at the joinery top" for r in rr
                       if r.get('top') == 'to suit' and abs(r['b'][5] - top) > 1e-6]
+    low = G.generate({'kitchen-west': 2.3})[1]['breaks']       # the top boxes are left out: the strip comes down to the wall top
+    if not any(b.startswith('kitchen-west: strip:') and ' high, over its ' in b for b in low): fails.append('a strip over a left-out top box broke no rule')
     for run, rr in reference.items():
         if specs[run]['type'] not in G.TYPES_WITH_DOOR_TOP or specs[run].get('freestanding'): continue
         fronts = [r for r in rr if r['kind'] == 'front']

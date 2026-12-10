@@ -347,6 +347,10 @@ def sheet(pdf, outdir, sh, rows):
 
 
 if __name__ == '__main__':
+    from joinery_rows import generate
+    breaks = generate()[1]['breaks']
+    if breaks:      # Mike: a sheet must not be issued with an ERROR on it
+        sys.exit('not drawn: the specs break house rules\n' + '\n'.join(breaks))
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     rows = json.load(open(ROWS_FILE))['rows']

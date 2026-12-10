@@ -1,9 +1,9 @@
 """Scribing the parts marked "top": "to suit" to the model's ceilings, without Blender.
 
 The builder first finds the lowest surface over each run, ceiling or beam (`lowest_over`): the run's door top is 100 below
-it, at most 2 800, one level line along the run, and the joinery stops at the strip's height over it. The generator brings
-each to-suit part up to that top; this cuts it where a downstand beam comes lower, and never takes it higher. Where the
-surface above is higher (a slab over a run whose ceiling is a beam), the rest is a plasterboard bulkhead by others.
+it, at most 2 800, one level line along the run. Where the surface above a part is at most 200 over the door top the part
+is scribed to it, up or down; where it is higher (the slab over a kitchen run whose ceiling is the beams), the part stops
+at the strip's height over the door top and the rest is a plasterboard bulkhead by others.
 
 The Blender builder passes `cast_up(x, y, z)`: the height of the first surface straight above (x, y, z), or None when
 there is none. Everything here is plain arithmetic on rows, so it is tested outside Blender (tests/run_tests.py).
@@ -70,11 +70,13 @@ def lowest_over(box, cast_up, start):
     return min(found, default=None)
 
 
-def scribe(row, cast_up, cap=None):
+def scribe(row, cast_up, cap=None, reach=None):
     """The pieces of one to-suit part, cut where the surface above it comes lower than its top, and what was found as
     (what, a, b, z): 'miss' where nothing is above, 'clash' where a strip's surface comes down to its bottom (the door line),
     'by others' where the surface is higher than the part's top: a bulkhead by others from the top up to z, and 'capped' where
-    the surface found is above `cap` (the slab underside), so the ray went through a hole in the slab: the bulkhead stops at cap."""
+    the surface found is above `cap` (the slab underside), so the ray went through a hole in the slab: the bulkhead stops at cap.
+    reach: (highest, top) for a run with a door line: a surface up to `highest` is scribed to; above it the part stops at `top`.
+    Without it, a part is scribed to a surface up to SCRIBE_UP over its own top."""
     b = row['b']
     ax = 0 if b[3] - b[0] >= b[4] - b[1] else 1
     across = ((b[1] + b[4]) if ax == 0 else (b[0] + b[3])) / 2
@@ -89,8 +91,9 @@ def scribe(row, cast_up, cap=None):
             found.append(('miss', e0, e1, None)); top = b[5]
         elif row['kind'] == 'strip' and h <= b[2] + 1e-6:
             found.append(('clash', e0, e1, h)); top = b[2]
-        elif h > b[5] + SCRIBE_UP:
-            found.append(('by others', e0, e1, h if cap is None else min(h, cap))); top = b[5]
+        elif h > (b[5] if reach is None else reach[0]) + SCRIBE_UP:
+            top = b[5] if reach is None else reach[1]
+            found.append(('by others', e0, e1, h if cap is None else min(h, cap)))
             if cap is not None and h > cap + SAME_HEIGHT: found.append(('capped', e0, e1, h))
         else:
             top = h
@@ -101,15 +104,26 @@ def scribe(row, cast_up, cap=None):
     return pieces, found
 
 
-def resolve(rows, cast_up, cap=None):
-    """Rows with every to-suit part scribed to the surfaces above it, and (row, what, a, b, z) for each miss or clash."""
+def resolve(rows, cast_up, cap=None, reach=None):
+    """Rows with every to-suit part scribed to the surfaces above it, and (piece, what, a, b, z) for each miss, clash or
+    stretch by others, the piece being the scribed part under it."""
     out, found = [], []
     for r in rows:
         if r.get('top') != 'to suit':
             out.append(r); continue
-        pieces, problems = scribe(r, cast_up, cap)
-        out += pieces; found += [(r,) + p for p in problems]
+        pieces, problems = scribe(r, cast_up, cap, reach)
+        out += pieces
+        for p in problems:
+            under = next((q for q in pieces if overlaps(q, p[1], p[2])), r)
+            found.append((under,) + p)
     return out, found
+
+
+def overlaps(row, a, b):
+    box = row['b']
+    ax = 0 if box[3] - box[0] >= box[4] - box[1] else 1
+    return min(box[ax + 3], b) - max(box[ax], a) > 1e-9
+
 
 
 def bulkheads(found):

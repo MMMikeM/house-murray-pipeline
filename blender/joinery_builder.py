@@ -14,14 +14,15 @@ modelled; arguments override the file for that call.
 The ceiling is an argument, a default plus optional per-zone overrides, in metres above the zone's finished floor
 (generators/model_assumptions.py holds the defaults). build() sets each zone's dropped ceiling to it, then generates the
 joinery with the door-top rule: the door top is 100 below the lowest thing over the run, ceiling or beam, at most 2 800,
-one level line per run, and the joinery stops at the strip's height over it. A strip, or an end panel beside it, is then
-scribed under what is really above it: cut where a downstand beam comes lower. Where the slab is higher, the rest is a
-plasterboard bulkhead by others: listed in the report and built, for the render, as 'JG <run> by others'.
+one level line per run. A strip, or an end panel beside it, is then scribed to what is really above it where that is at
+most 200 over the door top (Mike: the strip takes the whole gap); where it is higher (the slab over a kitchen run under the
+beams) it stops 100 over the door top, and the rest is a plasterboard bulkhead by others: listed in the report and built,
+for the render, as 'JG <run> by others'.
 None of this is a dimension; the drawings never see these ceilings.
 
 Before it builds anything, build() reads the structure over each run (beams, bulkheads and slab, not dropped ceilings) and
 stops with an error where it disagrees with the levels recorded in sheets/levels.py (SOFFIT). A strip that still comes out
-taller than its height (a top box left out under a low ceiling) is reported as an ERROR line.
+taller than 200 (a top box left out under a low ceiling) is reported as an ERROR line; the model build carries on.
 
 build() returns, and prints, per run the ceiling, door top and strip that result, and every clash or miss.
 
@@ -267,7 +268,7 @@ def build_run(run, rows, room, open_fronts, by_others=()):
     return lines, missing
 
 
-def run_report(run, zone, height, source, door_top, floor, rows, found, tolerance):
+def run_report(run, zone, height, source, door_top, floor, rows, found, tolerance, tallest):
     """What the ceiling gives one run: its door top (None for a run with no door line) and strip, then every clash or miss,
     each bulkhead by others, and each strip taller than its height."""
     strips = sorted((r for r in rows if r['kind'] == 'strip'), key=lambda r: (r['b'][0], r['b'][1]))
@@ -283,8 +284,8 @@ def run_report(run, zone, height, source, door_top, floor, rows, found, toleranc
                      f'{run}: something at {mm(z - floor)} comes down to the door line over {where}: the doors clash with it')
     for r in strips:
         high = r['b'][5] - r['b'][2]
-        if r.get('strip_height') and high > r['strip_height'] + tolerance:
-            lines.append(f"ERROR {run}: a strip {mm(high)} high over {r['b'][0]:.3f}, {r['b'][1]:.3f}, over its {mm(r['strip_height'])}: Mike, never taller")
+        if r.get('strip_height') and high > max(r['strip_height'], tallest) + tolerance:
+            lines.append(f"ERROR {run}: a strip {mm(high)} high over {r['b'][0]:.3f}, {r['b'][1]:.3f}, over {mm(max(r['strip_height'], tallest))}: Mike, never taller")
     return lines
 
 
@@ -334,11 +335,12 @@ def build(repo, default=None, zones=None, open=None):
     for run, rows in generated.items():
         spec, zone = specs[run], M.RUN_ZONE[run]
         slab = next(z for z, d in M.ZONES.items() if not d['ceiling'] and d['storey'] == spec['storey'])
-        rows, found = to_suit.resolve(rows, cast_up, cap=joinery_rows.FINISHED_FLOOR[spec['storey']] + M.ZONE_CEILING[slab])
         height, source = run_ceiling[run]
         door_top = joinery_rows.door_top(spec, height) if spec['type'] in joinery_rows.TYPES_WITH_DOOR_TOP else None
-        report += run_report(run, zone, height, source, door_top, joinery_rows.finished_floor(spec), rows, found,
-                             joinery_rows.STRIP_TOLERANCE)
+        floor = joinery_rows.finished_floor(spec)
+        reach = None if door_top is None else (floor + door_top + joinery_rows.STRIP_MAX, floor + door_top + joinery_rows.strip_height(spec))
+        rows, found = to_suit.resolve(rows, cast_up, cap=joinery_rows.FINISHED_FLOOR[spec['storey']] + M.ZONE_CEILING[slab], reach=reach)
+        report += run_report(run, zone, height, source, door_top, floor, rows, found, joinery_rows.STRIP_TOLERANCE, joinery_rows.STRIP_MAX)
         fronts, missing = build_run(run, rows, spec['room'], open or {}, to_suit.bulkheads(found))
         report += [f'{run}: no material {m} in the file' for m in sorted(set(missing))] + fronts
         report.append(f"{run}: JG {run} is in {', '.join(c.name for c in bpy.data.objects[f'JG {run}'].users_collection)}")
