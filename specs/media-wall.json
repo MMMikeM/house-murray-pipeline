@@ -5,15 +5,15 @@
  "storey": "GF",
  "front_line": {
   "from": [
-   8350,
-   3350
+   9250,
+   3250
   ],
   "to": [
-   8350,
+   9250,
    250
   ]
  },
- "depth": 450,
+ "depth": 600,
  "ends": {
   "left": "panel",
   "right": "free"
@@ -21,7 +21,7 @@
  "strip_height": 200,
  "modules": [
   {
-   "width": 550,
+   "width": 545,
    "units": [
     {
      "face": "drawers",
@@ -39,8 +39,8 @@
        1310
       ],
       [
-       1860,
-       1900
+       1865,
+       1905
       ]
      ],
      "shelf_depth": 300,
@@ -49,7 +49,7 @@
    ]
   },
   {
-   "width": 2000,
+   "width": 1910,
    "units": [
     {
      "face": "drawers",
@@ -60,18 +60,18 @@
     {
      "face": "fixed",
      "bottom": 720,
-     "top": 1900
+     "top": 1905
     },
     {
      "face": "flap",
-     "bottom": 1900,
+     "bottom": 1905,
      "top": "door top",
      "fronts": 2
     }
    ]
   },
   {
-   "width": 550,
+   "width": 545,
    "units": [
     {
      "face": "drawers",
@@ -89,8 +89,8 @@
        1310
       ],
       [
-       1860,
-       1900
+       1865,
+       1905
       ]
      ],
      "shelf_depth": 300,
