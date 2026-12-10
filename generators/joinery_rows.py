@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, 'sheets'))
 from levels import FINISHED_FLOOR, SLAB_TOP  # noqa: E402
 
 SPECS = os.path.join(ROOT, 'specs')
+DRAWER_BOXES = os.path.join(SPECS, 'hardware', 'legrabox.json')
 ROWS_FILE = os.path.join(ROOT, 'sheets', 'joinery_patched.json')
 SHEETS_FILE = os.path.join(ROOT, 'sheets', 'joinery_sheets.json')
 
@@ -930,7 +931,8 @@ def rule_breaks(spec, parts, length, ceiling):
             out.append(('covered end', f'the {side} end is covered, but covered_by does not say by what'))
     if spec['ends']['right'] == 'corner' and not spec.get('blind_corner'):
         out.append(('corner', 'the run ends at an internal corner without a blind corner unit'))
-    return out + strip_breaks(spec, parts) + fit_breaks(spec, parts, length) + carcass_finish_breaks(spec, parts, length)
+    return (out + strip_breaks(spec, parts) + fit_breaks(spec, parts, length) + carcass_finish_breaks(spec, parts, length)
+            + drawer_breaks(parts, drawer_boxes()))
 
 
 SLOT = 0.005    # a gap this narrow between parts is not a view in
@@ -968,6 +970,53 @@ def visible_carcass_faces(spec, parts, length):
                  'right': [(min(u1, length) + eps, d, z, 1) for d in grid(d0, d1) for z in grid(z0, z1)] if u1 <= length else []}
         if z0 > PLINTH + eps: faces['underside'] = [(u, d, z0 - eps, 0) for u in grid(max(u0, 0), min(u1, length)) for d in grid(d0, d1)]
         out += [(c, face) for face, points in faces.items() if any(seen(u, d, z, c, side) for u, d, z, side in points)]
+    return out
+
+
+def drawer_boxes():
+    return json.load(open(DRAWER_BOXES))
+
+
+def box_for(height, boxes):
+    """(size, front height left over) of the largest drawer box a front this high takes, or None under the smallest."""
+    fits = [(size, least) for size, least in boxes['least_front_height'].items() if least <= round(height * 1000, 1) + 1e-6]
+    if not fits: return None
+    size, least = max(fits, key=lambda f: f[1])
+    return size, round(height * 1000 - least, 1)
+
+
+def drawer_stacks(parts):
+    """The drawer fronts of each unit stack, bottom first: the drawers of one module and leaf, in a run built of modules."""
+    stacks = {}
+    for p in parts:
+        if p['kind'] == 'front' and p['face'] == 'drawers' and 'module' in p:
+            stacks.setdefault((p['module'], p['leaf']), []).append(p)
+    return [sorted(s, key=lambda p: p['z'][0]) for s in stacks.values()]
+
+
+def drawer_breaks(parts, boxes):
+    """Every drawer front must take the smallest box, and the lower drawers of a two- or three-drawer unit the lower drawer box."""
+    least = min(boxes['least_front_height'].values())
+    lower = boxes['least_front_height'][boxes['lower_drawer_box']]
+    where = lambda p: f"{p['name']} at {round(p['u'][0] * 1000, 1)} along the run, {round(p['z'][0] * 1000, 1)} up"
+    high = lambda p: round((p['z'][1] - p['z'][0]) * 1000, 1)
+    out = [('drawer box', f"{where(p)} is {high(p)} high, under the smallest {boxes['name']} front, {least}")
+           for p in parts if p['kind'] == 'front' and p['face'] == 'drawers' and high(p) < least - 1e-6]
+    for stack in drawer_stacks(parts):
+        if len(stack) in (2, 3):
+            out += [('drawer box', f"{where(p)} is a lower drawer {high(p)} high, under the {boxes['lower_drawer_box']} box's {lower}")
+                    for p in stack[:-1] if high(p) < lower - 1e-6]
+    return out
+
+
+def drawer_report(spec, parts, boxes):
+    """Per drawer front: its height, the box it takes and the front height left over."""
+    out = []
+    for p in sorted((p for p in parts if p['kind'] == 'front' and p['face'] == 'drawers'), key=lambda p: (p.get('side', ''), p['u'][0], p['z'][0])):
+        h, fit = round((p['z'][1] - p['z'][0]) * 1000, 1), box_for(p['z'][1] - p['z'][0], boxes)
+        side = ', far side' if p.get('side') == 'back' else ''
+        took = f"{boxes['name']} {fit[0]}, {fit[1]} left over" if fit else f"no {boxes['name']} box"
+        out.append(f"{spec['run']}: {p['name']} at {round(p['u'][0] * 1000, 1)} along{side}, {round(p['z'][0] * 1000, 1)} up: {h} high, {took}")
     return out
 
 
@@ -1058,7 +1107,8 @@ def generate(ceilings=None):
 
     ceilings: {run: ceiling above its finished floor, in metres}, for the Blender builder. A run not in it, and every run
     when it is left out, is generated at its reference ceiling: the rows the drawings are made from."""
-    rows, report, built = {}, {'breaks': [], 'exceptions': [], 'unused_exceptions': [], 'pending': []}, []
+    rows, report, built = {}, {'breaks': [], 'exceptions': [], 'unused_exceptions': [], 'pending': [], 'drawers': []}, []
+    boxes = drawer_boxes()
     for spec in load_specs():
         ceiling = (ceilings or {}).get(spec['run'], reference_ceiling(spec))
         parts, length = PARTS[spec['type']](spec, ceiling)
@@ -1070,6 +1120,7 @@ def generate(ceilings=None):
         mine = [(rule, what) for run, rule, what in across if run == spec['run']]
         for key, found in zip(report, house_rules(spec, parts, length, ceiling, mine)): report[key] += found
         report['pending'] += [f"{spec['run']}: {p['item']}: {p['reason']}" for p in spec.get('pending', [])]
+        report['drawers'] += drawer_report(spec, parts, boxes)
     return rows, report
 
 

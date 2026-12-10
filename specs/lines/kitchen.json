@@ -2,10 +2,10 @@
  "heights": {
   "floor": 0,
   "plinth": 100,
-  "two drawers": 480,
-  "three drawers, lower": 400,
-  "three drawers, upper": 620,
-  "base top": 860,
+  "two drawers": 410,
+  "three drawers, lower": 410,
+  "three drawers, upper": 720,
+  "base top": 900,
   "wall underside": 1460,
   "extractor top": 1600,
   "wall top": 1980

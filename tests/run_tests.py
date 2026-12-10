@@ -394,14 +394,15 @@ def render_front_failures():
 
 
 def kitchen_lines_failures():
-    """Every kitchen run takes its heights from the shared kitchen lines, so that the four runs line up: no unit, shelf or
-    opening gives a height of its own."""
+    """Every kitchen run takes its heights from named lines, so that the runs line up: no unit, shelf or opening gives a height
+    of its own. The fitted runs share the kitchen lines; the island may take lines of its own (Mike: three equal drawers is
+    being considered there), without touching the runs."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
     import joinery_rows as G
     fails = []
     for spec in G.load_specs():
         if spec['room'] != 'Kitchen': continue
-        if spec.get('lines') != 'kitchen':
+        if 'lines' not in spec or spec['lines'] != 'kitchen' and not spec.get('freestanding'):
             fails.append(f"{spec['run']} does not read the kitchen lines"); continue
         heights = set(G.lines_of(spec)) | {'door top'}
         given = [u[k] for m in spec['modules'] for u in m['units'] for k in ('bottom', 'top')]

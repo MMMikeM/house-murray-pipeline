@@ -60,7 +60,7 @@ No spec holds a door top or a ceiling. A wardrobe module is one single door from
 - nominal sizes on a 5 mm step
 - no panel edge showing between fronts
 
-A run breaks a rule only through `exceptions` in its spec: `{"rule": "door top", "reason": "..."}`. The tests print every exception, fail on a break with no exception, and fail on an exception that is no longer needed. Rule names: `carcass finish`, `corner swing`, `covered end`, `door swing`, `front fit`, `gaps`, `filler`, `corner`, `exposed end`, `door width`, `door top`, `door height`, `strip`, `plinth`, `nominal size`, `panel edge`.
+A run breaks a rule only through `exceptions` in its spec: `{"rule": "door top", "reason": "..."}`. The tests print every exception, fail on a break with no exception, and fail on an exception that is no longer needed. Rule names: `carcass finish`, `corner swing`, `covered end`, `door swing`, `front fit`, `gaps`, `filler`, `corner`, `exposed end`, `door width`, `door top`, `door height`, `strip`, `plinth`, `nominal size`, `panel edge`, `drawer box` (every drawer front takes the smallest box in `specs/hardware/legrabox.json`, and the lower drawers of a two- or three-drawer unit its lower drawer box; the generator lists each drawer front with the box it takes and the front height left over).
 
 Also fixed in the generator, as intended values: fronts 19 thick, end panels 20, pulls 17 from the door edge with their centre 1 050 above the finished floor.
 

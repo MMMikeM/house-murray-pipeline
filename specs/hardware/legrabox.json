@@ -1,0 +1,11 @@
+{
+ "name": "Blum Legrabox",
+ "least_front_height": {
+  "N": 107,
+  "M": 132,
+  "K": 170,
+  "C": 221,
+  "F": 285
+ },
+ "lower_drawer_box": "F"
+}
