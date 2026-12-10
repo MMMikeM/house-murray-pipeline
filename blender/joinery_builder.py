@@ -289,11 +289,24 @@ def run_report(run, zone, height, source, door_top, floor, rows, found, toleranc
     return lines
 
 
+def use_repo(repo):
+    """Put the repo's sheets, generators and blender folders first on the path, and forget any module of theirs that Blender
+    still holds from another checkout: a levels.py without SOFFIT, imported from an older checkout, broke the first build."""
+    folders = [os.path.abspath(os.path.join(repo, d)) for d in ('sheets', 'generators', 'blender')]
+    for d in reversed(folders):
+        while d in sys.path: sys.path.remove(d)
+        sys.path.insert(0, d)
+    ours = {f[:-3] for d in folders for f in os.listdir(d) if f.endswith('.py')}
+    for name in ours & set(sys.modules):
+        where = os.path.abspath(getattr(sys.modules[name], '__file__', None) or '')
+        if os.path.dirname(where) not in folders: del sys.modules[name]
+
+
 def build(repo, default=None, zones=None, open=None):
     """default: the ceiling of every zone, metres above its finished floor; zones: {zone: ceiling} where it differs.
     A zone given neither stays as modelled. open: {run or front name: True for the default opening, or degrees for a door or
     flap, or millimetres for a drawer}; a front's own entry wins over its run's. Every front not named is closed."""
-    sys.path.insert(0, os.path.join(repo, 'generators'))
+    use_repo(repo)
     import joinery_rows, to_suit, model_assumptions as M
     from levels import SOFFIT
     zone_ceilings = M.ceilings(default, zones, M.render_ceilings())
@@ -367,7 +380,7 @@ def replaced_faces(repo):
 
 def replaced_meshes(repo, lines):
     """(name, object, {material: [faces]}, action(material)) for each mesh the specs replace, once each."""
-    sys.path.insert(0, os.path.join(repo, 'generators'))
+    use_repo(repo)
     import joinery_rows, replaced_meshes as R
     joinery = set(joinery_rows.RENDER_MATERIAL.values())
     for name in sorted({n for s in joinery_rows.load_specs() for n in s.get('replaces', [])}):

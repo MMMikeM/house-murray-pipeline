@@ -37,12 +37,6 @@
      "face": "drawers",
      "bottom": "three drawers, upper",
      "top": "base top"
-    },
-    {
-     "face": "doors",
-     "bottom": "wall top",
-     "top": "door top",
-     "object": "V4 Kitchen Wall Units"
     }
    ]
   },
@@ -54,12 +48,6 @@
      "appliance": "dishwasher, freestanding",
      "bottom": "floor",
      "top": "base top"
-    },
-    {
-     "face": "doors",
-     "bottom": "wall top",
-     "top": "door top",
-     "object": "V4 Kitchen Wall Units"
     }
    ]
   },
@@ -72,13 +60,6 @@
      "bottom": "plinth",
      "top": "base top",
      "fronts": 2
-    },
-    {
-     "face": "doors",
-     "bottom": "wall top",
-     "top": "door top",
-     "object": "V4 Kitchen Wall Units",
-     "fronts": 2
     }
    ]
   },
@@ -89,12 +70,6 @@
      "face": "doors",
      "bottom": "plinth",
      "top": "base top"
-    },
-    {
-     "face": "doors",
-     "bottom": "wall top",
-     "top": "door top",
-     "object": "V4 Kitchen Wall Units"
     }
    ]
   },
@@ -115,36 +90,8 @@
      "face": "drawers",
      "bottom": "three drawers, upper",
      "top": "base top"
-    },
-    {
-     "face": "doors",
-     "bottom": "wall top",
-     "top": "door top",
-     "object": "V4 Kitchen Wall Units"
     }
    ]
-  }
- ],
- "corner_shelves": [
-  {
-   "end": "left",
-   "side_depth": 600,
-   "depth": 330,
-   "reach": 72,
-   "bottom": "wall underside",
-   "top": "wall top",
-   "finish": "oak veneer",
-   "object": "V4 Kitchen Wall Units"
-  },
-  {
-   "end": "right",
-   "side_depth": 600,
-   "depth": 330,
-   "reach": 72,
-   "bottom": "wall underside",
-   "top": "wall top",
-   "finish": "oak veneer",
-   "object": "V4 Kitchen Wall Units"
   }
  ],
  "finish": {
@@ -174,20 +121,12 @@
    "rule": "door swing",
    "reason": "the sink unit's pair opens outward from its centre, so its west leaf hinges beside the dishwasher space",
    "where": "at 1211.5 along the run"
-  },
-  {
-   "rule": "corner swing",
-   "reason": "the doors either side of the internal corner sweep the same floor area whichever side they hinge: they meet across the 45 corner strip, and are up to 600 wide. Open one at a time, they do not touch"
   }
  ],
  "pending": [
   {
    "item": "sink unit doors",
    "reason": "the pair opens outward from its centre, so its west leaf hinges beside the dishwasher space; hinge both east, or keep the pair?"
-  },
-  {
-   "item": "corner doors",
-   "reason": "at both internal corners the wall-unit doors sweep the same area whichever side they hinge; accept, or change the corners?"
   }
  ]
 }

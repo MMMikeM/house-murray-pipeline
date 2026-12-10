@@ -16,7 +16,7 @@
  "depth": 600,
  "ends": {
   "left": "panel",
-  "right": "free"
+  "right": "panel"
  },
  "strip_height": 200,
  "modules": [

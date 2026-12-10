@@ -152,8 +152,8 @@ def sheet(pdf, outdir, sh, rows):
             continue
         h0, h1 = ph(b)
         d0, d1 = pd_(b)
-        R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit',
-                      strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh)))
+        R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit', own=x['run'] in sh['runs'],
+                      strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh), finger_pull=x.get('finger_pull')))
     floor = FINISHED_FLOOR[sh['storey']]
     zmin = min(r['v0'] for r in R)
     z0 = sh.get('finished_floor', zmin if sh['storey'] == 'GF' and abs(zmin - floor) < 0.02 else floor)
@@ -163,14 +163,14 @@ def sheet(pdf, outdir, sh, rows):
     R = [r for r in R if r['v0'] < TOP_LINE - 1e-6]
     # Overall height: the top of what is designed. A part marked to suit, or a row that reaches the line, goes on up to the line.
     up_to_line = [r for r in R if r['to_suit'] or r['v1'] >= TOP_LINE - 1e-6]
-    HT = max(r['v1'] for r in R if r not in up_to_line and r['kind'] not in NOT_SOLID)
-    closure = bool(up_to_line) or sh.get('closure_above', False)
+    HT = max(r['v1'] for r in R if r['own'] and r not in up_to_line and r['kind'] not in NOT_SOLID)
+    closure = any(r['own'] for r in up_to_line) or sh.get('closure_above', False)      # the runs shown beside it do not set it
     for r in up_to_line:
         r['v1'] = TOP_LINE
     body = [r for r in R if r['kind'] != 'fitting']     # a towel bar or pull is not part of the overall length
     H0, H1 = min(r['h0'] for r in body), max(r['h1'] for r in body)
     V1 = TOP_LINE if closure else HT
-    door_line = any(r['kind'] == 'front' and abs(r['v1'] - HT) < 0.01 for r in R)      # the mudroom bench has a fascia, no doors
+    door_line = any(r['own'] and r['kind'] == 'front' and abs(r['v1'] - HT) < 0.01 for r in R)      # the mudroom bench has a fascia, no doors
     if closure and door_line:
         strip = min((r['strip_height'] for r in R if r['strip_height'] is not None), default=STRIP_HEIGHT)
         cap = mm(DOOR_TOP_MAX).replace(' ', '\u00a0')       # textwrap must not split the number
@@ -225,7 +225,8 @@ def sheet(pdf, outdir, sh, rows):
         fs = 7 if min(w_, h_) > 0.25 else 5.8
         dark = COL.get(r['m'], '#fff') == '#2b2b2b'
         rot = 90 if (w_ < 0.33 and h_ > w_) else 0
-        label = f"{nom(w_ * 1000)} x {'to suit' if on_door_line(r) else nom(h_ * 1000)}"
+        high = round(h_ * 1000 + GAP_MM / 2) if r['finger_pull'] else nom(h_ * 1000)     # its bottom edge is a finger pull: no gap there
+        label = f"{nom(w_ * 1000)} x {'to suit' if on_door_line(r) else high}"
         ax.text((r['h0'] + r['h1']) / 2, (r['v0'] + r['v1']) / 2, label, ha='center', va='center',
                 fontsize=fs, color='white' if dark else '#333', rotation=rot)
     hinged = [r for r in fronts if r['hinge']]
@@ -246,7 +247,7 @@ def sheet(pdf, outdir, sh, rows):
             dim_h(ax, a, b, -0.17, txt=str(round((b - a) * 1000)), fs=6.8 if b - a > 0.2 else 5.5)
     dim_h(ax, 0, W, -0.36, txt=mm(W), fs=8.5)
     # heights ladder (above floor)
-    labelled = [(v, label, across) for v, label, across in named_lines(sh['runs']) if any(abs(e - v) < ON_DOOR_LINE for r in R for e in (r['v0'], r['v1']))]
+    labelled = [(v, label, across) for v, label, across in named_lines(sh['runs']) if v <= V1 + 1e-6 and any(abs(e - v) < ON_DOOR_LINE for r in R for e in (r['v0'], r['v1']))]
     # The floor of an open niche's lining rests on the unit below; its top is not a design line, the unit's top is.
     lining_floor = lambda r: any(c['kind'] == 'carcass' and abs(c['v1'] - r['v0']) < 0.001 and c['h0'] < r['h1'] and r['h0'] < c['h1'] for c in R)
     prio = merge([r['v1'] for r in R if 0.015 <= r['v1'] - r['v0'] <= 0.065 and r['h1'] - r['h0'] >= 0.3 and r['kind'] not in NOT_SOLID and r['m'] != 'Black Steel'

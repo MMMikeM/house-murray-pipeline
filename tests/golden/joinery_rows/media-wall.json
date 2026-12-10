@@ -7,25 +7,10 @@
   "m": "Black Glass",
   "b": [
    9.3,
-   0.32,
+   0.27,
    0.0,
    9.32,
    3.23,
-   0.1
-  ]
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "plinth",
-  "o": "Alt Media Wall",
-  "m": "Black Glass",
-  "b": [
-   9.3,
-   0.3,
-   0.0,
-   9.85,
-   0.32,
    0.1
   ]
  },
@@ -315,10 +300,10 @@
   "room": "Media wall",
   "kind": "carcass",
   "o": "Alt Media Wall",
-  "m": "Matt White Joinery",
+  "m": "White Matt Carcass",
   "b": [
    9.269,
-   0.25,
+   0.27,
    0.1,
    9.85,
    0.795,
@@ -333,7 +318,7 @@
   "m": "Matt White Joinery",
   "b": [
    9.55,
-   0.268,
+   0.288,
    1.27,
    9.85,
    0.777,
@@ -348,7 +333,7 @@
   "m": "Matt White Joinery",
   "b": [
    9.55,
-   0.268,
+   0.288,
    1.865,
    9.85,
    0.777,
@@ -363,7 +348,7 @@
   "m": "LED Strip Opal",
   "b": [
    9.81,
-   0.29,
+   0.31,
    1.264,
    9.825,
    0.755,
@@ -378,7 +363,7 @@
   "m": "LED Strip Opal",
   "b": [
    9.81,
-   0.29,
+   0.31,
    1.859,
    9.825,
    0.755,
@@ -393,7 +378,7 @@
   "m": "LED Strip Opal",
   "b": [
    9.81,
-   0.29,
+   0.31,
    2.776,
    9.825,
    0.755,
@@ -488,7 +473,7 @@
   "m": "Matt White Joinery",
   "b": [
    9.25,
-   0.25,
+   0.27,
    0.72,
    9.85,
    0.795,
@@ -503,7 +488,7 @@
   "m": "Matt White Joinery",
   "b": [
    9.25,
-   0.25,
+   0.27,
    2.782,
    9.85,
    0.795,
@@ -519,7 +504,7 @@
   "m": "Matt White Joinery",
   "b": [
    9.832,
-   0.268,
+   0.288,
    0.738,
    9.85,
    0.777,
@@ -551,10 +536,10 @@
   "m": "Matt White Joinery",
   "b": [
    9.25,
-   0.25,
+   0.27,
    0.738,
    9.85,
-   0.268,
+   0.288,
    2.782
   ],
   "height": "to suit"
@@ -571,6 +556,22 @@
    0.0,
    9.85,
    3.25,
+   3.0
+  ],
+  "top": "to suit"
+ },
+ {
+  "run": "media-wall",
+  "room": "Media wall",
+  "kind": "panel",
+  "o": "Alt Media Wall",
+  "m": "Matt White Joinery",
+  "b": [
+   9.269,
+   0.25,
+   0.0,
+   9.85,
+   0.27,
    3.0
   ],
   "top": "to suit"
@@ -599,24 +600,7 @@
   "m": "Render White",
   "b": [
    9.27,
-   0.27,
-   2.8,
-   9.85,
-   0.272,
-   3.0
-  ],
-  "top": "to suit",
-  "strip_height": 0.2
- },
- {
-  "run": "media-wall",
-  "room": "Media wall",
-  "kind": "strip",
-  "o": "Alt Media Wall",
-  "m": "Render White",
-  "b": [
-   9.27,
-   0.272,
+   0.25,
    2.8,
    9.272,
    3.25,

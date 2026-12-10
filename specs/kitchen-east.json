@@ -30,7 +30,7 @@
  "back_panels": [
   {
    "from": -600,
-   "to": 1125
+   "to": 2045
   }
  ],
  "modules": [
@@ -54,7 +54,9 @@
      "face": "doors",
      "bottom": "wall top",
      "top": "door top",
-     "object": "V4 Kitchen Wall Units"
+     "object": "V4 Kitchen Wall Units",
+     "depth": 330,
+     "finish": "oak veneer"
     }
    ]
   },
@@ -94,7 +96,9 @@
      "bottom": "wall top",
      "top": "door top",
      "object": "V4 Kitchen Wall Units",
-     "fronts": 2
+     "fronts": 2,
+     "depth": 330,
+     "finish": "oak veneer"
     }
    ]
   },
@@ -128,7 +132,9 @@
      "face": "doors",
      "bottom": "wall top",
      "top": "door top",
-     "object": "V4 Kitchen Wall Units"
+     "object": "V4 Kitchen Wall Units",
+     "depth": 330,
+     "finish": "oak veneer"
     }
    ]
   },
@@ -170,10 +176,6 @@
   "V4 Kitchen Strip",
   "V4 Kitchen Wall Units"
  ],
- "exceptions": [
-  {
-   "rule": "corner swing",
-   "reason": "the doors either side of the internal corner sweep the same floor area whichever side they hinge: they meet across the 45 corner strip, and are up to 600 wide. Open one at a time, they do not touch"
-  }
- ]
+ "uppers_to_wall": 600,
+ "finger_pull": 25
 }

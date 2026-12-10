@@ -206,20 +206,40 @@ def return_span(side, length, setback, thick):
 
 
 def strip_above(part, spec, ceiling, spans):
-    """The strip from the top of the units to the joinery top, one piece per stretch at the same height: where a top box is
-    left out the strip comes down to the row below. Its top is to suit; the builder scribes it under a beam."""
+    """The strip from the top of the units to the joinery top, one piece per stretch at the same height, plane and finish: where
+    a top box is left out the strip comes down to the row below. Its top is to suit; the builder scribes it under a beam.
+
+    spans: (u0, u1, bottom), or (u0, u1, bottom, plane, own finish, turn finish) where the doors under it stand `plane` back from
+    the front line (wall units shallower than a tall unit beside them). The strip is set back from those doors, in the run's strip
+    finish unless the unit has a finish of its own (Mike: the oak runs to the ceiling). Where the plane steps, the piece further
+    forward turns back to the other, in the turn finish of the unit under it."""
     pieces = []
-    for u0, u1, bottom in spans:
-        if pieces and abs(pieces[-1][2] - bottom) < 1e-9 and abs(pieces[-1][1] - u0) < 1e-9: pieces[-1] = (pieces[-1][0], u1, bottom)
-        else: pieces.append((u0, u1, bottom))
-    for u0, u1, bottom in pieces:
-        part('strip', spec['object_names']['strip'], spec['finish']['strip'], (u0, u1), (STRIP_SETBACK, STRIP_SETBACK + STRIP), (bottom, joinery_top(spec, ceiling)),
-             to_suit=True, strip_height=strip_height(spec))
+    for span in spans:
+        u0, u1, bottom, plane, own, turn = (*span, 0, None, None)[:6]
+        if pieces and abs(pieces[-1][1] - u0) < 1e-9 and abs(pieces[-1][2] - bottom) < 1e-9 and abs(pieces[-1][3] - plane) < 1e-9 and pieces[-1][4] == own:
+            pieces[-1][1] = u1
+        else: pieces.append([u0, u1, bottom, plane, own, turn])
+    steps = []
+    for a, b in zip(pieces, pieces[1:]):
+        if abs(a[1] - b[0]) > 1e-9 or abs(a[3] - b[3]) < 1e-9: continue
+        ahead, behind = (a, b) if a[3] < b[3] else (b, a)
+        steps.append(((a[1] - STRIP, a[1]) if ahead is a else (b[0], b[0] + STRIP), ahead, behind))
+    for u, ahead, _ in steps:     # the piece along the front stops at the return's inner face
+        if ahead[1] == u[1]: ahead[1] = u[0]
+        else: ahead[0] = u[1]
+    for u0, u1, bottom, plane, own, _ in pieces:
+        strip_piece(part, spec, ceiling, (u0, u1), (plane + STRIP_SETBACK, plane + STRIP_SETBACK + STRIP), bottom, plane, own)
+    for u, ahead, behind in steps:
+        strip_piece(part, spec, ceiling, u, (ahead[3] + STRIP_SETBACK, behind[3] + STRIP_SETBACK), ahead[2], ahead[3], ahead[5])
 
 
-def strip_return(part, spec, ceiling, u, deep, bottom):
-    part('strip', spec['object_names']['strip'], spec['finish']['strip'], u, (STRIP_SETBACK, deep), (bottom, joinery_top(spec, ceiling)), to_suit=True,
-         strip_height=strip_height(spec))
+def strip_piece(part, spec, ceiling, u, d, bottom, plane=0, own=None):
+    part('strip', spec['object_names']['strip'], own or spec['finish']['strip'], u, d, (bottom, joinery_top(spec, ceiling)), to_suit=True,
+         strip_height=strip_height(spec), plane=plane, **({'unit_finish': own} if own else {}))
+
+
+def strip_return(part, spec, ceiling, u, deep, bottom, plane=0, own=None):
+    strip_piece(part, spec, ceiling, u, (plane + STRIP_SETBACK, deep), bottom, plane, own)
 
 
 FRONT_FACES = ('doors', 'drawers', 'flap', 'fixed')     # fixed: a panel set in with the fronts that does not open
@@ -262,9 +282,19 @@ def tiered_parts(spec, ceiling):
     blind = spec.get('blind_corner', 0) * MM
     blind_side = next((side for side in ('right', 'left') if ends[side] == 'corner'), None) if blind else None
 
+    pull = spec.get('finger_pull', 0) * MM
+
+    def hangs(built):
+        """The lowest door of each tier over a gap, by unit: it hangs `finger_pull` below its carcass as a finger pull. A door with
+        a front or an appliance under it in the same stack does not."""
+        return {id(u): pull for i, (u, b, _) in enumerate(built) if pull and i and u['face'] in HINGED_FACES and b - built[i - 1][2] > 1e-9}
+
     for m in modules:
         m['built'] = top_row(m['units'], doors_top, at)
         m['top'] = m['built'][-1][2]
+        m['hang'] = hangs(m['built'])
+    base_only = lambda m: m['units'][-1]['top'] != 'door top'      # nothing above it: no strip, no bulkhead (kitchen-north, under the window)
+    low_edge = lambda m, unit, bottom: bottom - m['hang'][id(unit)] if id(unit) in m['hang'] else bottom + half
 
     def named(key, m, unit=None):
         """An object name: a unit's own, else its module's, else the run's."""
@@ -304,7 +334,9 @@ def tiered_parts(spec, ceiling):
         return m['u0'] + cut['left'], m['u1'] - cut['right']
 
     def carcass_span(m, unit):
-        """Behind the corner strip a full-depth unit runs on into the corner square, the blind corner; a shallower one stops at the end."""
+        """Behind the corner strip a full-depth unit runs on into the corner square, the blind corner; a shallower one stops at the end,
+        or at its own edge where the wall units run on past the corner."""
+        if back_of(unit) and blind_side and 'uppers_to_wall' in spec: return inside(m)
         if blind_side == 'right' and m is modules[-1]:
             return m['u0'], length + (blind if back_of(unit) == 0 else 0)
         if blind_side == 'left' and m is modules[0]:
@@ -347,7 +379,8 @@ def tiered_parts(spec, ceiling):
             if bottom is None or abs(bottom - top) > 1e-9: return False
         return False
 
-    for m in modules:
+    def build_units(m):
+        marks = ({'base_only': True} if base_only(m) else {}) | ({'beyond': True} if m.get('beyond') else {})
         for unit, bottom, top in m['built']:
             back, face = back_of(unit), unit['face']
             varies = {'varies': True} if unit['top'] == 'door top' else {}
@@ -366,7 +399,9 @@ def tiered_parts(spec, ceiling):
                 u = (m['u0'] + k * width + half, m['u0'] + (k + 1) * width - half)
                 given = hinges[k] if isinstance(hinges, list) else hinges
                 leaf = {'module': i_of[id(m)], 'leaf': k, 'leaves': count} | ({'hinge': given} if given else {}) | ({'fixture': m['fixture']} if under_fixture(m, unit) else {})
-                part('front', named('door', m, unit), fronts_finish, u, (back, back + FRONT), (bottom + half, top - half), face=face, **leaf, **fit, **varies, **in_room(m))
+                hang = {'finger_pull': m['hang'][id(unit)]} if id(unit) in m['hang'] else {}
+                part('front', named('door', m, unit), fronts_finish, u, (back, back + FRONT), (low_edge(m, unit, bottom), top - half), face=face, **leaf, **fit, **varies,
+                     **hang, **marks, **in_room(m))
                 if back_to_back:
                     part('front', named('door', m, unit), fronts_finish, u, (depth - FRONT, depth), (bottom + half, top - half), face=face, side='back', **fit, **varies)
             if 'lining' in unit:
@@ -376,11 +411,34 @@ def tiered_parts(spec, ceiling):
                     banks = [(back + FRONT, (back + deep) / 2), ((back + deep) / 2, deep - carcass_back)] if back_to_back else [(back + FRONT, deep - carcass_back)]
                     for d in banks:
                         part('carcass', named('carcass', m, unit), unit.get('finish', finish['carcass']), (a, b), d, (bottom, top), **varies, **in_room(m))
+
+    for m in modules:
+        build_units(m)
         for side in m.get('side_panels', ()):
             u = (m['u0'], m['u0'] + PANEL) if side == 'left' else (m['u1'] - PANEL, m['u1'])
             for a, b, deep in depth_pieces(*u):
                 part('panel', named('side_panel', m), finish['end_panel'], (a, b), (FRONT, deep), (side_panel_bottom(m, side), m['top']),
                      **({'varies': True} if m['units'][-1]['top'] == 'door top' else {}), **in_room(m))
+    past = None
+    if 'uppers_to_wall' in spec:
+        # Mike: the wall units run on past the corner end to the wall behind the run round the corner, which has none
+        side = next(s for s in ('left', 'right') if ends[s] == 'corner')
+        assert blind_side == side, 'the wall behind the next run is found from the blind corner'
+        end_m = modules[-1] if side == 'right' else modules[0]
+        tier = upper_tier(end_m['built'])
+        width = spec['uppers_to_wall'] * MM
+        units = [dict(u, hinge=side, fronts=1) for u, _, _ in tier]
+        past = {k: v for k, v in end_m.items() if k not in ('fixture', 'side_panels')} | dict(
+            units=units, built=[(c, b, t) for c, (_, b, t) in zip(units, tier)], beyond=True, side=side, wall=length + blind if side == 'right' else -blind,
+            u0=end_m['u1'] if side == 'right' else end_m['u0'] - width, u1=end_m['u1'] + width if side == 'right' else end_m['u0'])
+        past['hang'] = {id(units[0]): pull} if pull and units[0]['face'] in HINGED_FACES else {}
+        i_of[id(past)] = len(modules)
+        build_units(past)
+        u = (past['u1'] + half, past['wall']) if side == 'right' else (past['wall'], past['u0'] - half)
+        for bottom, top, back, unit in joined([(b, t, back_of(unit), unit) for unit, b, t in past['built']]):
+            follows = past['units'][-1]['top'] == 'door top' and abs(top - past['top']) < 1e-9
+            part('filler', named('filler', past, unit), unit.get('finish', finish['filler']), u, (back, back + FRONT), (low_edge(past, unit, bottom), top - half), end='filler',
+                 width=u[1] - u[0] + half, beyond=True, **({'varies': True} if follows else {}), **in_room(past))
     for u0, u1, *rest in open_niches(modules):
         u0, u1 = max(u0, PANEL if ends['left'] == 'panel' else 0), min(u1, length - PANEL if ends['right'] == 'panel' else length)
         lining_parts(part, names['lining'], (u0, u1, *rest), depth)
@@ -394,10 +452,11 @@ def tiered_parts(spec, ceiling):
             continue
         u = (0, m['u0'] - half) if side == 'left' else (m['u1'] + half, length)
         line = m['u0'] if side == 'left' else length - m['u1']
-        for bottom, top, back, unit in joined([(b, t, back_of(unit), unit) for unit, b, t in m['built']]):
+        built = m['built'][:len(m['built']) - len(past['built'])] if past is not None and past['side'] == side else m['built']
+        for bottom, top, back, unit in joined([(b, t, back_of(unit), unit) for unit, b, t in built]):
             follows = m['units'][-1]['top'] == 'door top' and abs(top - m['top']) < 1e-9
-            part('filler', named('filler', m, unit), unit.get('finish', finish['filler']), u, (back, back + FRONT), (bottom + half, top - half), end=end, width=line,
-                 **({'varies': True} if follows else {}), **in_room(m))
+            part('filler', named('filler', m, unit), unit.get('finish', finish['filler']), u, (back, back + FRONT), (low_edge(m, unit, bottom), top - half), end=end, width=line,
+                 **({'varies': True} if follows else {}), **({'base_only': True} if base_only(m) else {}), **in_room(m))
     for o in spec.get('openings', []):
         part('opening', names['opening'], 'shadow', (o['left'] * MM, o['right'] * MM), (FRONT, depth), (o['bottom'] * MM, o['top'] * MM), appliance=o['appliance'])
     for b in spec.get('back_panels', []):
@@ -406,14 +465,23 @@ def tiered_parts(spec, ceiling):
     if 'grille' in spec:
         grille(part, spec, ceiling, doors_top, length)
     if not freestanding:
-        start, stop = -STRIP_REACH.get(ends['left'], 0), length + STRIP_REACH.get(ends['right'], 0)
-        for side in closed_free_ends(spec):
-            m = modules[0] if side == 'left' else modules[-1]
-            u = return_span(side, length, STRIP_SETBACK, STRIP)
-            if side == 'left': start = u[1]
-            else: stop = u[0]
-            strip_return(part, spec, ceiling, u, depth_pieces(*u)[0][2], m['top'])
-        strip_above(part, spec, ceiling, [(start if m is modules[0] else m['u0'], stop if m is modules[-1] else m['u1'], m['top']) for m in modules])
+        order = ([past] if past is not None and past['side'] == 'left' else []) + modules + ([past] if past is not None and past['side'] == 'right' else [])
+        spans = []
+        for m in order:
+            if base_only(m): continue
+            unit = m['built'][-1][0]
+            spans.append((m, [m['u0'], m['u1'], m['top'], back_of(unit), unit.get('finish'), unit.get('finish', finish['fronts'])]))
+        for side, k in (('left', 0), ('right', 1)):
+            if not spans: break
+            m, span = spans[0] if side == 'left' else spans[-1]
+            if m is past: span[k] = past['wall']; continue
+            if m is not (modules[0] if side == 'left' else modules[-1]): continue
+            span[k] = -STRIP_REACH.get(ends['left'], 0) if side == 'left' else length + STRIP_REACH.get(ends['right'], 0)
+            if side in closed_free_ends(spec):
+                u = return_span(side, length, STRIP_SETBACK, STRIP)
+                span[k] = u[1] if side == 'left' else u[0]
+                strip_return(part, spec, ceiling, u, depth_pieces(*u)[0][2], m['top'], span[3], span[4])
+        strip_above(part, spec, ceiling, [span for _, span in spans])
     hinge_fronts(parts, modules, ends, length)
     return parts, length
 
@@ -518,6 +586,13 @@ def corner_shelves(part, spec, at, length):
         for z in ((bottom, bottom + SHELF_BOARD), (middle - SHELF / 2, middle + SHELF / 2), (top - SHELF_BOARD, top)):
             part('panel', c['object'], c['finish'], span(-side, -side + deep), (LINING, side - deep), z)
             part('panel', c['object'], c['finish'], span(-side, reach), (side - deep, side), z)
+
+
+def upper_tier(built):
+    """The units of a stack over its highest gap: the wall units over a worktop."""
+    k = max((i for i in range(1, len(built)) if built[i][1] - built[i - 1][2] > 1e-9), default=None)
+    assert k is not None, 'only wall units over a gap run on past a corner'
+    return built[k:]
 
 
 def joined(tiers):
@@ -855,6 +930,7 @@ def rows_from(spec, parts):
         rows.append({'run': spec['run'], 'room': p.get('room', spec['room']), 'kind': p['kind'], 'o': p['name'], 'm': RENDER_MATERIAL[p['finish']], 'b': [round(v, 4) for v in box]}
                     | ({'top': 'to suit'} if p.get('to_suit') else {}) | ({'height': 'to suit'} if p.get('varies') else {})
                     | ({'strip_height': p['strip_height']} if 'strip_height' in p else {})
+                    | ({'finger_pull': round(p['finger_pull'] * 1000, 1)} if 'finger_pull' in p else {})
                     | front_facts(p, (ax, ay)))
     return rows
 
@@ -884,7 +960,8 @@ def rule_breaks(spec, parts, length, ceiling):
         return any(b is not a and overlap(a['u'], b['u']) > 1e-6 and b['z'][1] <= a['z'][0] + 1e-6 for b in faces)
 
     if not faces: return out + strip_breaks(spec, parts)      # a bench whose doors were too low to build
-    first, last = min(faces, key=lambda p: p['u'][0]), max(faces, key=lambda p: p['u'][1])
+    within = [p for p in faces if not p.get('beyond')] or faces       # wall units run on past a corner end, over the next run
+    first, last = min(within, key=lambda p: p['u'][0]), max(within, key=lambda p: p['u'][1])
     if spec['ends']['left'] == 'panel' and not near(first['u'][0], half):
         out.append(('exposed end', f"the first front starts {mm(first['u'][0])} from the end, so it does not lap the end panel"))
     if spec['ends']['right'] == 'panel' and not near(last['u'][1], length - half):
@@ -901,7 +978,7 @@ def rule_breaks(spec, parts, length, ceiling):
             gap = b['z'][0] - a['z'][1]
             handle = any(overlap(g['u'], a['u']) > 1e-6 and near(g['z'][0], a['z'][1] + half) and near(g['z'][1], b['z'][0] - half) for g in grooves)
             if gap < OPEN_BETWEEN_TIERS and not near(gap, GAP) and not handle: out.append(('gaps', f"{mm(gap)} between {a['name']} at {mm(a['z'][1])} and the front above"))
-        elif with_door_line:
+        elif with_door_line and not a.get('base_only'):
             top, line = a['z'][1] + half, door_top(spec, ceiling)
             # a column may stop short of the door line only where its top box was too low to build, or under an open niche up to it
             open_above = any(p['kind'] == 'panel' and overlap(p['u'], a['u']) > 1e-6 and p['z'][0] >= a['z'][1] - 1e-6 and near(p['z'][1], line) for p in parts)
@@ -910,7 +987,7 @@ def rule_breaks(spec, parts, length, ceiling):
         if not below(a) and a['z'][0] < OPEN_BETWEEN_TIERS + PLINTH and not near(a['z'][0], PLINTH + half):
             out.append(('plinth', f"{a['name']} starts {mm(a['z'][0] - half)} above the floor"))
     for p in fronts + [p for p in parts if p['kind'] == 'front' and 'group' in p]:
-        w, h = p['u'][1] - p['u'][0] + GAP, p['z'][1] - p['z'][0] + GAP
+        w, h = p['u'][1] - p['u'][0] + GAP, p['z'][1] - p['z'][0] + (half if 'finger_pull' in p else GAP)     # a finger pull edge takes no gap
         where = f"at {mm(p['u'][0] - half)} along the run"
         if h - GAP > MAX_DOOR_HEIGHT + 1e-6: out.append(('door height', f"{p['name']} {where} is {mm(h - GAP)} tall"))
         widest = MAX_FULL_HEIGHT_WIDTH if h > FULL_HEIGHT + 1e-6 else MAX_HINGED_WIDTH
@@ -1078,8 +1155,9 @@ def strip_breaks(spec, parts):
     out = [('strip', f"the strip is {spec['strip_height']} high, not {round(STRIP_HEIGHT * 1000)}")] if spec.get('strip_height', STRIP_HEIGHT * 1000) != STRIP_HEIGHT * 1000 else []
     for p in parts:
         if p['kind'] == 'strip':
-            if abs(p['d'][0] - STRIP_SETBACK) > 1e-6: out.append(('strip', f"{p['name']} is set back {round(p['d'][0] * 1000, 1)}"))
-            if p['finish'] != STRIP_FINISH: out.append(('strip', f"{p['name']} is {p['finish']}"))
+            setback = p['d'][0] - p.get('plane', 0)
+            if abs(setback - STRIP_SETBACK) > 1e-6: out.append(('strip', f"{p['name']} is set back {round(setback * 1000, 1)} from the doors under it"))
+            if p['finish'] not in (STRIP_FINISH, p.get('unit_finish')): out.append(('strip', f"{p['name']} is {p['finish']}"))
             high = p['z'][1] - p['z'][0]
             if high > tallest_strip(spec) + STRIP_TOLERANCE:
                 out.append(('strip', f"{p['name']} at {round(p['u'][0] * 1000, 1)} along the run is {round(high * 1000)} high, over its {round(tallest_strip(spec) * 1000)}"))

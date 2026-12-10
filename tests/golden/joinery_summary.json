@@ -42,10 +42,10 @@
  "kitchen-east": {
   "D": 0.62,
   "H": "to suit",
-  "W": 2.645,
-  "fronts": 16,
+  "W": 3.245,
+  "fronts": 18,
   "id": "kitchen-east",
-  "n": 41
+  "n": 46
  },
  "kitchen-island": {
   "D": 0.62,
@@ -57,19 +57,19 @@
  },
  "kitchen-north": {
   "D": 0.6,
-  "H": "to suit",
+  "H": 0.9,
   "W": 4.52,
-  "fronts": 15,
+  "fronts": 9,
   "id": "kitchen-north",
-  "n": 66
+  "n": 40
  },
  "kitchen-west": {
   "D": 0.6,
   "H": "to suit",
-  "W": 3.095,
-  "fronts": 16,
+  "W": 3.695,
+  "fronts": 18,
   "id": "kitchen-west",
-  "n": 44
+  "n": 49
  },
  "laundry-north": {
   "D": 0.7,
@@ -85,7 +85,7 @@
   "W": 2.23,
   "fronts": 5,
   "id": "laundry-west",
-  "n": 18
+  "n": 20
  },
  "living-west": {
   "D": 0.6,
@@ -101,7 +101,7 @@
   "W": 3.0,
   "fronts": 7,
   "id": "media-wall",
-  "n": 38
+  "n": 37
  },
  "mudroom-bench": {
   "D": 0.45,

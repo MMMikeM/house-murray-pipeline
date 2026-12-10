@@ -6,8 +6,9 @@
   "three drawers, lower": 410,
   "three drawers, upper": 720,
   "base top": 900,
-  "wall underside": 1460,
-  "extractor top": 1600,
+  "wall underside": 1420,
+  "tower joint": 1500,
+  "extractor top": 1560,
   "wall top": 1980
  },
  "labels": {

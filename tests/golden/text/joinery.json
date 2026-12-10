@@ -436,195 +436,223 @@
   "texts": [
    {
     "s": "finished floor",
-    "x": 86.52,
+    "x": 72.95,
     "y": 116.56,
     "size": 6.5,
     "rot": 0.0
    },
    {
-    "s": "600 x 1360",
-    "x": 160.73,
-    "y": 150.95,
+    "s": "600 x 1400",
+    "x": 147.15,
+    "y": 151.86,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x to suit",
-    "x": 160.73,
+    "x": 147.15,
     "y": 223.8,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x to suit",
-    "x": 187.87,
-    "y": 223.8,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "500 x to suit",
-    "x": 233.12,
+    "x": 174.3,
     "y": 223.8,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "500 x 800",
-    "x": 233.12,
+    "x": 219.55,
     "y": 138.28,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "450 x to suit",
-    "x": 116.61,
+    "x": 103.04,
     "y": 223.8,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "450 x to suit",
-    "x": 136.97,
+    "x": 123.4,
     "y": 223.8,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "450 x to suit",
-    "x": 211.63,
-    "y": 223.8,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x 520",
-    "x": 160.73,
-    "y": 193.48,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x 520",
-    "x": 187.87,
-    "y": 193.48,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 490",
-    "x": 187.87,
+    "x": 174.3,
     "y": 145.3,
     "size": 7.0,
     "rot": 0.0
    },
    {
+    "s": "600 x 480",
+    "x": 147.15,
+    "y": 194.39,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 480",
+    "x": 174.3,
+    "y": 194.39,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
     "s": "450 x 490",
-    "x": 211.63,
+    "x": 198.05,
     "y": 145.3,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 310",
-    "x": 187.87,
+    "x": 174.3,
     "y": 127.2,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "450 x 310",
-    "x": 211.63,
+    "x": 198.05,
     "y": 127.2,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "500 x 520",
-    "x": 233.12,
-    "y": 193.48,
+    "s": "600 x to suit",
+    "x": 244.43,
+    "y": 223.8,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "450 x 520",
-    "x": 211.63,
-    "y": 193.48,
+    "s": "500 x to suit",
+    "x": 219.55,
+    "y": 223.8,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x to suit",
+    "x": 198.05,
+    "y": 223.8,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 585",
+    "x": 244.43,
+    "y": 191.98,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "500 x 585",
+    "x": 219.55,
+    "y": 191.98,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x 585",
+    "x": 198.05,
+    "y": 191.98,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "FRIDGE-FREEZER\nspace, 880 clear",
-    "x": 127.24,
+    "x": 113.67,
     "y": 160.91,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "MICROWAVE\nbehind lift-up flap",
-    "x": 160.73,
+    "x": 147.15,
     "y": 193.48,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "OVEN",
-    "x": 187.87,
+    "x": 174.3,
     "y": 168.14,
     "size": 6.8,
     "rot": 0.0
    },
    {
+    "s": "north run\nsee J-02",
+    "x": 246.47,
+    "y": 138.28,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
     "s": "450",
-    "x": 116.61,
+    "x": 103.04,
     "y": 108.65,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "450",
-    "x": 136.97,
+    "x": 123.4,
     "y": 108.65,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 160.73,
+    "x": 147.15,
     "y": 108.65,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 187.87,
+    "x": 174.3,
     "y": 108.65,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "450",
-    "x": 211.63,
+    "x": 198.05,
     "y": 108.65,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "500",
-    "x": 233.12,
+    "x": 219.55,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "600",
+    "x": 244.43,
     "y": 108.65,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "45",
-    "x": 245.45,
+    "x": 259.02,
     "y": 108.65,
     "size": 5.5,
     "rot": 0.0
    },
    {
-    "s": "3 095",
+    "s": "3 695",
     "x": 176.45,
     "y": 100.05,
     "size": 8.5,
@@ -632,105 +660,112 @@
    },
    {
     "s": "100",
-    "x": 256.42,
+    "x": 269.99,
     "y": 120.18,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "410",
-    "x": 256.42,
+    "x": 269.99,
     "y": 134.21,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "900  top of base units",
-    "x": 256.42,
+    "x": 269.99,
     "y": 156.38,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "1 460  underside of wall units",
-    "x": 256.42,
-    "y": 181.72,
+    "s": "1 420  underside of wall units",
+    "x": 269.99,
+    "y": 179.91,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "1 500",
+    "x": 269.99,
+    "y": 183.53,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "1 980",
-    "x": 256.42,
+    "x": 269.99,
     "y": 205.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "door top",
-    "x": 256.42,
+    "x": 269.99,
     "y": 242.35,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "ceiling",
-    "x": 256.42,
+    "x": 269.99,
     "y": 248.46,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "strip to suit,\nmeasure on site",
-    "x": 269.09,
+    "x": 282.66,
     "y": 244.61,
     "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "height above\nfinished floor",
-    "x": 256.42,
+    "x": 269.99,
     "y": 250.04,
     "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "ELEVATION, looking west",
-    "x": 95.12,
+    "x": 81.55,
     "y": 260.45,
     "size": 9.0,
     "rot": 0.0
    },
    {
     "s": "red dashed = units above 950",
-    "x": 246.47,
+    "x": 260.04,
     "y": 38.16,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "fridge-freezer",
-    "x": 127.24,
+    "x": 113.67,
     "y": 55.36,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "wall",
-    "x": 101.0,
+    "x": 87.43,
     "y": 68.93,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 94.44,
+    "x": 80.87,
     "y": 55.36,
     "size": 8.0,
     "rot": 90.0
    },
    {
     "s": "PLAN, fronts at the bottom",
-    "x": 106.43,
+    "x": 92.86,
     "y": 77.98,
     "size": 9.0,
     "rot": 0.0
@@ -750,7 +785,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  3 095 long x 600 deep,\nheight to suit",
+    "s": "Overall  3 695 long x 600 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -764,100 +799,93 @@
     "rot": 0.0
    },
    {
-    "s": "- Above the doors a strip set back 20, wall\n  colour, to suit, measure on site: by the\n  joiner or the builder, to your detail.",
+    "s": "- Above the white doors a strip set back 20,\n  wall colour, to suit, by the joiner or the\n  builder; over it, where the soffit is\n  higher, a plasterboard bulkhead by others.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Above the strip, where the soffit is\n  higher: plasterboard bulkhead by others.",
+    "s": "- Oak wall units 330 deep, up to the door\n  top and on to the north wall, under an oak\n  fascia set back 20. The lowest doors hang\n  25 below the carcass as a finger pull:\n  door bottom 1 395.",
     "x": 346.55,
-    "y": 196.31,
+    "y": 192.48,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Open void between the end panel and the\n  microwave tower = fridge-freezer space,\n  880 clear. Fridge model to be confirmed:\n  it stands proud of the fronts by design,\n  so its doors clear them.",
+    "s": "- Fridge-freezer space, 880 clear: model to\n  be confirmed, proud of the fronts by\n  design.",
     "x": 346.55,
-    "y": 187.12,
+    "y": 171.8,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Over the fridge, two 450 doors.",
+    "s": "- Microwave in an oak-lined niche behind a\n  lift-up flap.",
     "x": 346.55,
-    "y": 166.43,
+    "y": 158.77,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Microwave in an oak-lined niche behind a\n  lift-up flap, up and over (for example\n  Blum AVENTOS HS with SERVO-DRIVE).",
+    "s": "- Grey opening = built-in oven niche, 900 to\n  1 500.",
     "x": 346.55,
-    "y": 161.07,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "- Grey opening in the tall unit = built-in\n  oven niche.",
-    "x": 346.55,
-    "y": 148.05,
+    "y": 149.58,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 138.85,
+    "y": 140.39,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Top of doors 100 mm below finished\n  bulkhead soffit, measure on site before\n  manufacture. Sizes marked to suit follow\n  the ceiling; the others are fixed.",
     "x": 346.55,
-    "y": 133.49,
+    "y": 135.02,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 116.64,
+    "y": 118.17,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 105.4,
+    "y": 106.93,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 97.74,
+    "y": 99.27,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 90.08,
+    "y": 91.61,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 82.42,
+    "y": 83.95,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side; a flap opens up",
     "x": 355.57,
-    "y": 74.76,
+    "y": 76.29,
     "size": 7.0,
     "rot": 0.0
    },
@@ -889,337 +917,253 @@
   "texts": [
    {
     "s": "finished floor",
-    "x": 54.75,
-    "y": 117.14,
+    "x": 23.05,
+    "y": 191.67,
     "size": 6.5,
     "rot": 0.0
    },
    {
-    "s": "600 x to suit",
-    "x": 237.3,
-    "y": 223.96,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x to suit",
-    "x": 115.6,
-    "y": 223.96,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x to suit",
-    "x": 142.64,
-    "y": 223.96,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x to suit",
-    "x": 210.25,
-    "y": 223.96,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "600 x 800",
-    "x": 210.25,
-    "y": 138.77,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "450 x to suit",
-    "x": 186.59,
-    "y": 223.96,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "450 x to suit",
-    "x": 166.31,
-    "y": 223.96,
+    "x": 219.06,
+    "y": 218.94,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "450 x 800",
-    "x": 186.59,
-    "y": 138.77,
+    "x": 189.23,
+    "y": 218.94,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "450 x 800",
-    "x": 166.31,
-    "y": 138.77,
+    "x": 163.67,
+    "y": 218.94,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 310",
-    "x": 237.3,
-    "y": 141.7,
+    "x": 253.15,
+    "y": 222.64,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 310",
-    "x": 237.3,
-    "y": 127.73,
+    "x": 253.15,
+    "y": 205.02,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 310",
-    "x": 115.6,
-    "y": 141.7,
+    "x": 99.75,
+    "y": 222.64,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 310",
-    "x": 115.6,
-    "y": 127.73,
+    "x": 99.75,
+    "y": 205.02,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 180",
-    "x": 237.3,
-    "y": 152.75,
+    "x": 253.15,
+    "y": 236.55,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "600 x 180",
-    "x": 115.6,
-    "y": 152.75,
+    "x": 99.75,
+    "y": 236.55,
     "size": 5.8,
     "rot": 0.0
    },
    {
     "s": "west run\nsee J-01",
-    "x": 87.65,
-    "y": 137.87,
+    "x": 64.53,
+    "y": 217.81,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "east run\nsee J-03",
-    "x": 265.24,
-    "y": 137.87,
+    "x": 288.37,
+    "y": 217.81,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "west run\nsee J-01",
-    "x": 87.65,
-    "y": 221.71,
+    "x": 64.53,
+    "y": 323.48,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "east run\nsee J-03",
-    "x": 265.24,
-    "y": 221.71,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "WINDOW",
-    "x": 176.45,
-    "y": 184.75,
+    "x": 288.37,
+    "y": 323.48,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "SINK unit",
     "x": 176.45,
-    "y": 149.59,
+    "y": 232.58,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "DISHWASHER space,\nfreestanding,\n600 wide",
-    "x": 142.64,
-    "y": 137.87,
+    "x": 133.84,
+    "y": 217.81,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "610",
-    "x": 88.33,
-    "y": 109.25,
+    "x": 65.38,
+    "y": 181.73,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 115.6,
-    "y": 109.25,
+    "x": 99.75,
+    "y": 181.73,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 142.64,
-    "y": 109.25,
+    "x": 133.84,
+    "y": 181.73,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "450",
-    "x": 166.31,
-    "y": 109.25,
+    "x": 163.67,
+    "y": 181.73,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "450",
-    "x": 186.59,
-    "y": 109.25,
+    "x": 189.23,
+    "y": 181.73,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 210.25,
-    "y": 109.25,
+    "x": 219.06,
+    "y": 181.73,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 237.3,
-    "y": 109.25,
+    "x": 253.15,
+    "y": 181.73,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "610",
-    "x": 264.57,
-    "y": 109.25,
+    "x": 287.52,
+    "y": 181.73,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "4 520",
     "x": 176.45,
-    "y": 100.68,
+    "y": 170.94,
     "size": 8.5,
     "rot": 0.0
    },
    {
     "s": "100",
-    "x": 288.23,
-    "y": 120.74,
+    "x": 317.34,
+    "y": 196.22,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "410",
-    "x": 288.23,
-    "y": 134.72,
+    "x": 317.34,
+    "y": 213.83,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "720",
-    "x": 288.23,
-    "y": 148.69,
+    "x": 317.34,
+    "y": 231.44,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "900  top of base units",
-    "x": 288.23,
-    "y": 156.8,
+    "x": 317.34,
+    "y": 241.67,
     "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "1 460  underside of wall units",
-    "x": 288.23,
-    "y": 182.04,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "1 730",
-    "x": 288.23,
-    "y": 194.21,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "1 980",
-    "x": 288.23,
-    "y": 205.48,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "door top",
-    "x": 288.23,
-    "y": 242.44,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "ceiling",
-    "x": 288.23,
-    "y": 248.53,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "strip to suit,\nmeasure on site",
-    "x": 300.85,
-    "y": 244.7,
-    "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "height above\nfinished floor",
-    "x": 288.23,
-    "y": 250.11,
+    "x": 317.34,
+    "y": 245.64,
     "size": 6.0,
     "rot": 0.0
    },
    {
+    "s": "900",
+    "x": 33.0,
+    "y": 216.1,
+    "size": 8.5,
+    "rot": 90.0
+   },
+   {
     "s": "ELEVATION, looking north",
-    "x": 63.31,
-    "y": 260.47,
+    "x": 33.85,
+    "y": 258.71,
     "size": 9.0,
     "rot": 0.0
    },
    {
     "s": "red dashed = units above 950",
-    "x": 278.32,
-    "y": 38.12,
+    "x": 304.85,
+    "y": 92.47,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "wall",
-    "x": 69.17,
-    "y": 69.68,
+    "x": 41.23,
+    "y": 132.24,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 62.64,
-    "y": 56.15,
+    "x": 33.0,
+    "y": 115.19,
     "size": 8.0,
     "rot": 90.0
    },
    {
     "s": "PLAN, fronts at the bottom",
-    "x": 74.58,
-    "y": 78.69,
+    "x": 48.05,
+    "y": 143.6,
     "size": 9.0,
     "rot": 0.0
    },
@@ -1238,7 +1182,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  4 520 long x 600 deep,\nheight to suit",
+    "s": "Overall  4 520 long x 600 deep x 900 high",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -1252,100 +1196,79 @@
     "rot": 0.0
    },
    {
-    "s": "- Above the doors a strip set back 20, wall\n  colour, to suit, measure on site: by the\n  joiner or the builder, to your detail.",
+    "s": "- Base units only: nothing is built above\n  them, where the window is taller.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Above the strip, where the soffit is\n  higher: plasterboard bulkhead by others.",
-    "x": 346.55,
-    "y": 196.31,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "- Window sits below the wall units.",
-    "x": 346.55,
-    "y": 187.12,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "- Open oak shelves in both corners, from the\n  underside of the wall units to their top,\n  with a shelf midway.",
-    "x": 346.55,
-    "y": 181.75,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "- 900 sink unit under the window: no back or\n  shelf, cut for the plumbing.",
     "x": 346.55,
-    "y": 168.73,
+    "y": 196.82,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Space for a freestanding dishwasher, 600\n  wide, open from the floor; the units\n  either side close it.",
     "x": 346.55,
-    "y": 159.54,
+    "y": 184.31,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- The oak wall units of the west and east\n  runs run on to this wall: see their\n  sheets.",
+    "x": 346.55,
+    "y": 166.82,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 146.52,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "- Top of doors 100 mm below finished\n  bulkhead soffit, measure on site before\n  manufacture. Sizes marked to suit follow\n  the ceiling; the others are fixed.",
-    "x": 346.55,
-    "y": 141.15,
+    "y": 149.32,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 124.3,
+    "y": 141.79,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 113.06,
+    "y": 130.56,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 105.4,
+    "y": 122.89,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 97.74,
+    "y": 115.23,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 90.08,
+    "y": 107.57,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side",
     "x": 355.57,
-    "y": 82.42,
+    "y": 99.91,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1377,181 +1300,209 @@
   "texts": [
    {
     "s": "finished floor",
-    "x": 97.01,
+    "x": 83.48,
     "y": 117.14,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "600 x 1880",
-    "x": 222.54,
+    "x": 236.06,
     "y": 163.11,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x to suit",
-    "x": 195.49,
-    "y": 223.96,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x to suit",
-    "x": 222.54,
+    "x": 236.06,
     "y": 223.96,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "900 x 490",
-    "x": 161.69,
+    "x": 175.21,
     "y": 145.76,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "500 x to suit",
-    "x": 130.14,
-    "y": 223.96,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "500 x 800",
-    "x": 130.14,
+    "x": 143.66,
     "y": 138.77,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "450 x to suit",
-    "x": 151.55,
-    "y": 223.96,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "450 x to suit",
-    "x": 171.83,
-    "y": 223.96,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "900 x 310",
-    "x": 161.69,
+    "x": 175.21,
     "y": 127.73,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 310",
-    "x": 195.49,
+    "x": 209.01,
     "y": 141.7,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 310",
-    "x": 195.49,
+    "x": 209.01,
     "y": 127.73,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x 180",
-    "x": 195.49,
+    "x": 209.01,
     "y": 152.75,
     "size": 5.8,
     "rot": 0.0
    },
    {
-    "s": "600 x 520",
-    "x": 195.49,
-    "y": 193.76,
+    "s": "600 x to suit",
+    "x": 209.01,
+    "y": 223.96,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "500 x 520",
-    "x": 130.14,
-    "y": 193.76,
+    "s": "600 x to suit",
+    "x": 118.87,
+    "y": 223.96,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "450 x 380",
-    "x": 151.55,
-    "y": 196.92,
+    "s": "500 x to suit",
+    "x": 143.66,
+    "y": 223.96,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "450 x 380",
-    "x": 171.83,
-    "y": 196.92,
+    "s": "450 x to suit",
+    "x": 165.07,
+    "y": 223.96,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x to suit",
+    "x": 185.35,
+    "y": 223.96,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 585",
+    "x": 209.01,
+    "y": 192.26,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 585",
+    "x": 118.87,
+    "y": 192.26,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "500 x 585",
+    "x": 143.66,
+    "y": 192.26,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x 420",
+    "x": 165.07,
+    "y": 196.02,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "450 x 420",
+    "x": 185.35,
+    "y": 196.02,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "EXTRACTOR",
-    "x": 161.69,
-    "y": 185.2,
+    "x": 148.16,
+    "y": 183.4,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "HOB",
-    "x": 161.69,
+    "x": 148.16,
     "y": 159.96,
     "size": 6.8,
     "rot": 0.0
    },
    {
+    "s": "north run\nsee J-02",
+    "x": 116.84,
+    "y": 138.77,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
     "s": "45",
-    "x": 117.85,
+    "x": 104.33,
     "y": 109.25,
     "size": 5.5,
     "rot": 0.0
    },
    {
+    "s": "600",
+    "x": 118.87,
+    "y": 109.25,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
     "s": "500",
-    "x": 130.14,
+    "x": 143.66,
     "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "450",
-    "x": 151.55,
+    "x": 165.07,
     "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "450",
-    "x": 171.83,
+    "x": 185.35,
     "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 195.49,
+    "x": 209.01,
     "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 222.54,
+    "x": 236.06,
     "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "2 645",
+    "s": "3 245",
     "x": 176.45,
     "y": 100.68,
     "size": 8.5,
@@ -1559,112 +1510,112 @@
    },
    {
     "s": "100",
-    "x": 245.98,
+    "x": 259.5,
     "y": 120.74,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "410",
-    "x": 245.98,
+    "x": 259.5,
     "y": 134.72,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "720",
-    "x": 245.98,
+    "x": 259.5,
     "y": 148.69,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "900  top of base units",
-    "x": 245.98,
+    "x": 259.5,
     "y": 156.8,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "1 460  underside of wall units",
-    "x": 245.98,
-    "y": 182.04,
+    "s": "1 420  underside of wall units",
+    "x": 259.5,
+    "y": 180.24,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "1 600",
-    "x": 245.98,
-    "y": 188.35,
+    "s": "1 560",
+    "x": 259.5,
+    "y": 186.55,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "1 980",
-    "x": 245.98,
+    "x": 259.5,
     "y": 205.48,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "door top",
-    "x": 245.98,
+    "x": 259.5,
     "y": 242.44,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "ceiling",
-    "x": 245.98,
+    "x": 259.5,
     "y": 248.53,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "strip to suit,\nmeasure on site",
-    "x": 258.6,
+    "x": 272.12,
     "y": 244.7,
     "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "height above\nfinished floor",
-    "x": 245.98,
+    "x": 259.5,
     "y": 250.11,
     "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "ELEVATION, looking east",
-    "x": 105.57,
+    "x": 92.05,
     "y": 260.47,
     "size": 9.0,
     "rot": 0.0
    },
    {
     "s": "red dashed = units above 950",
-    "x": 236.06,
+    "x": 249.58,
     "y": 38.12,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "wall",
-    "x": 111.43,
+    "x": 97.91,
     "y": 69.68,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "620",
-    "x": 104.89,
+    "x": 91.37,
     "y": 55.7,
     "size": 8.0,
     "rot": 90.0
    },
    {
     "s": "PLAN, fronts at the bottom",
-    "x": 116.84,
+    "x": 103.32,
     "y": 78.69,
     "size": 9.0,
     "rot": 0.0
@@ -1684,7 +1635,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  2 645 long x 620 deep,\nheight to suit",
+    "s": "Overall  3 245 long x 620 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -1698,93 +1649,93 @@
     "rot": 0.0
    },
    {
-    "s": "- Above the doors a strip set back 20, wall\n  colour, to suit, measure on site: by the\n  joiner or the builder, to your detail.",
+    "s": "- Above the white doors a strip set back 20,\n  wall colour, to suit, by the joiner or the\n  builder; over it, where the soffit is\n  higher, a plasterboard bulkhead by others.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Above the strip, where the soffit is\n  higher: plasterboard bulkhead by others.",
+    "s": "- Oak wall units 330 deep, up to the door\n  top and on to the north wall, under an oak\n  fascia set back 20. The lowest doors hang\n  25 below the carcass as a finger pull:\n  door bottom 1 395.",
     "x": 346.55,
-    "y": 196.31,
+    "y": 192.48,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Integrated extractor, 900 wide, housed\n  under the oak wall units, 1 460 to 1 600.",
+    "s": "- Integrated extractor, 900 wide, 1 420 to 1\n  560.",
     "x": 346.55,
-    "y": 187.12,
+    "y": 171.8,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Hob over the 900 drawer unit: the top\n  drawer clears the underside of the hob. If\n  the hob vents down, its duct runs through\n  this unit. Hob model to be confirmed.",
+    "s": "- Hob over the 900 drawer unit, model to be\n  confirmed. If it vents down, its duct runs\n  through this unit.",
     "x": 346.55,
-    "y": 177.92,
+    "y": 162.6,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Tall unit doors split on the 1 980 line,\n  level with the top of the wall units.",
+    "s": "- Tall unit doors split on the 1 980 line.",
     "x": 346.55,
-    "y": 161.07,
+    "y": 149.58,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 151.88,
+    "y": 144.22,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Top of doors 100 mm below finished\n  bulkhead soffit, measure on site before\n  manufacture. Sizes marked to suit follow\n  the ceiling; the others are fixed.",
     "x": 346.55,
-    "y": 146.52,
+    "y": 138.85,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 129.66,
+    "y": 122.0,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 118.43,
+    "y": 110.77,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 110.77,
+    "y": 103.1,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 103.1,
+    "y": 95.44,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 95.44,
+    "y": 87.78,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side",
     "x": 355.57,
-    "y": 87.78,
+    "y": 80.12,
     "size": 7.0,
     "rot": 0.0
    },

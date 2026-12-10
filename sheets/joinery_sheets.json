@@ -59,16 +59,15 @@
     "xmin": 1.2,
     "xmax": 1.83,
     "ymin": 4.0,
-    "ymax": 7.095
+    "ymax": 7.695
    },
    "storey": "GF",
    "notes": [
-    "Above the doors a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail.",
-    "Above the strip, where the soffit is higher: plasterboard bulkhead by others.",
-    "Open void between the end panel and the microwave tower = fridge-freezer space, 880 clear. Fridge model to be confirmed: it stands proud of the fronts by design, so its doors clear them.",
-    "Over the fridge, two 450 doors.",
-    "Microwave in an oak-lined niche behind a lift-up flap, up and over (for example Blum AVENTOS HS with SERVO-DRIVE).",
-    "Grey opening in the tall unit = built-in oven niche.",
+    "Above the white doors a strip set back 20, wall colour, to suit, by the joiner or the builder; over it, where the soffit is higher, a plasterboard bulkhead by others.",
+    "Oak wall units 330 deep, up to the door top and on to the north wall, under an oak fascia set back 20. The lowest doors hang 25 below the carcass as a finger pull: door bottom 1 395.",
+    "Fridge-freezer space, 880 clear: model to be confirmed, proud of the fronts by design.",
+    "Microwave in an oak-lined niche behind a lift-up flap.",
+    "Grey opening = built-in oven niche, 900 to 1 500.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [
@@ -86,6 +85,11 @@
      1.8,
      1.16,
      "OVEN"
+    ],
+    [
+     3.395,
+     0.5,
+     "north run\nsee {kitchen-north}"
     ]
    ],
    "closure_above": true,
@@ -116,12 +120,10 @@
    },
    "storey": "GF",
    "notes": [
-    "Above the doors a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail.",
-    "Above the strip, where the soffit is higher: plasterboard bulkhead by others.",
-    "Window sits below the wall units.",
-    "Open oak shelves in both corners, from the underside of the wall units to their top, with a shelf midway.",
+    "Base units only: nothing is built above them, where the window is taller.",
     "900 sink unit under the window: no back or shelf, cut for the plumbing.",
     "Space for a freestanding dishwasher, 600 wide, open from the floor; the units either side close it.",
+    "The oak wall units of the west and east runs run on to this wall: see their sheets.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [
@@ -147,11 +149,6 @@
     ],
     [
      2.26,
-     1.52,
-     "WINDOW"
-    ],
-    [
-     2.26,
      0.74,
      "SINK unit"
     ],
@@ -160,9 +157,7 @@
      0.48,
      "DISHWASHER space,\nfreestanding,\n600 wide"
     ]
-   ],
-   "closure_above": true,
-   "door_top_rule": "Top of doors 100 mm below finished bulkhead soffit, measure on site before manufacture."
+   ]
   },
   {
    "id": "kitchen-east",
@@ -175,27 +170,32 @@
     "xmin": 5.09,
     "xmax": 5.74,
     "ymin": 4.45,
-    "ymax": 7.095
+    "ymax": 7.695
    },
    "storey": "GF",
    "notes": [
-    "Above the doors a strip set back 20, wall colour, to suit, measure on site: by the joiner or the builder, to your detail.",
-    "Above the strip, where the soffit is higher: plasterboard bulkhead by others.",
-    "Integrated extractor, 900 wide, housed under the oak wall units, 1 460 to 1 600.",
-    "Hob over the 900 drawer unit: the top drawer clears the underside of the hob. If the hob vents down, its duct runs through this unit. Hob model to be confirmed.",
-    "Tall unit doors split on the 1 980 line, level with the top of the wall units.",
+    "Above the white doors a strip set back 20, wall colour, to suit, by the joiner or the builder; over it, where the soffit is higher, a plasterboard bulkhead by others.",
+    "Oak wall units 330 deep, up to the door top and on to the north wall, under an oak fascia set back 20. The lowest doors hang 25 below the carcass as a finger pull: door bottom 1 395.",
+    "Integrated extractor, 900 wide, 1 420 to 1 560.",
+    "Hob over the 900 drawer unit, model to be confirmed. If it vents down, its duct runs through this unit.",
+    "Tall unit doors split on the 1 980 line.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [
     [
      0.995,
-     1.53,
+     1.49,
      "EXTRACTOR"
     ],
     [
      0.995,
      0.97,
      "HOB"
+    ],
+    [
+     0.3,
+     0.5,
+     "north run\nsee {kitchen-north}"
     ]
    ],
    "closure_above": true,

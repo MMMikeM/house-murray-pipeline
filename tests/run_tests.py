@@ -268,7 +268,7 @@ def ceiling_rule_failures():
         if specs[run]['type'] not in G.TYPES_WITH_DOOR_TOP or specs[run].get('freestanding'): continue
         fronts = [r for r in rr if r['kind'] == 'front']
         if not fronts: continue      # the mudroom bench: a fixed fascia over the shelf, no doors
-        line = max(r['b'][5] for r in fronts)
+        line = G.finished_floor(specs[run]) + G.door_top(specs[run], G.reference_ceiling(specs[run])) - G.GAP / 2
         on_line = {r['o'] + str(r['b']) for r in fronts if r['b'][5] > line - 0.003}
         if on_line != {r['o'] + str(r['b']) for r in fronts if r.get('height') == 'to suit'}:
             fails.append(f'{run}: the fronts marked to suit are not the ones on the door line')
@@ -276,12 +276,12 @@ def ceiling_rule_failures():
 
 
 def carcass_finish_failures():
-    """The carcass-finish rule finds the white board the generator would otherwise leave showing: the media wall's free end and the
-    kitchen's top-tier undersides over the shallower oak units. Without the generator's fix, each must break the rule."""
+    """The carcass-finish rule finds the white board the generator would otherwise leave showing: the side of the kitchen's tall
+    unit beside the shallower oak wall units. Without the generator's fix, it must break the rule."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
     import joinery_rows as G
     fails = []
-    for run in ('media-wall', 'kitchen-west'):
+    for run in ('kitchen-east',):
         spec = next(s for s in G.load_specs() if s['run'] == run)
         parts, length = G.PARTS[spec['type']](spec, G.reference_ceiling(spec))
         if not G.carcass_finish_breaks(spec, parts, length): fails.append(f'{run}: no white carcass board found showing before the fix')
@@ -342,7 +342,7 @@ def words_not_on_joinery_sheets(text):
 def hinge_failures():
     """Hinge sides as Mike set them for the kitchen: the 600 door east of the sink hinges east, away from it; the sink pair opens
     outward; the microwave flap hinges at the top; drawers have none. Hinging that door on the sink side breaks the door-swing
-    rule, and doors at an internal corner are found sweeping into each other."""
+    rule, and doors at an internal corner (the laundry's) are found sweeping into each other."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
     import joinery_rows as G
     rows, _ = G.generate()
@@ -361,7 +361,7 @@ def hinge_failures():
     breaks, _, _ = G.house_rules(wrong, parts, length, G.reference_ceiling(wrong))
     if not any('door swing' in b and 'sink' in b for b in breaks): fails.append("the door east of the sink hinged on the sink side broke no rule the spec does not excuse")
     corners = {(run, what.split(' and ')[1].split("'s")[0]) for run, rule, what in G.corner_swing_breaks(rows)}
-    if ('kitchen-north', 'kitchen-west') not in corners: fails.append('no door swing found at the kitchen north-west corner')
+    if ('laundry-north', 'laundry-west') not in corners: fails.append('no door swing found at the laundry corner')
     return fails
 
 
@@ -401,6 +401,97 @@ def render_front_failures():
     if len(under) != 1 or len(F.carcass_panels(under[0], sink[0]['out'], back=False)) != 4: fails.append('the sink carcass is not four panels with no back')
     sink_panels = [b for b, _ in F.split('kitchen-north', rows['kitchen-north'])['panels'] if under and all(under[0]['b'][i] - 1e-9 <= b[i] and b[i + 3] <= under[0]['b'][i + 3] + 1e-9 for i in range(3))]
     if len(sink_panels) != 4: fails.append(f'the sink carcass has {len(sink_panels)} render pieces, not its four panels')
+    return fails
+
+
+def kitchen_upper_failures():
+    """Mike's kitchen, 10 Dec: the strip over each unit sits at that unit's own door plane, set back 20, in its own finish, with a
+    return where the plane steps, and the bulkhead by others follows it; a run of base units only has nothing above the worktop;
+    the west and east wall units run on past the corner to the north wall; and the lowest door of each wall-unit tier hangs 25
+    below its carcass as a finger pull. Checked at the reference ceiling and under the kitchen beams."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import joinery_rows as G, to_suit
+    specs = {s['run']: s for s in G.load_specs()}
+    fails = []
+    near = lambda a, b, tol=1e-4: abs(a - b) < tol
+
+    def axes(front):
+        ox, oy = front['out']
+        k = 0 if abs(ox) > 0.5 else 1
+        return k, (ox if k == 0 else oy)
+
+    def forward(r, k, sign):
+        return r['b'][k + 3] * sign if sign > 0 else -r['b'][k]
+
+    def along(r, k):
+        return r['b'][1 - k], r['b'][1 - k + 3]
+
+    def tops(fronts, k):
+        """The highest front of each column."""
+        return [f for f in fronts if not any(g is not f and g['b'][2] >= f['b'][5] - 1e-6 and min(along(g, k)[1], along(f, k)[1]) - max(along(g, k)[0], along(f, k)[0]) > 0.01
+                                             for g in fronts)]
+
+    for ceiling in (None, 2.7):
+        at = {} if ceiling is None else {run: ceiling for run in ('kitchen-west', 'kitchen-east', 'kitchen-north')}
+        rows = G.generate(at)[0]
+        label = 'at the reference ceiling' if ceiling is None else f'under a {ceiling} ceiling'
+        for run in ('kitchen-west', 'kitchen-east'):
+            spec, rr = specs[run], rows[run]
+            fronts = [r for r in rr if r['kind'] == 'front']
+            k, sign = axes(fronts[0])
+            strips = [r for r in rr if r['kind'] == 'strip']
+            runs_along = [s for s in strips if along(s, k)[1] - along(s, k)[0] > 0.1]
+            top = sorted((f for f in tops(fronts, k) if f['b'][5] > 2.0), key=lambda f: along(f, k)[0])
+            for f in top:
+                mid = sum(along(f, k)) / 2
+                over = [s for s in runs_along if along(s, k)[0] <= mid <= along(s, k)[1]]
+                want = f['m'] if f['m'] == 'Oak' else 'Render White'
+                if len(over) != 1 or not near(forward(f, k, sign) - forward(over[0], k, sign), G.STRIP_SETBACK) or over[0]['m'] != want:
+                    fails.append(f"{run} {label}: the strip over the {f['m']} door at {mid:.3f} is " + ('missing' if not over else
+                                 f"{forward(f, k, sign) - forward(over[0], k, sign):.3f} behind its face in {over[0]['m']}, not {G.STRIP_SETBACK} in {want}"))
+            for a, b in zip(top, top[1:]):
+                if near(forward(a, k, sign), forward(b, k, sign), 0.01): continue
+                deep, shallow = (a, b) if forward(a, k, sign) > forward(b, k, sign) else (b, a)
+                edge = along(a, k)[1]
+                back = lambda s: s['b'][k] if sign > 0 else -s['b'][k + 3]
+                closes = [s for s in strips if along(s, k)[1] - along(s, k)[0] < 0.05 and abs(sum(along(s, k)) / 2 - edge) < 0.05
+                          and forward(s, k, sign) >= forward(deep, k, sign) - G.STRIP_SETBACK - 1e-4 and back(s) <= forward(shallow, k, sign) - G.STRIP_SETBACK + 1e-4]
+                if not closes or closes[0]['m'] != deep['m']:
+                    fails.append(f"{run} {label}: no return in {deep['m']} closing the strip's step at {edge:.3f}" + (f", found {closes[0]['m']}" if closes else ''))
+            floor = G.finished_floor(spec)
+            line = floor + G.door_top(spec, ceiling or G.reference_ceiling(spec))
+            _, found = to_suit.resolve(rr, lambda x, y, z: floor + 3.0, reach=(line + G.STRIP_MAX, line + G.strip_height(spec)))
+            for box in to_suit.bulkheads(found):
+                mid = (box[1 - k] + box[1 - k + 3]) / 2
+                under = [f for f in top if along(f, k)[0] - 0.002 <= mid <= along(f, k)[1] + 0.002]
+                face = box[k + 3] * sign if sign > 0 else -box[k]
+                if under and not all(face <= forward(f, k, sign) + 1e-4 for f in under):
+                    fails.append(f"{run} {label}: the bulkhead by others at {mid:.3f} stands {face - forward(under[0], k, sign):.3f} proud of the door under it")
+            uppers = [r for r in rr if r['kind'] in ('front', 'filler') and r['b'][2] > floor + 1.3]
+            north = max((r['b'][4] for r in uppers), default=0)
+            if not near(north, 7.695): fails.append(f"{run} {label}: the wall units stop at y {north:.3f}, not at the north wall, 7.695")
+            for z in (1.7, 2.3):
+                tier = [r for r in uppers if r['b'][2] < floor + z < r['b'][5]]
+                if not near(max((r['b'][4] for r in tier), default=0), 7.695): fails.append(f"{run} {label}: the tier at {z} stops short of the north wall")
+            if not any(r['kind'] == 'carcass' and r['b'][4] > 7.6 and r['b'][2] > floor + 1.3 for r in rr): fails.append(f"{run} {label}: no wall-unit carcass past the corner")
+            boxes = [r['b'] for r in rr if r['kind'] == 'carcass']
+            clash = [(a, b) for i, a in enumerate(boxes) for b in boxes[i + 1:] if all(min(a[j + 3], b[j + 3]) - max(a[j], b[j]) > 1e-4 for j in range(3))]
+            if clash: fails.append(f"{run} {label}: carcasses overlap, e.g. {clash[0][0]} and {clash[0][1]}")
+            if not near(max(s['b'][4] for s in strips), 7.695): fails.append(f"{run} {label}: the strip stops at y {max(s['b'][4] for s in strips):.3f}, not at the north wall")
+            dropped = [f for f in fronts if floor + 1.0 < f['b'][2] < floor + 1.43]
+            if not dropped or any(not near(f['b'][2], floor + 1.395) for f in dropped):
+                fails.append(f"{run} {label}: the lowest wall-unit doors start at {sorted({round(f['b'][2], 4) for f in dropped})}, not 1.395")
+            carcasses = [c for c in rr if c['kind'] == 'carcass' and floor + 1.0 < c['b'][2] < floor + 1.45]
+            if not carcasses or any(not near(c['b'][2], floor + 1.42) for c in carcasses): fails.append(f"{run} {label}: the wall-unit carcasses start at {sorted({round(c['b'][2], 4) for c in carcasses})}, not 1.42")
+            flush = [f for f in fronts if floor + 1.43 < f['b'][2] < floor + 1.7]
+            if any(not any(near(f['b'][2], floor + v + G.GAP / 2) for v in (1.5, 1.56)) for f in flush):
+                fails.append(f"{run} {label}: a door with a front or appliance under it hangs below its joint: {sorted({round(f['b'][2], 4) for f in flush})}")
+        rr = rows['kitchen-north']
+        floor = G.finished_floor(specs['kitchen-north'])
+        high = [r for r in rr if r['b'][5] > floor + 0.9 + 1e-6]
+        if high: fails.append(f"kitchen-north {label}: {len(high)} parts above the worktop, the highest a {high[0]['kind']} to {max(r['b'][5] for r in high):.3f}")
+        _, found = to_suit.resolve(rr, lambda x, y, z: floor + 3.0, reach=(floor + 2.8, floor + 2.7))
+        if to_suit.bulkheads(found): fails.append(f'kitchen-north {label}: a bulkhead by others over base units only')
     return fails
 
 
@@ -612,6 +703,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'to-suit logic, {e}' for e in to_suit_failures()]
         fails += [f'door-top rule, {e}' for e in ceiling_rule_failures()]
         fails += [f'kitchen lines: {e}' for e in kitchen_lines_failures()]
+        fails += [f'kitchen wall units: {e}' for e in kitchen_upper_failures()]
         fails += [f'carcass finish: {e}' for e in carcass_finish_failures()]
         fails += [f'covered end: {e}' for e in covered_end_failures()]
         fails += [f'free end: {e}' for e in free_end_failures()]
