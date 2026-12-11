@@ -649,6 +649,38 @@ def handle_rail_failures():
     return fails
 
 
+def drawer_box_failures():
+    """Mike, 12 Dec: each drawer box is built from the Legrabox data, metal sides of the chosen box's side height, a 16 bottom,
+    set in from the carcass sides by the runner clearance; under the rail its top stays below the channel, so it clears the
+    profile when pulled out. Every drawer's box code and usable inside height are reported."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import joinery_rows as G, render_fronts as RF
+    rows, report = G.generate()
+    data = G.drawer_boxes()
+    fails, loose = [], set()
+    overlap = lambda a, b: all(min(a[i + 3], b[i + 3]) - max(a[i], b[i]) > 1e-6 for i in range(3))
+    for run, rr in rows.items():
+        pieces = RF.split(run, rr)
+        carcasses = [c for c in rr if c['kind'] == 'carcass']
+        boards = [b for b, m in pieces['panels'] if m != RF.DRAWER_MATERIAL]
+        for made in pieces['fronts']:
+            f = made['row']
+            if f.get('face') != 'drawers': continue
+            if not any(RF.behind(f, c) for c in carcasses): loose.add(run); continue
+            if 'box' not in f or not made['drawer']: fails.append(f"{run}: no drawer box behind the front at {f['b'][:3]}"); continue
+            zs = [b for b, _ in made['drawer']]
+            tall = round((max(b[5] for b in zs) - min(b[2] for b in zs)) * 1000, 1)
+            if tall != data['side_height'][f['box']['box']]: fails.append(f"{run}: the {f['box']['box']} box behind the front at {f['b'][:3]} is {tall} high, not its side height")
+            if 'channel' in f and max(b[5] for b in zs) > f['b'][5] - 1e-6: fails.append(f"{run}: the box behind the front at {f['b'][:3]} reaches the channel over it")
+            hit = [b for b in zs for c in boards if overlap(b, c)]
+            if hit: fails.append(f"{run}: the box behind the front at {f['b'][:3]} runs into a carcass board")
+    # The walk-in's drawers hang between oak uprights, with no carcass for the render to set a box in.
+    if loose != {'walk-in-east'}: fails.append(f'drawers with no carcass behind them: {sorted(loose)}')
+    missing = [d for d in report['drawers'] if ' inside)' not in d and 'no Blum' not in d]
+    if missing: fails.append(f'drawers reported without their box and inside height: {missing[:2]}')
+    return fails
+
+
 def inner_drawer_failures():
     """Mike, 12 Dec: the three-drawer units are two equal drawers on the two-drawer line with an inner drawer behind the upper
     front. The inner drawer stays in the carcass when the front opens, the front's own box goes under it, and a front too low to
@@ -670,7 +702,7 @@ def inner_drawer_failures():
         if 'inner_drawer' not in f: continue
         z0 = f['inner_drawer']['z'][0]
         if not made['drawer'] or max(b[5] for b, _ in made['drawer']) > z0 + 1e-6: fails.append(f"kitchen-island: the drawer box behind the front at {f['b'][:3]} runs up into its inner drawer")
-        fixed = [b for b, _ in pieces['panels'] if abs(b[2] - z0) < 1e-6 and abs(b[5] - b[2] - RF.DRAWER_SIDE) < 1e-6 and b[1] >= f['b'][1] - 1e-6 and b[4] <= f['b'][4] + 1e-6]
+        fixed = [b for b, _ in pieces['panels'] if abs(b[2] - z0 - 0.03) < 1e-6 and abs(b[5] - b[2] - 0.016) < 1e-6 and b[1] >= f['b'][1] - 1e-6 and b[4] <= f['b'][4] + 1e-6]
         if not fixed: fails.append(f"kitchen-island: no inner drawer box in the carcass behind the front at {f['b'][:3]}")
     if not any('under an inner drawer Blum Legrabox M' in d for d in report['drawers']): fails.append('the drawer report does not list the inner drawers')
     real = G.drawer_boxes
@@ -963,6 +995,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'handle rail: {e}' for e in handle_rail_failures()]
         fails += [f'vent panel: {e}' for e in vent_panel_failures()]
         fails += [f'inner drawers: {e}' for e in inner_drawer_failures()]
+        fails += [f'drawer boxes: {e}' for e in drawer_box_failures()]
         fails += [f'carcass finish: {e}' for e in carcass_finish_failures()]
         fails += [f'covered end: {e}' for e in covered_end_failures()]
         fails += [f'free end: {e}' for e in free_end_failures()]

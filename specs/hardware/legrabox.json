@@ -9,5 +9,18 @@
  },
  "lower_drawer_box": "F",
  "inner_drawer_box": "M",
- "inner_drawer_note": "placeholder: the inner drawer behind an upper front takes the M box, at the top of the space behind the front; confirm with the joiner"
+ "inner_drawer_note": "placeholder: the inner drawer behind an upper front takes the M box, at the top of the space behind the front; confirm with the joiner",
+ "side_height": {
+  "N": 66.5,
+  "M": 90.5,
+  "K": 128.5,
+  "C": 177,
+  "F": 241
+ },
+ "side_height_source": "Blum Legrabox programme (blum.com): the height of each box side, the bottom included",
+ "side_thickness": 13,
+ "bottom": 16,
+ "runner_clearance": 13,
+ "box_above_front_bottom": 30,
+ "fitting_note": "side_thickness and bottom from Mike, 12 Dec 2026; runner_clearance (each side, carcass to box) and box_above_front_bottom are placeholders: confirm with the joiner. Usable inside height = side height less the bottom."
 }

@@ -6,14 +6,14 @@ Fronts are numbered in the run's row order, from 1: module by module from the le
 bottom up, the leaves of a unit from the left, and a back-bank front straight after its partner on the front."""
 import math
 
-from joinery_rows import hinge_axis
+from joinery_rows import hinge_axis, drawer_boxes
 
 BOARD = 0.018
 SHELF_EVERY = 0.350       # about one shelf per this much inside height
 SHELF_SETBACK = 0.020     # from the carcass's open face
-DRAWER_SIDE = 0.015
-RUNNER = 0.013            # each side, between the carcass and the drawer box
-DRAWER_GAP = 0.030        # under the drawer box, and over it below the next front
+DRAWER_GAP = 0.030        # behind the drawer box, to the carcass back
+DRAWER_MATERIAL = 'Drawer Grey'
+MM = 0.001
 DOOR_ANGLE, FLAP_ANGLE, DRAWER_TRAVEL = 90, 100, 0.400
 TOUCH = 0.003
 
@@ -83,21 +83,27 @@ def shelves(carcass, out):
     return out_boxes
 
 
-def drawer_box(front, carcass, z=None):
-    """An open box behind a drawer front: bottom, two sides, back and inner front, inside the carcass less the runners. z: its
-    bottom and top, where something else takes part of the front's height."""
+def drawer_box(front, carcass, box, z0, own_front=False):
+    """The drawer box `box` (a row's box mark) behind a front, from the box data: a bottom, two sides and a back `side` high,
+    and its own front where nothing else closes it (an inner drawer). Inside the carcass less the runner clearance each side,
+    from its open face to DRAWER_GAP short of its back board, its bottom at z0."""
+    data = drawer_boxes()
+    t, runner, bottom = data['side_thickness'] * MM, data['runner_clearance'] * MM, data['bottom'] * MM
     k, sign = axis_of(front['out'])
     al = 1 - k
-    c, f = carcass['b'], front['b']
-    a0, a1 = c[al] + BOARD + RUNNER, c[al + 3] - BOARD - RUNNER
-    z0, z1 = z or (f[2] + DRAWER_GAP, max(f[2] + DRAWER_GAP + 0.06, f[5] - DRAWER_GAP))
+    c = carcass['b']
+    a0, a1 = c[al] + BOARD + runner, c[al + 3] - BOARD - runner
+    z1 = z0 + box['side'] * MM
     near = face_at(c, k, sign)
     far = (c[k] + BOARD + DRAWER_GAP) if sign > 0 else (c[k + 3] - BOARD - DRAWER_GAP)
     d0, d1 = min(near, far), max(near, far)
     whole = boxed(c, **{f'i{al}': a0, f'i{al + 3}': a1, 'i2': z0, 'i5': z1, f'i{k}': d0, f'i{k + 3}': d1})
-    t = DRAWER_SIDE
-    return [boxed(whole, i5=z0 + t), boxed(whole, **{f'i{al + 3}': a0 + t}), boxed(whole, **{f'i{al}': a1 - t}),
-            boxed(whole, **{f'i{k + 3}': d0 + t}), boxed(whole, **{f'i{k}': d1 - t})]
+    front_at, back_at = (d1, d0) if sign > 0 else (d0, d1)
+    rear = {f'i{k + 3}': back_at + t} if back_at == d0 else {f'i{k}': back_at - t}
+    pieces = [boxed(whole, i5=z0 + bottom), boxed(whole, **{f'i{al + 3}': a0 + t}), boxed(whole, **{f'i{al}': a1 - t}), boxed(whole, **rear)]
+    if own_front:
+        pieces.append(boxed(whole, **({f'i{k}': front_at - t} if front_at == d1 else {f'i{k + 3}': front_at + t})))
+    return pieces
 
 
 def pivot(front):
@@ -159,11 +165,10 @@ def split(run, rows):
             panels += [(b, c['m']) for b in shelves(c, out)]
     for n, f in enumerate(fronts, 1):
         under = next((c for c in carcasses if behind(f, c)), None)
+        lift = drawer_boxes()['box_above_front_bottom'] * MM
         inner = f.get('inner_drawer') if under else None
         if inner:
-            iz0, iz1 = inner['z']
-            panels += [(b, under['m']) for b in drawer_box(f, under, (iz0, iz1 - DRAWER_GAP))]
-        outer = (f['b'][2] + DRAWER_GAP, inner['z'][0] - DRAWER_GAP) if inner else None
-        box = [(b, under['m']) for b in drawer_box(f, under, outer)] if f.get('face') == 'drawers' and under else []
+            panels += [(b, DRAWER_MATERIAL) for b in drawer_box(f, under, inner, inner['z'][0] + lift, own_front=True)]
+        box = [(b, DRAWER_MATERIAL) for b in drawer_box(f, under, f['box'], f['b'][2] + lift)] if f.get('face') == 'drawers' and under and 'box' in f else []
         made.append({'name': f'{run} front {n}', 'row': f, 'pivot': pivot(f), 'drawer': box})
     return {'body': body, 'section': carcasses, 'panels': panels, 'fronts': made}

@@ -73,6 +73,11 @@ def merge(vals, tol=0.012):
     return [sum(g) / len(g) for g in out]
 
 
+def boxed(box):
+    """A drawer box as the sheets name it: its code and the usable height inside it."""
+    return f"box {box['box']}, {box['inside']:g} inside"
+
+
 def nom(v_mm):
     """Nominal size of a front: the front plus its 3 mm gap."""
     return round(v_mm + GAP_MM)
@@ -220,7 +225,7 @@ def sheet(pdf, outdir, sh, rows):
         d0, d1 = pd_(b)
         R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit', own=x['run'] in sh['runs'],
                       strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh), no_gap=x.get('no_gap', ()), shadow_gap=x.get('shadow_gap'),
-                      inner=list(x['inner_drawer']['z']) if 'inner_drawer' in x else None,
+                      inner=list(x['inner_drawer']['z']) if 'inner_drawer' in x else None, inner_box=x.get('inner_drawer'), box=x.get('box'),
                       body=(x['fixture'], ph(x['fixture_body']), pd_(x['fixture_body'])) if 'fixture_body' in x and x['run'] in sh['runs'] else None))
     floor = FINISHED_FLOOR[sh['storey']]
     zmin = min(r['v0'] for r in R)
@@ -299,8 +304,9 @@ def sheet(pdf, outdir, sh, rows):
         rot = 90 if (w_ < 0.33 and h_ > w_) else 0
         high = round(h_ * 1000 + GAP_MM / 2 * (2 - len(r['no_gap'])))     # an edge on its line (a finger pull, a channel) gives up no gap
         label = f"{nom(w_ * 1000)} x {'to suit' if on_door_line(r) else high}"
-        ax.text((r['h0'] + r['h1']) / 2, (r['v0'] + r['v1']) / 2, label, ha='center', va='center',
-                fontsize=fs, color='white' if dark else '#333', rotation=rot)
+        if r['box']: label += f"\n{boxed(r['box'])}"
+        ax.text((r['h0'] + r['h1']) / 2, (r['v0'] + (r['inner'][0] if r['inner'] else r['v1'])) / 2, label, ha='center', va='center',
+                fontsize=fs, color='white' if dark else '#333', rotation=rot, **({'linespacing': 1.3} if r['box'] else {}))
     hinged = [r for r in fronts if r['hinge']]
     for r in hinged:
         hinge_mark(ax, r)
@@ -308,7 +314,7 @@ def sheet(pdf, outdir, sh, rows):
     for r in inner:
         a, b = r['inner']
         ax.add_patch(Rectangle((r['h0'] + INNER_INSET, a), r['h1'] - r['h0'] - 2 * INNER_INSET, b - a - INNER_INSET / 2, **INNER_DRAWER))
-        ax.text((r['h0'] + r['h1']) / 2, (a + b - INNER_INSET / 2) / 2, 'inner drawer', ha='center', va='center', fontsize=5.5, color=INNER_DRAWER['ec'])
+        ax.text((r['h0'] + r['h1']) / 2, (a + b - INNER_INSET / 2) / 2, f"inner drawer {r['inner_box']['box']}\n{r['inner_box']['inside']:g} inside", ha='center', va='center', fontsize=5, color=INNER_DRAWER['ec'])
     gap_heights = {}        # each shadow gap height, dimensioned once, at the left end of the first gap of that height
     for r in R:
         if r['own'] and r['shadow_gap'] and r['v1'] > 0:

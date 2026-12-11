@@ -160,7 +160,8 @@ RENDER_MATERIAL = {
 }
 
 # The builder makes any of these the model lacks; one already in the file keeps its own settings.
-MADE_MATERIALS = {'Matt Black': {'base_color': (0.012, 0.012, 0.012), 'roughness': 0.6}}
+MADE_MATERIALS = {'Matt Black': {'base_color': (0.012, 0.012, 0.012), 'roughness': 0.6},
+                  'Drawer Grey': {'base_color': (0.42, 0.42, 0.42), 'roughness': 0.45}}
 
 
 def wardrobe_parts(spec, ceiling):
@@ -488,7 +489,7 @@ def tiered_parts(spec, ceiling):
         """The inner drawer behind an upper drawer front that ends at z1: the inner box size, and the height it takes at the top of
         the space behind the front, the least front height of that box."""
         size = boxes['inner_drawer_box']
-        return {'box': size, 'z': (z1 - boxes['least_front_height'][size] * MM, z1)}
+        return box_mark(size, boxes) | {'z': (z1 - boxes['least_front_height'][size] * MM, z1)}
 
     def build_units(m):
         marks = ({'base_only': True} if base_only(m) else {}) | ({'beyond': True} if m.get('beyond') else {})
@@ -1111,6 +1112,7 @@ def rows_from(spec, parts):
     ax, ay = (x1 - x0) * MM / length, (y1 - y0) * MM / length          # along the run, left to right
     dx, dy = -ay, ax                                                    # from the door face to the wall
     floor = finished_floor(spec)
+    boxes = drawer_boxes()
     rows = []
     def world(u, d, z):
         xs = sorted(x0 * MM + ax * a + dx * b for a, b in zip(u, d))
@@ -1126,7 +1128,8 @@ def rows_from(spec, parts):
                     | ({'shadow_gap': [round(floor + v, 4) for v in p['shadow_gap']]} if 'shadow_gap' in p else {})
                     | ({'fixture_body': [round(v, 4) for v in world(*p['fixture_body'])]} if 'fixture_body' in p else {})
                     | ({k: True for k in ('open_top', 'behind_channel') if p.get(k)})
-                    | ({'inner_drawer': {'box': p['inner_drawer']['box'], 'z': [round(floor + v, 4) for v in p['inner_drawer']['z']]}} if 'inner_drawer' in p else {})
+                    | ({'inner_drawer': p['inner_drawer'] | {'z': [round(floor + v, 4) for v in p['inner_drawer']['z']]}} if 'inner_drawer' in p else {})
+                    | ({'box': chosen_box(p, boxes)} if p['kind'] == 'front' and p.get('face') == 'drawers' and chosen_box(p, boxes) else {})
                     | front_facts(p, (ax, ay)))
     return rows
 
@@ -1352,6 +1355,20 @@ def box_for(height, boxes):
     return size, round(height * 1000 - least, 1)
 
 
+def box_mark(code, boxes):
+    """A drawer box's code, side height and usable inside height (the side less the bottom), in mm."""
+    side = boxes['side_height'][code]
+    return {'box': code, 'side': side, 'inside': round(side - boxes['bottom'], 1)}
+
+
+def chosen_box(p, boxes):
+    """The box behind a drawer front, as box_mark gives it: the largest its height takes, less an inner drawer's behind it; None
+    under the smallest."""
+    inner = p.get('inner_drawer')
+    fit = box_for(p['z'][1] - p['z'][0] - (boxes['least_front_height'][inner['box']] * MM if inner else 0), boxes)
+    return box_mark(fit[0], boxes) if fit else None
+
+
 def drawer_stacks(parts):
     """The drawer fronts of each unit stack, bottom first: the drawers of one module and leaf, in a run built of modules."""
     stacks = {}
@@ -1390,8 +1407,9 @@ def drawer_report(spec, parts, boxes):
         inner = p.get('inner_drawer')
         fit = box_for(p['z'][1] - p['z'][0] - (boxes['least_front_height'][inner['box']] * MM if inner else 0), boxes)
         side = ', far side' if p.get('side') == 'back' else ''
-        took = f"{boxes['name']} {fit[0]}, {fit[1]} left over" if fit else f"no {boxes['name']} box"
-        if inner: took += f", under an inner drawer {boxes['name']} {inner['box']}"
+        sized = lambda b: f"{boxes['name']} {b['box']} (side {b['side']:g}, {b['inside']:g} inside)"
+        took = f"{sized(box_mark(fit[0], boxes))}, {fit[1]} left over" if fit else f"no {boxes['name']} box"
+        if inner: took += f", under an inner drawer {sized(inner)}"
         out.append(f"{spec['run']}: {p['name']} at {round(p['u'][0] * 1000, 1)} along{side}, {round(p['z'][0] * 1000, 1)} up: {h} high, {took}")
     return out
 

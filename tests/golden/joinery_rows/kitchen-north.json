@@ -46,6 +46,11 @@
   "no_gap": [
    "top"
   ],
+  "box": {
+   "box": "F",
+   "side": 241,
+   "inside": 225
+  },
   "face": "drawers",
   "out": [
    0.0,
@@ -104,10 +109,17 @@
   ],
   "inner_drawer": {
    "box": "M",
+   "side": 90.5,
+   "inside": 74.5,
    "z": [
     0.738,
     0.87
    ]
+  },
+  "box": {
+   "box": "C",
+   "side": 177,
+   "inside": 161
   },
   "face": "drawers",
   "out": [
@@ -331,6 +343,11 @@
   "no_gap": [
    "top"
   ],
+  "box": {
+   "box": "F",
+   "side": 241,
+   "inside": 225
+  },
   "face": "drawers",
   "out": [
    0.0,
@@ -389,10 +406,17 @@
   ],
   "inner_drawer": {
    "box": "M",
+   "side": 90.5,
+   "inside": 74.5,
    "z": [
     0.738,
     0.87
    ]
+  },
+  "box": {
+   "box": "C",
+   "side": 177,
+   "inside": 161
   },
   "face": "drawers",
   "out": [

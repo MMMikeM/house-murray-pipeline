@@ -402,6 +402,11 @@
   "no_gap": [
    "top"
   ],
+  "box": {
+   "box": "F",
+   "side": 241,
+   "inside": 225
+  },
   "face": "drawers",
   "out": [
    1.0,
@@ -458,6 +463,11 @@
    "bottom",
    "top"
   ],
+  "box": {
+   "box": "F",
+   "side": 241,
+   "inside": 225
+  },
   "face": "drawers",
   "out": [
    1.0,
@@ -682,6 +692,11 @@
   "no_gap": [
    "top"
   ],
+  "box": {
+   "box": "F",
+   "side": 241,
+   "inside": 225
+  },
   "face": "drawers",
   "out": [
    1.0,
@@ -738,6 +753,11 @@
    "bottom",
    "top"
   ],
+  "box": {
+   "box": "F",
+   "side": 241,
+   "inside": 225
+  },
   "face": "drawers",
   "out": [
    1.0,
