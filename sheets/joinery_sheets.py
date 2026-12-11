@@ -317,7 +317,7 @@ def sheet(pdf, outdir, sh, rows):
         ax.text(hh, vv, with_sheet_numbers(tx), fontsize=6.8, ha='center', va='center', color='#1b4f9c', weight='bold',
                 bbox=dict(boxstyle='round,pad=0.25', fc='white', ec='#1b4f9c', lw=0.6))
     # horizontal chain
-    cf = [r for r in fronts if r['v0'] < 2.65 and COL.get(r['m']) in ('#ffffff', '#dcbd8f', '#f3f3f1', '#cfe4ee') and r['h1'] - r['h0'] >= 0.1 and r['v1'] - r['v0'] >= 0.275]     # a drawer front under the rail's channels is 280
+    cf = [r for r in fronts if r['v0'] < 2.65 and COL.get(r['m']) in ('#ffffff', '#dcbd8f', '#f3f3f1', '#cfe4ee') and r['h1'] - r['h0'] >= 0.1 and r['v1'] - r['v0'] >= 0.3]
     if cf:
         br = merge([v for r in cf for v in (r['h0'] - 0.0015, r['h1'] + 0.0015)] + [0, W], 0.012)   # module edges = middle of the 3 mm gaps
     else:
