@@ -343,8 +343,9 @@ def sheet(pdf, outdir, sh, rows):
     labelled = [(v, label, across) for v, label, across in named_lines(sh['runs']) if v <= V1 + 1e-6 and any(abs(e - v) < ON_DOOR_LINE for r in R for e in (r['v0'], r['v1']))]
     # The floor of an open niche's lining rests on the unit below; its top is not a design line, the unit's top is.
     lining_floor = lambda r: any(c['kind'] == 'carcass' and abs(c['v1'] - r['v0']) < 0.001 and c['h0'] < r['h1'] and r['h0'] < c['h1'] for c in R)
+    lines = [v for v, _, _ in labelled]
     prio = merge([r['v1'] for r in R if 0.015 <= r['v1'] - r['v0'] <= 0.065 and r['h1'] - r['h0'] >= 0.3 and r['kind'] not in NOT_SOLID and r['m'] != 'Black Steel'
-                  and visible(r) and not lining_floor(r)] + [V1] + [v for v, _, _ in labelled])
+                  and visible(r) and not lining_floor(r) and all(abs(r['v1'] - v) >= 0.045 or abs(r['v1'] - v) < 1e-6 for v in lines)] + [V1] + lines)
     # a front's edge sits half a gap inside its design line: the levels are the lines, the middle of each gap
     norm = merge([v for r in fronts for v in (r['v0'] - (0 if 'bottom' in r['no_gap'] else GAP_MM / 2000), r['v1'] + (0 if 'top' in r['no_gap'] else GAP_MM / 2000))])
     _cab = [r for r in R if 'Cabinet' in r['o'] and 'Mirror' not in r['o'].replace('Mirror Cabinet', '') and r['kind'] != 'fitting']

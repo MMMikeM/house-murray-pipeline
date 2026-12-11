@@ -61,15 +61,15 @@
   "W": 4.52,
   "fronts": 7,
   "id": "kitchen-north",
-  "n": 64
+  "n": 68
  },
  "kitchen-west": {
   "D": 0.6,
   "H": "to suit",
-  "W": 3.695,
-  "fronts": 19,
+  "W": 3.645,
+  "fronts": 17,
   "id": "kitchen-west",
-  "n": 72
+  "n": 60
  },
  "laundry-north": {
   "D": 0.7,

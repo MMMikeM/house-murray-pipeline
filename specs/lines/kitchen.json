@@ -12,7 +12,8 @@
  },
  "labels": {
   "base top": "top of base units",
-  "wall underside": "underside of wall units"
+  "wall underside": "underside of wall units",
+  "west top": "west top line"
  },
  "alignment": [
   "wall underside"

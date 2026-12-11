@@ -263,7 +263,7 @@ def ceiling_rule_failures():
             if fixed(rr) != fixed(reference[run]): fails.append(f'ceiling {round(c * 1000)}: {run}: a part below the top row moved')
             fails += [f"ceiling {round(c * 1000)}: {run}: {r['o']} stops at {r['b'][5]}, not at the joinery top" for r in rr
                       if r.get('top') == 'to suit' and abs(r['b'][5] - top) > 1e-6]
-    low = G.generate({'kitchen-west': 2.3})[1]['breaks']       # the top boxes are left out: the strip comes down to the wall top
+    low = G.generate({'kitchen-west': 2.4})[1]['breaks']       # the top boxes are left out: the strip comes down to the west top line
     if not any(b.startswith('kitchen-west: strip:') and ' high, over its ' in b for b in low): fails.append('a strip over a left-out top box broke no rule')
     for run, rr in reference.items():
         if specs[run]['type'] not in G.TYPES_WITH_DOOR_TOP or specs[run].get('freestanding'): continue
@@ -279,7 +279,7 @@ def ceiling_rule_failures():
 def carcass_finish_failures():
     """The carcass-finish rule finds the white board the generator would otherwise leave showing: the sides of the kitchen's tall
     unit beside the shallower oak wall units, the side at a free end (the media wall, opened), and the underside of a deep top
-    box over a shallow wall unit (kitchen-west with one white top box). Without the generator's fix, each must break the rule."""
+    box over a shallow wall unit (kitchen-east with one white top box). Without the generator's fix, each must break the rule."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
     import joinery_rows as G
     fails = []
@@ -288,9 +288,9 @@ def carcass_finish_failures():
         spec['ends']['right'] = 'free'
 
     def deep_top_box(spec):
-        top = spec['modules'][3]['units'][-1]
+        top = spec['modules'][2]['units'][-1]
         top.pop('depth'); top.pop('finish')
-    for run, change, face in (('kitchen-east', None, 'left'), ('media-wall', opened, 'right'), ('kitchen-west', deep_top_box, 'underside')):
+    for run, change, face in (('kitchen-east', None, 'left'), ('media-wall', opened, 'right'), ('kitchen-east', deep_top_box, 'underside')):
         spec = json.loads(json.dumps(next(s for s in G.load_specs() if s['run'] == run)))
         if change: change(spec)
         parts, length = G.PARTS[spec['type']](spec, G.reference_ceiling(spec))
@@ -352,7 +352,7 @@ def words_not_on_joinery_sheets(text):
 
 def hinge_failures():
     """Hinge sides as Mike set them for the kitchen: the 600 door east of the sink hinges east, away from it; the sink pair opens
-    outward; the microwave flap hinges at the top; drawers have none. Hinging that door on the sink side breaks the door-swing
+    outward; a flap hinges at the top; drawers have none. Hinging that door on the sink side breaks the door-swing
     rule, and doors at an internal corner (the laundry's) are found sweeping into each other."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
     import joinery_rows as G
@@ -363,8 +363,10 @@ def hinge_failures():
     for x, want in ((3.9115, 'right'), (3.0115, 'left'), (3.4615, 'right')):
         if at(x).get('hinge') != want: fails.append(f"kitchen-north base front at x {x}: hinge {at(x).get('hinge')}, not {want}")
     if any('hinge' in r for r in rows['kitchen-north'] if r['kind'] == 'front' and r['b'][5] - r['b'][2] < 0.5): fails.append('a drawer has a hinge')
-    flaps = [r for r in rows['kitchen-west'] if r['kind'] == 'front' and r.get('hinge') == 'top']
-    if len(flaps) != 1: fails.append(f'kitchen-west: {len(flaps)} fronts hinged at the top, not the microwave flap alone')
+    west = json.loads(json.dumps(next(s for s in G.load_specs() if s['run'] == 'kitchen-west')))
+    west['modules'][2]['units'][3]['face'] = 'flap'
+    flaps = [p for p in G.PARTS['tiered'](west, G.reference_ceiling(west))[0] if p['kind'] == 'front' and p.get('hinge') == 'top']
+    if len(flaps) != 1: fails.append(f'kitchen-west: {len(flaps)} fronts hinged at the top, not the one flap')
     spec = next(s for s in G.load_specs() if s['run'] == 'kitchen-north')
     wrong = json.loads(json.dumps(spec))
     wrong['modules'][3]['units'][0]['hinge'] = 'left'
@@ -489,11 +491,13 @@ def kitchen_upper_failures():
             clash = [(a, b) for i, a in enumerate(boxes) for b in boxes[i + 1:] if all(min(a[j + 3], b[j + 3]) - max(a[j], b[j]) > 1e-4 for j in range(3))]
             if clash: fails.append(f"{run} {label}: carcasses overlap, e.g. {clash[0][0]} and {clash[0][1]}")
             if not near(max(s['b'][4] for s in strips), 7.695): fails.append(f"{run} {label}: the strip stops at y {max(s['b'][4] for s in strips):.3f}, not at the north wall")
-            dropped = [f for f in fronts if floor + 1.0 < f['b'][2] < floor + 1.43]
-            if not dropped or any(not near(f['b'][2], floor + 1.395) for f in dropped):
-                fails.append(f"{run} {label}: the lowest wall-unit doors start at {sorted({round(f['b'][2], 4) for f in dropped})}, not 1.395")
-            carcasses = [c for c in rr if c['kind'] == 'carcass' and floor + 1.0 < c['b'][2] < floor + 1.45]
-            if not carcasses or any(not near(c['b'][2], floor + 1.42) for c in carcasses): fails.append(f"{run} {label}: the wall-unit carcasses start at {sorted({round(c['b'][2], 4) for c in carcasses})}, not 1.42")
+            # Mike, 12 Dec: the west's cupboards over the counter have no finger pull: their doors start at 1 500, as the carcass
+            door_at, carcass_at = (1.395, 1.42) if 'finger_pull' in spec else (1.5 + G.GAP / 2, 1.5)
+            dropped = [f for f in fronts if floor + 1.0 < f['b'][2] < floor + 1.51 and f['b'][5] > floor + 1.9]
+            if not dropped or any(not near(f['b'][2], floor + door_at) for f in dropped):
+                fails.append(f"{run} {label}: the lowest wall-unit doors start at {sorted({round(f['b'][2], 4) for f in dropped})}, not {door_at}")
+            carcasses = [c for c in rr if c['kind'] == 'carcass' and floor + 1.0 < c['b'][2] < floor + 1.51]
+            if not carcasses or any(not near(c['b'][2], floor + carcass_at) for c in carcasses): fails.append(f"{run} {label}: the wall-unit carcasses start at {sorted({round(c['b'][2], 4) for c in carcasses})}, not {carcass_at}")
             flush = [f for f in fronts if floor + 1.43 < f['b'][2] < floor + 1.7]
             if any(not any(near(f['b'][2], floor + v + G.GAP / 2) for v in (1.5, 1.56)) for f in flush):
                 fails.append(f"{run} {label}: a door with a front or appliance under it hangs below its joint: {sorted({round(f['b'][2], 4) for f in flush})}")
@@ -542,18 +546,18 @@ def handle_rail_failures():
             zs = sorted({(round(c['b'][2] - floor, 4), round(c['b'][5] - floor, 4)) for c in carcass if c['b'][k] <= mid <= c['b'][k + 3]})
             if not zs or zs[0][0] != 0.1 or zs[-1][1] != 0.9 or any(p[1] < q[0] for p, q in zip(zs, zs[1:])):
                 fails.append(f'{run}: the carcass behind the front at {f["b"][:3]} is {zs}, not unbroken from 100 to 900')
-    want = {('kitchen-west', 6.1015): [(0.1015, 0.47, 370), (0.5, 0.87, 370)], ('kitchen-west', 6.5515): [(0.1015, 0.87, 770)],
+    want = {('kitchen-west', 6.4515): [(0.1015, 0.47, 370), (0.5, 0.87, 370)], ('kitchen-east', 6.6015): [(0.1015, 0.87, 770)],
             ('kitchen-north', 1.8115): [(0.1015, 0.47, 370), (0.5, 0.87, 370)], ('kitchen-east', 5.7015): [(0.1015, 0.47, 370), (0.5, 0.87, 370)],
-            ('kitchen-west', 5.5015): [(0.1015, 0.47, 370), (0.5, 0.87, 370)]}
+            ('kitchen-west', 5.8515): [(0.1015, 0.47, 370), (0.5, 0.87, 370)]}
     for (run, at), sizes in want.items():
         k = 0 if run == 'kitchen-north' else 1
         stack = sorted((f for f in rows[run] if f['kind'] == 'front' and near(f['b'][k], at) and f['b'][5] < 0.95), key=lambda f: f['b'][2])
         got = [(round(f['b'][2], 4), round(f['b'][5], 4), round((f['b'][5] - f['b'][2]) * 1000 + 1.5 * (2 - len(f.get('no_gap', ()))))) for f in stack]
         if got != sizes: fails.append(f'{run} fronts at {at}: {got}, not {sizes}')
-    oven = next(r for r in rows['kitchen-west'] if r['kind'] == 'opening' and near(r['b'][1], 5.5))
+    oven = next(r for r in rows['kitchen-west'] if r['kind'] == 'opening' and near(r['b'][1], 5.85))
     lid = [w for w in rows['kitchen-west'] if w['kind'] == 'shadow' and w['m'] == 'Matt Black' and near(w['b'][5], oven['b'][2]) and near(w['b'][5] - w['b'][2], 0.002) and w['b'][1] <= oven['b'][1] + 1e-6 and w['b'][4] >= oven['b'][4] - 1e-6]
     if not lid: fails.append('kitchen-west: the top channel under the oven is open to the oven, not lined over')
-    side = [p for p in rows['kitchen-west'] if p['kind'] == 'panel' and near(p['b'][4], 6.1)]
+    side = [p for p in rows['kitchen-west'] if p['kind'] == 'panel' and near(p['b'][4], 6.45)]
     for a, b in ((0.47, 0.5), (0.87, 0.9)):
         if any(p['b'][2] < b - 1e-6 and p['b'][5] > a + 1e-6 and p['b'][3] > 1.8 - 0.046 + 1e-6 for p in side): fails.append(f'kitchen-west: the oven tower\'s side panel crosses the channel at {a} to {b}')
     if any('no_gap' in f and f['b'][5] > 0.95 and 'finger_pull' not in f for run in rows if run.startswith('kitchen') for f in rows[run] if f['kind'] == 'front' and f.get('face') != 'fixed'):
@@ -570,7 +574,7 @@ def handle_rail_failures():
             if not near(a, b): fails.append(f'the top channels do not meet at the {where}: {a} and {b}')
     else: fails.append(f'no top channel on {[r for r, v in top_wall.items() if not v]}')
     west = [w for w in walls('kitchen-west') if near(w['shadow_gap'][1], 0.9)]
-    if not west or not near(min(w['b'][1] for w in west), 5.5): fails.append(f"kitchen-west: the top channel starts at {min((w['b'][1] for w in west), default=None)}, not at the tall unit beside the oven tower, 5.5")
+    if not west or not near(min(w['b'][1] for w in west), 5.85): fails.append(f"kitchen-west: the top channel starts at {min((w['b'][1] for w in west), default=None)}, not at the tall cupboard beside the oven tower, 5.85")
     east = [w for w in walls('kitchen-east') if near(w['shadow_gap'][1], 0.9)]
     if min(w['b'][1] for w in east) < 5.05 - 1e-6: fails.append('kitchen-east: the top channel runs past the tall unit')
     for run in ('kitchen-north',):
@@ -650,6 +654,25 @@ def handle_rail_failures():
         within = lambda b, c: all(c[i] - 1e-6 <= b[i] and b[i + 3] <= c[i + 3] + 1e-6 for i in range(3))
         block = [b for b, _ in pieces['panels'] if any(within(b, c) for c in behind) and min(b[3] - b[0], b[4] - b[1]) > RF.BOARD + 1e-6]
         if block: fails.append(f'{run}: {len(block)} solid carcass blocks behind a channel, e.g. {[round(v, 3) for v in block[0]]}')
+    return fails
+
+
+def west_top_row_failures():
+    """Mike, 12 Dec: on the west wall the west top line, 2 100, is the top line of the whole run: every door of the top row starts
+    on it, in oak veneer, and the vent panel under the fridge's cupboard stays in the white of the fronts."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import joinery_rows as G
+    rows = G.generate()[0]['kitchen-west']
+    fails = []
+    fronts = [r for r in rows if r['kind'] == 'front']
+    top = [f for f in fronts if not any(g is not f and g['b'][2] >= f['b'][5] - 1e-6 and min(g['b'][4], f['b'][4]) - max(g['b'][1], f['b'][1]) > 0.01 for g in fronts)]
+    if abs(sum(f['b'][4] - f['b'][1] for f in top) - (7.65 - 4.05)) > 0.05: fails.append(f"kitchen-west: the top row covers {sum(f['b'][4] - f['b'][1] for f in top):.3f} of the run")
+    low = [f['b'][:3] for f in top if abs(f['b'][2] - (2.1 + G.GAP / 2)) > 1e-4]
+    if low: fails.append(f'kitchen-west: top-row doors not on the west top line, 2 100: {low}')
+    pale = [f['b'][:3] for f in top if f['m'] != 'Oak']
+    if pale: fails.append(f'kitchen-west: top-row doors not oak: {pale}')
+    panel = [f for f in fronts if f.get('face') == 'fixed']
+    if [f['m'] for f in panel] != ['Matt White Joinery']: fails.append(f"kitchen-west: the vent panel is {[f['m'] for f in panel]}, not matt white")
     return fails
 
 
@@ -792,7 +815,7 @@ def vent_panel_failures():
             out.append(f"{label}: the lower gap is {[(r['b'], r['m']) for r in lower]}, not open and lined black on the panel's bottom edge")
         if not near(above, 2.1): out.append(f'{label}: the cupboard over the panel starts at {above}, not the west top line, 2.1')
         if not doors or not near(p['b'][3], max(d['b'][3] for d in doors)) or not near(p['b'][0], min(d['b'][0] for d in doors)): out.append(f'{label}: the panel is not flush with the doors over it')
-        if not near(p['b'][1], 4.0015) or not near(p['b'][4], 4.8985): out.append(f"{label}: the panel spans {p['b'][1]} to {p['b'][4]}, not the housing's width")
+        if not doors or not near(p['b'][1], min(d['b'][1] for d in doors)) or not near(p['b'][4], max(d['b'][4] for d in doors)): out.append(f"{label}: the panel spans {p['b'][1]} to {p['b'][4]}, not the housing's width, as the doors over it")
         if p['m'] != 'Matt White Joinery': out.append(f"{label}: the panel is {p['m']}")
         skin = lambda r: r['m'] == 'Matt Black' and min(r['b'][i + 3] - r['b'][i] for i in range(3)) < 0.0021
         space = G.rows_from(spec_of[label], [dict(kind='space', name='space', finish='shadow', **p_part[label]['space_behind'])])[0]['b']
@@ -1052,6 +1075,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'inner drawers: {e}' for e in inner_drawer_failures()]
         fails += [f'drawer boxes: {e}' for e in drawer_box_failures()]
         fails += [f'merged cupboards: {e}' for e in merged_cupboard_failures()]
+        fails += [f'west top row: {e}' for e in west_top_row_failures()]
         fails += [f'carcass finish: {e}' for e in carcass_finish_failures()]
         fails += [f'covered end: {e}' for e in covered_end_failures()]
         fails += [f'free end: {e}' for e in free_end_failures()]

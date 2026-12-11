@@ -7,7 +7,7 @@
  "front_line": {
   "from": [
    1800,
-   4000
+   4050
   ],
   "to": [
    1800,
@@ -41,30 +41,26 @@
      "face": "doors",
      "bottom": "west top",
      "top": "door top",
+     "finish": "oak veneer",
      "fronts": 2
     }
    ]
   },
   {
-   "width": 600,
+   "width": 900,
    "units": [
     {
      "face": "doors",
      "bottom": "plinth",
-     "top": "tower joint",
-     "hinge": "left"
-    },
-    {
-     "face": "flap",
-     "appliance": "microwave",
-     "bottom": "tower joint",
-     "top": "wall top",
-     "lining": "oak veneer"
+     "top": "west top",
+     "fronts": 2
     },
     {
      "face": "doors",
-     "bottom": "wall top",
-     "top": "door top"
+     "bottom": "west top",
+     "top": "door top",
+     "finish": "oak veneer",
+     "fronts": 2
     }
    ]
   },
@@ -90,12 +86,13 @@
     {
      "face": "doors",
      "bottom": "tower joint",
-     "top": "wall top"
+     "top": "west top"
     },
     {
      "face": "doors",
-     "bottom": "wall top",
-     "top": "door top"
+     "bottom": "west top",
+     "top": "door top",
+     "finish": "oak veneer"
     }
    ],
    "side_panels": [
@@ -103,7 +100,7 @@
    ]
   },
   {
-   "width": 450,
+   "width": 600,
    "units": [
     {
      "face": "drawers",
@@ -117,45 +114,17 @@
     },
     {
      "face": "doors",
-     "bottom": "wall underside",
-     "top": "wall top",
-     "depth": 330,
+     "bottom": "tower joint",
+     "top": "west top",
      "finish": "oak veneer",
      "object": "V4 Kitchen Wall Units"
     },
     {
      "face": "doors",
-     "bottom": "wall top",
+     "bottom": "west top",
      "top": "door top",
-     "object": "V4 Kitchen Wall Units",
-     "depth": 330,
-     "finish": "oak veneer"
-    }
-   ]
-  },
-  {
-   "width": 500,
-   "units": [
-    {
-     "face": "doors",
-     "bottom": "plinth",
-     "top": "base top"
-    },
-    {
-     "face": "doors",
-     "bottom": "wall underside",
-     "top": "wall top",
-     "depth": 330,
      "finish": "oak veneer",
      "object": "V4 Kitchen Wall Units"
-    },
-    {
-     "face": "doors",
-     "bottom": "wall top",
-     "top": "door top",
-     "object": "V4 Kitchen Wall Units",
-     "depth": 330,
-     "finish": "oak veneer"
     }
    ]
   }
@@ -185,8 +154,13 @@
  "exceptions": [
   {
    "rule": "door swing",
-   "reason": "Mike, 10 Dec 2026: the tall door beside the fridge space hinges south, so it opens clear of the oven",
-   "where": "at 901.5 along the run"
+   "where": "at 901.5 along the run",
+   "reason": "Mike, 12 Dec 2026: the tall cupboard pair opens outward from its centre, so its south door hinges beside the fridge-freezer space"
+  },
+  {
+   "rule": "door swing",
+   "where": "at 1351.5 along the run",
+   "reason": "Mike, 12 Dec 2026: the tall cupboard pair opens outward from its centre, so its north door hinges beside the oven"
   }
  ],
  "pending": [
@@ -197,11 +171,22 @@
   {
    "item": "opening method above the rail",
    "reason": "tall units and the cupboards above the base units have no rail: push-to-open, edge grip or a vertical channel?"
+  },
+  {
+   "item": "tall cupboard doors",
+   "reason": "the 900 tall cupboard pair (two 450 doors, 100 to 2 100) opens outward from its centre: its south door (at 901.5 along the run) hinges beside the fridge-freezer space, its north door (at 1 351.5) beside the oven. Accept, or hinge both one way?"
+  },
+  {
+   "item": "west corner",
+   "reason": "the base corner square (600 x 600, plinth to 900) past the counter unit's drawers, behind the north run's end unit, is closed: reach it from the north run's end unit, or leave it closed?"
+  },
+  {
+   "item": "run start",
+   "reason": "the west run starts at 4 050, 50 north of the mudroom line (4 000): confirm the 50, or widen the end panel to close it"
   }
  ],
  "uppers_to_wall": {
   "width": 600,
   "fronts": 2
- },
- "finger_pull": 25
+ }
 }

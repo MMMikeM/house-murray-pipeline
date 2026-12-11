@@ -47,7 +47,7 @@
  "sheets": [
   {
    "id": "kitchen-west",
-   "title": "Kitchen: west run with fridge housing, microwave and oven towers",
+   "title": "Kitchen: west run with fridge housing, tall cupboards and oven tower",
    "runs": [
     "kitchen-west"
    ],
@@ -63,31 +63,26 @@
    },
    "storey": "GF",
    "notes": [
-    "Above the white doors a strip set back 20, wall colour, to suit, by the joiner or the builder; over it, where the soffit is higher, a plasterboard bulkhead by others.",
-    "Oak wall units 330 deep, up to the door top and on to the north wall, under an oak fascia set back 20. The lowest doors hang 25 below the carcass as a finger pull: door bottom 1 395.",
+    "Over the oak top row an oak fascia set back 20, to suit, by the joiner or the builder; over it, where the soffit is higher, a plasterboard bulkhead by others.",
+    "Oak veneer: the top row of doors, 2 100 to the door top, and the cupboards over the counter unit, full depth and flush with the tall units, from 1 500, on to the north wall: one 1 200 cupboard, two 600 doors per tier. Matt white lacquer elsewhere, the vent panel included.",
     "Fridge-freezer space, 880 clear: model to be confirmed, proud of the fronts by design. Vent panel over it: section B.",
-    "Microwave in an oak-lined niche behind a lift-up flap.",
     "Grey opening = built-in oven niche, 900 to 1 500.",
+    "Splash zone over the counter, 900 to 1 500: by others.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [
     [
-     0.46,
+     0.45,
      1.0,
      "FRIDGE-FREEZER\nspace, 880 clear"
     ],
     [
+     2.1,
      1.2,
-     1.72,
-     "MICROWAVE\nbehind lift-up flap"
-    ],
-    [
-     1.8,
-     1.16,
      "OVEN"
     ],
     [
-     3.395,
+     3.345,
      0.5,
      "north run\nsee {kitchen-north}"
     ]
@@ -95,7 +90,7 @@
    "closure_above": true,
    "plan_labels": [
     [
-     0.46,
+     0.45,
      0.3,
      "fridge-freezer"
     ]
@@ -106,7 +101,7 @@
      "title": "SECTION A: base unit",
      "run": "kitchen-west",
      "axis": "y",
-     "at": 6.325,
+     "at": 6.75,
      "z": [
       0,
       0.95
@@ -151,7 +146,7 @@
      "title": "SECTION B: vent panel over the fridge",
      "run": "kitchen-west",
      "axis": "y",
-     "at": 4.029,
+     "at": 4.079,
      "z": [
       1.86,
       2.2
