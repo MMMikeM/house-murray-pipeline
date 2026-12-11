@@ -30,17 +30,13 @@
     {
      "face": "drawers",
      "bottom": "plinth",
-     "top": "three drawers, lower"
+     "top": "two drawers"
     },
     {
      "face": "drawers",
-     "bottom": "three drawers, lower",
-     "top": "three drawers, upper"
-    },
-    {
-     "face": "drawers",
-     "bottom": "three drawers, upper",
-     "top": "base top"
+     "bottom": "two drawers",
+     "top": "base top",
+     "inner_drawer": true
     }
    ]
   },
@@ -50,17 +46,13 @@
     {
      "face": "drawers",
      "bottom": "plinth",
-     "top": "three drawers, lower"
+     "top": "two drawers"
     },
     {
      "face": "drawers",
-     "bottom": "three drawers, lower",
-     "top": "three drawers, upper"
-    },
-    {
-     "face": "drawers",
-     "bottom": "three drawers, upper",
-     "top": "base top"
+     "bottom": "two drawers",
+     "top": "base top",
+     "inner_drawer": true
     }
    ]
   },
@@ -70,17 +62,13 @@
     {
      "face": "drawers",
      "bottom": "plinth",
-     "top": "three drawers, lower"
+     "top": "two drawers"
     },
     {
      "face": "drawers",
-     "bottom": "three drawers, lower",
-     "top": "three drawers, upper"
-    },
-    {
-     "face": "drawers",
-     "bottom": "three drawers, upper",
-     "top": "base top"
+     "bottom": "two drawers",
+     "top": "base top",
+     "inner_drawer": true
     }
    ]
   }
@@ -102,18 +90,13 @@
    "rule": "nominal size",
    "reason": "Mike, 10 Dec 2026: three equal modules between the waterfall ends, 1 932 between them",
    "where": "nominal size of 644.0"
-  },
-  {
-   "rule": "drawer box",
-   "where": "under the F box's 285",
-   "reason": "pending Mike, 11 Dec 2026: with the handleless rail's 30 channels the three-drawer unit's lower fronts are 278.5 and 280, under the Legrabox F's 285; the layout is unchanged in this task"
   }
  ],
  "back_panel": "oak veneer",
  "pending": [
   {
-   "item": "three-drawer units under the rail",
-   "reason": "fronts 280, 280 and 150 nominal; the lower two miss the Legrabox F box (285): move the three-drawer lines, take a lower box, or use two drawers"
+   "item": "inner drawers",
+   "reason": "each upper drawer with an inner drawer behind it takes a Legrabox M inner drawer (placeholder in specs/hardware/legrabox.json) over a C box: confirm the inner drawer range with the joiner"
   }
  ]
 }

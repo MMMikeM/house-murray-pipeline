@@ -38,10 +38,10 @@
   "b": [
    1.781,
    4.0015,
-   1.918,
+   1.923,
    1.8,
    4.8985,
-   2.08
+   2.075
   ],
   "no_gap": [
    "bottom",
@@ -58,18 +58,18 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Fronts",
-  "m": "Gap Shadow",
+  "m": "Matt Black",
   "b": [
    1.781,
    4.0015,
-   1.898,
-   1.783,
+   1.921,
+   1.8,
    4.8985,
-   1.918
+   1.923
   ],
   "shadow_gap": [
    1.898,
-   1.918
+   1.923
   ]
  },
  {
@@ -77,7 +77,7 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Fronts",
-  "m": "Black Glass",
+  "m": "Matt Black",
   "b": [
    1.62,
    4.0015,
@@ -87,7 +87,7 @@
    2.1
   ],
   "shadow_gap": [
-   2.08,
+   2.075,
    2.1
   ]
  },
@@ -96,17 +96,17 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Fronts",
-  "m": "Black Glass",
+  "m": "Matt Black",
   "b": [
    1.781,
    4.0015,
-   2.08,
+   2.075,
    1.8,
    4.8985,
-   2.082
+   2.077
   ],
   "shadow_gap": [
-   2.08,
+   2.075,
    2.1
   ]
  },
@@ -115,14 +115,14 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Fronts",
-  "m": "Black Glass",
+  "m": "Matt Black",
   "b": [
    1.779,
    4.0015,
-   1.918,
+   1.923,
    1.781,
    4.8985,
-   2.08
+   2.075
   ]
  },
  {
@@ -134,10 +134,10 @@
   "b": [
    1.739,
    4.02,
-   1.918,
+   1.923,
    1.779,
    4.038,
-   2.08
+   2.075
   ]
  },
  {
@@ -149,10 +149,10 @@
   "b": [
    1.739,
    4.882,
-   1.918,
+   1.923,
    1.779,
    4.9,
-   2.08
+   2.075
   ]
  },
  {
@@ -397,7 +397,10 @@
    0.1015,
    1.8,
    6.0985,
-   0.4985
+   0.47
+  ],
+  "no_gap": [
+   "top"
   ],
   "face": "drawers",
   "out": [
@@ -417,6 +420,21 @@
    0.1,
    1.781,
    6.08,
+   0.47
+  ]
+ },
+ {
+  "run": "kitchen-west",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   1.2,
+   5.5,
+   0.47,
+   1.773,
+   6.08,
    0.5
   ]
  },
@@ -429,10 +447,14 @@
   "b": [
    1.781,
    5.5015,
-   0.5015,
+   0.5,
    1.8,
    6.0985,
-   0.8985
+   0.87
+  ],
+  "no_gap": [
+   "bottom",
+   "top"
   ],
   "face": "drawers",
   "out": [
@@ -451,6 +473,21 @@
    5.5,
    0.5,
    1.781,
+   6.08,
+   0.87
+  ]
+ },
+ {
+  "run": "kitchen-west",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   1.2,
+   5.5,
+   0.87,
+   1.773,
    6.08,
    0.9
   ]
@@ -554,6 +591,70 @@
    1.2,
    6.08,
    0.1,
+   1.781,
+   6.1,
+   0.47
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-west",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Carcass",
+  "m": "Matt White Joinery",
+  "b": [
+   1.2,
+   6.08,
+   0.47,
+   1.773,
+   6.1,
+   0.5
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-west",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Carcass",
+  "m": "Matt White Joinery",
+  "b": [
+   1.2,
+   6.08,
+   0.5,
+   1.781,
+   6.1,
+   0.87
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-west",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Carcass",
+  "m": "Matt White Joinery",
+  "b": [
+   1.2,
+   6.08,
+   0.87,
+   1.773,
+   6.1,
+   0.9
+  ],
+  "height": "to suit"
+ },
+ {
+  "run": "kitchen-west",
+  "room": "Kitchen",
+  "kind": "panel",
+  "o": "V4 Kitchen Carcass",
+  "m": "Matt White Joinery",
+  "b": [
+   1.2,
+   6.08,
+   0.9,
    1.781,
    6.1,
    2.8
@@ -1007,10 +1108,10 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Carcass",
-  "m": "Black Glass",
+  "m": "Matt Black",
   "b": [
    1.773,
-   6.1,
+   5.5,
    0.47,
    1.775,
    6.55,
@@ -1026,10 +1127,10 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Carcass",
-  "m": "Black Glass",
+  "m": "Matt Black",
   "b": [
    1.775,
-   6.1,
+   5.5,
    0.47,
    1.781,
    6.55,
@@ -1045,10 +1146,10 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Carcass",
-  "m": "Black Glass",
+  "m": "Matt Black",
   "b": [
    1.775,
-   6.1,
+   5.5,
    0.498,
    1.781,
    6.55,
@@ -1064,10 +1165,10 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Carcass",
-  "m": "Black Glass",
+  "m": "Matt Black",
   "b": [
    1.773,
-   6.1,
+   5.5,
    0.87,
    1.775,
    7.122,
@@ -1083,14 +1184,33 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Carcass",
-  "m": "Black Glass",
+  "m": "Matt Black",
   "b": [
    1.775,
-   6.1,
+   5.5,
    0.87,
    1.781,
    7.122,
    0.872
+  ],
+  "shadow_gap": [
+   0.87,
+   0.9
+  ]
+ },
+ {
+  "run": "kitchen-west",
+  "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Carcass",
+  "m": "Matt Black",
+  "b": [
+   1.775,
+   5.5,
+   0.898,
+   1.781,
+   6.1,
+   0.9
   ],
   "shadow_gap": [
    0.87,

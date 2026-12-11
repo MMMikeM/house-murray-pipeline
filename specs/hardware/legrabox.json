@@ -7,5 +7,7 @@
   "C": 221,
   "F": 285
  },
- "lower_drawer_box": "F"
+ "lower_drawer_box": "F",
+ "inner_drawer_box": "M",
+ "inner_drawer_note": "placeholder: the inner drawer behind an upper front takes the M box, at the top of the space behind the front; confirm with the joiner"
 }

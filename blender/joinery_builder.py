@@ -33,7 +33,8 @@ drawer front. build(..., open={...}) opens fronts for a render: doors 90 degrees
 every other front is closed. A rebuild replaces only meshes, so every object keeps the collections it was put in; a
 new one goes into '<Room> - Joinery' (made under '<Room>' if missing) and into 'Joinery (generated)', an index. The view
 layer's exclude flags are never touched. A material tagged with a finish role (finish_role) in the run's collections takes
-the place of the render material it stands for, so a rebuild keeps the room's look. Ceilings are set to absolute heights,
+the place of the render material it stands for, so a rebuild keeps the room's look. A material the joinery needs that the file
+lacks (joinery_rows.MADE_MATERIALS: the matt black) is made. Ceilings are set to absolute heights,
 so a second call with the same argument changes nothing. Replacing the hand-made meshes of a run stays a separate step
 (TASK_joinery_generator.md, plan step 5).
 """
@@ -289,6 +290,18 @@ def run_report(run, zone, height, source, door_top, floor, rows, found, toleranc
     return lines
 
 
+def make_missing_materials(made):
+    """Makes each material of made ({name: {base_color, roughness}}) the file lacks. One already there is left as it is: it may
+    have been tuned for the room's look."""
+    for name, s in made.items():
+        if bpy.data.materials.get(name): continue
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        b = m.node_tree.nodes.get('Principled BSDF')
+        b.inputs['Base Color'].default_value = (*s['base_color'], 1)
+        b.inputs['Roughness'].default_value = s['roughness']
+
+
 def use_repo(repo):
     """Put the repo's sheets, generators and blender folders first on the path, and forget any module of theirs that Blender
     still holds from another checkout: a levels.py without SOFFIT, imported from an older checkout, broke the first build."""
@@ -308,6 +321,7 @@ def build(repo, default=None, zones=None, open=None):
     flap, or millimetres for a drawer}; a front's own entry wins over its run's. Every front not named is closed."""
     use_repo(repo)
     import joinery_rows, to_suit, model_assumptions as M
+    make_missing_materials(joinery_rows.MADE_MATERIALS)
     from levels import SOFFIT
     zone_ceilings = M.ceilings(default, zones, M.render_ceilings())
     report = set_ceilings(zone_ceilings, M.ZONES, joinery_rows.FINISHED_FLOOR)

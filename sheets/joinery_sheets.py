@@ -27,7 +27,7 @@ GAP_MM = 3
 COL = {
     'Matt White Joinery': '#ffffff', 'White Matt Carcass': '#f3f3f1', 'Render White': '#ececec',
     'Oak': '#dcbd8f', 'Oak Furniture HQ': '#dcbd8f',
-    'Gap Shadow': '#8c8c8c', 'Black Glass': '#2b2b2b',
+    'Gap Shadow': '#8c8c8c', 'Black Glass': '#2b2b2b', 'Matt Black': '#2b2b2b',
     'Appliance Steel': '#a9adb1', 'Brushed Steel': '#a9adb1', 'Black Steel': '#2b2b2b',
     'Mirror': '#cfe4ee', 'Glass': '#e4f0f4',
     'LED Diffuser Opal': '#ffe9a6', 'LED Diffuser Opal Low': '#ffe9a6', 'LED Strip Opal': '#ffe9a6', 'KL Ceiling Matte': '#ececec',
@@ -48,6 +48,8 @@ LOOKING = {'N': (0, 1), 'S': (0, -1), 'W': (-1, 0), 'E': (1, 0)}
 SHADOW_LINING = '#2b2b2b'
 HINGE_MARK = dict(color='#666', lw=0.5, ls=(0, (3, 2)))
 HINGE_KEY = 'Hinge side: the dashed lines meet\non the hinge side'
+INNER_DRAWER = dict(fc='none', ec='#1b4f9c', lw=0.7, ls=(0, (5, 2)))
+INNER_INSET = 0.03       # the inner drawer drawn inside its front's outline, clear of the edges
 
 
 def clip_to(xmin=-99, xmax=99, ymin=-99, ymax=99, zmin=-99, zmax=99):
@@ -216,7 +218,8 @@ def sheet(pdf, outdir, sh, rows):
         h0, h1 = ph(b)
         d0, d1 = pd_(b)
         R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit', own=x['run'] in sh['runs'],
-                      strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh), no_gap=x.get('no_gap', ()), shadow_gap=x.get('shadow_gap')))
+                      strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh), no_gap=x.get('no_gap', ()), shadow_gap=x.get('shadow_gap'),
+                      inner=list(x['inner_drawer']['z']) if 'inner_drawer' in x else None))
     floor = FINISHED_FLOOR[sh['storey']]
     zmin = min(r['v0'] for r in R)
     z0 = sh.get('finished_floor', zmin if sh['storey'] == 'GF' and abs(zmin - floor) < 0.02 else floor)
@@ -224,6 +227,7 @@ def sheet(pdf, outdir, sh, rows):
         r['v0'] -= z0
         r['v1'] -= z0
         if r['shadow_gap']: r['shadow_gap'] = [v - z0 for v in r['shadow_gap']]
+        if r['inner']: r['inner'] = [v - z0 for v in r['inner']]
     R = [r for r in R if r['v0'] < TOP_LINE - 1e-6]
     # Overall height: the top of what is designed. A part marked to suit, or a row that reaches the line, goes on up to the line.
     up_to_line = [r for r in R if r['to_suit'] or r['v1'] >= TOP_LINE - 1e-6]
@@ -297,6 +301,11 @@ def sheet(pdf, outdir, sh, rows):
     hinged = [r for r in fronts if r['hinge']]
     for r in hinged:
         hinge_mark(ax, r)
+    inner = [r for r in fronts if r['inner']]
+    for r in inner:
+        a, b = r['inner']
+        ax.add_patch(Rectangle((r['h0'] + INNER_INSET, a), r['h1'] - r['h0'] - 2 * INNER_INSET, b - a - INNER_INSET / 2, **INNER_DRAWER))
+        ax.text((r['h0'] + r['h1']) / 2, (a + b - INNER_INSET / 2) / 2, 'inner drawer', ha='center', va='center', fontsize=5.5, color=INNER_DRAWER['ec'])
     gap_heights = {}        # each shadow gap height, dimensioned once, at the left end of the first gap of that height
     for r in R:
         if r['own'] and r['shadow_gap'] and r['v1'] > 0:
@@ -390,7 +399,7 @@ def sheet(pdf, outdir, sh, rows):
     wrapped = [textwrap.fill('- ' + with_sheet_numbers(n), 44, subsequent_indent='  ') for n in notes]
     used = {COL.get(r['m']) for r in R}
     lined = any(r['shadow_gap'] and COL.get(r['m']) == SHADOW_LINING for r in R)
-    keys = sum(c in used for c, _ in LEGEND) + bool(hinged) + lined
+    keys = sum(c in used for c, _ in LEGEND) + bool(hinged) + lined + bool(inner)
     notes_height = lambda line, gap: sum(line * (t.count('\n') + 1) + gap for t in wrapped)
     # Long notes would push the key into the fixed text below it (top at 0.2); only then are the notes set closer.
     fits = lambda line, gap: 0.75 - notes_height(line, gap) - 0.035 - 0.03 * keys >= 0.215
@@ -418,6 +427,10 @@ def sheet(pdf, outdir, sh, rows):
         for c in ((0.06, y - 0.018), (0.06, y)):
             tb.plot([c[0], 0.15], [c[1], y - 0.009], **HINGE_MARK)
         tb.text(0.19, y - 0.009, HINGE_KEY + ('; a flap opens up' if any(r['hinge'] == 'top' for r in hinged) else ''), fontsize=7, va='center')
+        y -= 0.03
+    if inner:
+        tb.add_patch(Rectangle((0.06, y - 0.018), 0.09, 0.018, **INNER_DRAWER))
+        tb.text(0.19, y - 0.009, 'Inner drawer behind the front', fontsize=7, va='center')
         y -= 0.03
     tb.text(0.06, 0.2, 'Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.', fontsize=7.2, va='top')
     tb.text(0.06, 0.085, 'Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.', fontsize=6.8, va='top', style='italic')

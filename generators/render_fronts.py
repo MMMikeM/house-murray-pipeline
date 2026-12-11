@@ -1,5 +1,6 @@
 """Render-only geometry for a run's rows: each front on its own, with its pivot and how it opens, carcasses as 18 mm panels
-with shelves behind doors, and drawer boxes behind drawer fronts. The drawings never read this; the Blender builder does.
+with shelves behind doors, and drawer boxes behind drawer fronts; an inner drawer behind a drawer front stays in the carcass when
+the front opens. The drawings never read this; the Blender builder does.
 
 Fronts are numbered in the run's row order, from 1: module by module from the left as you face the run, each module from the
 bottom up, the leaves of a unit from the left, and a back-bank front straight after its partner on the front."""
@@ -47,9 +48,9 @@ def boxed(box, **span):
     return b
 
 
-def carcass_panels(carcass, out, back=True):
-    """Sides, bottom, top and (unless back is False) back of a carcass box, each BOARD thick, open on the face toward out. A box
-    too small to hollow stays solid."""
+def carcass_panels(carcass, out, back=True, top=True):
+    """Sides, bottom, top (unless top is False) and back (unless back is False) of a carcass box, each BOARD thick, open on the
+    face toward out. A box too small to hollow stays solid."""
     b = carcass['b']
     k, sign = axis_of(out)
     al = 1 - k
@@ -57,7 +58,7 @@ def carcass_panels(carcass, out, back=True):
     a0, a1 = b[al] + BOARD, b[al + 3] - BOARD
     z0, z1 = b[2] + BOARD, b[5] - BOARD
     out_boxes = [boxed(b, **{f'i{al + 3}': b[al] + BOARD}), boxed(b, **{f'i{al}': b[al + 3] - BOARD}),
-                 boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i5': z0}), boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i2': z1})]
+                 boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i5': z0})] + ([boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i2': z1})] if top else [])
     if back:
         rear = {f'i{k}': b[k + 3] - BOARD} if sign < 0 else {f'i{k + 3}': b[k] + BOARD}
         out_boxes.append(boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i2': z0, 'i5': z1}, **rear))
@@ -79,13 +80,14 @@ def shelves(carcass, out):
     return out_boxes
 
 
-def drawer_box(front, carcass):
-    """An open box behind a drawer front: bottom, two sides, back and inner front, inside the carcass less the runners."""
+def drawer_box(front, carcass, z=None):
+    """An open box behind a drawer front: bottom, two sides, back and inner front, inside the carcass less the runners. z: its
+    bottom and top, where something else takes part of the front's height."""
     k, sign = axis_of(front['out'])
     al = 1 - k
     c, f = carcass['b'], front['b']
     a0, a1 = c[al] + BOARD + RUNNER, c[al + 3] - BOARD - RUNNER
-    z0, z1 = f[2] + DRAWER_GAP, max(f[2] + DRAWER_GAP + 0.06, f[5] - DRAWER_GAP)
+    z0, z1 = z or (f[2] + DRAWER_GAP, max(f[2] + DRAWER_GAP + 0.06, f[5] - DRAWER_GAP))
     near = face_at(c, k, sign)
     far = (c[k] + BOARD + DRAWER_GAP) if sign > 0 else (c[k + 3] - BOARD - DRAWER_GAP)
     d0, d1 = min(near, far), max(near, far)
@@ -148,11 +150,17 @@ def split(run, rows):
         mine = [f for f in fronts if behind(f, c)]
         out = mine[0]['out'] if mine else (fronts[0]['out'] if fronts else (0.0, -1.0))
         sink = any(f.get('fixture') == 'sink' for f in mine)
-        panels += [(b, c['m']) for b in carcass_panels(c, out, back=not sink)]
+        under_fixture = any(f.get('fixture') for f in mine)       # its hob or sink body comes down through the top
+        panels += [(b, c['m']) for b in carcass_panels(c, out, back=not sink, top=not under_fixture)]
         if not sink and any(f.get('hinge') in ('left', 'right') for f in mine):
             panels += [(b, c['m']) for b in shelves(c, out)]
     for n, f in enumerate(fronts, 1):
         under = next((c for c in carcasses if behind(f, c)), None)
-        box = [(b, under['m']) for b in drawer_box(f, under)] if f.get('face') == 'drawers' and under else []
+        inner = f.get('inner_drawer') if under else None
+        if inner:
+            iz0, iz1 = inner['z']
+            panels += [(b, under['m']) for b in drawer_box(f, under, (iz0, iz1 - DRAWER_GAP))]
+        outer = (f['b'][2] + DRAWER_GAP, inner['z'][0] - DRAWER_GAP) if inner else None
+        box = [(b, under['m']) for b in drawer_box(f, under, outer)] if f.get('face') == 'drawers' and under else []
         made.append({'name': f'{run} front {n}', 'row': f, 'pivot': pivot(f), 'drawer': box})
     return {'body': body, 'section': carcasses, 'panels': panels, 'fronts': made}
