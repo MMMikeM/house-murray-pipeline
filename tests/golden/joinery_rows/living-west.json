@@ -107,7 +107,7 @@
    1.0,
    0.0
   ],
-  "hinge": "left"
+  "hinge": "right"
  },
  {
   "run": "living-west",
@@ -144,7 +144,7 @@
    1.0,
    0.0
   ],
-  "hinge": "left"
+  "hinge": "right"
  },
  {
   "run": "living-west",
@@ -294,7 +294,7 @@
    1.0,
    0.0
   ],
-  "hinge": "left"
+  "hinge": "right"
  },
  {
   "run": "living-west",

@@ -225,7 +225,7 @@ def sheet(pdf, outdir, sh, rows):
         d0, d1 = pd_(b)
         R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit', own=x['run'] in sh['runs'],
                       strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh), no_gap=x.get('no_gap', ()), shadow_gap=x.get('shadow_gap'),
-                      inner=list(x['inner_drawer']['z']) if 'inner_drawer' in x else None, inner_box=x.get('inner_drawer'), box=x.get('box'),
+                      inner=list(x['inner_drawer']['z']) if 'inner_drawer' in x else None, inner_box=x.get('inner_drawer'), box=x.get('box'), merged=x.get('merged', False),
                       body=(x['fixture'], ph(x['fixture_body']), pd_(x['fixture_body'])) if 'fixture_body' in x and x['run'] in sh['runs'] else None))
     floor = FINISHED_FLOOR[sh['storey']]
     zmin = min(r['v0'] for r in R)
@@ -328,7 +328,10 @@ def sheet(pdf, outdir, sh, rows):
     # horizontal chain
     cf = [r for r in fronts if r['v0'] < 2.65 and COL.get(r['m']) in ('#ffffff', '#dcbd8f', '#f3f3f1', '#cfe4ee') and r['h1'] - r['h0'] >= 0.1 and r['v1'] - r['v0'] >= 0.3]
     if cf:
-        br = merge([v for r in cf for v in (r['h0'] - 0.0015, r['h1'] + 0.0015)] + [0, W], 0.012)   # module edges = middle of the 3 mm gaps
+        # A cupboard merged past a corner divides its doors evenly, off the modules below, so only its outer edges are marked.
+        merged = [r for r in cf if r['merged']]
+        outer = [min(r['h0'] for r in merged), max(r['h1'] for r in merged)] if merged else []
+        br = merge([v for r in cf if not r['merged'] for v in (r['h0'] - 0.0015, r['h1'] + 0.0015)] + [v + 0.0015 * (1 if i else -1) for i, v in enumerate(outer)] + [0, W], 0.012)   # module edges = middle of the 3 mm gaps
     else:
         br = sorted(set([0, W] + [round(v, 4) for r in R if r['h1'] - r['h0'] <= 0.03 and r['v1'] - r['v0'] >= 0.5 for v in (r['h0'], r['h1'])]))
     segs = [(a, b) for a, b in zip(br, br[1:]) if b - a >= 0.015]

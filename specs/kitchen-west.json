@@ -199,6 +199,9 @@
    "reason": "tall units and the cupboards above the base units have no rail: push-to-open, edge grip or a vertical channel?"
   }
  ],
- "uppers_to_wall": 600,
+ "uppers_to_wall": {
+  "width": 600,
+  "fronts": 2
+ },
  "finger_pull": 25
 }

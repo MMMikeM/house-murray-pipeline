@@ -491,8 +491,9 @@ def tiered_parts(spec, ceiling):
         return box_mark(size, boxes) | {'z': (z1 - boxes['least_front_height'][size] * MM, z1)}
 
     def build_units(m):
-        marks = ({'base_only': True} if base_only(m) else {}) | ({'beyond': True} if m.get('beyond') else {})
+        marks = ({'base_only': True} if base_only(m) else {}) | ({'merged': True} if m.get('beyond') else {})
         for unit, bottom, top in m['built']:
+            if id(unit) in m.get('given_away', ()): continue
             back, face = back_of(unit), unit['face']
             varies = {'varies': True} if unit['top'] == 'door top' else {}
             if face == 'open':
@@ -513,6 +514,7 @@ def tiered_parts(spec, ceiling):
                 given = hinges[k] if isinstance(hinges, list) else hinges
                 leaf = {'module': i_of[id(m)], 'leaf': k, 'leaves': count} | ({'hinge': given} if given else {}) | (({'fixture': m['fixture']} | ({'fixture_body': fixture_body(m)} if fixture_body(m) else {})) if under_fixture(m, unit) else {})
                 hang = {'finger_pull': m['hang'][id(unit)]} if id(unit) in m['hang'] else {}
+                if m.get('beyond') and (u[1] <= 1e-9 or u[0] >= length - 1e-9): hang['beyond'] = True
                 z0, z1, no_gap = front_z(m, unit, bottom, top)
                 assert not unit.get('inner_drawer') or face == 'drawers', 'an inner drawer goes behind a drawer front'
                 inner = {'inner_drawer': inner_drawer(z1)} if unit.get('inner_drawer') else {}
@@ -535,6 +537,24 @@ def tiered_parts(spec, ceiling):
                         for d in banks:
                             part('carcass', named('carcass', m, unit), unit.get('finish', finish['carcass']), (a, b), d, (zb, zt), **how, **varies, **in_room(m))
 
+    past = None
+    if 'uppers_to_wall' in spec:
+        # Mike: the wall units run on past the corner end to the wall behind the run round the corner, which has none, as one
+        # cupboard with the end module's wall units: one carcass at their depth and finish, its doors divided evenly
+        side = next(s for s in ('left', 'right') if ends[s] == 'corner')
+        assert blind_side == side, 'the wall behind the next run is found from the blind corner'
+        end_m = modules[-1] if side == 'right' else modules[0]
+        tier = upper_tier(end_m['built'])
+        given = spec['uppers_to_wall']
+        width = given['width'] * MM
+        units = [dict(u, fronts=given['fronts']) for u, _, _ in tier]
+        past = {k: v for k, v in end_m.items() if k not in ('fixture', 'side_panels')} | dict(
+            units=units, built=[(c, b, t) for c, (_, b, t) in zip(units, tier)], beyond=True, side=side, wall=length + blind if side == 'right' else -blind,
+            u0=end_m['u0'] if side == 'right' else end_m['u0'] - width, u1=end_m['u1'] + width if side == 'right' else end_m['u1'])
+        past['hang'] = {id(units[0]): pull} if pull and units[0]['face'] in HINGED_FACES else {}
+        past['channel'] = {}
+        end_m['given_away'] = {id(u) for u, _, _ in tier}
+        i_of[id(past)] = len(modules)
     for m in modules:
         build_units(m)
         for side in m.get('side_panels', ()):
@@ -544,21 +564,7 @@ def tiered_parts(spec, ceiling):
                 for a, b, deep in depth_pieces(*u):
                     part('panel', named('side_panel', m), finish['end_panel'], (a, b), (front_d, deep), z,
                          **({'varies': True} if m['units'][-1]['top'] == 'door top' else {}), **in_room(m))
-    past = None
-    if 'uppers_to_wall' in spec:
-        # Mike: the wall units run on past the corner end to the wall behind the run round the corner, which has none
-        side = next(s for s in ('left', 'right') if ends[s] == 'corner')
-        assert blind_side == side, 'the wall behind the next run is found from the blind corner'
-        end_m = modules[-1] if side == 'right' else modules[0]
-        tier = upper_tier(end_m['built'])
-        width = spec['uppers_to_wall'] * MM
-        units = [dict(u, hinge=side, fronts=1) for u, _, _ in tier]
-        past = {k: v for k, v in end_m.items() if k not in ('fixture', 'side_panels')} | dict(
-            units=units, built=[(c, b, t) for c, (_, b, t) in zip(units, tier)], beyond=True, side=side, wall=length + blind if side == 'right' else -blind,
-            u0=end_m['u1'] if side == 'right' else end_m['u0'] - width, u1=end_m['u1'] + width if side == 'right' else end_m['u0'])
-        past['hang'] = {id(units[0]): pull} if pull and units[0]['face'] in HINGED_FACES else {}
-        past['channel'] = {}
-        i_of[id(past)] = len(modules)
+    if past is not None:
         build_units(past)
         u = (past['u1'] + half, past['wall']) if side == 'right' else (past['wall'], past['u0'] - half)
         for z0, z1, back, unit in filler_tiers(past, past['built']):
@@ -596,7 +602,7 @@ def tiered_parts(spec, ceiling):
         order = ([past] if past is not None and past['side'] == 'left' else []) + modules + ([past] if past is not None and past['side'] == 'right' else [])
         spans = []
         for m in order:
-            if base_only(m): continue
+            if base_only(m) or m.get('given_away'): continue
             unit = m['built'][-1][0]
             spans.append((m, [m['u0'], m['u1'], m['top'], back_of(unit), unit.get('finish'), unit.get('finish', finish['fronts'])]))
         for side, k in (('left', 0), ('right', 1)):
@@ -610,7 +616,7 @@ def tiered_parts(spec, ceiling):
                 span[k] = u[1] if side == 'left' else u[0]
                 strip_return(part, spec, ceiling, u, depth_pieces(*u)[0][2], m['top'], span[3], span[4])
         strip_above(part, spec, ceiling, [span for _, span in spans])
-    hinge_fronts(parts, modules, ends, length)
+    hinge_fronts(parts, modules + ([past] if past is not None else []), ends, length)
     return parts, length
 
 
@@ -707,10 +713,11 @@ def beside_hinge(front, zones):
 
 def hinge_fronts(parts, modules, ends, length):
     """Each door's hinge side as seen from the front, unless the spec gives it: a pair in one module opens outward from its
-    centre; a single door hinges away from an opening, hob or sink beside it, else on the side nearer a wall, a corner or a
-    tall unit, else on the right. A tall unit rises past the door, unbroken, where the door's own module has a worktop gap.
-    Flaps hinge at the top."""
+    centre; two single doors side by side hinge as a pair (pair_neighbours); any other single door hinges away from an opening,
+    hob or sink beside it, else on the side nearer a wall, a corner or a tall unit, else on the right. A tall unit rises past the
+    door, unbroken, where the door's own module has a worktop gap. Flaps hinge at the top."""
     zones = keep_clear(parts)
+    pair_neighbours(parts)
 
     def unbroken(m):
         built = m['built']
@@ -723,7 +730,7 @@ def hinge_fronts(parts, modules, ends, length):
         z0, z1 = front['z']
         if unbroken(modules[front['module']]): return out
         for i, m in enumerate(modules):
-            if i == front['module'] or not unbroken(m): continue
+            if i == front['module'] or not unbroken(m) or m.get('beyond'): continue
             bottom, top = m['built'][0][1], m['built'][-1][2]
             if bottom <= z0 and top >= z1 and (bottom < z0 - 0.1 or top > z1 + 0.1): out += [m['u0'], m['u1']]
         return out
@@ -742,6 +749,22 @@ def hinge_fronts(parts, modules, ends, length):
         left = min((u0 - s for s in stops(f) if s <= u0 + BESIDE), default=None)
         right = min((s - u1 for s in stops(f) if s >= u1 - BESIDE), default=None)
         f['hinge'] = 'left' if left is not None and (right is None or left < right) else 'right'
+
+
+def pair_neighbours(parts):
+    """Mike: two single doors side by side, of one width, in one tier and plane, hinge as a pair, opening from where they meet,
+    unless the spec hinges either. Taken from the left; a door of a unit's own pair is not a single."""
+    near = lambda a, b: abs(a - b) < 1e-6
+    singles = sorted((f for f in parts if f['kind'] == 'front' and f.get('face') == 'doors' and f.get('leaves') == 1 and 'hinge' not in f
+                      and f.get('side') != 'back'), key=lambda f: f['u'][0])
+    paired = set()
+    for a in singles:
+        if id(a) in paired: continue
+        b = next((g for g in singles if id(g) not in paired and g is not a and near(g['u'][0] - a['u'][1], GAP) and near(g['z'][0], a['z'][0])
+                  and near(g['z'][1], a['z'][1]) and near(g['d'][0], a['d'][0]) and near(g['u'][1] - g['u'][0], a['u'][1] - a['u'][0])), None)
+        if b is None: continue
+        a['hinge'], b['hinge'] = 'left', 'right'
+        paired |= {id(a), id(b)}
 
 
 def shelves_parts(part, names, unit, span, depth, top):
@@ -1130,7 +1153,7 @@ def rows_from(spec, parts):
                     | ({'no_gap': p['no_gap']} if 'no_gap' in p else {})
                     | ({'shadow_gap': [round(floor + v, 4) for v in p['shadow_gap']]} if 'shadow_gap' in p else {})
                     | ({'fixture_body': [round(v, 4) for v in world(*p['fixture_body'])]} if 'fixture_body' in p else {})
-                    | ({k: True for k in ('open_top', 'behind_channel') if p.get(k)})
+                    | ({k: True for k in ('open_top', 'behind_channel', 'merged') if p.get(k)})
                     | ({'inner_drawer': p['inner_drawer'] | {'z': [round(floor + v, 4) for v in p['inner_drawer']['z']]}} if 'inner_drawer' in p else {})
                     | ({'box': chosen_box(p, boxes)} if p['kind'] == 'front' and p.get('face') == 'drawers' and chosen_box(p, boxes) else {})
                     | front_facts(p, (ax, ay)))
@@ -1172,7 +1195,9 @@ def rule_breaks(spec, parts, length, ceiling):
         b = right_of(a)
         if b is not None and b['u'][0] - a['u'][1] < OPEN_BETWEEN_TIERS and not near(b['u'][0] - a['u'][1], GAP): out.append(('gaps', f"{mm(b['u'][0] - a['u'][1])} between fronts at {mm(a['u'][1])} along the run"))
     covered = (first['u'][0] - (0 if is_filler(first) else half), last['u'][1] + (0 if is_filler(last) else half))
-    if not near(covered[0], 0) or not near(covered[1], length): out.append(('panel edge', f'fronts cover {mm(covered[0])} to {mm(covered[1])} of {mm(length)}, leaving an edge showing'))
+    past_side = next((s for s in ('left', 'right') if spec['ends'][s] == 'corner'), None) if 'uppers_to_wall' in spec else None
+    runs_on = lambda side, v: past_side == side and (v < 0 if side == 'left' else v > length)
+    if not (near(covered[0], 0) or runs_on('left', covered[0])) or not (near(covered[1], length) or runs_on('right', covered[1])): out.append(('panel edge', f'fronts cover {mm(covered[0])} to {mm(covered[1])} of {mm(length)}, leaving an edge showing'))
     with_door_line = spec['type'] in TYPES_WITH_DOOR_TOP and not spec.get('freestanding')
     for a in faces:
         b = above(a)

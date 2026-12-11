@@ -11,7 +11,7 @@
   ],
   "to": [
    5120,
-   4450
+   4500
   ]
  },
  "depth": 600,
@@ -22,21 +22,21 @@
  "blind_corner": 600,
  "back_steps": [
   {
-   "from": 2065,
-   "to": 2645,
+   "from": 2015,
+   "to": 2595,
    "depth": 480
   }
  ],
  "back_panels": [
   {
    "from": -600,
-   "to": 2045
+   "to": 1995
   }
  ],
  "handle": "rail",
  "modules": [
   {
-   "width": 500,
+   "width": 450,
    "units": [
     {
      "face": "doors",
@@ -123,7 +123,8 @@
      "top": "wall top",
      "depth": 330,
      "finish": "oak veneer",
-     "object": "V4 Kitchen Wall Units"
+     "object": "V4 Kitchen Wall Units",
+     "hinge": "left"
     },
     {
      "face": "doors",
@@ -131,7 +132,8 @@
      "top": "door top",
      "object": "V4 Kitchen Wall Units",
      "depth": 330,
-     "finish": "oak veneer"
+     "finish": "oak veneer",
+     "hinge": "left"
     }
    ]
   },
@@ -141,12 +143,14 @@
     {
      "face": "doors",
      "bottom": "plinth",
-     "top": "wall top"
+     "top": "wall top",
+     "hinge": "right"
     },
     {
      "face": "doors",
      "bottom": "wall top",
-     "top": "door top"
+     "top": "door top",
+     "hinge": "right"
     }
    ]
   }
@@ -173,7 +177,10 @@
   "V4 Kitchen Strip",
   "V4 Kitchen Wall Units"
  ],
- "uppers_to_wall": 600,
+ "uppers_to_wall": {
+  "width": 600,
+  "fronts": 2
+ },
  "finger_pull": 25,
  "pending": [
   {
@@ -187,6 +194,26 @@
   {
    "item": "hob",
    "reason": "placeholder hob body in specs/hardware/appliances.json (36 under the top, 50 back from the face): check against the model for the top channel"
+  },
+  {
+   "item": "east wall lines",
+   "reason": "the east wall's lines (wall underside 1420, wall top 1980) differ from the west's (1500, 2100): align them?"
+  },
+  {
+   "item": "doors beside the extractor",
+   "reason": "two oak doors hinge beside the extractor (900 wide, 1 420 to 1 560): the corner cupboard's south door (525, at -28.5 along the run) and the 600 cupboard's door (at 1 396.5); open, each stands across the extractor's edge. Accept, or hinge either away?"
+  }
+ ],
+ "exceptions": [
+  {
+   "rule": "door swing",
+   "where": "at -28.5 along the run",
+   "reason": "Mike, 12 Dec 2026: the 1 050 cupboard over the corner is a pair of 525 doors meeting in the middle, so its south door hinges beside the extractor"
+  },
+  {
+   "rule": "door swing",
+   "where": "at 1396.5 along the run",
+   "reason": "Mike, 12 Dec 2026: the 600 oak cupboard beside the tall unit hinges north, beside the extractor"
   }
  ]
 }

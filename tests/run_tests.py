@@ -543,7 +543,7 @@ def handle_rail_failures():
             if not zs or zs[0][0] != 0.1 or zs[-1][1] != 0.9 or any(p[1] < q[0] for p, q in zip(zs, zs[1:])):
                 fails.append(f'{run}: the carcass behind the front at {f["b"][:3]} is {zs}, not unbroken from 100 to 900')
     want = {('kitchen-west', 6.1015): [(0.1015, 0.47, 370), (0.5, 0.87, 370)], ('kitchen-west', 6.5515): [(0.1015, 0.87, 770)],
-            ('kitchen-north', 1.8115): [(0.1015, 0.47, 370), (0.5, 0.87, 370)], ('kitchen-east', 5.6515): [(0.1015, 0.47, 370), (0.5, 0.87, 370)],
+            ('kitchen-north', 1.8115): [(0.1015, 0.47, 370), (0.5, 0.87, 370)], ('kitchen-east', 5.7015): [(0.1015, 0.47, 370), (0.5, 0.87, 370)],
             ('kitchen-west', 5.5015): [(0.1015, 0.47, 370), (0.5, 0.87, 370)]}
     for (run, at), sizes in want.items():
         k = 0 if run == 'kitchen-north' else 1
@@ -597,7 +597,7 @@ def handle_rail_failures():
     free = json.loads(json.dumps(specs['kitchen-east']))
     free['modules'] = free['modules'][:3]
     free['ends']['right'] = 'free'
-    free['front_line']['to'] = [5120, 7095 - 2045]
+    free['front_line']['to'] = [5120, 7095 - 45 - sum(m['width'] for m in free['modules'])]
     _, parts, length = breaks(free)
     turns = [p for p in parts if p.get('rail') == 'return' and p['u'][1] > length - 0.05]
     notch = [c for c in parts if c['kind'] == 'carcass' and near(c['z'][1], 0.9) and near(c['z'][0], 0.87)]
@@ -650,6 +650,40 @@ def handle_rail_failures():
         within = lambda b, c: all(c[i] - 1e-6 <= b[i] and b[i + 3] <= c[i + 3] + 1e-6 for i in range(3))
         block = [b for b, _ in pieces['panels'] if any(within(b, c) for c in behind) and min(b[3] - b[0], b[4] - b[1]) > RF.BOARD + 1e-6]
         if block: fails.append(f'{run}: {len(block)} solid carcass blocks behind a channel, e.g. {[round(v, 3) for v in block[0]]}')
+    return fails
+
+
+def merged_cupboard_failures():
+    """Mike, 12 Dec: the wall units that run on past a corner end are one cupboard with the end module's, one carcass per tier
+    reaching the 45 filler at the wall behind the next run, its doors divided evenly; two single doors side by side of one width
+    hinge as a pair unless the spec hinges them."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import joinery_rows as G
+    rows = G.generate()[0]
+    specs = {s['run']: s for s in G.load_specs()}
+    fails = []
+    north_wall = 7.695
+    for run, spec in specs.items():
+        if 'uppers_to_wall' not in spec: continue
+        given = spec['uppers_to_wall']
+        end_m = spec['modules'][-1 if spec['ends']['right'] == 'corner' else 0]
+        width = (end_m['width'] + given['width']) / 1000
+        rr = rows[run]
+        merged = [c for c in rr if c['kind'] == 'carcass' and c['b'][2] > 1.3 and c['b'][4] > north_wall - 0.1]
+        if not merged: fails.append(f'{run}: no cupboard runs on to the wall'); continue
+        for c in merged:
+            y0, y1, z0, z1 = c['b'][1], c['b'][4], c['b'][2], c['b'][5]
+            if abs(y1 - (north_wall - 0.045)) > 1e-4 or abs(y1 - y0 - width) > 1e-4:
+                fails.append(f'{run}: the cupboard at {z0:.3f} spans y {y0:.3f} to {y1:.3f}, not {width * 1000:g} to the filler at the wall')
+            doors = [f for f in rr if f['kind'] == 'front' and f['b'][1] > y0 - 0.01 and f['b'][4] < y1 + 0.01 and f['b'][2] < z1 and f['b'][5] > z0]
+            widths = {round(f['b'][4] - f['b'][1], 4) for f in doors}
+            if len(doors) != given['fronts'] or len(widths) != 1: fails.append(f"{run}: the cupboard at {z0:.3f} has doors {sorted(round(f['b'][4] - f['b'][1], 4) for f in doors)}, not {given['fronts']} equal")
+            if not any(f['kind'] == 'filler' and abs(f['b'][4] - north_wall) < 1e-4 and f['b'][2] <= z0 + 0.03 and f['b'][5] >= z1 - 0.01 for f in rr):
+                fails.append(f'{run}: no filler closes the cupboard at {z0:.3f} to the wall')
+    hall = sorted((f for f in rows['hall-cupboard'] if f['kind'] == 'front'), key=lambda f: f['b'][1])
+    if [f['hinge'] for f in hall[:2]] != ['left', 'right']: fails.append(f"hall-cupboard: the first two 400 doors hinge {[f['hinge'] for f in hall[:2]]}, not as a pair")
+    tall = [f for f in rows['kitchen-east'] if f['kind'] == 'front' and f['b'][0] < 5.13 and f['b'][5] > 1.9]
+    if {f['hinge'] for f in tall} != {'right'}: fails.append(f"kitchen-east: the tall unit's doors hinge {[f['hinge'] for f in tall]}, not south as the spec gives")
     return fails
 
 
@@ -1017,6 +1051,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'vent panel: {e}' for e in vent_panel_failures()]
         fails += [f'inner drawers: {e}' for e in inner_drawer_failures()]
         fails += [f'drawer boxes: {e}' for e in drawer_box_failures()]
+        fails += [f'merged cupboards: {e}' for e in merged_cupboard_failures()]
         fails += [f'carcass finish: {e}' for e in carcass_finish_failures()]
         fails += [f'covered end: {e}' for e in covered_end_failures()]
         fails += [f'free end: {e}' for e in free_end_failures()]
