@@ -79,7 +79,7 @@
   "o": "V4 Kitchen Fronts",
   "m": "Matt Black",
   "b": [
-   1.62,
+   1.2,
    4.0015,
    2.098,
    1.8,
@@ -128,15 +128,60 @@
  {
   "run": "kitchen-west",
   "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Fronts",
+  "m": "Matt Black",
+  "b": [
+   1.2,
+   4.022,
+   1.898,
+   1.202,
+   4.898,
+   2.098
+  ]
+ },
+ {
+  "run": "kitchen-west",
+  "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Fronts",
+  "m": "Matt Black",
+  "b": [
+   1.2,
+   4.02,
+   1.898,
+   1.779,
+   4.022,
+   2.098
+  ]
+ },
+ {
+  "run": "kitchen-west",
+  "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Fronts",
+  "m": "Matt Black",
+  "b": [
+   1.2,
+   4.898,
+   1.898,
+   1.779,
+   4.9,
+   2.098
+  ]
+ },
+ {
+  "run": "kitchen-west",
+  "room": "Kitchen",
   "kind": "panel",
   "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
+  "m": "Matt Black",
   "b": [
    1.739,
-   4.02,
+   4.022,
    1.923,
    1.779,
-   4.038,
+   4.04,
    2.075
   ]
  },
@@ -145,13 +190,13 @@
   "room": "Kitchen",
   "kind": "panel",
   "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
+  "m": "Matt Black",
   "b": [
    1.739,
-   4.882,
+   4.88,
    1.923,
    1.779,
-   4.9,
+   4.898,
    2.075
   ]
  },

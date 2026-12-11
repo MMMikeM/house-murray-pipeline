@@ -59,7 +59,6 @@ GRILLE_PROUD = 0.006                # an AC grille in the strip stands this far 
 RAIL = {'height': 30, 'depth': 25, 'finish': 'matt black', 'up_to': 'base top'}     # mm; a run with "handle": "rail" may override any of them under "rail"
 SKIN = 0.002                # a shadow gap's lining or back wall, drawn as a skin inside the gap
 VENT_LINING = 'matt black'
-VENT_LINING_DEPTH = 0.180   # Mike: the underside of the cupboard over a vent panel is lined this far back from the face
 CLEAT = (0.018, 0.040)      # the battens a vent panel clips to, one each side of the housing: thickness, depth
 APPLIANCES = os.path.join(SPECS, 'hardware', 'appliances.json')
 
@@ -656,9 +655,9 @@ def vent_panel_parts(part, spec, m, unit, z, inside, name, carcass_name, module)
     """A fixed panel closing the space between a freestanding appliance and the cupboard over it, with a shadow gap of `gap` under
     and over it: air comes in under the appliance, rises behind it and leaves by the upper gap, with no grille. The panel is in the
     fronts' finish, flush with them, over the housing's width as a door would be; it clips to a cleat on each side of the housing
-    and lifts out. The upper gap is lined under the cupboard, VENT_LINING_DEPTH back from the face, and on the panel's top edge,
-    and the panel's back is lined too; the lower gap is open, lined on the panel's bottom edge. Nothing is built behind it: no
-    shelf, no back panel."""
+    and lifts out. Mike: nothing pale is seen through either gap, so every surface they look onto is lined: the underside of the
+    cupboard over it to full depth, the panel's edges and back, the housing's sides and the wall behind, from the appliance's top
+    up, and the cleats are in the lining's finish. Nothing is built behind it: no shelf, no back panel."""
     bottom, top = z
     below, above = (unit['gap'], unit['gap']) if isinstance(unit['gap'], (int, float)) else unit['gap']
     half = GAP / 2
@@ -666,14 +665,18 @@ def vent_panel_parts(part, spec, m, unit, z, inside, name, carcass_name, module)
     panel = (bottom + below * MM, top - above * MM)
     a, b = inside
     appliance = next(x['appliance'] for x in m['units'] if x['face'] == 'appliance')
-    space = {'u': (a + CLEAT[0], b - CLEAT[0]), 'd': (FRONT + SKIN, spec['depth'] * MM), 'z': (bottom, top)}
+    deep = spec['depth'] * MM
+    space = {'u': (a + SKIN + CLEAT[0], b - SKIN - CLEAT[0]), 'd': (FRONT + SKIN, deep), 'z': (bottom, top)}
     part('front', name, unit.get('finish', spec['finish']['fronts']), u, (0, FRONT), panel, face='fixed', vent=True, no_gap=['bottom', 'top'], module=module, leaf=0,
          leaves=1, gaps={'below': (bottom, panel[0]), 'above': (panel[1], top)}, housing=b - a, appliance=appliance, space_behind=space)
     shadow_gap(part, name, VENT_LINING, u, (bottom, panel[0]), {'top': (0, FRONT)}, vent=True)
-    shadow_gap(part, name, VENT_LINING, u, (panel[1], top), {'top': (0, VENT_LINING_DEPTH), 'bottom': (0, FRONT)}, vent=True)
+    shadow_gap(part, name, VENT_LINING, u, (panel[1], top), {'top': (0, deep), 'bottom': (0, FRONT)}, vent=True)
     part('shadow', name, VENT_LINING, u, (FRONT, FRONT + SKIN), panel, lining='panel back', vent=True)
-    for c in ((a, a + CLEAT[0]), (b - CLEAT[0], b)):
-        part('panel', carcass_name, spec['finish']['carcass'], c, (FRONT + SKIN, FRONT + SKIN + CLEAT[1]), panel, vent=True, cleat=True)
+    part('shadow', name, VENT_LINING, (a + SKIN, b - SKIN), (deep - SKIN, deep), (bottom, top - SKIN), lining='wall', vent=True)
+    for side in ((a, a + SKIN), (b - SKIN, b)):
+        part('shadow', name, VENT_LINING, side, (FRONT + SKIN, deep), (bottom, top - SKIN), lining='side', vent=True)
+    for c in ((a + SKIN, a + SKIN + CLEAT[0]), (b - SKIN - CLEAT[0], b - SKIN)):
+        part('panel', carcass_name, VENT_LINING, c, (FRONT + SKIN, FRONT + SKIN + CLEAT[1]), panel, vent=True, cleat=True)
 
 
 HINGED_FACES = {'doors': None, 'flap': 'top'}      # None: left or right, by hinge_fronts' rules

@@ -623,6 +623,10 @@ def handle_rail_failures():
         G.appliances = real
     if any('hob body' in w or 'sink body' in w for w in report['warnings']): fails.append('the placeholder hob or sink was reported in the channel')
     if report['warnings']: fails.append(f"warnings on the kitchen as drawn: {report['warnings']}")
+    for run in ('kitchen-west', 'kitchen-east', 'kitchen-north', 'kitchen-island'):     # Mike, 12 Dec: one plinth setback for the kitchen
+        parts, _ = G.PARTS['tiered'](specs[run], G.reference_ceiling(specs[run]))
+        setbacks = {round(p['d'][0], 4) for p in parts if p['kind'] == 'plinth'}
+        if setbacks != {0.05}: fails.append(f'{run}: plinth set back {setbacks} from the fronts, not 50')
     import render_fronts as RF
     for run, what in (('kitchen-east', 'hob'), ('kitchen-north', 'sink')):
         spec = specs[run]
@@ -736,6 +740,8 @@ def vent_panel_failures():
         parts, length = G.PARTS[spec['type']](spec, G.reference_ceiling(spec))
         return G.rows_from(spec, parts), parts, length
 
+    spec_of, p_part = {}, {}
+
     def check(rows, fridge_top, label):
         housing = next(r for r in rows if r['kind'] == 'opening' and r['b'][1] < 4.1)
         panel = [r for r in rows if r['kind'] == 'front' and r.get('face') == 'fixed' and r['b'][1] < 4.1]
@@ -754,20 +760,35 @@ def vent_panel_failures():
         if not doors or not near(p['b'][3], max(d['b'][3] for d in doors)) or not near(p['b'][0], min(d['b'][0] for d in doors)): out.append(f'{label}: the panel is not flush with the doors over it')
         if not near(p['b'][1], 4.0015) or not near(p['b'][4], 4.8985): out.append(f"{label}: the panel spans {p['b'][1]} to {p['b'][4]}, not the housing's width")
         if p['m'] != 'Matt White Joinery': out.append(f"{label}: the panel is {p['m']}")
-        behind = [r for r in rows if r['b'][0] < 1.781 - 0.002 - 1e-6 and r['b'][3] > 1.2 + 1e-6 and r['b'][1] < 4.882 - 1e-6 and r['b'][4] > 4.038 + 1e-6
-                  and r['b'][2] < 2.1 - 0.002 - 1e-6 and r['b'][5] > fridge_top + 1e-6]
+        skin = lambda r: r['m'] == 'Matt Black' and min(r['b'][i + 3] - r['b'][i] for i in range(3)) < 0.0021
+        space = G.rows_from(spec_of[label], [dict(kind='space', name='space', finish='shadow', **p_part[label]['space_behind'])])[0]['b']
+        behind = [r for r in rows if not skin(r) and all(min(r['b'][i + 3], space[i + 3]) - max(r['b'][i], space[i]) > 0.0021 for i in range(3))]
         if behind: out.append(f"{label}: {len(behind)} parts in the space behind the panel, e.g. {behind[0]['kind']} {behind[0]['b']}")
         if any(r['kind'] == 'plinth' and r['b'][1] < 4.9 - 1e-6 for r in rows): out.append(f'{label}: a plinth across the fridge housing')
         return out
     rows, parts, _ = built(spec)
+    spec_of['kitchen-west'], p_part['kitchen-west'] = spec, next(p for p in parts if 'space_behind' in p)
     fails += check(rows, 1.898, 'kitchen-west')
+    housing = next(r for r in rows if r['kind'] == 'opening' and r['b'][1] < 4.1)
+    x0, y0, y1, top = housing['b'][0], housing['b'][1], housing['b'][4], 2.1
+    lined = [r for r in rows if r['m'] == 'Matt Black' and r['b'][1] < y1 + 0.01]
+    faces = {'the cupboard\'s underside to full depth': lambda r: abs(r['b'][5] - top) < 1e-4 and r['b'][0] <= x0 + 1e-4 and r['b'][3] >= 1.8 - 1e-4,
+             'the wall behind, from the fridge top up': lambda r: abs(r['b'][0] - x0) < 1e-4 and r['b'][3] - r['b'][0] < 0.003 and r['b'][2] <= 1.898 + 1e-4 and r['b'][5] >= top - 0.0021,
+             'the housing\'s south side': lambda r: abs(r['b'][1] - y0) < 1e-4 and r['b'][4] - r['b'][1] < 0.003 and r['b'][2] <= 1.898 + 1e-4 and r['b'][0] <= x0 + 1e-4,
+             'the housing\'s north side': lambda r: abs(r['b'][4] - y1) < 1e-4 and r['b'][4] - r['b'][1] < 0.003 and r['b'][2] <= 1.898 + 1e-4 and r['b'][0] <= x0 + 1e-4}
+    for what, test in faces.items():
+        if not any(test(r) for r in lined): fails.append(f'kitchen-west: {what} is not lined black: the gaps look onto it')
+    cleats = [p for p in parts if p.get('cleat')]
+    if len(cleats) != 2 or any(G.RENDER_MATERIAL[p['finish']] != 'Matt Black' for p in cleats): fails.append(f"kitchen-west: the cleats are {[p['finish'] for p in cleats]}, not matt black: the gaps look onto them")
     if G.vent_space_breaks(parts): fails.append(f'kitchen-west: {G.vent_space_breaks(parts)}')
     real = G.appliances
     try:
         taller = json.loads(json.dumps(real()))
         taller['fridge-freezer']['height'] = 1950
         G.appliances = lambda: taller
-        fails += check(built(spec)[0], 1.95, 'a 1 950 fridge')
+        rows_t, parts_t, _ = built(spec)
+        spec_of['a 1 950 fridge'], p_part['a 1 950 fridge'] = spec, next(p for p in parts_t if 'space_behind' in p)
+        fails += check(rows_t, 1.95, 'a 1 950 fridge')
     finally:
         G.appliances = real
     shelf = dict(kind='carcass', name='shelf', finish='white carcass board', u=(0.1, 0.8), d=(0.1, 0.6), z=(2.0, 2.018))

@@ -442,7 +442,7 @@
     "rot": 0.0
    },
    {
-    "s": "Fixed panel, removable: push-fit clips to a cleat each side of\nthe housing. 25 gap under and over it; black lining under the\ncupboard 180 back, on the panel's edges and back. Nothing\nbehind it. Open area and clearances to the fridge's install\nsheet.",
+    "s": "Fixed panel, removable: push-fit clips to a cleat each side of\nthe housing. 25 gap under and over it; matt black lining on\nall it looks onto: the cupboard's underside, the panel's edges\nand back, the housing's sides, the wall behind and the cleats.\nNothing behind it. Open area and clearances to the fridge's\ninstall sheet.",
     "x": 258.97,
     "y": 104.85,
     "size": 6.5,
@@ -2277,7 +2277,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Kickplate runs the full length of the\n  unit, set back 100 from the drawer fronts.",
+    "s": "- Kickplate runs the full length of the\n  unit, set back 50 from the drawer fronts,\n  as on the wall runs.",
     "x": 346.55,
     "y": 161.84,
     "size": 7.0,
@@ -2286,49 +2286,49 @@
    {
     "s": "- Carcass ends: carcass board.",
     "x": 346.55,
-    "y": 149.32,
+    "y": 144.34,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Concealed steel support to the overhang\n  over the stools: by others.",
     "x": 346.55,
-    "y": 141.79,
+    "y": 136.81,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 129.28,
+    "y": 124.3,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 118.04,
+    "y": 113.06,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 110.38,
+    "y": 105.4,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Channel or gap lining, matt black",
     "x": 355.57,
-    "y": 102.72,
+    "y": 97.74,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Inner drawer behind the front",
     "x": 355.57,
-    "y": 95.06,
+    "y": 90.08,
     "size": 7.0,
     "rot": 0.0
    },
