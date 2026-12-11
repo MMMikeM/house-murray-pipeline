@@ -393,10 +393,14 @@ def sheet(pdf, outdir, sh, rows):
     keys = sum(c in used for c, _ in LEGEND) + bool(hinged) + lined
     notes_height = lambda line, gap: sum(line * (t.count('\n') + 1) + gap for t in wrapped)
     # Long notes would push the key into the fixed text below it (top at 0.2); only then are the notes set closer.
-    line, gap = (0.0195, 0.010) if 0.75 - notes_height(0.0195, 0.010) - 0.035 - 0.03 * keys >= 0.215 else (0.015, 0.006)
+    fits = lambda line, gap: 0.75 - notes_height(line, gap) - 0.035 - 0.03 * keys >= 0.215
+    # Only notes too long even when set closer are set smaller, wrapped wider to match.
+    size = 7.0 if fits(0.015, 0.006) else 6.3
+    if size < 7: wrapped = [textwrap.fill('- ' + with_sheet_numbers(n), 49, subsequent_indent='  ') for n in notes]
+    line, gap = (0.0195, 0.010) if fits(0.0195, 0.010) else (0.015, 0.006) if size == 7 else (0.0135, 0.005)
     y = 0.75
     for t in wrapped:
-        tb.text(0.06, y, t, fontsize=7.0, va='top')
+        tb.text(0.06, y, t, fontsize=size, va='top')
         y -= line * (t.count('\n') + 1) + gap
     y = min(y, 0.52)
     tb.text(0.06, y, 'KEY', fontsize=8, weight='bold', va='top'); y -= 0.035

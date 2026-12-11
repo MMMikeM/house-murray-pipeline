@@ -520,7 +520,8 @@ def handle_rail_failures():
     for run, k in (('kitchen-west', 1), ('kitchen-east', 1), ('kitchen-north', 0), ('kitchen-island', 1)):
         floor = min(r['b'][2] for r in rows[run] if r['kind'] == 'plinth')
         rr = rows[run]
-        base = [f for f in rr if f['kind'] == 'front' and f['b'][5] <= floor + 0.9 + 1e-6 and 'no_gap' in f]
+        oven_tower = lambda f: run == 'kitchen-west' and 5.5 < f['b'][1] < 6.1       # a tall unit: no rail on its drawers
+        base = [f for f in rr if f['kind'] == 'front' and f['b'][5] <= floor + 0.9 + 1e-6 and not oven_tower(f)]
         if not base: fails.append(f'{run}: no base front under the rail'); continue
         for f in base:
             top = f['b'][5]
@@ -590,6 +591,12 @@ def handle_rail_failures():
     notch = [c for c in parts if c['kind'] == 'carcass' and near(c['z'][1], 0.9) and near(c['z'][0], 0.87)]
     if not turns or not any(t['d'][1] > 0.5 for t in turns): fails.append('a free end under the rail: the channel does not turn and run back to the wall')
     if any(c['u'][1] > length - 0.025 + 1e-6 for c in notch): fails.append('a free end under the rail: the carcass behind the channel runs into the return')
+    taller = json.loads(json.dumps(specs['kitchen-north']))
+    taller['rail'] = {'height': 40}
+    parts, _ = G.PARTS['tiered'](taller, G.reference_ceiling(taller))
+    tops = {round(p['z'][1], 4) for p in parts if p['kind'] == 'front'}
+    bands = {tuple(round(v, 4) for v in p['shadow_gap']) for p in parts if p.get('rail') == 'back'}
+    if (0.86, 0.9) not in bands or 0.86 not in tops: fails.append(f'a 40 rail on kitchen-north: channels {sorted(bands)}, front tops {sorted(tops)}')
     real = G.appliances
 
     def appliances_with(**change):

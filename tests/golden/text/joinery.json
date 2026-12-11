@@ -862,93 +862,100 @@
     "rot": 0.0
    },
    {
-    "s": "- Over the white doors a strip set back 20,\n  wall colour, to suit; over it, where the\n  soffit is higher, a bulkhead by others.",
+    "s": "- Above the white doors a strip set back 20, wall\n  colour, to suit, by the joiner or the builder;\n  over it, where the soffit is higher, a\n  plasterboard bulkhead by others.",
     "x": 346.55,
     "y": 209.33,
-    "size": 7.0,
+    "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Oak wall units 330 deep, to the door top\n  and on to the north wall, under an oak\n  fascia set back 20. Lowest doors hang 25\n  below the carcass as a finger pull: bottom\n  1 395.",
+    "s": "- Oak wall units 330 deep, up to the door top and\n  on to the north wall, under an oak fascia set\n  back 20. The lowest doors hang 25 below the\n  carcass as a finger pull: door bottom 1 395.",
     "x": 346.55,
-    "y": 196.31,
-    "size": 7.0,
+    "y": 194.27,
+    "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Fridge-freezer space, 880 clear, model to\n  be confirmed; vent panel over it, see\n  section B.",
+    "s": "- Fridge-freezer space, 880 clear: model to be\n  confirmed, proud of the fronts by design. Vent\n  panel over it: section B.",
     "x": 346.55,
-    "y": 175.63,
-    "size": 7.0,
+    "y": 179.2,
+    "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Microwave behind a lift-up flap, oak-\n  lined; oven niche 900 to 1 500.",
+    "s": "- Microwave in an oak-lined niche behind a lift-\n  up flap.",
     "x": 346.55,
-    "y": 162.6,
-    "size": 7.0,
+    "y": 167.58,
+    "size": 6.3,
+    "rot": 0.0
+   },
+   {
+    "s": "- Grey opening = built-in oven niche, 900 to 1\n  500.",
+    "x": 346.55,
+    "y": 159.41,
+    "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 153.41,
-    "size": 7.0,
+    "y": 151.24,
+    "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Top of doors 100 mm below finished\n  bulkhead soffit, measure on site before\n  manufacture. Sizes marked to suit follow\n  the ceiling; the others are fixed.",
+    "s": "- Top of doors 100 mm below finished bulkhead\n  soffit, measure on site before manufacture.\n  Sizes marked to suit follow the ceiling; the\n  others are fixed.",
     "x": 346.55,
-    "y": 148.05,
-    "size": 7.0,
+    "y": 146.52,
+    "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 131.19,
+    "y": 131.45,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 119.96,
+    "y": 120.21,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 112.3,
+    "y": 112.55,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 104.64,
+    "y": 104.89,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 96.98,
+    "y": 97.23,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Channel or gap lining, matt black",
     "x": 355.57,
-    "y": 89.32,
+    "y": 89.57,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side; a flap opens up",
     "x": 355.57,
-    "y": 81.65,
+    "y": 81.91,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1936,100 +1943,107 @@
     "rot": 0.0
    },
    {
-    "s": "- Over the white doors a strip set back 20,\n  wall colour, to suit; over it, where the\n  soffit is higher, a bulkhead by others.",
+    "s": "- Above the white doors a strip set back 20, wall\n  colour, to suit, by the joiner or the builder;\n  over it, where the soffit is higher, a\n  plasterboard bulkhead by others.",
     "x": 346.55,
     "y": 209.33,
-    "size": 7.0,
+    "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Oak wall units 330 deep, to the door top\n  and on to the north wall, under an oak\n  fascia set back 20. Lowest doors hang 25\n  below the carcass as a finger pull: bottom\n  1 395.",
+    "s": "- Oak wall units 330 deep, up to the door top and\n  on to the north wall, under an oak fascia set\n  back 20. The lowest doors hang 25 below the\n  carcass as a finger pull: door bottom 1 395.",
     "x": 346.55,
-    "y": 196.31,
-    "size": 7.0,
+    "y": 194.27,
+    "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Handleless base units, 30 channels: see\n  section A on J-01.",
+    "s": "- Handleless base units, 30 channels: see section\n  A on J-01.",
     "x": 346.55,
-    "y": 175.63,
-    "size": 7.0,
+    "y": 179.2,
+    "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Hob over the 900 drawer unit and an\n  integrated extractor, 1 420 to 1 560,\n  models to be confirmed. If the hob vents\n  down, its duct runs through this unit.",
+    "s": "- Integrated extractor, 900 wide, 1 420 to 1 560.",
     "x": 346.55,
-    "y": 166.43,
-    "size": 7.0,
+    "y": 171.03,
+    "size": 6.3,
+    "rot": 0.0
+   },
+   {
+    "s": "- Hob over the 900 drawer unit, model to be\n  confirmed. If it vents down, its duct runs\n  through this unit.",
+    "x": 346.55,
+    "y": 166.31,
+    "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "- Tall unit doors split on the 1 980 line.",
     "x": 346.55,
-    "y": 149.58,
-    "size": 7.0,
+    "y": 154.69,
+    "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 144.22,
-    "size": 7.0,
+    "y": 149.96,
+    "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Top of doors 100 mm below finished\n  bulkhead soffit, measure on site before\n  manufacture. Sizes marked to suit follow\n  the ceiling; the others are fixed.",
+    "s": "- Top of doors 100 mm below finished bulkhead\n  soffit, measure on site before manufacture.\n  Sizes marked to suit follow the ceiling; the\n  others are fixed.",
     "x": 346.55,
-    "y": 138.85,
-    "size": 7.0,
+    "y": 145.24,
+    "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 122.0,
+    "y": 130.17,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 110.77,
+    "y": 118.94,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 103.1,
+    "y": 111.28,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 95.44,
+    "y": 103.62,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 87.78,
+    "y": 95.95,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Channel or gap lining, matt black",
     "x": 355.57,
-    "y": 80.12,
+    "y": 88.29,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side",
     "x": 355.57,
-    "y": 72.46,
+    "y": 80.63,
     "size": 7.0,
     "rot": 0.0
    },
