@@ -208,12 +208,12 @@
   {
    "rule": "door swing",
    "where": "at -28.5 along the run",
-   "reason": "Mike, 12 Dec 2026: the 1 050 cupboard over the corner is a pair of 525 doors meeting in the middle, so its south door hinges beside the extractor"
+   "reason": "Mike, 11 Dec 2026: the 1 050 cupboard over the corner is a pair of 525 doors meeting in the middle, so its south door hinges beside the extractor"
   },
   {
    "rule": "door swing",
    "where": "at 1396.5 along the run",
-   "reason": "Mike, 12 Dec 2026: the 600 oak cupboard beside the tall unit hinges north, beside the extractor"
+   "reason": "Mike, 11 Dec 2026: the 600 oak cupboard beside the tall unit hinges north, beside the extractor"
   }
  ]
 }

@@ -435,7 +435,7 @@
   "sheet": "J-01",
   "texts": [
    {
-    "s": "Handleless base units: a 30 channel, 25 deep, matt black, at\nthe top of each base unit and over every lower front. Front\nsizes on the elevation are the reduced sizes.",
+    "s": "Handleless base units: a 30 channel, 25 deep behind the\nfronts, matt black, at the top of each base unit and over\nevery lower front. Front sizes on the elevation are the\nreduced sizes.",
     "x": 256.7,
     "y": 168.72,
     "size": 6.5,
@@ -444,7 +444,7 @@
    {
     "s": "Fixed panel, removable: push-fit clips to a cleat each side of\nthe housing. 25 gap under and over it; matt black lining on\nall it looks onto: the cupboard's underside, the panel's edges\nand back, the housing's sides, the wall behind and the cleats.\nNothing behind it. Open area and clearances to the fridge's\ninstall sheet.",
     "x": 256.7,
-    "y": 100.85,
+    "y": 96.1,
     "size": 6.5,
     "rot": 0.0
    },
@@ -1032,70 +1032,70 @@
    {
     "s": "25",
     "x": 324.18,
-    "y": 111.2,
+    "y": 106.45,
     "size": 5.2,
     "rot": 90.0
    },
    {
     "s": "152",
     "x": 324.18,
-    "y": 119.01,
+    "y": 114.25,
     "size": 5.2,
     "rot": 90.0
    },
    {
     "s": "25",
     "x": 324.18,
-    "y": 126.81,
+    "y": 122.06,
     "size": 5.2,
     "rot": 90.0
    },
    {
     "s": "wall",
     "x": 263.76,
-    "y": 106.74,
+    "y": 101.99,
     "size": 5.5,
     "rot": 90.0
    },
    {
     "s": "room",
     "x": 332.56,
-    "y": 106.74,
+    "y": 101.99,
     "size": 5.5,
     "rot": 90.0
    },
    {
     "s": "fridge, by others",
     "x": 291.99,
-    "y": 108.51,
+    "y": 103.76,
     "size": 5.5,
     "rot": 0.0
    },
    {
     "s": "clear space over the fridge",
     "x": 289.34,
-    "y": 119.09,
+    "y": 114.34,
     "size": 5.5,
     "rot": 0.0
    },
    {
     "s": "cleat",
     "x": 314.92,
-    "y": 115.57,
+    "y": 110.81,
     "size": 5.5,
     "rot": 0.0
    },
    {
     "s": "cupboard over",
     "x": 289.34,
-    "y": 132.33,
+    "y": 127.57,
     "size": 5.5,
     "rot": 0.0
    },
    {
     "s": "SECTION B: vent panel over the fridge",
     "x": 258.47,
-    "y": 142.03,
+    "y": 137.28,
     "size": 7.5,
     "rot": 0.0
    }
@@ -1671,14 +1671,14 @@
    },
    {
     "s": "EXTRACTOR",
-    "x": 149.29,
+    "x": 147.04,
     "y": 183.4,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "HOB",
-    "x": 149.29,
+    "x": 147.04,
     "y": 159.96,
     "size": 6.8,
     "rot": 0.0
@@ -1894,7 +1894,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Oak wall units 330 deep, up to the door top,\n  under an oak fascia set back 20. Over the\n  corner, one 1 050 cupboard with the unit beside\n  it, on to the north wall: two 525 doors per\n  tier. The lowest doors hang 25 below the\n  carcass as a finger pull: door bottom 1 395.",
+    "s": "- Oak wall units 330 deep, under an oak fascia\n  set back 20. Over the corner, one 1 050\n  cupboard: two 525 doors per tier. Finger pull:\n  doors 25 below the carcass, bottom 1 395.",
     "x": 346.55,
     "y": 194.27,
     "size": 6.3,
@@ -1903,98 +1903,98 @@
    {
     "s": "- Handleless base units, 30 channels: see section\n  A on J-01.",
     "x": 346.55,
-    "y": 172.31,
+    "y": 179.2,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "- Integrated extractor, 900 wide, 1 420 to 1 560.",
     "x": 346.55,
-    "y": 164.13,
+    "y": 171.03,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "- Hob over the 900 drawer unit, model to be\n  confirmed. If it vents down, its duct runs\n  through this unit.",
     "x": 346.55,
-    "y": 159.41,
+    "y": 166.31,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "- Tall unit doors split on the 1 980 line.",
     "x": 346.55,
-    "y": 147.79,
+    "y": 154.69,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 143.07,
+    "y": 149.96,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "- Top of doors 100 mm below finished bulkhead\n  soffit, measure on site before manufacture.\n  Sizes marked to suit follow the ceiling; the\n  others are fixed.",
     "x": 346.55,
-    "y": 138.34,
+    "y": 145.24,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 123.28,
+    "y": 130.17,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 112.04,
+    "y": 118.94,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 104.38,
+    "y": 111.28,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 96.72,
+    "y": 103.62,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 89.06,
+    "y": 95.95,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Channel or gap lining, matt black",
     "x": 355.57,
-    "y": 81.4,
+    "y": 88.29,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side",
     "x": 355.57,
-    "y": 73.74,
+    "y": 80.63,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Inner drawer behind the front",
     "x": 355.57,
-    "y": 66.08,
+    "y": 72.97,
     "size": 7.0,
     "rot": 0.0
    },

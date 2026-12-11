@@ -140,7 +140,7 @@
        "plinth"
       ]
      ],
-     "note": "Handleless base units: a 30 channel, 25 deep, matt black, at the top of each base unit and over every lower front. Front sizes on the elevation are the reduced sizes."
+     "note": "Handleless base units: a 30 channel, 25 deep behind the fronts, matt black, at the top of each base unit and over every lower front. Front sizes on the elevation are the reduced sizes."
     },
     {
      "title": "SECTION B: vent panel over the fridge",
@@ -245,13 +245,13 @@
    "clip": {
     "xmin": 5.09,
     "xmax": 5.74,
-    "ymin": 4.45,
+    "ymin": 4.5,
     "ymax": 7.695
    },
    "storey": "GF",
    "notes": [
     "Above the white doors a strip set back 20, wall colour, to suit, by the joiner or the builder; over it, where the soffit is higher, a plasterboard bulkhead by others.",
-    "Oak wall units 330 deep, up to the door top, under an oak fascia set back 20. Over the corner, one 1 050 cupboard with the unit beside it, on to the north wall: two 525 doors per tier. The lowest doors hang 25 below the carcass as a finger pull: door bottom 1 395.",
+    "Oak wall units 330 deep, under an oak fascia set back 20. Over the corner, one 1 050 cupboard: two 525 doors per tier. Finger pull: doors 25 below the carcass, bottom 1 395.",
     "Handleless base units, 30 channels: see section A on {kitchen-west}.",
     "Integrated extractor, 900 wide, 1 420 to 1 560.",
     "Hob over the 900 drawer unit, model to be confirmed. If it vents down, its duct runs through this unit.",
@@ -260,12 +260,12 @@
    ],
    "elevation_labels": [
     [
-     0.995,
+     0.945,
      1.49,
      "EXTRACTOR"
     ],
     [
-     0.995,
+     0.945,
      0.97,
      "HOB"
     ],

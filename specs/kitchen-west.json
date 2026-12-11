@@ -155,12 +155,12 @@
   {
    "rule": "door swing",
    "where": "at 901.5 along the run",
-   "reason": "Mike, 12 Dec 2026: the tall cupboard pair opens outward from its centre, so its south door hinges beside the fridge-freezer space"
+   "reason": "Mike, 11 Dec 2026: the tall cupboard pair opens outward from its centre, so its south door hinges beside the fridge-freezer space"
   },
   {
    "rule": "door swing",
    "where": "at 1351.5 along the run",
-   "reason": "Mike, 12 Dec 2026: the tall cupboard pair opens outward from its centre, so its north door hinges beside the oven"
+   "reason": "Mike, 11 Dec 2026: the tall cupboard pair opens outward from its centre, so its north door hinges beside the oven"
   }
  ],
  "pending": [

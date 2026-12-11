@@ -420,7 +420,7 @@ def render_front_failures():
 def kitchen_upper_failures():
     """Mike's kitchen, 10 Dec: the strip over each unit sits at that unit's own door plane, set back 20, in its own finish, with a
     return where the plane steps, and the bulkhead by others follows it; a run of base units only has nothing above the worktop;
-    the west and east wall units run on past the corner to the north wall; and the lowest door of each wall-unit tier hangs 25
+    the west and east wall units run on past the corner to the north wall; and on the east the lowest door of each wall-unit tier hangs 25
     below its carcass as a finger pull. Checked at the reference ceiling and under the kitchen beams."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
     import joinery_rows as G, to_suit
@@ -491,7 +491,7 @@ def kitchen_upper_failures():
             clash = [(a, b) for i, a in enumerate(boxes) for b in boxes[i + 1:] if all(min(a[j + 3], b[j + 3]) - max(a[j], b[j]) > 1e-4 for j in range(3))]
             if clash: fails.append(f"{run} {label}: carcasses overlap, e.g. {clash[0][0]} and {clash[0][1]}")
             if not near(max(s['b'][4] for s in strips), 7.695): fails.append(f"{run} {label}: the strip stops at y {max(s['b'][4] for s in strips):.3f}, not at the north wall")
-            # Mike, 12 Dec: the west's cupboards over the counter have no finger pull: their doors start at 1 500, as the carcass
+            # Mike, 11 Dec: the west's cupboards over the counter have no finger pull: their doors start at 1 500, as the carcass
             door_at, carcass_at = (1.395, 1.42) if 'finger_pull' in spec else (1.5 + G.GAP / 2, 1.5)
             dropped = [f for f in fronts if floor + 1.0 < f['b'][2] < floor + 1.51 and f['b'][5] > floor + 1.9]
             if not dropped or any(not near(f['b'][2], floor + door_at) for f in dropped):
@@ -515,7 +515,7 @@ def handle_rail_failures():
     shrinking and the carcasses not; channels run on across adjoining units and round the corners, and stop at the dishwasher and
     at tall units; none on tall units, wall units or the island's back. A channel line that steps between adjoining units breaks
     a rule, a free end turns the channel back to the wall, and a fixture body in the channel is reported.
-    12 Dec: every door or drawer front topping at or under the base top takes it, the drawers under the oven too; the carcass
+    11 Dec: every door or drawer front topping at or under the base top takes it, the drawers under the oven too; the carcass
     behind the top channel is cut round a hob or sink body."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
     import joinery_rows as G
@@ -627,10 +627,12 @@ def handle_rail_failures():
         G.appliances = real
     if any('hob body' in w or 'sink body' in w for w in report['warnings']): fails.append('the placeholder hob or sink was reported in the channel')
     if report['warnings']: fails.append(f"warnings on the kitchen as drawn: {report['warnings']}")
-    for run in ('kitchen-west', 'kitchen-east', 'kitchen-north', 'kitchen-island'):     # Mike, 12 Dec: one plinth setback for the kitchen
+    for run in ('kitchen-west', 'kitchen-east', 'kitchen-north', 'kitchen-island'):     # Mike, 11 Dec: one plinth setback for the kitchen
         parts, _ = G.PARTS['tiered'](specs[run], G.reference_ceiling(specs[run]))
         setbacks = {round(p['d'][0], 4) for p in parts if p['kind'] == 'plinth'}
         if setbacks != {0.05}: fails.append(f'{run}: plinth set back {setbacks} from the fronts, not 50')
+        if run == 'kitchen-island' and {round(specs[run]['depth'] / 1000 - p['d'][1], 4) for p in parts if p['kind'] == 'plinth'} != {0.05}:
+            fails.append('kitchen-island: the plinth is not set back 50 from the island\'s back face too')
     import render_fronts as RF
     for run, what in (('kitchen-east', 'hob'), ('kitchen-north', 'sink')):
         spec = specs[run]
@@ -658,7 +660,7 @@ def handle_rail_failures():
 
 
 def west_top_row_failures():
-    """Mike, 12 Dec: on the west wall the west top line, 2 100, is the top line of the whole run: every door of the top row starts
+    """Mike, 11 Dec: on the west wall the west top line, 2 100, is the top line of the whole run: every door of the top row starts
     on it, in oak veneer, and the vent panel under the fridge's cupboard stays in the white of the fronts."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
     import joinery_rows as G
@@ -677,7 +679,7 @@ def west_top_row_failures():
 
 
 def merged_cupboard_failures():
-    """Mike, 12 Dec: the wall units that run on past a corner end are one cupboard with the end module's, one carcass per tier
+    """Mike, 11 Dec: the wall units that run on past a corner end are one cupboard with the end module's, one carcass per tier
     reaching the 45 filler at the wall behind the next run, its doors divided evenly; two single doors side by side of one width
     hinge as a pair unless the spec hinges them."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
@@ -711,13 +713,14 @@ def merged_cupboard_failures():
 
 
 def drawer_box_failures():
-    """Mike, 12 Dec: each drawer box is built from the Legrabox data, metal sides of the chosen box's side height, a 16 bottom,
+    """Mike, 11 Dec: each drawer box is built from the Legrabox data, metal sides of the chosen box's side height, a 16 bottom,
     set in from the carcass sides by the runner clearance; under the rail its top stays below the channel, so it clears the
     profile when pulled out. Every drawer's box code and usable inside height are reported."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
     import joinery_rows as G, render_fronts as RF
     rows, report = G.generate()
     data = G.drawer_boxes()
+    railed = {s['run'] for s in G.load_specs() if s.get('handle') == 'rail'}
     fails, loose = [], set()
     overlap = lambda a, b: all(min(a[i + 3], b[i + 3]) - max(a[i], b[i]) > 1e-6 for i in range(3))
     for run, rr in rows.items():
@@ -732,7 +735,7 @@ def drawer_box_failures():
             zs = [b for b, _ in made['drawer']]
             tall = round((max(b[5] for b in zs) - min(b[2] for b in zs)) * 1000, 1)
             if tall != data['side_height'][f['box']['box']]: fails.append(f"{run}: the {f['box']['box']} box behind the front at {f['b'][:3]} is {tall} high, not its side height")
-            if 'channel' in f and max(b[5] for b in zs) > f['b'][5] - 1e-6: fails.append(f"{run}: the box behind the front at {f['b'][:3]} reaches the channel over it")
+            if run in railed and max(b[5] for b in zs) > f['b'][5] + 1e-6: fails.append(f"{run}: the box behind the front at {f['b'][:3]} reaches the channel over it")
             hit = [b for b in zs for c in boards if overlap(b, c)]
             if hit: fails.append(f"{run}: the box behind the front at {f['b'][:3]} runs into a carcass board")
     # The walk-in's drawers hang between oak uprights, with no carcass for the render to set a box in.
@@ -743,7 +746,7 @@ def drawer_box_failures():
 
 
 def inner_drawer_failures():
-    """Mike, 12 Dec: the three-drawer units are two equal drawers on the two-drawer line with an inner drawer behind the upper
+    """Mike, 11 Dec: the three-drawer units are two equal drawers on the two-drawer line with an inner drawer behind the upper
     front. The inner drawer stays in the carcass when the front opens, the front's own box goes under it, and a front too low to
     take a box under its inner drawer breaks the drawer box rule."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
@@ -783,7 +786,7 @@ def inner_drawer_failures():
 
 def vent_panel_failures():
     """Mike's vent panel over the fridge, 11 Dec: a fixed panel in the fronts' finish, flush with the doors, over the housing's
-    width, with an equal gap under it (25, Mike 12 Dec) (from the fridge's top in the appliance data) and over it (to the cupboard at the west
+    width, with an equal gap under it (25, Mike 11 Dec) (from the fridge's top in the appliance data) and over it (to the cupboard at the west
     top line); nothing behind it, no plinth across the housing. A taller fridge moves the panel, not the gaps; anything built
     behind it breaks a rule; unequal gaps and too little open area are reported."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
