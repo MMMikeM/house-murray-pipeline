@@ -267,21 +267,13 @@ def over_appliance(units):
 
 
 def rail_of(spec):
-    """The handleless rail of a run with "handle": "rail" ({height, depth} in metres, finish, and up_to: the line a door or drawer
-    front must stop at or under to take it), else None."""
+    """The handleless rail of a run with "handle": "rail" ({height, depth} in metres, finish, up_to: the line a door or drawer
+    front must stop at or under to take it, and plane: how far behind the door face the channel's back wall stands, `depth`
+    behind the back of the fronts), else None."""
     if spec.get('handle') != 'rail': return None
     given = RAIL | spec.get('rail', {})
-    return {'height': given['height'] * MM, 'depth': given['depth'] * MM, 'finish': given['finish'], 'up_to': given['up_to']}
-
-
-def around(hole, u, d):
-    """The (u, d) pieces of a u x d rectangle left outside hole's (u, d): in front of it, behind it, and each side of it."""
-    (hu0, hu1), (hd0, hd1) = hole
-    (u0, u1), (d0, d1) = u, d
-    if min(u1, hu1) - max(u0, hu0) <= 1e-9 or min(d1, hd1) - max(d0, hd0) <= 1e-9: return [(u, d)]
-    a, b = max(d0, hd0), min(d1, hd1)
-    pieces = [(u, (d0, a)), (u, (b, d1)), ((u0, max(u0, hu0)), (a, b)), ((min(u1, hu1), u1), (a, b))]
-    return [(pu, pd) for pu, pd in pieces if pu[1] - pu[0] > 1e-9 and pd[1] - pd[0] > 1e-9]
+    return {'height': given['height'] * MM, 'depth': given['depth'] * MM, 'finish': given['finish'], 'up_to': given['up_to'],
+            'plane': FRONT + given['depth'] * MM}
 
 
 def shadow_gap(part, name, finish, u, z, linings, **more):
@@ -365,7 +357,7 @@ def tiered_parts(spec, ceiling):
         out, z = [], bottom
         for a, b in channels:
             if a > z + 1e-9: out.append(((z, a), FRONT))
-            out.append(((a, b), rail['depth'] + SKIN)); z = b
+            out.append(((a, b), rail['plane'] + SKIN)); z = b
         return out + ([((z, top), FRONT)] if top > z + 1e-9 else [])
 
     def front_z(m, unit, bottom, top):
@@ -469,8 +461,8 @@ def tiered_parts(spec, ceiling):
 
     def rail_return_trim(m, a, b):
         """Behind the channel a carcass stops where the channel turns round a free end."""
-        if 'left' in rail_returns and m is modules[0]: a = max(a, return_span('left', length, rail['depth'], SKIN)[1])
-        if 'right' in rail_returns and m is modules[-1]: b = min(b, return_span('right', length, rail['depth'], SKIN)[0])
+        if 'left' in rail_returns and m is modules[0]: a = max(a, return_span('left', length, rail['plane'], SKIN)[1])
+        if 'right' in rail_returns and m is modules[-1]: b = min(b, return_span('right', length, rail['plane'], SKIN)[0])
         return a, b
 
     def filler_tiers(m, built):
@@ -519,7 +511,7 @@ def tiered_parts(spec, ceiling):
             for k in range(count):
                 u = (m['u0'] + k * width + half, m['u0'] + (k + 1) * width - half)
                 given = hinges[k] if isinstance(hinges, list) else hinges
-                leaf = {'module': i_of[id(m)], 'leaf': k, 'leaves': count} | ({'hinge': given} if given else {}) | ({'fixture': m['fixture']} if under_fixture(m, unit) else {})
+                leaf = {'module': i_of[id(m)], 'leaf': k, 'leaves': count} | ({'hinge': given} if given else {}) | (({'fixture': m['fixture']} | ({'fixture_body': fixture_body(m)} if fixture_body(m) else {})) if under_fixture(m, unit) else {})
                 hang = {'finger_pull': m['hang'][id(unit)]} if id(unit) in m['hang'] else {}
                 z0, z1, no_gap = front_z(m, unit, bottom, top)
                 assert not unit.get('inner_drawer') or face == 'drawers', 'an inner drawer goes behind a drawer front'
@@ -531,19 +523,17 @@ def tiered_parts(spec, ceiling):
             if 'lining' in unit:
                 lining_parts(lambda *a, **k: part(*a, **k, **in_room(m)), named('lining', m, unit), (*inside(m), bottom, top, unit['lining'], []), depth, back + FRONT)
             elif unit.get('carcass', True):
-                # Behind a channel the carcass steps back to the rail's back wall; its height does not change.
+                # Behind a channel the carcass is its sides and back only, notched round the rail's profile: open behind it, its
+                # height unchanged. A drawer unit under a channel has no top board: the profile closes it.
                 channel = m['channel'].get(id(unit))
-                bands = [((bottom, top - channel), back + FRONT), ((top - channel, top), back + rail['depth'] + SKIN)] if channel else [((bottom, top), back + FRONT)]
-                body = fixture_body(m) if under_fixture(m, unit) else None
-                for (zb, zt), front_d in bands:
-                    # The hob or sink body hangs into the carcass behind the top channel: that piece is cut round it.
-                    hole = body[:2] if body and front_d > back + FRONT and min(zt, body[2][1]) - max(zb, body[2][0]) > 1e-9 else None
+                bands = ([((bottom, top - channel), back + FRONT, {'open_top': True} if face == 'drawers' else {}),
+                          ((top - channel, top), back + rail['plane'] + SKIN, {'behind_channel': True})] if channel else [((bottom, top), back + FRONT, {})])
+                for (zb, zt), front_d, how in bands:
                     for a, b, deep in depth_pieces(*carcass_span(m, unit)):
                         if front_d > back + FRONT: a, b = rail_return_trim(m, a, b)
                         banks = [(front_d, (back + deep) / 2), ((back + deep) / 2, deep - carcass_back)] if back_to_back else [(front_d, deep - carcass_back)]
                         for d in banks:
-                            for pu, pd in (around(hole, (a, b), d) if hole else [((a, b), d)]):
-                                part('carcass', named('carcass', m, unit), unit.get('finish', finish['carcass']), pu, pd, (zb, zt), **varies, **in_room(m))
+                            part('carcass', named('carcass', m, unit), unit.get('finish', finish['carcass']), (a, b), d, (zb, zt), **how, **varies, **in_room(m))
 
     for m in modules:
         build_units(m)
@@ -629,7 +619,7 @@ def rail_parts(part, rail, modules, ends, length, depth_pieces, name, returns):
     wall at its depth and the carcass faces under it, and over it between two fronts or under a unit standing on it. A stretch runs on across adjoining modules
     and stops at an appliance or a tall unit. At an end of the run it meets the channel of the run round a corner, runs to the
     wall, stops at an end panel, or turns round a free end and runs back to the wall."""
-    deep_at, finish = rail['depth'], rail['finish']
+    deep_at, finish = rail['plane'], rail['finish']
     stretches = []
     for i, m in enumerate(modules):
         tier = [(u, t) for u, _, t in m['built'] if id(u) in m['channel']]
@@ -1122,16 +1112,20 @@ def rows_from(spec, parts):
     dx, dy = -ay, ax                                                    # from the door face to the wall
     floor = finished_floor(spec)
     rows = []
+    def world(u, d, z):
+        xs = sorted(x0 * MM + ax * a + dx * b for a, b in zip(u, d))
+        ys = sorted(y0 * MM + ay * a + dy * b for a, b in zip(u, d))
+        return [xs[0], ys[0], floor + z[0], xs[1], ys[1], floor + z[1]]
     for p in parts:
-        xs = sorted(x0 * MM + ax * u + dx * d for u, d in zip(p['u'], p['d']))
-        ys = sorted(y0 * MM + ay * u + dy * d for u, d in zip(p['u'], p['d']))
-        box = [xs[0], ys[0], floor + p['z'][0], xs[1], ys[1], floor + p['z'][1]]
+        box = world(p['u'], p['d'], p['z'])
         rows.append({'run': spec['run'], 'room': p.get('room', spec['room']), 'kind': p['kind'], 'o': p['name'], 'm': RENDER_MATERIAL[p['finish']], 'b': [round(v, 4) for v in box]}
                     | ({'top': 'to suit'} if p.get('to_suit') else {}) | ({'height': 'to suit'} if p.get('varies') else {})
                     | ({'strip_height': p['strip_height']} if 'strip_height' in p else {})
                     | ({'finger_pull': round(p['finger_pull'] * 1000, 1)} if 'finger_pull' in p else {})
                     | ({'no_gap': p['no_gap']} if 'no_gap' in p else {})
                     | ({'shadow_gap': [round(floor + v, 4) for v in p['shadow_gap']]} if 'shadow_gap' in p else {})
+                    | ({'fixture_body': [round(v, 4) for v in world(*p['fixture_body'])]} if 'fixture_body' in p else {})
+                    | ({k: True for k in ('open_top', 'behind_channel') if p.get(k)})
                     | ({'inner_drawer': {'box': p['inner_drawer']['box'], 'z': [round(floor + v, 4) for v in p['inner_drawer']['z']]}} if 'inner_drawer' in p else {})
                     | front_facts(p, (ax, ay)))
     return rows
@@ -1291,7 +1285,7 @@ def run_warnings(spec, parts):
     for i, m in enumerate(spec.get('modules', []) if bands else []):
         if m.get('fixture') not in data or i not in bands: continue
         f = data[m['fixture']]
-        reach = rail_of(spec)['depth'] + SKIN       # the body hangs under the top, through the top channel's height
+        reach = rail_of(spec)['plane'] + SKIN       # the body hangs under the top, through the top channel's height
         if f['body_below_top'] > 0 and reach - f['front_inset'] * MM > f['channel_overlap'] * MM + 1e-9:
             out.append(f"{spec['run']}: the {m['fixture']} body ({f['model']}) reaches {mm(reach - f['front_inset'] * MM)} into the top channel at "
                        f"{mm(bands[i][0])} along the run, over the {f['channel_overlap']} allowed")

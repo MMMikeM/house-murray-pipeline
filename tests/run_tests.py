@@ -529,8 +529,8 @@ def handle_rail_failures():
             over = [w for w in walls(run) if near(w['shadow_gap'][0], top) and near(w['shadow_gap'][1], top + 0.03) and w['b'][k] <= f['b'][k] + 1e-6 and w['b'][k + 3] >= f['b'][k + 3] - 1e-6]
             if not over: fails.append(f"{run}: no 30 channel over the front at {f['b'][:3]}")
             a, sign = 1 - k, f['out'][1 - k]
-            back = [round(f['b'][a + 3] - w['b'][a + 3] if sign > 0 else w['b'][a] - f['b'][a], 4) for w in over]
-            if over and 0.025 not in back: fails.append(f"{run}: the channel over the front at {f['b'][:3]} is {back} behind its face, not 25")
+            back = [round(f['b'][a] - w['b'][a + 3] if sign > 0 else w['b'][a] - f['b'][a + 3], 4) for w in over]
+            if over and 0.025 not in back: fails.append(f"{run}: the channel over the front at {f['b'][:3]} is {back} behind the back of the front, not 25")
         top_channel = [w for w in walls(run) if near(w['shadow_gap'][1], floor + 0.9)]
         span = lambda ws: (min(w['b'][k] for w in ws), max(w['b'][k + 3] for w in ws))
         for f in base:
@@ -555,18 +555,20 @@ def handle_rail_failures():
     if not lid: fails.append('kitchen-west: the top channel under the oven is open to the oven, not lined over')
     side = [p for p in rows['kitchen-west'] if p['kind'] == 'panel' and near(p['b'][4], 6.1)]
     for a, b in ((0.47, 0.5), (0.87, 0.9)):
-        if any(p['b'][2] < b - 1e-6 and p['b'][5] > a + 1e-6 and p['b'][3] > 1.8 - 0.027 + 1e-6 for p in side): fails.append(f'kitchen-west: the oven tower\'s side panel crosses the channel at {a} to {b}')
+        if any(p['b'][2] < b - 1e-6 and p['b'][5] > a + 1e-6 and p['b'][3] > 1.8 - 0.046 + 1e-6 for p in side): fails.append(f'kitchen-west: the oven tower\'s side panel crosses the channel at {a} to {b}')
     if any('no_gap' in f and f['b'][5] > 0.95 and 'finger_pull' not in f for run in rows if run.startswith('kitchen') for f in rows[run] if f['kind'] == 'front' and f.get('face') != 'fixed'):
         fails.append('a front above the base units stops on a channel')
     north = [w for w in walls('kitchen-north') if near(w['shadow_gap'][1], 0.9)]
     dishwasher = next(r for r in rows['kitchen-north'] if r['kind'] == 'opening')
     if any(w['b'][0] < dishwasher['b'][3] - 1e-6 and w['b'][3] > dishwasher['b'][0] + 1e-6 for w in north): fails.append('kitchen-north: the top channel runs across the dishwasher')
-    ends = {'kitchen-north': (0, 1.775, 5.145), 'kitchen-west': (1, None, 7.122), 'kitchen-east': (1, None, 7.122)}
-    for run, (k, lo, hi) in ends.items():
-        ws = [w for w in walls(run) if near(w['shadow_gap'][1], 0.9)]
-        if not ws: fails.append(f'{run}: no top channel'); continue
-        if lo is not None and not near(min(w['b'][k] for w in ws), lo, 0.0021): fails.append(f'{run}: the top channel starts at {min(w["b"][k] for w in ws)}, not at the corner, {lo}')
-        if not near(max(w['b'][k + 3] for w in ws), hi, 0.0021): fails.append(f'{run}: the top channel ends at {max(w["b"][k + 3] for w in ws)}, not at the corner, {hi}')
+    top_wall = {run: [w for w in walls(run) if near(w['shadow_gap'][1], 0.9)] for run in ('kitchen-north', 'kitchen-west', 'kitchen-east')}
+    if all(top_wall.values()):
+        n, w_, e = (top_wall[r] for r in ('kitchen-north', 'kitchen-west', 'kitchen-east'))
+        meets = {'west corner, along the north wall': (min(x['b'][0] for x in n), max(x['b'][3] for x in w_)), 'east corner, along the north wall': (max(x['b'][3] for x in n), min(x['b'][0] for x in e)),
+                 'west corner, along the west wall': (max(x['b'][4] for x in w_), max(x['b'][4] for x in n)), 'east corner, along the east wall': (max(x['b'][4] for x in e), max(x['b'][4] for x in n))}
+        for where, (a, b) in meets.items():
+            if not near(a, b): fails.append(f'the top channels do not meet at the {where}: {a} and {b}')
+    else: fails.append(f'no top channel on {[r for r, v in top_wall.items() if not v]}')
     west = [w for w in walls('kitchen-west') if near(w['shadow_gap'][1], 0.9)]
     if not west or not near(min(w['b'][1] for w in west), 5.5): fails.append(f"kitchen-west: the top channel starts at {min((w['b'][1] for w in west), default=None)}, not at the tall unit beside the oven tower, 5.5")
     east = [w for w in walls('kitchen-east') if near(w['shadow_gap'][1], 0.9)]
@@ -577,7 +579,7 @@ def handle_rail_failures():
         if any(f['b'][2] < b - 1e-6 and f['b'][5] > a + 1e-6 for f in fillers for a, b in band): fails.append(f'{run}: an end filler crosses a channel, so the line stops short of the corner')
     island = rows['kitchen-island']
     face = max(f['b'][0] for f in island if f['kind'] == 'front')
-    if any(w['b'][0] < face - 0.03 - 1e-6 for w in walls('kitchen-island')): fails.append('kitchen-island: a channel away from the drawer face')
+    if any(w['b'][0] < face - 0.019 - 0.025 - 0.002 - 1e-6 for w in walls('kitchen-island')): fails.append('kitchen-island: a channel away from the drawer face')
     if any(w['b'][1] < 4.0205 - 1e-6 or w['b'][4] > 5.9525 + 1e-6 for w in walls('kitchen-island')): fails.append('kitchen-island: a channel past the stone ends')
     specs = {s['run']: s for s in G.load_specs()}
 
@@ -597,10 +599,10 @@ def handle_rail_failures():
     free['ends']['right'] = 'free'
     free['front_line']['to'] = [5120, 7095 - 2045]
     _, parts, length = breaks(free)
-    turns = [p for p in parts if p.get('rail') == 'return' and p['u'][1] > length - 0.03]
+    turns = [p for p in parts if p.get('rail') == 'return' and p['u'][1] > length - 0.05]
     notch = [c for c in parts if c['kind'] == 'carcass' and near(c['z'][1], 0.9) and near(c['z'][0], 0.87)]
     if not turns or not any(t['d'][1] > 0.5 for t in turns): fails.append('a free end under the rail: the channel does not turn and run back to the wall')
-    if any(c['u'][1] > length - 0.025 + 1e-6 for c in notch): fails.append('a free end under the rail: the carcass behind the channel runs into the return')
+    if any(c['u'][1] > length - 0.044 + 1e-6 for c in notch): fails.append('a free end under the rail: the carcass behind the channel runs into the return')
     taller = json.loads(json.dumps(specs['kitchen-north']))
     taller['rail'] = {'height': 40}
     parts, _ = G.PARTS['tiered'](taller, G.reference_ceiling(taller))
@@ -630,13 +632,20 @@ def handle_rail_failures():
         mid = (min(p['u'][0] for p in under) + max(p['u'][1] for p in under)) / 2
         body = {'u': (mid - f['body_width'] / 2000, mid + f['body_width'] / 2000), 'd': (f['front_inset'] / 1000, (f['front_inset'] + f['body_depth']) / 1000),
                 'z': (0.9 - f['body_below_top'] / 1000, 0.9)}
-        inside = lambda box: all(min(box[k][1], body[k][1]) - max(box[k][0], body[k][0]) > 1e-6 for k in 'udz')
-        if any(inside(p) for p in parts if p['kind'] == 'carcass' and near(p['z'][1], 0.9)): fails.append(f'{run}: the carcass behind the top channel is in the {what} body')
         world = G.rows_from(spec, [dict(kind='body', name='body', finish='shadow', **body)])[0]['b']
         pieces = RF.split(run, G.rows_from(spec, parts))
         boxes = [b for b, _ in pieces['panels']] + [b for f_ in pieces['fronts'] for b, _ in f_['drawer']]
         hit = [b for b in boxes if all(min(b[i + 3], world[i + 3]) - max(b[i], world[i]) > 1e-6 for i in range(3))]
         if hit: fails.append(f'{run}: {len(hit)} rendered boxes in the {what} body, e.g. {[round(v, 3) for v in hit[0]]}')
+        marked = {tuple(f['fixture_body']) for f in G.rows_from(spec, parts) if f.get('fixture') == what}
+        if marked != {tuple(round(v, 4) for v in world)}: fails.append(f'{run}: the {what} fronts mark its body as {marked}, not {world}')
+    for run in ('kitchen-west', 'kitchen-east', 'kitchen-north', 'kitchen-island'):
+        pieces = RF.split(run, rows[run])
+        behind = [c['b'] for c in rows[run] if c.get('behind_channel')]
+        if not behind: fails.append(f'{run}: no carcass marked behind a channel')
+        within = lambda b, c: all(c[i] - 1e-6 <= b[i] and b[i + 3] <= c[i + 3] + 1e-6 for i in range(3))
+        block = [b for b, _ in pieces['panels'] if any(within(b, c) for c in behind) and min(b[3] - b[0], b[4] - b[1]) > RF.BOARD + 1e-6]
+        if block: fails.append(f'{run}: {len(block)} solid carcass blocks behind a channel, e.g. {[round(v, 3) for v in block[0]]}')
     return fails
 
 

@@ -50,17 +50,20 @@ def boxed(box, **span):
 
 def carcass_panels(carcass, out, back=True, top=True):
     """Sides, bottom, top (unless top is False) and back (unless back is False) of a carcass box, each BOARD thick, open on the
-    face toward out. A box too small to hollow stays solid."""
+    face toward out. A box too small to hollow stays solid, but a carcass behind a channel of the rail is its sides and back
+    only, however low: the rail's profile is in front of it and the space behind the profile is open."""
     b = carcass['b']
     k, sign = axis_of(out)
     al = 1 - k
+    rear = {f'i{k}': b[k + 3] - BOARD} if sign < 0 else {f'i{k + 3}': b[k] + BOARD}
+    if carcass.get('behind_channel'):
+        return [boxed(b, **{f'i{al + 3}': b[al] + BOARD}), boxed(b, **{f'i{al}': b[al + 3] - BOARD})] + ([boxed(b, **{f'i{al}': b[al] + BOARD, f'i{al + 3}': b[al + 3] - BOARD}, **rear)] if back else [])
     if min(b[3] - b[0], b[4] - b[1], b[5] - b[2]) < 3 * BOARD: return [b]
     a0, a1 = b[al] + BOARD, b[al + 3] - BOARD
     z0, z1 = b[2] + BOARD, b[5] - BOARD
     out_boxes = [boxed(b, **{f'i{al + 3}': b[al] + BOARD}), boxed(b, **{f'i{al}': b[al + 3] - BOARD}),
                  boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i5': z0})] + ([boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i2': z1})] if top else [])
     if back:
-        rear = {f'i{k}': b[k + 3] - BOARD} if sign < 0 else {f'i{k + 3}': b[k] + BOARD}
         out_boxes.append(boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i2': z0, 'i5': z1}, **rear))
     return out_boxes
 
@@ -151,7 +154,7 @@ def split(run, rows):
         out = mine[0]['out'] if mine else (fronts[0]['out'] if fronts else (0.0, -1.0))
         sink = any(f.get('fixture') == 'sink' for f in mine)
         under_fixture = any(f.get('fixture') for f in mine)       # its hob or sink body comes down through the top
-        panels += [(b, c['m']) for b in carcass_panels(c, out, back=not sink, top=not under_fixture)]
+        panels += [(b, c['m']) for b in carcass_panels(c, out, back=not sink, top=not (under_fixture or c.get('open_top')))]
         if not sink and any(f.get('hinge') in ('left', 'right') for f in mine):
             panels += [(b, c['m']) for b in shelves(c, out)]
     for n, f in enumerate(fronts, 1):

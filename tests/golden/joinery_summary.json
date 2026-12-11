@@ -45,7 +45,7 @@
   "W": 3.245,
   "fronts": 17,
   "id": "kitchen-east",
-  "n": 57
+  "n": 54
  },
  "kitchen-island": {
   "D": 0.62,
@@ -61,7 +61,7 @@
   "W": 4.52,
   "fronts": 7,
   "id": "kitchen-north",
-  "n": 63
+  "n": 60
  },
  "kitchen-west": {
   "D": 0.6,

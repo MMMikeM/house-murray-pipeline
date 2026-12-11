@@ -48,6 +48,7 @@ LOOKING = {'N': (0, 1), 'S': (0, -1), 'W': (-1, 0), 'E': (1, 0)}
 SHADOW_LINING = '#2b2b2b'
 HINGE_MARK = dict(color='#666', lw=0.5, ls=(0, (3, 2)))
 HINGE_KEY = 'Hinge side: the dashed lines meet\non the hinge side'
+FIXTURE_LABEL = {'hob': 'hob body', 'sink': 'sink bowl'}
 INNER_DRAWER = dict(fc='none', ec='#1b4f9c', lw=0.7, ls=(0, (5, 2)))
 INNER_INSET = 0.03       # the inner drawer drawn inside its front's outline, clear of the edges
 
@@ -219,7 +220,8 @@ def sheet(pdf, outdir, sh, rows):
         d0, d1 = pd_(b)
         R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit', own=x['run'] in sh['runs'],
                       strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh), no_gap=x.get('no_gap', ()), shadow_gap=x.get('shadow_gap'),
-                      inner=list(x['inner_drawer']['z']) if 'inner_drawer' in x else None))
+                      inner=list(x['inner_drawer']['z']) if 'inner_drawer' in x else None,
+                      body=(x['fixture'], ph(x['fixture_body']), pd_(x['fixture_body'])) if 'fixture_body' in x and x['run'] in sh['runs'] else None))
     floor = FINISHED_FLOOR[sh['storey']]
     zmin = min(r['v0'] for r in R)
     z0 = sh.get('finished_floor', zmin if sh['storey'] == 'GF' and abs(zmin - floor) < 0.02 else floor)
@@ -251,6 +253,7 @@ def sheet(pdf, outdir, sh, rows):
     D0, D1 = min(r['d0'] for r in R), max(r['d1'] for r in R)
     for r in R:
         r['h0'] -= H0; r['h1'] -= H0; r['d0'] -= D0; r['d1'] -= D0
+    bodies = {(what, h0 - H0, h1 - H0, d0 - D0, d1 - D0) for what, (h0, h1), (d0, d1) in (r['body'] for r in R if r['body'])}
     W, DP = H1 - H0, D1 - D0
     _unit = [r for r in R if not any(k in r['o'] for k in ('Pull', 'Handle', 'Towel'))]
     _doors = [r for r in _unit if r['d1'] - r['d0'] <= 0.03 and r['h1'] - r['h0'] >= 0.2 and r['v1'] - r['v0'] >= 0.2 and r['kind'] not in NOT_SOLID + ('carcass',) and r['m'] not in ('Mirror', 'Glass')]
@@ -378,6 +381,9 @@ def sheet(pdf, outdir, sh, rows):
     for (hh, dd, tx) in sh.get('plan_labels', ()):
         ax2.text(hh, DP - dd, with_sheet_numbers(tx), fontsize=6.8, ha='center', va='center', color='#1b4f9c', weight='bold',
                  bbox=dict(boxstyle='round,pad=0.2', fc='white', ec='#1b4f9c', lw=0.6))
+    for what, h0, h1, d0, d1 in sorted(bodies):
+        ax2.add_patch(Rectangle((h0, DP - d1), h1 - h0, d1 - d0, fc='none', ec='k', lw=0.6, ls=(0, (4, 3))))
+        ax2.text((h0 + h1) / 2, DP - (d0 + 0.25 * (d1 - d0)), FIXTURE_LABEL.get(what, what), fontsize=6.5, ha='center', va='center')
     if sh.get('freestanding'):      # its kickplate is set back on every side: show where, under the carcass
         for r in R:
             if r['kind'] == 'plinth':
