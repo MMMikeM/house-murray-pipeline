@@ -19,6 +19,7 @@
   "left": "against fronts",
   "right": "against fronts"
  },
+ "handle": "rail",
  "modules": [
   {
    "width": 600,
@@ -121,12 +122,25 @@
    "rule": "door swing",
    "reason": "the sink unit's pair opens outward from its centre, so its west leaf hinges beside the dishwasher space",
    "where": "at 1211.5 along the run"
+  },
+  {
+   "rule": "drawer box",
+   "where": "under the F box's 285",
+   "reason": "pending Mike, 11 Dec 2026: with the handleless rail's 30 channels the three-drawer unit's lower fronts are 278.5 and 280, under the Legrabox F's 285; the layout is unchanged in this task"
   }
  ],
  "pending": [
   {
    "item": "sink unit doors",
    "reason": "the pair opens outward from its centre, so its west leaf hinges beside the dishwasher space; hinge both east, or keep the pair?"
+  },
+  {
+   "item": "three-drawer units under the rail",
+   "reason": "fronts 280, 280 and 150 nominal; the lower two miss the Legrabox F box (285): move the three-drawer lines, take a lower box, or use two drawers"
+  },
+  {
+   "item": "sink bowl",
+   "reason": "placeholder sink body in specs/hardware/appliances.json (70 back from the face): check against the model for the top channel"
   }
  ]
 }

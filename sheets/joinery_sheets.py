@@ -45,6 +45,7 @@ PROJ = {
 }
 FACING = {'N': 'north', 'S': 'south', 'W': 'west', 'E': 'east'}
 LOOKING = {'N': (0, 1), 'S': (0, -1), 'W': (-1, 0), 'E': (1, 0)}
+SHADOW_LINING = '#2b2b2b'
 HINGE_MARK = dict(color='#666', lw=0.5, ls=(0, (3, 2)))
 HINGE_KEY = 'Hinge side: the dashed lines meet\non the hinge side'
 
@@ -140,6 +141,68 @@ def hinge_mark(ax, r):
         ax.plot([c[0], apex[0]], [c[1], apex[1]], **HINGE_MARK)
 
 
+def section_details(fig, column, details, rows):
+    """Sections across a run, wall to room, stacked down the column (left and right edges in figure width), at one scale: each
+    cuts the run's rows at a plan coordinate and draws what it meets, with the heights at the face chained on the room side and
+    work by others outlined dashed."""
+    x0, x1 = column
+    spans = [(det, [r for r in rows if r['run'] == det['run'] and r['b'][AXIS[det['axis']]] < det['at'] < r['b'][AXIS[det['axis']] + 3]]) for det in details]
+    widths = [max(d1 for r in cut for d1 in [depth_of(r, cut)[1]]) for _, cut in spans]
+    scale = min((x1 - x0) * 16.54 / (w + 0.3) for w in widths)         # inches per metre
+    scale = min(scale, 0.62 * 11.69 / sum(det['z'][1] - det['z'][0] + 0.15 for det in details))
+    top = 0.90
+    for (det, cut), w in zip(spans, widths):
+        z0, z1 = det['z']
+        fw, fh = (w + 0.3) * scale / 16.54, (z1 - z0 + 0.15) * scale / 11.69
+        ax = fig.add_axes([x0, top - fh, fw, fh])
+        ax.set_xlim(-w - 0.1, 0.2); ax.set_ylim(z0 - 0.05, z1 + 0.1); ax.set_aspect('equal'); ax.axis('off')
+        floor = min(r['b'][2] for r in rows if r['run'] == det['run'])
+        floor = FINISHED_FLOOR[det.get('storey', 'GF')] if abs(floor - FINISHED_FLOOR[det.get('storey', 'GF')]) > 0.02 else floor
+        face_level = []
+        for r in sorted(cut, key=lambda r: -depth_of(r, cut)[0]):
+            d0, d1 = depth_of(r, cut)
+            v0, v1 = max(r['b'][2] - floor, z0), min(r['b'][5] - floor, z1)
+            if v1 <= v0: continue
+            empty = r['kind'] == 'opening'
+            ax.add_patch(Rectangle((-d1, v0), d1 - d0, v1 - v0, fc='#f7f7f5' if empty else COL.get(r['m'], '#dddddd'), ec='#888' if empty else 'k',
+                                   lw=0.4, ls=(0, (3, 2)) if empty else '-'))
+            if d0 < 0.001 and r['kind'] != 'shadow':      # a front's edge is half a gap inside its line, unless it is on it
+                no_gap = r.get('no_gap', ()) if r['kind'] == 'front' else ('bottom', 'top')
+                face_level += [v for v, edge, clipped in ((v0 - (0 if 'bottom' in no_gap else GAP_MM / 2000), 'bottom', v0 == z0),
+                                                          (v1 + (0 if 'top' in no_gap else GAP_MM / 2000), 'top', v1 == z1)) if not clipped]
+        for o in det.get('by_others', ()):
+            (a, b), (c, d) = o['d'], o['z']
+            ax.add_patch(Rectangle((-b, c), b - a, d - c, fc='none', ec='k', lw=0.6, ls=(0, (4, 2))))
+            face_level += [c, d]
+        for r in cut:
+            if r.get('shadow_gap'): face_level += [v - floor for v in r['shadow_gap']]
+        levels = [v for v in merge([v for v in face_level if z0 - 1e-6 <= v <= z1 + 1e-6], 0.0015)]
+        for a, b in zip(levels, levels[1:]):
+            if b - a > 0.004: dim_v(ax, a, b, 0.05, txt=mm(b - a), fs=5.2, tick=0.006, side='right')
+        ax.plot([-w, -w], [z0 - 0.03, z1 + 0.03], color='k', lw=1.4)
+        ax.text(-w - 0.02, z0, 'wall', fontsize=5.5, rotation=90, ha='right', va='bottom')
+        ax.text(0.16, z0, 'room', fontsize=5.5, rotation=90, ha='right', va='bottom')
+        for d, z, text in det.get('labels', ()):
+            ax.text(-d, z, text, fontsize=5.5, ha='center', va='center', bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none', alpha=0.85))
+        ax.text(-w - 0.08, z1 + 0.06, det['title'], fontsize=7.5, weight='bold', va='bottom')
+        lines = textwrap.fill(det.get('note', ''), 62)
+        if lines: fig.text(x0, top - fh - 0.005, lines, fontsize=6.5, va='top')
+        top -= fh + 0.035 + 0.016 * (lines.count('\n') + 1 if lines else 0)
+
+
+AXIS = {'x': 0, 'y': 1}
+
+
+def depth_of(r, cut):
+    """(from, to) behind the face of the run's fronts, for a row of a section: the fronts' way out sets the depth axis."""
+    out = next(f['out'] for f in cut if f['kind'] == 'front')
+    k = 0 if abs(out[0]) > 0.5 else 1
+    sign = out[k]
+    face = max(f['b'][k + 3] * sign if sign > 0 else -f['b'][k] for f in cut if f['kind'] == 'front')
+    near, far = (r['b'][k + 3], r['b'][k]) if sign > 0 else (-r['b'][k], -r['b'][k + 3])
+    return face - near, face - far
+
+
 def sheet(pdf, outdir, sh, rows):
     title, view, notes = sh['title'], sh['facing'], list(sh['notes'])
     clip = clip_to(**sh['clip'])
@@ -153,13 +216,14 @@ def sheet(pdf, outdir, sh, rows):
         h0, h1 = ph(b)
         d0, d1 = pd_(b)
         R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit', own=x['run'] in sh['runs'],
-                      strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh), finger_pull=x.get('finger_pull')))
+                      strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh), no_gap=x.get('no_gap', ()), shadow_gap=x.get('shadow_gap')))
     floor = FINISHED_FLOOR[sh['storey']]
     zmin = min(r['v0'] for r in R)
     z0 = sh.get('finished_floor', zmin if sh['storey'] == 'GF' and abs(zmin - floor) < 0.02 else floor)
     for r in R:
         r['v0'] -= z0
         r['v1'] -= z0
+        if r['shadow_gap']: r['shadow_gap'] = [v - z0 for v in r['shadow_gap']]
     R = [r for r in R if r['v0'] < TOP_LINE - 1e-6]
     # Overall height: the top of what is designed. A part marked to suit, or a row that reaches the line, goes on up to the line.
     up_to_line = [r for r in R if r['to_suit'] or r['v1'] >= TOP_LINE - 1e-6]
@@ -192,7 +256,7 @@ def sheet(pdf, outdir, sh, rows):
         cx, cy = (r['h0'] + r['h1']) / 2, (r['v0'] + r['v1']) / 2
         return not any(g is not r and g['d0'] < r['d0'] - 1e-3 and g['h0'] < cx < g['h1'] and g['v0'] < cy < g['v1'] for g in R)
 
-    fronts = [r for r in R if r['d1'] - r['d0'] <= 0.03 and r['h1'] - r['h0'] >= 0.15 and r['v1'] - r['v0'] >= 0.15
+    fronts = [r for r in R if r['d1'] - r['d0'] <= 0.03 and r['h1'] - r['h0'] >= 0.15 and r['v1'] - r['v0'] >= 0.15 - 1e-6
               and r['kind'] == 'front' and visible(r)]
 
     fig = plt.figure(figsize=(16.54, 11.69))
@@ -206,7 +270,8 @@ def sheet(pdf, outdir, sh, rows):
     eh = (V1 + pad + 0.45) * s / 11.69
     pw = tot_w * s / 16.54
     ph_ = (DP + 0.75) * s / 11.69
-    x_left = 0.04 + (0.76 - pw) / 2
+    details = sh.get('details', [])
+    x_left = 0.04 if details else 0.04 + (0.76 - pw) / 2      # details go in the room the elevation leaves at its right
     ax = fig.add_axes([x_left, 0.90 - eh, pw, eh])
     ax.set_xlim(-pad, W + pad); ax.set_ylim(-pad, V1 + 0.45); ax.set_aspect('equal'); ax.axis('off')
     ax.plot([-pad * 0.8, W + pad * 0.8], [0, 0], color='k', lw=1.6)
@@ -225,18 +290,25 @@ def sheet(pdf, outdir, sh, rows):
         fs = 7 if min(w_, h_) > 0.25 else 5.8
         dark = COL.get(r['m'], '#fff') == '#2b2b2b'
         rot = 90 if (w_ < 0.33 and h_ > w_) else 0
-        high = round(h_ * 1000 + GAP_MM / 2) if r['finger_pull'] else nom(h_ * 1000)     # its bottom edge is a finger pull: no gap there
+        high = round(h_ * 1000 + GAP_MM / 2 * (2 - len(r['no_gap'])))     # an edge on its line (a finger pull, a channel) gives up no gap
         label = f"{nom(w_ * 1000)} x {'to suit' if on_door_line(r) else high}"
         ax.text((r['h0'] + r['h1']) / 2, (r['v0'] + r['v1']) / 2, label, ha='center', va='center',
                 fontsize=fs, color='white' if dark else '#333', rotation=rot)
     hinged = [r for r in fronts if r['hinge']]
     for r in hinged:
         hinge_mark(ax, r)
+    gap_heights = {}        # each shadow gap height, dimensioned once, at the left end of the first gap of that height
+    for r in R:
+        if r['own'] and r['shadow_gap'] and r['v1'] > 0:
+            key = tuple(round(v, 4) for v in r['shadow_gap'])
+            gap_heights[key] = min(gap_heights.get(key, r['h0']), r['h0'])
+    for (a, b), h in sorted(gap_heights.items()):
+        dim_v(ax, a, b, max(h, 0) + 0.035, fs=5.5, tick=0.008)
     for (hh, vv, tx) in sh.get('elevation_labels', ()):
         ax.text(hh, vv, with_sheet_numbers(tx), fontsize=6.8, ha='center', va='center', color='#1b4f9c', weight='bold',
                 bbox=dict(boxstyle='round,pad=0.25', fc='white', ec='#1b4f9c', lw=0.6))
     # horizontal chain
-    cf = [r for r in fronts if r['v0'] < 2.65 and COL.get(r['m']) in ('#ffffff', '#dcbd8f', '#f3f3f1', '#cfe4ee') and r['h1'] - r['h0'] >= 0.1 and r['v1'] - r['v0'] >= 0.3]
+    cf = [r for r in fronts if r['v0'] < 2.65 and COL.get(r['m']) in ('#ffffff', '#dcbd8f', '#f3f3f1', '#cfe4ee') and r['h1'] - r['h0'] >= 0.1 and r['v1'] - r['v0'] >= 0.275]     # a drawer front under the rail's channels is 280
     if cf:
         br = merge([v for r in cf for v in (r['h0'] - 0.0015, r['h1'] + 0.0015)] + [0, W], 0.012)   # module edges = middle of the 3 mm gaps
     else:
@@ -253,7 +325,7 @@ def sheet(pdf, outdir, sh, rows):
     prio = merge([r['v1'] for r in R if 0.015 <= r['v1'] - r['v0'] <= 0.065 and r['h1'] - r['h0'] >= 0.3 and r['kind'] not in NOT_SOLID and r['m'] != 'Black Steel'
                   and visible(r) and not lining_floor(r)] + [V1] + [v for v, _, _ in labelled])
     # a front's edge sits half a gap inside its design line: the levels are the lines, the middle of each gap
-    norm = merge([v for r in fronts for v in (r['v0'] - GAP_MM / 2000, r['v1'] + GAP_MM / 2000)])
+    norm = merge([v for r in fronts for v in (r['v0'] - (0 if 'bottom' in r['no_gap'] else GAP_MM / 2000), r['v1'] + (0 if 'top' in r['no_gap'] else GAP_MM / 2000))])
     _cab = [r for r in R if 'Cabinet' in r['o'] and 'Mirror' not in r['o'].replace('Mirror Cabinet', '') and r['kind'] != 'fitting']
     if _cab:
         prio = merge(prio + [min(r['v0'] for r in _cab), max(r['v1'] for r in _cab)])   # mirror cabinet: always show its bottom and top
@@ -317,7 +389,8 @@ def sheet(pdf, outdir, sh, rows):
     tb.text(0.06, 0.985, SECTION_OF[sh['id']].upper(), fontsize=7, va='top', color='#555')
     wrapped = [textwrap.fill('- ' + with_sheet_numbers(n), 44, subsequent_indent='  ') for n in notes]
     used = {COL.get(r['m']) for r in R}
-    keys = sum(c in used for c, _ in LEGEND) + bool(hinged)
+    lined = any(r['shadow_gap'] and COL.get(r['m']) == SHADOW_LINING for r in R)
+    keys = sum(c in used for c, _ in LEGEND) + bool(hinged) + lined
     notes_height = lambda line, gap: sum(line * (t.count('\n') + 1) + gap for t in wrapped)
     # Long notes would push the key into the fixed text below it (top at 0.2); only then are the notes set closer.
     line, gap = (0.0195, 0.010) if 0.75 - notes_height(0.0195, 0.010) - 0.035 - 0.03 * keys >= 0.215 else (0.015, 0.006)
@@ -332,6 +405,10 @@ def sheet(pdf, outdir, sh, rows):
             tb.add_patch(Rectangle((0.06, y - 0.018), 0.09, 0.018, fc=c, ec='k', lw=0.5))
             tb.text(0.19, y - 0.009, lab, fontsize=7, va='center')
             y -= 0.03
+    if lined:
+        tb.add_patch(Rectangle((0.06, y - 0.018), 0.09, 0.018, fc=SHADOW_LINING, ec='k', lw=0.5))
+        tb.text(0.19, y - 0.009, 'Channel or gap lining, matt black', fontsize=7, va='center')
+        y -= 0.03
     if hinged:
         tb.add_patch(Rectangle((0.06, y - 0.018), 0.09, 0.018, fc='white', ec='k', lw=0.5))
         for c in ((0.06, y - 0.018), (0.06, y)):
@@ -341,6 +418,8 @@ def sheet(pdf, outdir, sh, rows):
     tb.text(0.06, 0.2, 'Numbers on each front: nominal\nsize, width x height (the front\nis 3 mm smaller for the gap).\nBottom row: module widths.\nRight side: heights above the\nfinished floor of this room.', fontsize=7.2, va='top')
     tb.text(0.06, 0.085, 'Design intent for pricing and shop\ndrawings. Sizes come from the 3D\nmodel; site measurements take\npriority.', fontsize=6.8, va='top', style='italic')
     tb.text(0.06, 0.018, f'House Murray, Geroskipou   |   {DATE}', fontsize=7, va='bottom')
+    if details:
+        section_details(fig, (x_left + pw + 0.06, 0.80), details, rows)      # clear of the heights column's labels
     pdf.savefig(fig)
     fig.savefig(os.path.join(outdir, f"{sh['id']}.png"), dpi=70)
     plt.close(fig)

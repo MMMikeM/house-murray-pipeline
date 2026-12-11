@@ -33,6 +33,7 @@
    "to": 2045
   }
  ],
+ "handle": "rail",
  "modules": [
   {
    "width": 500,
@@ -177,5 +178,35 @@
   "V4 Kitchen Wall Units"
  ],
  "uppers_to_wall": 600,
- "finger_pull": 25
+ "finger_pull": 25,
+ "exceptions": [
+  {
+   "rule": "drawer box",
+   "where": "under the F box's 285",
+   "reason": "pending Mike, 11 Dec 2026: with the handleless rail's 30 channels the three-drawer unit's lower fronts are 278.5 and 280, under the Legrabox F's 285; the layout is unchanged in this task"
+  },
+  {
+   "rule": "channel line",
+   "where": "at 1445.0 along the run",
+   "reason": "pending Mike, 11 Dec 2026: the hob unit's two drawers put the mid channel at 470 to 500, the three-drawer unit beside it at 380 to 410 and 690 to 720; the layout is unchanged in this task"
+  }
+ ],
+ "pending": [
+  {
+   "item": "three-drawer units under the rail",
+   "reason": "fronts 280, 280 and 150 nominal; the lower two miss the Legrabox F box (285): move the three-drawer lines, take a lower box, or use two drawers"
+  },
+  {
+   "item": "channel line at the hob",
+   "reason": "the mid channels step between the hob unit's two drawers (470 to 500) and the three drawers beside it (380 to 410, 690 to 720): line them up?"
+  },
+  {
+   "item": "opening method above the rail",
+   "reason": "tall units and the wall cupboards over the rail's lowest tier have no rail: push-to-open, edge grip or a vertical channel?"
+  },
+  {
+   "item": "hob",
+   "reason": "placeholder hob body in specs/hardware/appliances.json (36 under the top, 50 back from the face): check against the model for the top channel"
+  }
+ ]
 }

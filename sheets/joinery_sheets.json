@@ -63,11 +63,10 @@
    },
    "storey": "GF",
    "notes": [
-    "Above the white doors a strip set back 20, wall colour, to suit, by the joiner or the builder; over it, where the soffit is higher, a plasterboard bulkhead by others.",
-    "Oak wall units 330 deep, up to the door top and on to the north wall, under an oak fascia set back 20. The lowest doors hang 25 below the carcass as a finger pull: door bottom 1 395.",
-    "Fridge-freezer space, 880 clear: model to be confirmed, proud of the fronts by design.",
-    "Microwave in an oak-lined niche behind a lift-up flap.",
-    "Grey opening = built-in oven niche, 900 to 1 500.",
+    "Over the white doors a strip set back 20, wall colour, to suit; over it, where the soffit is higher, a bulkhead by others.",
+    "Oak wall units 330 deep, to the door top and on to the north wall, under an oak fascia set back 20. Lowest doors hang 25 below the carcass as a finger pull: bottom 1 395.",
+    "Fridge-freezer space, 880 clear, model to be confirmed; vent panel over it, see section B.",
+    "Microwave behind a lift-up flap, oak-lined; oven niche 900 to 1 500.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [
@@ -100,7 +99,87 @@
      "fridge-freezer"
     ]
    ],
-   "door_top_rule": "Top of doors 100 mm below finished bulkhead soffit, measure on site before manufacture."
+   "door_top_rule": "Top of doors 100 mm below finished bulkhead soffit, measure on site before manufacture.",
+   "details": [
+    {
+     "title": "SECTION A: base unit",
+     "run": "kitchen-west",
+     "axis": "y",
+     "at": 6.325,
+     "z": [
+      0,
+      0.95
+     ],
+     "by_others": [
+      {
+       "d": [
+        0,
+        0.6
+       ],
+       "z": [
+        0.9,
+        0.92
+       ]
+      }
+     ],
+     "labels": [
+      [
+       0.3,
+       0.945,
+       "top, by others"
+      ],
+      [
+       0.3,
+       0.78,
+       "upper drawer"
+      ],
+      [
+       0.3,
+       0.3,
+       "lower drawer"
+      ],
+      [
+       0.3,
+       0.05,
+       "plinth"
+      ]
+     ],
+     "note": "Handleless base units: a 30 channel, 25 deep, matt black, at the top of each base unit and over every lower front. Front sizes on the elevation are the reduced sizes."
+    },
+    {
+     "title": "SECTION B: vent panel over the fridge",
+     "run": "kitchen-west",
+     "axis": "y",
+     "at": 4.029,
+     "z": [
+      1.86,
+      2.2
+     ],
+     "labels": [
+      [
+       0.3,
+       1.88,
+       "fridge, by others"
+      ],
+      [
+       0.33,
+       2.0,
+       "clear space over the fridge"
+      ],
+      [
+       0.04,
+       1.96,
+       "cleat"
+      ],
+      [
+       0.33,
+       2.15,
+       "cupboard over"
+      ]
+     ],
+     "note": "Fixed panel, removable: push-fit clips to a cleat each side of the housing. 20 gap under and over it; black lining under the cupboard 180 back, on the panel's top edge and back. Nothing behind it. Open area and clearances to the fridge's install sheet. Gaps may need to increase to 25."
+    }
+   ]
   },
   {
    "id": "kitchen-north",
@@ -121,6 +200,7 @@
    "storey": "GF",
    "notes": [
     "Base units only: nothing is built above them, where the window is taller.",
+    "Handleless base units, 30 channels: see section A on {kitchen-west}. Front sizes are the reduced sizes.",
     "900 sink unit under the window: no back or shelf, cut for the plumbing.",
     "Space for a freestanding dishwasher, 600 wide, open from the floor; the units either side close it.",
     "The oak wall units of the west and east runs run on to this wall: see their sheets.",
@@ -174,10 +254,10 @@
    },
    "storey": "GF",
    "notes": [
-    "Above the white doors a strip set back 20, wall colour, to suit, by the joiner or the builder; over it, where the soffit is higher, a plasterboard bulkhead by others.",
-    "Oak wall units 330 deep, up to the door top and on to the north wall, under an oak fascia set back 20. The lowest doors hang 25 below the carcass as a finger pull: door bottom 1 395.",
-    "Integrated extractor, 900 wide, 1 420 to 1 560.",
-    "Hob over the 900 drawer unit, model to be confirmed. If it vents down, its duct runs through this unit.",
+    "Over the white doors a strip set back 20, wall colour, to suit; over it, where the soffit is higher, a bulkhead by others.",
+    "Oak wall units 330 deep, to the door top and on to the north wall, under an oak fascia set back 20. Lowest doors hang 25 below the carcass as a finger pull: bottom 1 395.",
+    "Handleless base units, 30 channels: see section A on {kitchen-west}.",
+    "Hob over the 900 drawer unit and an integrated extractor, 1 420 to 1 560, models to be confirmed. If the hob vents down, its duct runs through this unit.",
     "Tall unit doors split on the 1 980 line.",
     "Depth shown = wall to door face."
    ],
@@ -219,6 +299,7 @@
    "storey": "GF",
    "freestanding": true,
    "notes": [
+    "Handleless base units, 30 channels: see section A on {kitchen-west}. Front sizes are the reduced sizes.",
     "Drawers on the east side only, facing the kitchen.",
     "Oak back panel on the west side, from the floor to the top of the units, under the overhang for the stools.",
     "Kickplate runs the full length of the unit, set back 100 from the drawer fronts.",

@@ -45,7 +45,7 @@
   "W": 3.245,
   "fronts": 18,
   "id": "kitchen-east",
-  "n": 46
+  "n": 63
  },
  "kitchen-island": {
   "D": 0.62,
@@ -53,7 +53,7 @@
   "W": 1.932,
   "fronts": 9,
   "id": "kitchen-island",
-  "n": 20
+  "n": 37
  },
  "kitchen-north": {
   "D": 0.6,
@@ -61,15 +61,15 @@
   "W": 4.52,
   "fronts": 9,
   "id": "kitchen-north",
-  "n": 40
+  "n": 74
  },
  "kitchen-west": {
   "D": 0.6,
   "H": "to suit",
   "W": 3.695,
-  "fronts": 18,
+  "fronts": 19,
   "id": "kitchen-west",
-  "n": 49
+  "n": 64
  },
  "laundry-north": {
   "D": 0.7,

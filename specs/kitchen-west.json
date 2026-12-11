@@ -20,6 +20,7 @@
   "right": "corner"
  },
  "blind_corner": 600,
+ "handle": "rail",
  "modules": [
   {
    "width": 900,
@@ -28,11 +29,17 @@
      "face": "appliance",
      "appliance": "fridge-freezer",
      "bottom": "floor",
-     "top": "wall top"
+     "top": "appliance top"
+    },
+    {
+     "face": "vent panel",
+     "gap": 20,
+     "bottom": "appliance top",
+     "top": "west top"
     },
     {
      "face": "doors",
-     "bottom": "wall top",
+     "bottom": "west top",
      "top": "door top",
      "fronts": 2
     }
@@ -185,7 +192,11 @@
  "pending": [
   {
    "item": "fridge",
-   "reason": "fridge model to be confirmed (830 wide, 650 deep given): it stands proud of the fronts by design, so its doors clear them; the 880 x 1 980 housing stays until Mike sends the model and its install sheet"
+   "reason": "fridge model to be confirmed (830 wide, 650 deep given): it stands proud of the fronts by design, so its doors clear them; the 880 housing stays, and the vent panel over it follows the placeholder's 1 898 height (specs/hardware/appliances.json) until Mike sends the model and its install sheet"
+  },
+  {
+   "item": "opening method above the rail",
+   "reason": "tall units and the wall cupboards over the rail's lowest tier have no rail: push-to-open, edge grip or a vertical channel?"
   }
  ],
  "uppers_to_wall": 600,

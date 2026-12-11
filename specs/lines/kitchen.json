@@ -2,14 +2,15 @@
  "heights": {
   "floor": 0,
   "plinth": 100,
-  "two drawers": 410,
+  "two drawers": 500,
   "three drawers, lower": 410,
   "three drawers, upper": 720,
   "base top": 900,
   "wall underside": 1420,
   "tower joint": 1500,
   "extractor top": 1560,
-  "wall top": 1980
+  "wall top": 1980,
+  "west top": 2100
  },
  "labels": {
   "base top": "top of base units",

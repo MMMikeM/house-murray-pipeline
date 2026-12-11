@@ -1,0 +1,29 @@
+{
+ "note": "Placeholders until Mike sends the models and their install sheets. Millimetres. A fixture's body hangs body_below_top under the top of the base units, front_inset back from the front face.",
+ "appliances": {
+  "fridge-freezer": {
+   "model": "placeholder",
+   "width": 830,
+   "depth": 650,
+   "height": 1898,
+   "vent_open_area_cm2": 200,
+   "vent_open_area_note": "typical, not from a specific model"
+  },
+  "hob": {
+   "model": "placeholder",
+   "body_width": 750,
+   "body_depth": 490,
+   "body_below_top": 36,
+   "front_inset": 50,
+   "channel_overlap": 0
+  },
+  "sink": {
+   "model": "placeholder",
+   "body_width": 760,
+   "body_depth": 420,
+   "body_below_top": 200,
+   "front_inset": 70,
+   "channel_overlap": 0
+  }
+ }
+}

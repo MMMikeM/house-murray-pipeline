@@ -41,7 +41,10 @@
    0.1015,
    5.139,
    7.0485,
-   0.8985
+   0.87
+  ],
+  "no_gap": [
+   "top"
   ],
   "face": "doors",
   "out": [
@@ -62,6 +65,21 @@
    0.1,
    5.72,
    7.695,
+   0.87
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   5.147,
+   6.55,
+   0.87,
+   5.72,
+   7.695,
    0.9
   ]
  },
@@ -80,6 +98,9 @@
    1.9785
   ],
   "finger_pull": 25.0,
+  "no_gap": [
+   "bottom"
+  ],
   "face": "doors",
   "out": [
    -1.0,
@@ -152,7 +173,10 @@
    0.1015,
    5.139,
    6.5485,
-   0.4085
+   0.47
+  ],
+  "no_gap": [
+   "top"
   ],
   "face": "drawers",
   "out": [
@@ -166,14 +190,29 @@
   "room": "Kitchen",
   "kind": "carcass",
   "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
+  "m": "Matt White Joinery",
   "b": [
    5.139,
    5.65,
    0.1,
    5.72,
    6.55,
-   0.41
+   0.47
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   5.147,
+   5.65,
+   0.47,
+   5.72,
+   6.55,
+   0.5
   ]
  },
  {
@@ -185,10 +224,14 @@
   "b": [
    5.12,
    5.6515,
-   0.4115,
+   0.5,
    5.139,
    6.5485,
-   0.8985
+   0.87
+  ],
+  "no_gap": [
+   "bottom",
+   "top"
   ],
   "face": "drawers",
   "out": [
@@ -206,7 +249,22 @@
   "b": [
    5.139,
    5.65,
-   0.41,
+   0.5,
+   5.72,
+   6.55,
+   0.87
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   5.147,
+   5.65,
+   0.87,
    5.72,
    6.55,
    0.9
@@ -356,7 +414,10 @@
    0.1015,
    5.139,
    5.6485,
-   0.4085
+   0.38
+  ],
+  "no_gap": [
+   "top"
   ],
   "face": "drawers",
   "out": [
@@ -376,6 +437,21 @@
    0.1,
    5.72,
    5.65,
+   0.38
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   5.147,
+   5.05,
+   0.38,
+   5.72,
+   5.65,
    0.41
   ]
  },
@@ -388,10 +464,14 @@
   "b": [
    5.12,
    5.0515,
-   0.4115,
+   0.41,
    5.139,
    5.6485,
-   0.7185
+   0.69
+  ],
+  "no_gap": [
+   "bottom",
+   "top"
   ],
   "face": "drawers",
   "out": [
@@ -411,6 +491,21 @@
    0.41,
    5.72,
    5.65,
+   0.69
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   5.147,
+   5.05,
+   0.69,
+   5.72,
+   5.65,
    0.72
   ]
  },
@@ -423,10 +518,14 @@
   "b": [
    5.12,
    5.0515,
-   0.7215,
+   0.72,
    5.139,
    5.6485,
-   0.8985
+   0.87
+  ],
+  "no_gap": [
+   "bottom",
+   "top"
   ],
   "face": "drawers",
   "out": [
@@ -444,6 +543,21 @@
    5.139,
    5.05,
    0.72,
+   5.72,
+   5.65,
+   0.87
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "carcass",
+  "o": "V4 Kitchen Carcass",
+  "m": "White Matt Carcass",
+  "b": [
+   5.147,
+   5.05,
+   0.87,
    5.72,
    5.65,
    0.9
@@ -464,6 +578,9 @@
    1.9785
   ],
   "finger_pull": 25.0,
+  "no_gap": [
+   "bottom"
+  ],
   "face": "doors",
   "out": [
    -1.0,
@@ -644,6 +761,9 @@
    1.9785
   ],
   "finger_pull": 25.0,
+  "no_gap": [
+   "bottom"
+  ],
   "face": "doors",
   "out": [
    -1.0,
@@ -732,7 +852,216 @@
    0.1015,
    5.139,
    7.095,
-   0.8985
+   0.87
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Carcass",
+  "m": "Black Glass",
+  "b": [
+   5.145,
+   5.05,
+   0.87,
+   5.147,
+   7.122,
+   0.9
+  ],
+  "shadow_gap": [
+   0.87,
+   0.9
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Carcass",
+  "m": "Black Glass",
+  "b": [
+   5.139,
+   5.05,
+   0.87,
+   5.145,
+   7.122,
+   0.872
+  ],
+  "shadow_gap": [
+   0.87,
+   0.9
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Carcass",
+  "m": "Black Glass",
+  "b": [
+   5.145,
+   5.65,
+   0.47,
+   5.147,
+   6.55,
+   0.5
+  ],
+  "shadow_gap": [
+   0.47,
+   0.5
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Carcass",
+  "m": "Black Glass",
+  "b": [
+   5.139,
+   5.65,
+   0.47,
+   5.145,
+   6.55,
+   0.472
+  ],
+  "shadow_gap": [
+   0.47,
+   0.5
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Carcass",
+  "m": "Black Glass",
+  "b": [
+   5.139,
+   5.65,
+   0.498,
+   5.145,
+   6.55,
+   0.5
+  ],
+  "shadow_gap": [
+   0.47,
+   0.5
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Carcass",
+  "m": "Black Glass",
+  "b": [
+   5.145,
+   5.05,
+   0.38,
+   5.147,
+   5.65,
+   0.41
+  ],
+  "shadow_gap": [
+   0.38,
+   0.41
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Carcass",
+  "m": "Black Glass",
+  "b": [
+   5.139,
+   5.05,
+   0.38,
+   5.145,
+   5.65,
+   0.382
+  ],
+  "shadow_gap": [
+   0.38,
+   0.41
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Carcass",
+  "m": "Black Glass",
+  "b": [
+   5.139,
+   5.05,
+   0.408,
+   5.145,
+   5.65,
+   0.41
+  ],
+  "shadow_gap": [
+   0.38,
+   0.41
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Carcass",
+  "m": "Black Glass",
+  "b": [
+   5.145,
+   5.05,
+   0.69,
+   5.147,
+   5.65,
+   0.72
+  ],
+  "shadow_gap": [
+   0.69,
+   0.72
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Carcass",
+  "m": "Black Glass",
+  "b": [
+   5.139,
+   5.05,
+   0.69,
+   5.145,
+   5.65,
+   0.692
+  ],
+  "shadow_gap": [
+   0.69,
+   0.72
+  ]
+ },
+ {
+  "run": "kitchen-east",
+  "room": "Kitchen",
+  "kind": "shadow",
+  "o": "V4 Kitchen Carcass",
+  "m": "Black Glass",
+  "b": [
+   5.139,
+   5.05,
+   0.718,
+   5.145,
+   5.65,
+   0.72
+  ],
+  "shadow_gap": [
+   0.69,
+   0.72
   ]
  },
  {
