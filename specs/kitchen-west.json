@@ -4,6 +4,7 @@
  "room": "Kitchen",
  "storey": "GF",
  "lines": "kitchen",
+ "ceiling_plan": "kitchen",
  "front_line": {
   "from": [
    1800,
@@ -154,6 +155,11 @@
    "rule": "door swing",
    "where": "at 1501.5 along the run",
    "reason": "Mike, 12 Dec 2026: the 1 200 tall cupboard's pairs keep opening outward from their centre, so the upper north door hinges beside the oven"
+  },
+  {
+   "rule": "door width",
+   "where": "600.0 hinged door, 2097.0 high",
+   "reason": "Mike, 12 Dec 2026: tall cupboard keeps one split, at the counter line; 5 hinges and a straightener"
   }
  ],
  "pending": [

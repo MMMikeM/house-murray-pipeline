@@ -67,7 +67,7 @@
     "Handleless base units, 30 channels, oak: see section A on {kitchen-east}. Front sizes are the reduced sizes.",
     "Corner cupboard: L-shaped, one carcass with the first unit of the north run, no side between; its door hinges south, 165° hinge.",
     "Fridge-freezer space, 880 clear: model to be confirmed, proud of the fronts by design. Vent panel over it: section B.",
-    "Grey opening = built-in oven niche, 900 to 1 500. Splash zone over the counter, 900 to 1 500: by others.",
+    "Grey opening = built-in oven niche, 900 to 1 500; the splash zone over the counter is by others.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [
@@ -95,7 +95,7 @@
      "fridge-freezer"
     ]
    ],
-   "door_top_rule": "Top of doors 3 below the finished ceiling, a shadow line; measure on site before manufacture.",
+   "door_top_rule": "Doors to 3 below the slab, a shadow line, or 3 below a beam or bulkhead, with a fixed filler beside it. Slab flat to within 3 along the run; measure on site.",
    "details": [
     {
      "title": "SECTION B: vent panel over the fridge",
@@ -226,7 +226,7 @@
     ]
    ],
    "closure_above": true,
-   "door_top_rule": "Top of doors 3 below the finished ceiling, a shadow line; measure on site before manufacture.",
+   "door_top_rule": "Doors to 3 below the slab, a shadow line, or 3 below a beam or bulkhead, with a fixed filler beside it. Slab flat to within 3 along the run; measure on site.",
    "details": [
     {
      "title": "SECTION A: base unit",
@@ -272,6 +272,41 @@
       ]
      ],
      "note": "Handleless base units: a 30 channel, 25 deep behind the fronts, lined in the run's rail finish (matt white here, oak on the west run and the island), at the top of each base unit and over every lower front; none on tall units. Front sizes on the elevation are the reduced sizes."
+    },
+    {
+     "title": "SECTION C: wall unit under beam Δ14",
+     "run": "kitchen-east",
+     "axis": "y",
+     "at": 6.0,
+     "z": [
+      2.45,
+      3.05
+     ],
+     "by_others": [
+      {
+       "d": [
+        0.48,
+        0.6
+       ],
+       "z": [
+        2.7,
+        3.0
+       ]
+      }
+     ],
+     "labels": [
+      [
+       0.54,
+       2.85,
+       "beam Δ14,\nnotch 120 x 297"
+      ],
+      [
+       0.39,
+       2.58,
+       "wall unit"
+      ]
+     ],
+     "note": "Over the hob and the corner the wall units are notched at the back top round the beam: 120 deep by 297 high, 191 deep above it. Slab over, beam dashed."
     }
    ]
   },

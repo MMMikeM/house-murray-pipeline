@@ -5,8 +5,8 @@ drawings, specs, generator and checks never do: nothing printed may rest on a ce
 names this module.
 
 Heights are above the zone's finished floor, in metres. The kitchen and the ground floor slab read the structure's levels
-recorded in sheets/levels.py (SOFFIT): the kitchen's joinery stops under the beams, and a bulkhead by others closes up to the
-slab where it is higher.
+recorded in sheets/levels.py (SOFFIT). The kitchen's runs declare their ceiling plan (specs/ceiling_plans): they go up to the
+slab and stop under each beam, so the kitchen is a slab zone; its raft is a finish by others, not the joinery's ceiling.
 """
 import os, sys
 
@@ -19,7 +19,7 @@ DEFAULT_CEILING = 2.900
 # Each zone at the height the model has it today, so build() with no argument moves no ceiling. The slab zones have no
 # dropped ceiling to move: their joinery stops at the strip's height over the door top, with a bulkhead by others above.
 ZONE_CEILING = {
-    'kitchen': SOFFIT['GF']['beam'],
+    'kitchen': SOFFIT['GF']['slab'],
     'hall': 2.700,
     'wc': 2.700,
     'office': 2.800,
@@ -34,7 +34,7 @@ ZONE_CEILING = {
 # The objects whose underside is a zone's ceiling, and the ones hanging from it that move with it (names as in the
 # model, and in the ceil and lights lists of archive/_previews/rcp.json).
 ZONES = {
-    'kitchen': dict(storey='GF', ceiling=('KL Ceiling',), hung=('KL Ceiling Gaps', 'KL Slot')),
+    'kitchen': dict(storey='GF', ceiling=(), hung=()),
     'hall': dict(storey='GF', ceiling=('V4 Entrance Ceiling 2.70',), hung=()),
     'wc': dict(storey='GF', ceiling=('V4 WC Ceiling 2.70',),
                hung=('WC Ceiling Light', 'WC Ceiling Light 2', 'WC Ceiling Light Source', 'WC Ceiling Light Source 2')),
@@ -50,6 +50,9 @@ ZONES = {
     'ground floor slab': dict(storey='GF', ceiling=(), hung=()),
     'first floor slab': dict(storey='FF', ceiling=(), hung=()),
 }
+
+# The zone whose height is each storey's slab underside: where a ray through a hole in the slab is stopped.
+SLAB_ZONE = {'GF': 'ground floor slab', 'FF': 'first floor slab'}
 
 # The zone each generated run stands under.
 RUN_ZONE = {

@@ -8,11 +8,8 @@ import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
 from levels import FINISHED_FLOOR
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'generators'))
-from joinery_rows import DOOR_TOP_MAX, STRIP_HEIGHT, SPECS, load_specs  # noqa: E402
+from joinery_rows import DOOR_TOP_MAX, STRIP_HEIGHT, SPECS, door_top_cap, load_specs, reference_ceiling  # noqa: E402
 
-# Where the strip is drawn up to: the reference case of the door-top rule, the ceiling at which the doors reach their cap
-# with the strip at its height (the sheet's own, if its runs set one). This is never printed.
-TOP_LINE = DOOR_TOP_MAX + STRIP_HEIGHT
 ON_DOOR_LINE = 0.003
 from matplotlib.patches import Rectangle
 from matplotlib.backends.backend_pdf import PdfPages
@@ -233,7 +230,7 @@ def sheet(pdf, outdir, sh, rows):
             continue
         h0, h1 = ph(b)
         d0, d1 = pd_(b)
-        R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit', own=x['run'] in sh['runs'],
+        R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit', varies=x.get('height') == 'to suit', own=x['run'] in sh['runs'],
                       strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh), hinge_angle=x.get('hinge_angle'), no_gap=x.get('no_gap', ()), shadow_gap=x.get('shadow_gap'),
                       inner=list(x['inner_drawer']['z']) if 'inner_drawer' in x else None, inner_box=x.get('inner_drawer'), box=x.get('box'), merged=x.get('merged', False),
                       body=(x['fixture'], ph(x['fixture_body']), pd_(x['fixture_body'])) if 'fixture_body' in x and x['run'] in sh['runs'] else None,
@@ -248,26 +245,26 @@ def sheet(pdf, outdir, sh, rows):
         if r['inner']: r['inner'] = [v - z0 for v in r['inner']]
         if r['houses']: r['houses'] = (r['houses'][0], r['houses'][1], [v - z0 for v in r['houses'][2]])
     strip = min((r['strip_height'] for r in R if r['own'] and r['strip_height'] is not None), default=STRIP_HEIGHT)
-    top_line = DOOR_TOP_MAX + strip
+    top_line = min(reference_ceiling(SPECS_BY_RUN[run]) for run in sh['runs'])
     R = [r for r in R if r['v0'] < top_line - 1e-6]
     # Overall height: the top of what is designed. A part marked to suit, or a row that reaches the line, goes on up to the line.
     up_to_line = [r for r in R if r['to_suit'] or r['v1'] >= top_line - 1e-6]
     HT = max(r['v1'] for r in R if r['own'] and r not in up_to_line and r['kind'] not in NOT_SOLID)
     closure = any(r['own'] for r in up_to_line) or sh.get('closure_above', False)      # the runs shown beside it do not set it
     for r in up_to_line:
-        r['v1'] = top_line
+        if not (r['own'] and r['to_suit'] and r['v1'] < top_line): r['v1'] = top_line      # one of ours under a beam stops under it
     body = [r for r in R if r['kind'] != 'fitting']     # a towel bar or pull is not part of the overall length
     H0, H1 = min(r['h0'] for r in body), max(r['h1'] for r in body)
     V1 = top_line if closure else HT
     door_line = any(r['own'] and r['kind'] == 'front' and abs(r['v1'] - HT) < 0.01 for r in R)      # the mudroom bench has a fascia, no doors
     if closure and door_line:
-        cap = mm(DOOR_TOP_MAX).replace(' ', '\u00a0')       # textwrap must not split the number
+        cap = mm(max(door_top_cap(SPECS_BY_RUN[run]) for run in sh['runs'])).replace(' ', '\u00a0')       # textwrap must not split the number
         rule = sh.get('door_top_rule', f'Door tops {mm(strip)} below the ceiling or any beam over the unit, at most {cap} above the floor. Measure on site.')
         notes.append(f'{rule} Sizes marked to suit follow the ceiling; the others are fixed.')
 
     def on_door_line(r):
-        """A front whose top is the door line: only the top row follows the ceiling, so its height is to suit."""
-        return closure and r['v1'] > HT - ON_DOOR_LINE
+        """A front of the top row, which follows the ceiling, so its height is to suit: on the door line, or stopped under a beam."""
+        return closure and (r['v1'] > HT - ON_DOOR_LINE or r['varies'])
     D0, D1 = min(r['d0'] for r in R), max(r['d1'] for r in R)
     for r in R:
         r['h0'] -= H0; r['h1'] -= H0; r['d0'] -= D0; r['d1'] -= D0
@@ -509,8 +506,8 @@ if __name__ == '__main__':
                       '',
                       'Heights are measured from the finished floor of each room.',
                       'Above every door top there is a strip or closure, to suit, measure on site: by the joiner or the builder, to your detail.',
-                      f'Door tops sit {mm(STRIP_HEIGHT)} below the ceiling or any beam over the unit, at most {mm(DOOR_TOP_MAX)} above the floor. Only the top row of',
-                      'doors follows the ceiling, and its sizes are marked to suit. Measure on site.',
+                      f'Door tops sit {mm(STRIP_HEIGHT)} below the ceiling or any beam over the unit, at most {mm(DOOR_TOP_MAX)} above the floor unless the sheet',
+                      'says otherwise. Only the top row of doors follows the ceiling, and its sizes are marked to suit. Measure on site.',
                       'No ceiling heights are given. The line at the top of an elevation only marks where the strip ends.',
                       'Wall-to-wall sizes will move a little once the rooms are plastered and tiled. Our intent is to keep',
                       'the module sizes and take up the difference in the end fillers. Happy to discuss alternatives.',

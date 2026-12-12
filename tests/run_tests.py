@@ -227,7 +227,15 @@ def to_suit_failures():
         if RM.action(mesh, material, joinery)[0] != want: fails.append(f'{mesh}, {material}: {RM.action(mesh, material, joinery)}, expected {want}')
     replaced = {n for s in G.load_specs() for n in s.get('replaces', [])}
     fails += [f'replaced_meshes names {mesh}, which no spec replaces' for mesh, _ in RM.OVERRIDES if mesh not in replaced]
-    if M.render_ceilings() != {'default': None, 'zones': {}}: fails.append(f'{M.RENDER_CEILINGS_FILE} moves a ceiling: {M.render_ceilings()}')
+    saved = M.render_ceilings()
+    if saved.get('default') is not None or any(M.ZONES[z]['ceiling'] or abs(h - M.ZONE_CEILING[z]) > 1e-9 for z, h in saved['zones'].items() if h is not None):
+        fails.append(f'{M.RENDER_CEILINGS_FILE} moves a ceiling: {saved}')
+    if saved['zones'].get('kitchen') != G.ceiling_plan('kitchen')[0]: fails.append(f"{M.RENDER_CEILINGS_FILE}: the kitchen is not at its slab, {G.ceiling_plan('kitchen')[0]}")
+    plan = [('beam', (1.0, 0.0, 2.0, 0.6), 2.7)]
+    found = {('beam', 2.7, 'Beam 4'): (1.5, 0.3), ('beam', 2.7, 'Beam 9'): (2.5, 0.3), ('slab', 3.0, 'Slab'): (0.5, 0.3), ('beam', 2.66, 'Beam 4 low'): (1.2, 0.3)}
+    got = to_suit.undeclared(found, plan, 0.0)
+    if len(got) != 2 or not any('Beam 9' in g for g in got) or not any('Beam 4 low' in g for g in got):
+        fails.append(f'beams outside the ceiling plan, or off its level, not all found: {got}')
     fails += [f'run {run} has no zone in model_assumptions.RUN_ZONE' for run in sorted({s['run'] for s in G.load_specs()} - set(M.RUN_ZONE))]
     rcp = json.load(open(os.path.join(FIX, 'archive', '_previews', 'rcp.json')))
     known = {c['n'] for c in rcp['ceil']} | {l['n'] for l in rcp['lights']}
@@ -242,6 +250,15 @@ def to_suit_failures():
 
 
 CEILINGS_TRIED = (2.600, 2.749, 2.750, 2.900, 3.200)     # either side of the 250 least top box, the reference, and a high one
+
+
+def ceiling_over_row(G, spec, ceiling, row):
+    """The ceiling over a row: the lowest of the ceiling and the items of the run's ceiling plan over its plan box."""
+    if 'ceiling_plan' not in spec: return ceiling
+    b = row['b']
+    over = [h for _, (x0, y0, x1, y1), h in G.ceiling_plan(spec['ceiling_plan'])[1]
+            if min(b[3], x1) - max(b[0], x0) > 1e-6 and min(b[4], y1) - max(b[1], y0) > 1e-6 and h < ceiling]
+    return min([ceiling] + over)
 
 
 def ceiling_rule_failures():
@@ -259,10 +276,10 @@ def ceiling_rule_failures():
         rows, report = G.generate({run: c for run in specs})
         fails += [f'ceiling {round(c * 1000)}: {b}' for b in report['breaks'] if ': strip: ' not in b or ' high, over its ' not in b]
         for run, rr in rows.items():
-            top = G.finished_floor(specs[run]) + G.joinery_top(specs[run], c)
+            top = lambda r: G.finished_floor(specs[run]) + G.joinery_top(specs[run], ceiling_over_row(G, specs[run], c, r))
             if fixed(rr) != fixed(reference[run]): fails.append(f'ceiling {round(c * 1000)}: {run}: a part below the top row moved')
             fails += [f"ceiling {round(c * 1000)}: {run}: {r['o']} stops at {r['b'][5]}, not at the joinery top" for r in rr
-                      if r.get('top') == 'to suit' and abs(r['b'][5] - top) > 1e-6]
+                      if r.get('top') == 'to suit' and abs(r['b'][5] - top(r)) > 1e-6]
     low = G.generate({'kitchen-west': 2.32})[1]['breaks']      # the fridge's top box is left out: the strip comes down to the west top line
     if not any(b.startswith('kitchen-west: strip:') and ' high, over its ' in b for b in low): fails.append('a strip over a left-out top box broke no rule')
     for run, rr in reference.items():
@@ -270,7 +287,7 @@ def ceiling_rule_failures():
         fronts = [r for r in rr if r['kind'] == 'front']
         if not fronts: continue      # the mudroom bench: a fixed fascia over the shelf, no doors
         line = G.finished_floor(specs[run]) + G.door_top(specs[run], G.reference_ceiling(specs[run])) - G.GAP / 2
-        on_line = {r['o'] + str(r['b']) for r in fronts if r['b'][5] > line - 0.003}
+        on_line = {r['o'] + str(r['b']) for r in fronts if r['b'][5] > line - 0.003 or 'stops_under' in r}
         if on_line != {r['o'] + str(r['b']) for r in fronts if r.get('height') == 'to suit'}:
             fails.append(f'{run}: the fronts marked to suit are not the ones on the door line')
     return fails
@@ -744,7 +761,8 @@ def hob_choice_failures():
 
 def east_depth_failures():
     """Mike, 12 Dec: the east run ends at 4 450, flush with K6. Its base units are 600 deep, the south 1 040 470 over its full
-    width with its back on K6's face; its wall units 330, the pair in front of K6 200 (the back step carried up)."""
+    width with its back on K6's face; its wall units 330, the pair in front of K6 200 (the back step carried up), and 210 over the
+    notch round beam Δ14."""
     sys.path.insert(0, os.path.join(ROOT, 'generators'))
     import joinery_rows as G
     rows = G.generate()[0]['kitchen-east']
@@ -754,7 +772,58 @@ def east_depth_failures():
         base = c['b'][5] <= 0.9 + 1e-6
         face = 5.12 if base else 5.39
         want = (470 if base else 200) if c['b'][4] <= 5.49 + 1e-4 else (600 if base else 330)
+        if 'notch' in c and c['b'][2] >= c['notch'][2] - 1e-6: want = 210        # over the notch round beam Δ14: Mike, the top 300 is 210 deep
         if round((c['b'][3] - face) * 1000) != want: fails.append(f"kitchen-east: the carcass at y {c['b'][1]} to {c['b'][4]}, z {c['b'][2]} is {round((c['b'][3] - face) * 1000)} deep, not {want}")
+    return fails
+
+
+def ceiling_plan_failures():
+    """Mike, 12 Dec: the kitchen's cupboards follow its ceiling plan, at the levels sheets/levels.py records. Doors go up to the slab
+    less the strip, 2 997; a unit with a beam or bulkhead over any of its fronts stops 3 under it, 2 697, and a fixed filler flush
+    with its fronts, in their finish, fills the rest of its width up to the door line (west: the fridge pair, under beam Δ4 and the
+    B-line bulkhead, filled north of the beam; east: the south pair, filled north of Δ4). A beam over a carcass's back only notches
+    it at the back top: 120 deep by 297 high round Δ14, with no board rendered in the beam, and a part reaching into one breaks
+    a rule. Nothing is by others over either run: scribed to the structure, no part moves."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators')); sys.path.insert(0, os.path.join(ROOT, 'sheets'))
+    import joinery_rows as G, render_fronts as RF, to_suit
+    from levels import SOFFIT
+    rows, report = G.generate()
+    specs = {s['run']: s for s in G.load_specs()}
+    fails = []
+    slab, items = G.ceiling_plan('kitchen')
+    if abs(slab - SOFFIT['GF']['slab']) > 1e-9: fails.append(f"the kitchen's slab is {slab}, recorded at {SOFFIT['GF']['slab']}")
+    fails += [f"{n}: underside {h}, recorded at {SOFFIT['GF']['beam']}" for n, _, h in items if abs(h - SOFFIT['GF']['beam']) > 1e-9]
+    near = lambda a, b: all(abs(p - q) < 1e-4 for p, q in zip(a, b))
+    want = {'kitchen-west': ({4.0515: 2.697, 4.5015: 2.697}, [[1.781, 4.7015, 2.6985, 1.8, 4.9485, 2.9955]], []),
+            'kitchen-east': ({4.4515: 2.697, 4.9715: 2.697}, [[5.39, 4.7015, 2.6985, 5.409, 5.4885, 2.9955]],
+                             [[5.6, 5.49, 2.7, 5.72, 6.53, 2.997], [5.6, 6.53, 2.7, 5.72, 7.65, 2.997]])}
+    for run, (low, fillers, notches) in want.items():
+        rr = rows[run]
+        if abs(G.reference_ceiling(specs[run]) - slab) > 1e-9: fails.append(f'{run}: generated for a ceiling of {G.reference_ceiling(specs[run])}, not the slab')
+        for r in (r for r in rr if r['kind'] == 'front' and r.get('face') == 'doors' and r.get('height') == 'to suit'):
+            top, expected = round(r['b'][5] + G.GAP / 2, 4), low.get(round(r['b'][1], 4), 2.997)
+            if abs(top - expected) > 1e-6: fails.append(f"{run}: the door at y {r['b'][1]} has its top at {top}, not {expected}")
+        got = [r for r in rr if 'filler_beside' in r]
+        if len(got) != len(fillers) or not all(near(r['b'], f) for r, f in zip(got, fillers)) or any(r['face'] != 'fixed' or r['m'] != 'Oak' for r in got):
+            fails.append(f"{run}: fillers {[(r['b'], r['m'], r.get('face')) for r in got]}, not oak fixed panels at {fillers}")
+        got = sorted({tuple(r['notch']) for r in rr if 'notch' in r})
+        if len(got) != len(notches) or not all(near(g, n) for g, n in zip(got, notches)): fails.append(f'{run}: notches {got}, not {notches}')
+        beams = [(b, h) for _, b, h in items]
+        boards = [b for b, _ in RF.split(run, rr)['panels'] + [(r['b'], r['m']) for r in rr]]
+        into = [b for b in boards for (x0, y0, x1, y1), h in beams if min(b[3], x1) - max(b[0], x0) > 1e-4 and min(b[4], y1) - max(b[1], y0) > 1e-4 and b[5] > G.finished_floor(specs[run]) + h + 1e-4]
+        if into: fails.append(f'{run}: rendered or drawn into a beam or bulkhead: {into[:3]}')
+        def structure(x, y, z):
+            return min([slab] + [h for (x0, y0, x1, y1), h in beams if x0 <= x <= x1 and y0 <= y <= y1])
+        scribed, found = to_suit.resolve(rr, structure, cap=slab)
+        if found or sorted(map(str, (r['b'] for r in scribed))) != sorted(map(str, (r['b'] for r in rr))):
+            fails.append(f'{run}: scribed to the structure, it changed or found {[f[1:] for f in found][:3]}')
+    if any(b for b in report['breaks'] if ': beam or soffit: ' in b): fails.append(f"parts into a beam or soffit: {[b for b in report['breaks'] if ': beam or soffit: ' in b]}")
+    west = specs['kitchen-west']
+    parts, length = G.PARTS['tiered'](west, G.reference_ceiling(west))
+    raised = [dict(p, z=(p['z'][0], 2.997)) if p['kind'] == 'carcass' and abs(p['z'][1] - 2.697) < 1e-6 else p for p in parts]      # the fridge cupboard up to the door line
+    if not any(rule == 'beam or soffit' for rule, _ in G.rule_breaks(west, raised, length, G.reference_ceiling(west))): fails.append('a carcass up into beam Δ4 broke no rule')
+    lines = report['ceiling_plan']
+    if not any('kitchen-east: carcass' in l and '120.0 deep' in l and '297.0 high' in l for l in lines): fails.append(f'the notch is not in the report: {lines}')
     return fails
 
 
@@ -1196,6 +1265,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'tall unit rail: {e}' for e in tall_unit_rail_failures()]
         fails += [f'hob choice: {e}' for e in hob_choice_failures()]
         fails += [f'east depths: {e}' for e in east_depth_failures()]
+        fails += [f'ceiling plan: {e}' for e in ceiling_plan_failures()]
         fails += [f'corner cupboard: {e}' for e in corner_cupboard_failures()]
         fails += [f'vent panel: {e}' for e in vent_panel_failures()]
         fails += [f'inner drawers: {e}' for e in inner_drawer_failures()]

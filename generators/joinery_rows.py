@@ -9,7 +9,7 @@ from the left end to the right end as you face the run; the run is `depth` deep 
 A spec records intended sizes. The house rules below are applied here and checked on every run; a spec breaks one
 only through an entry in its `exceptions` list: {"rule": ..., "reason": ...}.
 """
-import json, os, sys
+import functools, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'sheets'))
@@ -61,6 +61,7 @@ SKIN = 0.002                # a shadow gap's lining or back wall, drawn as a ski
 VENT_LINING = 'matt black'
 CLEAT = (0.018, 0.040)      # the battens a vent panel clips to, one each side of the housing: thickness, depth
 APPLIANCES = os.path.join(SPECS, 'hardware', 'appliances.json')
+CEILING_PLANS = os.path.join(SPECS, 'ceiling_plans')
 
 # The vanity type: one design for every bathroom, so only position, widths and cabinets change between rooms.
 VANITY_DEPTH = 0.445        # wall to drawer face
@@ -102,8 +103,51 @@ def strip_height(spec):
     return spec.get('strip_height', STRIP_HEIGHT * 1000) * MM
 
 
+@functools.lru_cache(maxsize=None)
+def ceiling_plan(name):
+    """(slab, items) of a set in specs/ceiling_plans: the slab underside, and each beam (structure) and soffit (a bulkhead by others) as
+    (name, plan box (x0, y0, x1, y1), underside), in metres, heights above the finished floor."""
+    given = json.load(open(os.path.join(CEILING_PLANS, name + '.json')))
+    items = tuple((i['name'], tuple(v * MM for v in (i['x'][0], i['y'][0], i['x'][1], i['y'][1])), i['underside'] * MM)
+                  for key in ('beams', 'soffits') for i in given.get(key, []))
+    return given['slab'] * MM, items
+
+
+def ceiling_plan_items(spec):
+    """(name, (u0, u1), (d0, d1), underside) of each item of the run's `ceiling_plan`: along the run from its left end, and back
+    from its front line. Empty for a run that declares none."""
+    if 'ceiling_plan' not in spec: return []
+    (x0, y0), (x1, y1) = spec['front_line']['from'], spec['front_line']['to']
+    length = (abs(x1 - x0) + abs(y1 - y0)) * MM
+    ax, ay = (x1 - x0) * MM / length, (y1 - y0) * MM / length
+    out = []
+    for name, (bx0, by0, bx1, by1), under in ceiling_plan(spec['ceiling_plan'])[1]:
+        corners = [(x - x0 * MM, y - y0 * MM) for x in (bx0, bx1) for y in (by0, by1)]
+        us, ds = [x * ax + y * ay for x, y in corners], [y * ax - x * ay for x, y in corners]
+        out.append((name, (min(us), max(us)), (min(ds), max(ds)), under))
+    return out
+
+
+def ceiling_over(spec, ceiling, u, d):
+    """(height, names): the lowest of the ceiling and the run's beams and soffits over the stretch u and depths d of the run, and the
+    items at that height."""
+    over = [(h, n) for n, iu, idp, h in ceiling_plan_items(spec) if span_overlap(u, iu) > 1e-6 and span_overlap(d, idp) > 1e-6 and h < ceiling - 1e-9]
+    low = min((h for h, _ in over), default=ceiling)
+    return low, [n for h, n in over if abs(h - low) < 1e-9]
+
+
+def span_overlap(a, b):
+    return min(a[1], b[1]) - max(a[0], b[0])
+
+
+def door_top_cap(spec):
+    """The highest a door top may be: DOOR_TOP_MAX, or under a declared ceiling plan the slab less the strip (Mike, 12 Dec: the
+    kitchen's cupboards go up to the slab)."""
+    return DOOR_TOP_MAX if 'ceiling_plan' not in spec else ceiling_plan(spec['ceiling_plan'])[0] - strip_height(spec)
+
+
 def door_top(spec, ceiling):
-    return min(ceiling - strip_height(spec), DOOR_TOP_MAX)
+    return min(ceiling - strip_height(spec), door_top_cap(spec))
 
 
 def joinery_top(spec, ceiling):
@@ -119,8 +163,9 @@ def tallest_strip(spec):
 
 def reference_ceiling(spec):
     """The ceiling the drawings are generated for. No ceiling is known: this is the one ceiling where the strip is exactly
-    its height and the doors reach the cap, so every size that depends on the ceiling is drawn at its largest and printed to suit."""
-    return DOOR_TOP_MAX + strip_height(spec)
+    its height and the doors reach the cap, so every size that depends on the ceiling is drawn at its largest and printed to suit.
+    Under a declared ceiling plan it is the slab: the beams and soffits under it are declared too."""
+    return door_top_cap(spec) + strip_height(spec)
 
 
 def lines_of(spec):
@@ -246,7 +291,9 @@ def strip_above(part, spec, ceiling, spans):
 
 
 def strip_piece(part, spec, ceiling, u, d, bottom, plane=0, own=None):
-    part('strip', spec['object_names']['strip'], own or spec['finish']['strip'], u, d, (bottom, joinery_top(spec, ceiling)), to_suit=True,
+    """ceiling: a height, or ceiling(u, plane) where it changes along the run (under a declared ceiling plan)."""
+    over = ceiling(u, plane) if callable(ceiling) else ceiling
+    part('strip', spec['object_names']['strip'], own or spec['finish']['strip'], u, d, (bottom, joinery_top(spec, over)), to_suit=True,
          strip_height=strip_height(spec), plane=plane, **({'unit_finish': own} if own else {}))
 
 
@@ -368,8 +415,30 @@ def tiered_parts(spec, ceiling):
         if any(abs(b - rail['up_to']) < 1e-9 and u['face'] in HINGED_FACES for u, b, _ in m['built']): return []
         return [(u, b, t) for u, b, t in m['built'] if u['face'] in ('doors', 'drawers') and t <= rail['up_to'] + 1e-9]
 
+    upper_reach = spec['uppers_to_wall']['width'] * MM if 'uppers_to_wall' in spec else 0
+    upper_end = next((side for side in ('left', 'right') if ends[side] == 'corner'), None) if upper_reach else None
+
+    def door_line_span(m):
+        """The stretch a module's top unit fronts: its own, and on past the corner where its wall units run on to the wall."""
+        if upper_end == 'right' and m is modules[-1]: return m['u0'], m['u1'] + upper_reach
+        if upper_end == 'left' and m is modules[0]: return m['u0'] - upper_reach, m['u1']
+        return m['u0'], m['u1']
+
+    def door_plane(unit):
+        back = depth - unit.get('depth', spec['depth']) * MM
+        return back, back + FRONT
+
+    def ceiling_at(u, plane):
+        return ceiling_over(spec, ceiling, u, (plane, plane + FRONT))[0]
+
+    def module_door_top(m):
+        """Mike, 12 Dec: a top unit stops under the lowest beam or soffit over any of its fronts, so its doors stay one height."""
+        unit = m['units'][-1]
+        if unit['top'] != 'door top': return doors_top
+        return door_top(spec, ceiling_over(spec, ceiling, door_line_span(m), door_plane(unit))[0])
+
     for m in modules:
-        m['built'] = top_row(m['units'], doors_top, at)
+        m['built'] = top_row(m['units'], module_door_top(m), at)
         m['top'] = m['built'][-1][2]
         m['hang'] = hangs(m['built'])
         m['channel'] = {id(u): rail['height'] for u, _, _ in rail_tier(m)} if rail else {}
@@ -520,6 +589,32 @@ def tiered_parts(spec, ceiling):
         a, b = max(u[0], mid - half_width), min(u[1], mid + half_width)
         return {'houses': {'what': unit['houses'], 'body': ((a, b), d, (bottom, bottom + f['body_height'] * MM))}} if b > a else {}
 
+    def door_line_pieces(m):
+        """(u0, u1, line, filler) along a module's top unit, cut where what is over its door plane changes: the door line there,
+        and whether a filler fills up to it over the unit's top, which stopped under something lower elsewhere along it. A filler
+        lower than a top box may be is left out, as a top box is, and the strip comes down to the unit."""
+        unit = m['built'][-1][0]
+        span, plane = door_line_span(m), door_plane(unit)
+        cuts = sorted({*span} | {e for _, iu, idp, _ in ceiling_plan_items(spec) if span_overlap(idp, plane) > 1e-6 for e in iu if span[0] + 1e-6 < e < span[1] - 1e-6})
+        pieces = [(a, b, door_top(spec, ceiling_at((a, b), plane[0]))) for a, b in zip(cuts, cuts[1:])]
+        follows = unit['top'] == 'door top'
+        return [(a, b, line, follows and line - m['top'] > MIN_TOP_BOX - 1e-9) for a, b, line in pieces]
+
+    def stopped_under(m, unit):
+        """The beams and soffits a top unit stops under, below the run's door line; empty for one that reaches it."""
+        if unit['top'] != 'door top' or m['top'] > doors_top - 1e-9: return []
+        return ceiling_over(spec, ceiling, door_line_span(m), door_plane(unit))[1]
+
+    def beam_fillers(m):
+        """Mike, 12 Dec: beside a beam or soffit a top unit stops under, a fixed panel flush with its fronts, in their finish, fills
+        from its top to the door line, with the gaps of the fronts round it."""
+        unit = m['built'][-1][0]
+        if unit['top'] != 'door top' or id(unit) in m.get('given_away', ()) or base_only(m): return
+        for a, b, line, filler in door_line_pieces(m):
+            if filler:
+                part('front', named('door', m, unit), unit.get('finish', finish['fronts']), (a + half, b - half), door_plane(unit), (m['top'] + half, line - half),
+                     face='fixed', varies=True, filler_beside=stopped_under(m, unit), module=i_of[id(m)], leaf=0, leaves=1, **in_room(m))
+
     def corner_marks(m, unit):
         """The marks on a full-depth carcass of an L corner cupboard: the cupboard both legs share, and on the leg round the corner
         the side it has no board on."""
@@ -539,6 +634,7 @@ def tiered_parts(spec, ceiling):
             if id(unit) in m.get('given_away', ()): continue
             back, face = back_of(unit), unit['face']
             varies = {'varies': True} if unit['top'] == 'door top' else {}
+            under = {'stops_under': stops} if (stops := stopped_under(m, unit)) else {}
             if face == 'open':
                 shelves_parts(part, names, unit, inside(m), depth, top); continue
             if face == 'appliance':
@@ -561,7 +657,7 @@ def tiered_parts(spec, ceiling):
                 z0, z1, no_gap = front_z(m, unit, bottom, top)
                 assert not unit.get('inner_drawer') or face == 'drawers', 'an inner drawer goes behind a drawer front'
                 inner = {'inner_drawer': inner_drawer(z1)} if unit.get('inner_drawer') else {}
-                part('front', named('door', m, unit), fronts_finish, u, (back, back + FRONT), (z0, z1), face=face, **leaf, **fit, **varies, **inner,
+                part('front', named('door', m, unit), fronts_finish, u, (back, back + FRONT), (z0, z1), face=face, **leaf, **fit, **varies, **under, **inner,
                      **hang, **({'no_gap': no_gap} if no_gap else {}), **({'channel': m['channel'][id(unit)]} if id(unit) in m['channel'] else {}), **marks, **in_room(m))
                 if back_to_back:
                     part('front', named('door', m, unit), fronts_finish, u, (depth - FRONT, depth), (bottom + half, top - half), face=face, side='back', **fit, **varies)
@@ -602,6 +698,7 @@ def tiered_parts(spec, ceiling):
         i_of[id(past)] = len(modules)
     for m in modules:
         build_units(m)
+        beam_fillers(m)
         for side in m.get('side_panels', ()):
             u = (m['u0'], m['u0'] + PANEL) if side == 'left' else (m['u1'] - PANEL, m['u1'])
             steps = rail_steps(m, side_panel_bottom(m, side), m['top']) if m['channel'] else [((side_panel_bottom(m, side), m['top']), FRONT)]
@@ -611,6 +708,7 @@ def tiered_parts(spec, ceiling):
                          **({'varies': True} if m['units'][-1]['top'] == 'door top' else {}), **in_room(m))
     if past is not None:
         build_units(past)
+        beam_fillers(past)
         u = (past['u1'] + half, past['wall']) if side == 'right' else (past['wall'], past['u0'] - half)
         for z0, z1, back, unit in filler_tiers(past, past['built']):
             follows = past['units'][-1]['top'] == 'door top' and abs(z1 + half - past['top']) < 1e-9
@@ -625,7 +723,7 @@ def tiered_parts(spec, ceiling):
         if end == 'panel':
             u = (0, PANEL) if side == 'left' else (length - PANEL, length)
             for a, b, deep in depth_pieces(*u):
-                part('panel', named('end_panel', m), finish['end_panel'], (a, b), (FRONT, deep), (below_finish, joinery_top(spec, ceiling)), to_suit=True, **in_room(m))
+                part('panel', named('end_panel', m), finish['end_panel'], (a, b), (FRONT, deep), (below_finish, joinery_top(spec, ceiling_at((a, b), 0))), to_suit=True, **in_room(m))
             continue
         u = (0, m['u0'] - half) if side == 'left' else (m['u1'] + half, length)
         line = m['u0'] if side == 'left' else length - m['u1']
@@ -647,7 +745,8 @@ def tiered_parts(spec, ceiling):
         for m in order:
             if base_only(m) or m.get('given_away'): continue
             unit = m['built'][-1][0]
-            spans.append((m, [m['u0'], m['u1'], m['top'], back_of(unit), unit.get('finish'), unit.get('finish', finish['fronts'])]))
+            for a, b, line, filler in door_line_pieces(m):
+                spans.append((m, [a, b, line if filler else m['top'], back_of(unit), unit.get('finish'), unit.get('finish', finish['fronts'])]))
         for side, k in (('left', 0), ('right', 1)):
             if not spans: break
             m, span = spans[0] if side == 'left' else spans[-1]
@@ -657,10 +756,52 @@ def tiered_parts(spec, ceiling):
             if side in closed_free_ends(spec):
                 u = return_span(side, length, STRIP_SETBACK, STRIP)
                 span[k] = u[1] if side == 'left' else u[0]
-                strip_return(part, spec, ceiling, u, depth_pieces(*u)[0][2], m['top'], span[3], span[4])
-        strip_above(part, spec, ceiling, [span for _, span in spans])
+                strip_return(part, spec, ceiling_at, u, depth_pieces(*u)[0][2], span[2], span[3], span[4])
+        strip_above(part, spec, ceiling_at, [span for _, span in spans])
     hinge_fronts(parts, modules + ([past] if past is not None else []), ends, length)
-    return parts, length
+    return notched_round_beams(spec, parts), length
+
+
+def box_minus(box, cut):
+    """The pieces of a (u, d, z) box left when cut is taken out of it: the part below the cut first, then either side along the
+    run, then in front of and behind it."""
+    pieces, rest = [], [list(span) for span in box]
+    for axis in (2, 0, 1):
+        lo, hi = rest[axis]
+        c0, c1 = max(cut[axis][0], lo), min(cut[axis][1], hi)
+        for a, b in ((lo, c0), (c1, hi)):
+            if b - a > 1e-9: pieces.append(tuple((a, b) if k == axis else tuple(rest[k]) for k in range(3)))
+        rest[axis] = [c0, c1]
+    return pieces
+
+
+def notched_round_beams(spec, parts):
+    """Mike, 12 Dec: a carcass or panel with a beam or soffit over its back but clear of its front is notched round it at the back
+    top. Each piece left carries the notch (the box cut away) and what it is cut round; only the lowest keeps an appliance it houses."""
+    items = ceiling_plan_items(spec)
+    out = []
+    for p in parts:
+        cut = next(((n, iu, idp, h) for n, iu, idp, h in items if p['kind'] in ('carcass', 'panel') and span_overlap(p['u'], iu) > 1e-6
+                    and p['d'][0] + 1e-6 < idp[0] < p['d'][1] - 1e-6 and p['z'][0] + 1e-6 < h < p['z'][1] - 1e-6), None)
+        if cut is None:
+            out.append(p); continue
+        name, iu, idp, h = cut
+        notch = ((max(p['u'][0], iu[0]), min(p['u'][1], iu[1])), (idp[0], p['d'][1]), (h, p['z'][1]))
+        for i, (u, d, z) in enumerate(box_minus((p['u'], p['d'], p['z']), notch)):
+            piece = dict(p, u=u, d=d, z=z, notch=notch, notch_under=name)
+            if i: piece.pop('houses', None)
+            out.append(piece)
+    return out
+
+
+def beam_breaks(spec, parts):
+    """Any part that reaches into a beam or soffit declared over the run."""
+    out = []
+    for p in parts:
+        for name, iu, idp, h in ceiling_plan_items(spec):
+            if span_overlap(p['u'], iu) > 1e-6 and span_overlap(p['d'], idp) > 1e-6 and p['z'][1] > h + 1e-6:
+                out.append(('beam or soffit', f"{p['name']} ({p['kind']}) at {round(p['u'][0] * 1000, 1)} along the run reaches {round(p['z'][1] * 1000)}, into {name} at {round(h * 1000)}"))
+    return out
 
 
 def rail_parts(part, rail, modules, ends, length, depth_pieces, name, returns):
@@ -1211,6 +1352,33 @@ def hinge_report(rows):
     return out
 
 
+def ceiling_plan_report(rows):
+    """Where a declared beam or soffit shapes a run: the top units that stop under one, the fillers beside it and the carcasses and
+    panels notched round it."""
+    out, axis = [], run_axes(rows)
+    mm = lambda v: round(v * 1000, 1)
+    for run, rr in rows.items():
+        if run not in axis: continue        # no fronts, so nothing stops under a beam
+        k = axis[run]
+        along = lambda b: f"{'xy'[k]} {mm(b[k])} to {mm(b[k + 3])}"
+        line = max((r['b'][5] + GAP / 2 for r in rr if r['kind'] == 'front' and r.get('height') == 'to suit'), default=None)
+        stopped = [r for r in rr if r['kind'] == 'front' and 'stops_under' in r]
+        for r in stopped:
+            out.append(f"{run}: {r['o']} at {along(r['b'])}: door top {mm(r['b'][5] + GAP / 2)}, under {' and '.join(r['stops_under'])}; the run's door line is {mm(line)}")
+        for r in (r for r in rr if 'filler_beside' in r):
+            out.append(f"{run}: filler {r['o']}, {r['m']}, at {along(r['b'])}, {mm(r['b'][k + 3] - r['b'][k])} x {mm(r['b'][5] - r['b'][2])} "
+                       f"({mm(r['b'][2])} to {mm(r['b'][5])}), beside {' and '.join(r['filler_beside'])}")
+        notches = {}
+        for r in (r for r in rr if 'notch' in r): notches.setdefault((r['kind'], tuple(r['notch']), r['notch_under']), []).append(r)
+        for (kind, n, name), pieces in notches.items():
+            d = 1 - k
+            whole = [min(p['b'][i] for p in pieces) for i in range(3)] + [max(p['b'][i] for p in pieces) for i in range(3, 6)]
+            above = whole[d + 3] - whole[d] - (n[d + 3] - n[d])
+            out.append(f"{run}: {kind} at {along(whole)} notched round {name} at its back top: {mm(n[d + 3] - n[d])} deep ({'xy'[d]} {mm(n[d])} to "
+                       f"{mm(n[d + 3])}) by {mm(n[5] - n[2])} high ({mm(n[2])} to {mm(n[5])}); {mm(above)} deep above the notch")
+    return out
+
+
 def corner_swing_breaks(rows):
     """(run, rule, what) for each pair of doors on different runs whose swings overlap, at overlapping heights: doors that open into
     each other at an internal corner."""
@@ -1250,6 +1418,8 @@ def rows_from(spec, parts):
                     | ({'corner_cupboard': p['corner_cupboard']} if 'corner_cupboard' in p else {})
                     | ({'open_side': 'min' if (p['open_side'] == 'left') == (ax + ay > 0) else 'max'} if 'open_side' in p else {})
                     | ({'hinge_angle': p['hinge_angle']} if 'hinge_angle' in p else {})
+                    | ({'notch': [round(v, 4) for v in world(*p['notch'])], 'notch_under': p['notch_under']} if 'notch' in p else {})
+                    | ({k: p[k] for k in ('filler_beside', 'stops_under') if k in p})
                     | ({'inner_drawer': p['inner_drawer'] | {'z': [round(floor + v, 4) for v in p['inner_drawer']['z']]}} if 'inner_drawer' in p else {})
                     | ({'box': chosen_box(p, boxes)} if p['kind'] == 'front' and p.get('face') == 'drawers' and chosen_box(p, boxes) else {})
                     | front_facts(p, (ax, ay)))
@@ -1304,7 +1474,7 @@ def rule_breaks(spec, parts, length, ceiling):
             handle = any(abs(z0 - a['z'][1]) <= half + 1e-6 and abs(z1 - b['z'][0]) <= half + 1e-6 for z0, z1 in spans)
             if gap < OPEN_BETWEEN_TIERS and not near(gap, GAP) and not handle: out.append(('gaps', f"{mm(gap)} between {a['name']} at {mm(a['z'][1])} and the front above"))
         elif with_door_line and not a.get('base_only'):
-            top, line = a['z'][1] + half, door_top(spec, ceiling)
+            top, line = a['z'][1] + half, door_top(spec, ceiling_over(spec, ceiling, a['u'], a['d'])[0])
             # a column may stop short of the door line only where its top box was too low to build, or under an open niche up to it
             open_above = any(p['kind'] == 'panel' and overlap(p['u'], a['u']) > 1e-6 and p['z'][0] >= a['z'][1] - 1e-6 and near(p['z'][1], line) for p in parts)
             if not near(top, line) and not (top < line and line - top < MIN_TOP_BOX) and not open_above:
@@ -1350,7 +1520,7 @@ def rule_breaks(spec, parts, length, ceiling):
     if spec['ends']['right'] == 'corner' and not spec.get('blind_corner'):
         out.append(('corner', 'the run ends at an internal corner without a blind corner unit'))
     return (out + strip_breaks(spec, parts) + fit_breaks(spec, parts, length) + carcass_finish_breaks(spec, parts, length)
-            + drawer_breaks(parts, drawer_boxes()) + channel_breaks(parts) + vent_space_breaks(parts))
+            + drawer_breaks(parts, drawer_boxes()) + channel_breaks(parts) + vent_space_breaks(parts) + beam_breaks(spec, parts))
 
 
 def nominal_height(p):
@@ -1646,7 +1816,7 @@ def generate(ceilings=None):
 
     ceilings: {run: ceiling above its finished floor, in metres}, for the Blender builder. A run not in it, and every run
     when it is left out, is generated at its reference ceiling: the rows the drawings are made from."""
-    rows, report, built = {}, {'breaks': [], 'exceptions': [], 'unused_exceptions': [], 'pending': [], 'drawers': [], 'warnings': [], 'hinges': [], 'corner_cupboards': []}, []
+    rows, report, built = {}, {'breaks': [], 'exceptions': [], 'unused_exceptions': [], 'pending': [], 'drawers': [], 'warnings': [], 'hinges': [], 'corner_cupboards': [], 'ceiling_plan': []}, []
     boxes = drawer_boxes()
     for spec in load_specs():
         ceiling = (ceilings or {}).get(spec['run'], reference_ceiling(spec))
@@ -1661,7 +1831,7 @@ def generate(ceilings=None):
         report['pending'] += [f"{spec['run']}: {p['item']}: {p['reason']}" for p in spec.get('pending', [])]
         report['drawers'] += drawer_report(spec, parts, boxes)
         report['warnings'] += run_warnings(spec, parts)
-    report['hinges'], report['corner_cupboards'] = hinge_report(rows), corner_cupboard_report(rows)
+    report['hinges'], report['corner_cupboards'], report['ceiling_plan'] = hinge_report(rows), corner_cupboard_report(rows), ceiling_plan_report(rows)
     return rows, report
 
 

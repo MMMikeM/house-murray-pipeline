@@ -5,6 +5,9 @@ it, at most 2 800, one level line along the run. Where the surface above a part 
 is scribed to it, up or down; where it is higher (the slab over a kitchen run whose ceiling is the beams), the part stops
 at the strip's height over the door top and the rest is a plasterboard bulkhead by others.
 
+A run that declares its ceiling plan (specs/ceiling_plans) is generated to it, door tops and fillers included, so the builder
+only checks the model against the plan (`undeclared`) and scribes its parts to the structure, never lowering the run.
+
 The Blender builder passes `cast_up(x, y, z)`: the height of the first surface straight above (x, y, z), or None when
 there is none. Everything here is plain arithmetic on rows, so it is tested outside Blender (tests/run_tests.py).
 """
@@ -157,6 +160,16 @@ def structure_over(box, cast, start):
             hit = None if h is None else cast(*at((e0 + e1) / 2), start)
             if hit is not None and hit[1] is not None: found.setdefault((hit[1], round(hit[0], 4), hit[2]), at((e0 + e1) / 2))
     return found
+
+
+def undeclared(found, items, floor):
+    """The beams and bulkheads of `found` (structure_over's) that no item of a run's ceiling plan accounts for, as text: each must lie
+    in an item's plan box (x0, y0, x1, y1), its underside within LEVEL_TOLERANCE of the item's. items: (name, box, underside) as
+    joinery_rows.ceiling_plan gives them, heights above the finished floor `floor`."""
+    def declared(x, y, z):
+        return any(b[0] - INSET <= x <= b[2] + INSET and b[1] - INSET <= y <= b[3] + INSET and abs(z - floor - h) <= LEVEL_TOLERANCE for _, b, h in items)
+    return [f'{name} ({what}) at {round((z - floor) * 1000)} over the run at {x:.3f}, {y:.3f} is not in its ceiling plan'
+            for (what, z, name), (x, y) in sorted(found.items()) if what == 'beam' and not declared(x, y, z)]
 
 
 def level_breaks(found, recorded, floor):

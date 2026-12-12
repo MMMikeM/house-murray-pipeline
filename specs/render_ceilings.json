@@ -1,4 +1,6 @@
 {
  "default": null,
- "zones": {}
+ "zones": {
+  "kitchen": 3.0
+ }
 }

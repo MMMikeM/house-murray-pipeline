@@ -4,6 +4,7 @@
  "room": "Kitchen",
  "storey": "GF",
  "lines": "kitchen",
+ "ceiling_plan": "kitchen",
  "front_line": {
   "from": [
    5120,

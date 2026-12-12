@@ -1,0 +1,56 @@
+{
+ "about": "What is over the kitchen runs, in mm on the model's world grid, heights above the finished floor (sheets/levels.py SOFFIT). Beams are structure; soffits are bulkheads by others. Mike, 12 Dec 2026.",
+ "slab": 3000,
+ "beams": [
+  {
+   "name": "beam Δ4",
+   "x": [
+    1200,
+    5600
+   ],
+   "y": [
+    4450,
+    4700
+   ],
+   "underside": 2700
+  },
+  {
+   "name": "beam Δ14",
+   "x": [
+    5600,
+    5850
+   ],
+   "y": [
+    5050,
+    7705
+   ],
+   "underside": 2700
+  }
+ ],
+ "soffits": [
+  {
+   "name": "B-line bulkhead (by others)",
+   "x": [
+    250,
+    3860
+   ],
+   "y": [
+    4150,
+    4450
+   ],
+   "underside": 2700
+  },
+  {
+   "name": "B-line bulkhead west extension (by others)",
+   "x": [
+    250,
+    3700
+   ],
+   "y": [
+    4000,
+    4150
+   ],
+   "underside": 2700
+  }
+ ]
+}

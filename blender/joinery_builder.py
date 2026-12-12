@@ -14,7 +14,9 @@ modelled; arguments override the file for that call.
 The ceiling is an argument, a default plus optional per-zone overrides, in metres above the zone's finished floor
 (generators/model_assumptions.py holds the defaults). build() sets each zone's dropped ceiling to it, then generates the
 joinery with the door-top rule: the door top is 100 below the lowest thing over the run, ceiling or beam, at most 2 800,
-one level line per run. A strip, or an end panel beside it, is then scribed to what is really above it where that is at
+one level line per run. A run that declares its ceiling plan (specs/ceiling_plans: the slab, beams and bulkheads over it) is
+built as generated from it instead, its doors up to the slab and stopped under each beam with a filler beside it: build()
+checks the plan against the model's structure and stops where they disagree, and scribes the run to the structure alone. A strip, or an end panel beside it, is then scribed to what is really above it where that is at
 most 200 over the door top (Mike: the strip takes the whole gap); where it is higher (the slab over a kitchen run under the
 beams) it stops 100 over the door top, and the rest is a plasterboard bulkhead by others: listed in the report and built,
 for the render, as 'JG <run> by others'.
@@ -122,9 +124,11 @@ def structure(collection, name, dropped):
     return 'beam' if collection.startswith('Beams') or 'Bulkhead' in name else None
 
 
-def fabric_tree(ignore=(), dropped=()):
+def fabric_tree(ignore=(), dropped=(), structure_only=False):
     """One BVH over the ceilings, slabs and beams, in world space, so each ray is a tree lookup and not a scene ray_cast, and
     per polygon what it is (structure()). ignore: the hand-made meshes the runs replace, which a strip must not close against.
+    structure_only: only the slabs, beams and bulkheads, which a run with a ceiling plan is scribed to: a raft or other finish by
+    others under the slab is not what its joinery meets.
     A mesh cleaned by v4_clean_faces is read from its untouched source: cleaning removes a slab's underside wherever something
     is pressed against it."""
     depsgraph = bpy.context.evaluated_depsgraph_get()
@@ -134,6 +138,7 @@ def fabric_tree(ignore=(), dropped=()):
         if c is None: continue
         for o in c.all_objects:
             if o.type != 'MESH' or o.hide_render or o.name in ignore: continue
+            if structure_only and structure(name, o.name, dropped) is None: continue
             source = bpy.data.meshes.get(o.get('clean_src') or '')
             ev = None if source else o.evaluated_get(depsgraph)
             me = source or ev.to_mesh()
@@ -326,10 +331,16 @@ def build(repo, default=None, zones=None, open=None):
     zone_ceilings = M.ceilings(default, zones, M.render_ceilings())
     report = set_ceilings(zone_ceilings, M.ZONES, joinery_rows.FINISHED_FLOOR)
     dropped = {n for z in M.ZONES.values() for n in z['ceiling'] + z['hung']}
-    tree, kinds = fabric_tree({n for s in joinery_rows.load_specs() for n in s.get('replaces', [])}, dropped)
+    replaced = {n for s in joinery_rows.load_specs() for n in s.get('replaces', [])}
+    tree, kinds = fabric_tree(replaced, dropped)
+    structure_tree, _ = fabric_tree(replaced, dropped, structure_only=True)
 
     def cast_up(x, y, z):
         hit = tree.ray_cast(Vector((x, y, z)), UP)
+        return None if hit[0] is None else hit[0].z
+
+    def structure_cast_up(x, y, z):
+        hit = structure_tree.ray_cast(Vector((x, y, z)), UP)
         return None if hit[0] is None else hit[0].z
 
     def structure_up(x, y, z):
@@ -340,6 +351,9 @@ def build(repo, default=None, zones=None, open=None):
     missing_zone = sorted(set(specs) - set(M.RUN_ZONE))
     if missing_zone: raise KeyError(f'no zone in model_assumptions.RUN_ZONE for {", ".join(missing_zone)}')
     run_ceiling = {run: zone_ceilings[M.RUN_ZONE[run]] for run in specs}
+    planned = {run for run, s in specs.items() if 'ceiling_plan' in s}
+    for run in planned:
+        run_ceiling[run] = (joinery_rows.reference_ceiling(specs[run]), f"specs/ceiling_plans/{specs[run]['ceiling_plan']}.json")
     reference, _ = joinery_rows.generate()
     disagree = []
     for run, rows in reference.items():
@@ -351,6 +365,9 @@ def build(repo, default=None, zones=None, open=None):
         if spec['storey'] in SOFFIT:
             found = to_suit.structure_over(plan, structure_up, floor + RAY_START)
             disagree += [f'{run}: {b}' for b in to_suit.level_breaks(found, SOFFIT[spec['storey']], floor)]
+            if run in planned:
+                disagree += [f'{run}: {b}' for b in to_suit.undeclared(found, joinery_rows.ceiling_plan(spec['ceiling_plan'])[1], floor)]
+        if run in planned: continue        # generated to its ceiling plan, never lowered to what the model has over it
         lowest = to_suit.lowest_over(plan, cast_up, floor + RAY_START)
         if lowest is None: report.append(f'{run}: nothing over the run; the door top follows the zone ceiling')
         elif lowest - floor < run_ceiling[run][0]: run_ceiling[run] = (lowest - floor, 'the lowest thing over the run')
@@ -358,15 +375,19 @@ def build(repo, default=None, zones=None, open=None):
         for line in report + disagree: print(line)
         raise RuntimeError('the structure in the model disagrees with the levels recorded in sheets/levels.py, so nothing was built:\n'
                            + '\n'.join(disagree))
-    generated, _ = joinery_rows.generate({run: h for run, (h, _) in run_ceiling.items()})
+    generated, _ = joinery_rows.generate({run: h for run, (h, _) in run_ceiling.items() if run not in planned})
     for run, rows in generated.items():
         spec, zone = specs[run], M.RUN_ZONE[run]
-        slab = next(z for z, d in M.ZONES.items() if not d['ceiling'] and d['storey'] == spec['storey'])
+        slab = M.SLAB_ZONE[spec['storey']]
         height, source = run_ceiling[run]
         door_top = joinery_rows.door_top(spec, height) if spec['type'] in joinery_rows.TYPES_WITH_DOOR_TOP else None
         floor = joinery_rows.finished_floor(spec)
-        reach = None if door_top is None else (floor + door_top + joinery_rows.STRIP_MAX, floor + door_top + joinery_rows.strip_height(spec))
-        rows, found = to_suit.resolve(rows, cast_up, cap=joinery_rows.FINISHED_FLOOR[spec['storey']] + M.ZONE_CEILING[slab], reach=reach)
+        cap = joinery_rows.FINISHED_FLOOR[spec['storey']] + M.ZONE_CEILING[slab]
+        if run in planned:      # each part already meets its beam, soffit or the slab: scribed to the structure for what the model adds
+            rows, found = to_suit.resolve(rows, structure_cast_up, cap=cap)
+        else:
+            reach = None if door_top is None else (floor + door_top + joinery_rows.STRIP_MAX, floor + door_top + joinery_rows.strip_height(spec))
+            rows, found = to_suit.resolve(rows, cast_up, cap=cap, reach=reach)
         report += run_report(run, zone, height, source, door_top, floor, rows, found, joinery_rows.STRIP_TOLERANCE, joinery_rows.STRIP_MAX)
         fronts, missing = build_run(run, rows, spec['room'], open or {}, to_suit.bulkheads(found))
         report += [f'{run}: no material {m} in the file' for m in sorted(set(missing))] + fronts
