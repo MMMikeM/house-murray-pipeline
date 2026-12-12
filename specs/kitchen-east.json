@@ -28,12 +28,6 @@
    "reason": "K6 stands 150 proud of the east wall: the south 1040 drawer unit is 470 deep over its full width, its back on K6's face, since each drawer is one box"
   }
  ],
- "back_panels": [
-  {
-   "from": -600,
-   "to": 1995
-  }
- ],
  "handle": "rail",
  "modules": [
   {
@@ -58,6 +52,7 @@
   {
    "width": 1040,
    "fixture": "hob",
+   "hob": "venting",
    "units": [
     {
      "face": "drawers",
@@ -144,7 +139,11 @@
   },
   {
    "item": "hob",
-   "reason": "placeholder hob body in specs/hardware/appliances.json (36 under the top, 50 back from the face): check against the model for the top channel"
+   "reason": "venting hob, 830 x 516 glass centred on the middle 1 040, 42 back from the front edge of the top (Mike, 12 Dec); its body under the glass is a placeholder in specs/hardware/appliances.json (780 x 490, 55 back from the face, 36 under the top): check against the model's cut-out and fan for the top channel and the drawers under it"
+  },
+  {
+   "item": "hob choice",
+   "reason": "the hob module is set \"hob\": \"venting\": no extractor, a plain cupboard over the hob, no inner drawer under it (the south 1 040 keeps its own). The model still has the extractor in the cupboard over the hob: take it out, or set \"induction\", which puts it back in the bottom of that cupboard and adds an inner drawer under the hob."
   },
   {
    "item": "strip",

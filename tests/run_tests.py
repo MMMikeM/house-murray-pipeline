@@ -682,6 +682,78 @@ def tall_unit_rail_failures():
     return fails
 
 
+def hob_choice_failures():
+    """Mike, 12 Dec: the hob module's switch. Venting: no extractor, a plain cupboard over the hob, no inner drawer under it, the
+    south 1 040's kept. Induction: an extractor in the bottom of the cupboard over the hob, 900 wide and centred on it, its
+    underside on the carcass bottom, from behind the doors to the carcass back; the bottom board cut round it and no shelf
+    through it; an inner drawer under the hob too; and no door found opening across the extractor."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import joinery_rows as G, render_fronts as RF
+    east = next(s for s in G.load_specs() if s['run'] == 'kitchen-east')
+    i = next(i for i, m in enumerate(east['modules']) if 'hob' in m)
+    if east['modules'][i]['hob'] != 'venting': return [f"kitchen-east: the hob is {east['modules'][i]['hob']}, not venting as Mike chose"]
+    fails, breaks = [], {}
+    near = lambda a, b: abs(a - b) < 1e-4
+    for kind in ('venting', 'induction'):
+        spec = json.loads(json.dumps(east))
+        spec['modules'][i]['hob'] = kind
+        parts, length = G.PARTS['tiered'](spec, G.reference_ceiling(spec))
+        breaks[kind] = set(G.rule_breaks(spec, parts, length, G.reference_ceiling(spec)))
+        rows = G.rows_from(spec, parts)
+        hob = [r for r in rows if r['kind'] == 'front' and r.get('fixture') == 'hob']
+        y0, y1 = min(r['b'][1] for r in hob), max(r['b'][4] for r in hob)
+        inner = sorted(round(r['b'][1], 4) for r in rows if 'inner_drawer' in r)
+        want = [4.4515] + ([round(y0, 4)] if kind == 'induction' else [])
+        if inner != want: fails.append(f'{kind}: inner drawers behind the fronts at y {inner}, not {want}')
+        housed = [r for r in rows if 'houses' in r]
+        panels = RF.split('kitchen-east', rows)['panels']
+        steel = [b for b, m in panels if m == RF.APPLIANCE_MATERIAL]
+        if kind == 'venting':
+            if housed or steel: fails.append(f'venting: an extractor in {len(housed)} carcasses, {len(steel)} appliance boxes rendered')
+            continue
+        if len(housed) != 1 or housed[0]['houses']['what'] != 'extractor': fails.append(f"induction: the extractor in {[r['houses'] for r in housed]}, not one cupboard"); continue
+        c, body = housed[0]['b'], housed[0]['houses']['body']
+        if not (c[1] >= y0 - 0.01 and c[4] <= y1 + 0.01 and c[2] > 1.0): fails.append(f'induction: the extractor is in the carcass at {c}, not the cupboard over the hob')
+        if not near(body[4] - body[1], 0.9) or not near(body[1] + body[4], y0 + y1): fails.append(f'induction: the extractor spans y {body[1]} to {body[4]}, not 900 centred on the hob at {(y0 + y1) / 2:.4f}')
+        if not near(body[2], c[2]) or not near(body[0], c[0]) or not near(body[3], c[3]): fails.append(f'induction: the extractor {body} does not sit on the bottom of its carcass {c}, door to back')
+        if len(steel) != 1: fails.append(f'induction: {len(steel)} appliance boxes rendered, not 1'); continue
+        inside = lambda b, o: all(min(b[j + 3], o[j + 3]) - max(b[j], o[j]) > 1e-4 for j in range(3))
+        through = [b for b, m in panels if m != RF.APPLIANCE_MATERIAL and inside(b, steel[0])]
+        if through: fails.append(f'induction: carcass boards through the extractor: {through}')
+        if not near(steel[0][2], c[2]): fails.append(f'induction: the extractor rendered from {steel[0][2]}, not the carcass bottom {c[2]}')
+    if breaks['induction'] - breaks['venting']: fails.append(f"induction breaks what venting does not: {sorted(breaks['induction'] - breaks['venting'])}")
+    real = G.appliances
+    try:
+        data = json.loads(json.dumps(real()))
+        data['extractor']['body_height'] = 450        # the shelves share out the space over a taller one
+        G.appliances = lambda: data
+        spec = json.loads(json.dumps(east))
+        spec['modules'][i]['hob'] = 'induction'
+        panels = RF.split('kitchen-east', G.rows_from(spec, G.PARTS['tiered'](spec, G.reference_ceiling(spec))[0]))['panels']
+    finally:
+        G.appliances = real
+    steel = [b for b, m in panels if m == RF.APPLIANCE_MATERIAL]
+    overlaps = lambda b, o: all(min(b[j + 3], o[j + 3]) - max(b[j], o[j]) > 1e-4 for j in range(3))
+    if not steel or any(overlaps(b, steel[0]) for b, m in panels if m != RF.APPLIANCE_MATERIAL): fails.append('a 450 high extractor: a shelf or board through it')
+    return fails
+
+
+def east_depth_failures():
+    """Mike, 12 Dec: the east run ends at 4 450, flush with K6. Its base units are 600 deep, the south 1 040 470 over its full
+    width with its back on K6's face; its wall units 330, the pair in front of K6 200 (the back step carried up)."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import joinery_rows as G
+    rows = G.generate()[0]['kitchen-east']
+    fails = []
+    if abs(min(r['b'][1] for r in rows if r['kind'] in ('carcass', 'front')) - 4.45) > 1e-4: fails.append('kitchen-east: the run does not end at y 4 450, flush with K6')
+    for c in (r for r in rows if r['kind'] == 'carcass'):
+        base = c['b'][5] <= 0.9 + 1e-6
+        face = 5.12 if base else 5.39
+        want = (470 if base else 200) if c['b'][4] <= 5.49 + 1e-4 else (600 if base else 330)
+        if round((c['b'][3] - face) * 1000) != want: fails.append(f"kitchen-east: the carcass at y {c['b'][1]} to {c['b'][4]}, z {c['b'][2]} is {round((c['b'][3] - face) * 1000)} deep, not {want}")
+    return fails
+
+
 def merged_cupboard_failures():
     """Mike, 11 Dec: the wall units that run on past a corner end are one cupboard with the end module's, one carcass per tier
     reaching the 45 filler at the wall behind the next run, its doors divided evenly; two single doors side by side of one width
@@ -1077,6 +1149,8 @@ def check(part, imgs, data, diff_dir):
         fails += [f'kitchen wall units: {e}' for e in kitchen_upper_failures()]
         fails += [f'handle rail: {e}' for e in handle_rail_failures()]
         fails += [f'tall unit rail: {e}' for e in tall_unit_rail_failures()]
+        fails += [f'hob choice: {e}' for e in hob_choice_failures()]
+        fails += [f'east depths: {e}' for e in east_depth_failures()]
         fails += [f'vent panel: {e}' for e in vent_panel_failures()]
         fails += [f'inner drawers: {e}' for e in inner_drawer_failures()]
         fails += [f'drawer boxes: {e}' for e in drawer_box_failures()]

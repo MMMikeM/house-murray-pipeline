@@ -226,7 +226,8 @@ def sheet(pdf, outdir, sh, rows):
         R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit', own=x['run'] in sh['runs'],
                       strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh), no_gap=x.get('no_gap', ()), shadow_gap=x.get('shadow_gap'),
                       inner=list(x['inner_drawer']['z']) if 'inner_drawer' in x else None, inner_box=x.get('inner_drawer'), box=x.get('box'), merged=x.get('merged', False),
-                      body=(x['fixture'], ph(x['fixture_body']), pd_(x['fixture_body'])) if 'fixture_body' in x and x['run'] in sh['runs'] else None))
+                      body=(x['fixture'], ph(x['fixture_body']), pd_(x['fixture_body'])) if 'fixture_body' in x and x['run'] in sh['runs'] else None,
+                      houses=(x['houses']['what'], ph(x['houses']['body']), [x['houses']['body'][2], x['houses']['body'][5]]) if 'houses' in x and x['run'] in sh['runs'] else None))
     floor = FINISHED_FLOOR[sh['storey']]
     zmin = min(r['v0'] for r in R)
     z0 = sh.get('finished_floor', zmin if sh['storey'] == 'GF' and abs(zmin - floor) < 0.02 else floor)
@@ -235,6 +236,7 @@ def sheet(pdf, outdir, sh, rows):
         r['v1'] -= z0
         if r['shadow_gap']: r['shadow_gap'] = [v - z0 for v in r['shadow_gap']]
         if r['inner']: r['inner'] = [v - z0 for v in r['inner']]
+        if r['houses']: r['houses'] = (r['houses'][0], r['houses'][1], [v - z0 for v in r['houses'][2]])
     R = [r for r in R if r['v0'] < TOP_LINE - 1e-6]
     # Overall height: the top of what is designed. A part marked to suit, or a row that reaches the line, goes on up to the line.
     up_to_line = [r for r in R if r['to_suit'] or r['v1'] >= TOP_LINE - 1e-6]
@@ -315,6 +317,9 @@ def sheet(pdf, outdir, sh, rows):
         a, b = r['inner']
         ax.add_patch(Rectangle((r['h0'] + INNER_INSET, a), r['h1'] - r['h0'] - 2 * INNER_INSET, b - a - INNER_INSET / 2, **INNER_DRAWER))
         ax.text((r['h0'] + r['h1']) / 2, (a + b - INNER_INSET / 2) / 2, f"inner drawer {r['inner_box']['box']}\n{r['inner_box']['inside']:g} inside", ha='center', va='center', fontsize=5, color=INNER_DRAWER['ec'])
+    for what, (h0, h1), (v0, v1) in sorted({(r['houses'][0], tuple(r['houses'][1]), tuple(r['houses'][2])) for r in R if r['houses']}):
+        ax.add_patch(Rectangle((h0 - H0, v0), h1 - h0, v1 - v0, **INNER_DRAWER))
+        ax.text((h0 + h1) / 2 - H0, (v0 + v1) / 2, f'{what} behind the doors', ha='center', va='center', fontsize=5.5, color=INNER_DRAWER['ec'])
     gap_heights = {}        # each shadow gap height, dimensioned once, at the left end of the first gap of that height
     for r in R:
         if r['own'] and r['shadow_gap'] and r['v1'] > 0:

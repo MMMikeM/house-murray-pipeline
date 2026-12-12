@@ -295,6 +295,27 @@ PLINTH_REACH = {'corner': PLINTH_SETBACK + PLINTH_FACE, 'against fronts': PLINTH
 STRIP_REACH = {'corner': STRIP_SETBACK + STRIP, 'against fronts': STRIP_SETBACK}
 
 
+HOBS = ('venting', 'induction')
+
+
+def with_hob_choice(spec):
+    """Mike, 12 Dec: the hob module's `hob` sets what goes with the hob. An induction hob takes an extractor in the bottom of the
+    cupboard over it and an inner drawer behind its upper drawer front; a venting hob takes neither. The spec gives them only
+    through this switch."""
+    if not any('hob' in m for m in spec.get('modules', [])): return spec
+    spec = json.loads(json.dumps(spec))
+    for m in spec['modules']:
+        if 'hob' not in m: continue
+        assert m['hob'] in HOBS and m.get('fixture') == 'hob', f"a hob module's hob is one of {HOBS}"
+        cupboard = m['units'][-1]
+        top_drawer = next((u for u in m['units'] if u['face'] == 'drawers' and u['top'] == 'base top'), {})
+        assert 'houses' not in cupboard and 'inner_drawer' not in top_drawer, 'the hob switch sets the extractor and inner drawer'
+        if m['hob'] == 'induction':
+            assert cupboard['face'] == 'doors' and top_drawer, 'an induction hob takes a cupboard over it and an upper drawer under it'
+            cupboard['houses'], top_drawer['inner_drawer'] = 'extractor', True
+    return spec
+
+
 def tiered_parts(spec, ceiling):
     """A run whose modules stack units of their own heights and depths: base and wall units, tall units, doors, drawers and
     lift-up flaps, appliance openings, open niches lined in their own finish.
@@ -303,6 +324,7 @@ def tiered_parts(spec, ceiling):
     door face where that run has the corner strip, an end panel the last door laps, free (open to the room: on a fitted run its
     plinth and strip return to the wall, unless close_free_ends is false), or covered by
     something built by others (covered_by says what), which closes it."""
+    spec = with_hob_choice(spec)
     (x0, y0), (x1, y1) = spec['front_line']['from'], spec['front_line']['to']
     length = (abs(x1 - x0) + abs(y1 - y0)) * MM
     depth, doors_top, at = spec['depth'] * MM, door_top(spec, ceiling), level(spec)
@@ -486,6 +508,14 @@ def tiered_parts(spec, ceiling):
         return ((mid - half_width, mid + half_width), (f['front_inset'] * MM, (f['front_inset'] + f['body_depth']) * MM),
                 (top - f['body_below_top'] * MM, top))
 
+    def housed(m, unit, u, d, bottom):
+        """The appliance a cupboard houses in its bottom (an extractor), as the carcass's `houses` mark: body_width wide, centred on
+        the module, from behind the doors to the carcass back, its underside on the carcass bottom; None outside the carcass piece u."""
+        f = fixtures[unit['houses']]
+        mid, half_width = (m['u0'] + m['u1']) / 2, f['body_width'] * MM / 2
+        a, b = max(u[0], mid - half_width), min(u[1], mid + half_width)
+        return {'houses': {'what': unit['houses'], 'body': ((a, b), d, (bottom, bottom + f['body_height'] * MM))}} if b > a else {}
+
     def inner_drawer(z1):
         """The inner drawer behind an upper drawer front that ends at z1: the inner box size, and the height it takes at the top of
         the space behind the front, the least front height of that box."""
@@ -537,7 +567,8 @@ def tiered_parts(spec, ceiling):
                         if front_d > back + FRONT: a, b = rail_return_trim(m, a, b)
                         banks = [(front_d, (back + deep) / 2), ((back + deep) / 2, deep - carcass_back)] if back_to_back else [(front_d, deep - carcass_back)]
                         for d in banks:
-                            part('carcass', named('carcass', m, unit), unit.get('finish', finish['carcass']), (a, b), d, (zb, zt), **how, **varies, **in_room(m))
+                            houses = housed(m, unit, (a, b), d, zb) if 'houses' in unit else {}
+                            part('carcass', named('carcass', m, unit), unit.get('finish', finish['carcass']), (a, b), d, (zb, zt), **how, **varies, **houses, **in_room(m))
 
     past = None
     if 'uppers_to_wall' in spec:
@@ -595,8 +626,6 @@ def tiered_parts(spec, ceiling):
         rail_parts(part, rail, modules, ends, length, depth_pieces, names.get('rail', names['carcass']), rail_returns)
     for o in spec.get('openings', []):
         part('opening', names['opening'], 'shadow', (o['left'] * MM, o['right'] * MM), (FRONT, depth), (o['bottom'] * MM, o['top'] * MM), appliance=o['appliance'])
-    for b in spec.get('back_panels', []):
-        part('panel', names['end_panel'], finish['end_panel'], (b['from'] * MM, b['to'] * MM), (depth, depth + PANEL), (below_finish, joinery_top(spec, ceiling)), to_suit=True)
     corner_shelves(part, spec, at, length)
     if 'grille' in spec:
         grille(part, spec, ceiling, doors_top, length)
@@ -1155,6 +1184,7 @@ def rows_from(spec, parts):
                     | ({'no_gap': p['no_gap']} if 'no_gap' in p else {})
                     | ({'shadow_gap': [round(floor + v, 4) for v in p['shadow_gap']]} if 'shadow_gap' in p else {})
                     | ({'fixture_body': [round(v, 4) for v in world(*p['fixture_body'])]} if 'fixture_body' in p else {})
+                    | ({'houses': {'what': p['houses']['what'], 'body': [round(v, 4) for v in world(*p['houses']['body'])]}} if 'houses' in p else {})
                     | ({k: True for k in ('open_top', 'behind_channel', 'merged') if p.get(k)})
                     | ({'inner_drawer': p['inner_drawer'] | {'z': [round(floor + v, 4) for v in p['inner_drawer']['z']]}} if 'inner_drawer' in p else {})
                     | ({'box': chosen_box(p, boxes)} if p['kind'] == 'front' and p.get('face') == 'drawers' and chosen_box(p, boxes) else {})

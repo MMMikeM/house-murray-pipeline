@@ -13,6 +13,7 @@ SHELF_EVERY = 0.350       # about one shelf per this much inside height
 SHELF_SETBACK = 0.020     # from the carcass's open face
 DRAWER_GAP = 0.030        # behind the drawer box, to the carcass back
 DRAWER_MATERIAL = 'Drawer Grey'
+APPLIANCE_MATERIAL = 'Appliance Steel'
 MM = 0.001
 DOOR_ANGLE, FLAP_ANGLE, DRAWER_TRAVEL = 90, 100, 0.400
 TOUCH = 0.003
@@ -51,7 +52,8 @@ def boxed(box, **span):
 def carcass_panels(carcass, out, back=True, top=True):
     """Sides, bottom, top (unless top is False) and back (unless back is False) of a carcass box, each BOARD thick, open on the
     face toward out. A box too small to hollow stays solid, but a carcass behind a channel of the rail is its sides and back
-    only, however low: the rail's profile is in front of it and the space behind the profile is open."""
+    only, however low: the rail's profile is in front of it and the space behind the profile is open. A carcass that houses an
+    appliance in its bottom has its bottom board cut round the appliance."""
     b = carcass['b']
     k, sign = axis_of(out)
     al = 1 - k
@@ -61,11 +63,23 @@ def carcass_panels(carcass, out, back=True, top=True):
     if min(b[3] - b[0], b[4] - b[1], b[5] - b[2]) < 3 * BOARD: return [b]
     a0, a1 = b[al] + BOARD, b[al + 3] - BOARD
     z0, z1 = b[2] + BOARD, b[5] - BOARD
-    out_boxes = [boxed(b, **{f'i{al + 3}': b[al] + BOARD}), boxed(b, **{f'i{al}': b[al + 3] - BOARD}),
-                 boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i5': z0})] + ([boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i2': z1})] if top else [])
+    body = carcass.get('houses', {}).get('body')
+    floor = [(a0, a1)] if body is None else [(s, e) for s, e in ((a0, body[al]), (body[al + 3], a1)) if e - s > 1e-6]
+    out_boxes = [boxed(b, **{f'i{al + 3}': b[al] + BOARD}), boxed(b, **{f'i{al}': b[al + 3] - BOARD})] + \
+        [boxed(b, **{f'i{al}': s, f'i{al + 3}': e, 'i5': z0}) for s, e in floor] + ([boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i2': z1})] if top else [])
     if back:
         out_boxes.append(boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i2': z0, 'i5': z1}, **rear))
     return out_boxes
+
+
+def housed_appliance(carcass, out):
+    """The box of the appliance the carcass houses in its bottom, inside its sides and back board; None if it houses none."""
+    if 'houses' not in carcass: return None
+    b, body = carcass['b'], carcass['houses']['body']
+    k, sign = axis_of(out)
+    al = 1 - k
+    inner = boxed(b, **{f'i{al}': b[al] + BOARD, f'i{al + 3}': b[al + 3] - BOARD}, **({f'i{k}': b[k] + BOARD} if sign > 0 else {f'i{k + 3}': b[k + 3] - BOARD}))
+    return [max(body[i], inner[i]) for i in range(3)] + [min(body[i], inner[i]) for i in range(3, 6)]
 
 
 def shelves(carcass, out):
@@ -161,8 +175,11 @@ def split(run, rows):
         sink = any(f.get('fixture') == 'sink' for f in mine)
         under_fixture = any(f.get('fixture') for f in mine)       # its hob or sink body comes down through the top
         panels += [(b, c['m']) for b in carcass_panels(c, out, back=not sink, top=not (under_fixture or c.get('open_top')))]
+        appliance = housed_appliance(c, out)
+        if appliance: panels.append((appliance, APPLIANCE_MATERIAL))
         if not sink and any(f.get('hinge') in ('left', 'right') for f in mine):
-            panels += [(b, c['m']) for b in shelves(c, out)]
+            above = boxed(c['b'], i2=appliance[5] - BOARD) if appliance else c['b']        # the shelves share out the space over it
+            panels += [(b, c['m']) for b in shelves(dict(c, b=above), out)]
     for n, f in enumerate(fronts, 1):
         under = next((c for c in carcasses if behind(f, c)), None)
         lift = drawer_boxes()['box_above_front_bottom'] * MM

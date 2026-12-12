@@ -10,11 +10,16 @@
    "vent_open_area_note": "typical, not from a specific model"
   },
   "hob": {
-   "model": "placeholder",
-   "body_width": 750,
+   "model": "venting hob, model to be confirmed",
+   "glass_width": 830,
+   "glass_depth": 516,
+   "glass_front_inset": 42,
+   "glass_note": "Mike, 12 Dec 2026: the hob's glass, centred on its module, 42 back from the front edge of the top",
+   "body_width": 780,
    "body_depth": 490,
+   "front_inset": 55,
    "body_below_top": 36,
-   "front_inset": 50,
+   "body_note": "placeholder: the body under the glass, taken 25 in from its sides and 13 from its front and back until the model's cut-out is known",
    "channel_overlap": 0
   },
   "sink": {
@@ -24,6 +29,12 @@
    "body_below_top": 200,
    "front_inset": 70,
    "channel_overlap": 0
+  },
+  "extractor": {
+   "model": "placeholder",
+   "body_width": 900,
+   "body_height": 300,
+   "note": "Mike, 12 Dec 2026: integrated in the bottom of the cupboard over an induction hob, about 900 wide, the cupboard's depth, its underside on the carcass bottom; the height is a placeholder until the model is chosen"
   }
  }
 }
