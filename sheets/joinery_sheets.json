@@ -291,14 +291,15 @@
        "z": [
         2.7,
         3.0
-       ]
+       ],
+       "dimension": false
       }
      ],
      "labels": [
       [
        0.54,
        2.85,
-       "beam Δ14,\nnotch 120 x 297"
+       "beam Δ14"
       ],
       [
        0.39,
@@ -306,7 +307,7 @@
        "wall unit"
       ]
      ],
-     "note": "Over the hob and the corner the wall units are notched at the back top round the beam: 120 deep by 297 high, 191 deep above it. Slab over, beam dashed."
+     "note": "Over the hob and the corner the wall units are notched at the back top round the beam, 120 deep and to suit in height; above it they are 210 deep from the door face. Beam dashed."
     }
    ]
   },

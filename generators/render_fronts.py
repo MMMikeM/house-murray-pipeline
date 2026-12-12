@@ -49,8 +49,8 @@ def boxed(box, **span):
     return b
 
 
-def carcass_panels(carcass, out, back=True, top=True):
-    """Sides, bottom, top (unless top is False) and back (unless back is False) of a carcass box, each BOARD thick, open on the
+def carcass_panels(carcass, out, back=True, top=True, bottom=True):
+    """Sides, bottom (unless bottom is False), top (unless top is False) and back (unless back is False) of a carcass box, each BOARD thick, open on the
     face toward out. A box too small to hollow stays solid, but a carcass behind a channel of the rail is its sides and back
     only, however low: the rail's profile is in front of it and the space behind the profile is open. A carcass that houses an
     appliance in its bottom has its bottom board cut round the appliance. A leg of an L corner cupboard has no side on its
@@ -67,12 +67,30 @@ def carcass_panels(carcass, out, back=True, top=True):
     if min(b[3] - b[0], b[4] - b[1], b[5] - b[2]) < 3 * BOARD: return [b]
     z0, z1 = b[2] + BOARD, b[5] - BOARD
     body = carcass.get('houses', {}).get('body')
-    floor = [(a0, a1)] if body is None else [(s, e) for s, e in ((a0, body[al]), (body[al + 3], a1)) if e - s > 1e-6]
+    floor = [] if not bottom else [(a0, a1)] if body is None else [(s, e) for s, e in ((a0, body[al]), (body[al + 3], a1)) if e - s > 1e-6]
     out_boxes = sides + \
         [boxed(b, **{f'i{al}': s, f'i{al + 3}': e, 'i5': z0}) for s, e in floor] + ([boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i2': z1})] if top else [])
     if back:
-        out_boxes.append(boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i2': z0, 'i5': z1}, **rear))
+        out_boxes.append(boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i2': z0 if bottom else b[2], 'i5': z1}, **rear))
     return out_boxes
+
+
+def notch_sides(carcass):
+    """(under, over): whether a notched carcass's piece is the one under its notch or one over the notch's underside. The pieces are
+    one cupboard: open to each other, closed round the notch only."""
+    n = carcass.get('notch')
+    if n is None: return False, False
+    b = carcass['b']
+    return abs(b[5] - n[2]) < 1e-6, abs(b[2] - n[2]) < 1e-6
+
+
+def notch_board(carcass, out):
+    """The board under a carcass's notch, inside its sides, from the notch's face to the back."""
+    b, n = carcass['b'], carcass['notch']
+    k, _ = axis_of(out)
+    al = 1 - k
+    return boxed(b, **{f'i{al}': max(b[al], n[al]) + BOARD, f'i{al + 3}': min(b[al + 3], n[al + 3]) - BOARD, f'i{k}': max(b[k], n[k]), f'i{k + 3}': min(b[k + 3], n[k + 3]),
+                       'i2': n[2] - BOARD, 'i5': n[2]})
 
 
 def housed_appliance(carcass, out):
@@ -177,7 +195,9 @@ def split(run, rows):
         out = mine[0]['out'] if mine else (fronts[0]['out'] if fronts else (0.0, -1.0))
         sink = any(f.get('fixture') == 'sink' for f in mine)
         under_fixture = any(f.get('fixture') for f in mine)       # its hob or sink body comes down through the top
-        panels += [(b, c['m']) for b in carcass_panels(c, out, back=not sink, top=not (under_fixture or c.get('open_top')))]
+        under_notch, over_notch = notch_sides(c)
+        panels += [(b, c['m']) for b in carcass_panels(c, out, back=not sink, top=not (under_fixture or c.get('open_top') or under_notch), bottom=not over_notch)]
+        if under_notch: panels.append((notch_board(c, out), c['m']))
         appliance = housed_appliance(c, out)
         if appliance: panels.append((appliance, APPLIANCE_MATERIAL))
         if not sink and any(f.get('hinge') in ('left', 'right') for f in mine):

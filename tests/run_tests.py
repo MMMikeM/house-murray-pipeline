@@ -236,6 +236,14 @@ def to_suit_failures():
     got = to_suit.undeclared(found, plan, 0.0)
     if len(got) != 2 or not any('Beam 9' in g for g in got) or not any('Beam 4 low' in g for g in got):
         fails.append(f'beams outside the ceiling plan, or off its level, not all found: {got}')
+    plan = [('a', (1.0, 0.0, 2.0, 0.6), 2.7), ('b', (2.2, 0.0, 2.6, 0.6), 2.7), ('c', (5.0, 0.0, 6.0, 0.6), 2.7)]
+    if to_suit.unfound({('beam', 2.7, 'A'): (1.5, 0.3), ('slab', 3.0, 'S'): (2.4, 0.3)}, plan, run_box, 0.0) != ['b']:
+        fails.append(f"an item of the ceiling plan the model lacks was not found: {to_suit.unfound({('beam', 2.7, 'A'): (1.5, 0.3)}, plan, run_box, 0.0)}")
+    if to_suit.unfound({('beam', 2.5, 'A'): (1.5, 0.3)}, plan, run_box, 0.0) != ['a', 'b']:
+        fails.append('an item of the ceiling plan modelled at another level was not found')
+    planned = to_suit.with_plan(lambda x, y, z: 3.0, plan, 0.0)
+    if (planned(1.5, 0.3, 1.5), planned(2.1, 0.3, 1.5), to_suit.with_plan(lambda x, y, z: None, plan, 0.0)(2.4, 0.3, 1.5)) != (2.7, 3.0, 2.7):
+        fails.append('a part under an item of its ceiling plan is not stopped under it')
     fails += [f'run {run} has no zone in model_assumptions.RUN_ZONE' for run in sorted({s['run'] for s in G.load_specs()} - set(M.RUN_ZONE))]
     rcp = json.load(open(os.path.join(FIX, 'archive', '_previews', 'rcp.json')))
     known = {c['n'] for c in rcp['ceil']} | {l['n'] for l in rcp['lights']}
@@ -782,8 +790,9 @@ def ceiling_plan_failures():
     less the strip, 2 997; a unit with a beam or bulkhead over any of its fronts stops 3 under it, 2 697, and a fixed filler flush
     with its fronts, in their finish, fills the rest of its width up to the door line (west: the fridge pair, under beam Δ4 and the
     B-line bulkhead, filled north of the beam; east: the south pair, filled north of Δ4). A beam over a carcass's back only notches
-    it at the back top: 120 deep by 297 high round Δ14, with no board rendered in the beam, and a part reaching into one breaks
-    a rule. Nothing is by others over either run: scribed to the structure, no part moves."""
+    it at the back top: 120 deep by 297 high round Δ14, rendered as one cupboard closed round the notch only, and a part reaching
+    into one breaks a rule that names its module. The plan's beams are the model export's. Nothing is by others over either run:
+    scribed to the structure, no part moves."""
     sys.path.insert(0, os.path.join(ROOT, 'generators')); sys.path.insert(0, os.path.join(ROOT, 'sheets'))
     import joinery_rows as G, render_fronts as RF, to_suit
     from levels import SOFFIT
@@ -812,6 +821,12 @@ def ceiling_plan_failures():
         boards = [b for b, _ in RF.split(run, rr)['panels'] + [(r['b'], r['m']) for r in rr]]
         into = [b for b in boards for (x0, y0, x1, y1), h in beams if min(b[3], x1) - max(b[0], x0) > 1e-4 and min(b[4], y1) - max(b[1], y0) > 1e-4 and b[5] > G.finished_floor(specs[run]) + h + 1e-4]
         if into: fails.append(f'{run}: rendered or drawn into a beam or bulkhead: {into[:3]}')
+        for c in (r for r in rr if r['kind'] == 'carcass' and 'notch' in r):
+            n, k = c['notch'], 0 if abs(c['b'][3] - c['b'][0]) < abs(c['b'][4] - c['b'][1]) else 1
+            front = (c['b'][k], n[k]) if abs(n[k + 3] - c['b'][k + 3]) < 1e-6 else (n[k + 3], c['b'][k + 3])
+            shut = [b for b, _ in RF.split(run, rr)['panels'] if b[2] < n[2] + 0.02 and b[5] > n[2] - 0.02 and b[5] - b[2] < 0.05
+                    and min(b[k + 3], front[1]) - max(b[k], front[0]) > 0.01 and min(b[4 - k], c['b'][4 - k]) - max(b[1 - k], c['b'][1 - k]) > 0.05]
+            if shut: fails.append(f"{run}: a board across the cupboard at the notch line, in front of the notch: {shut[:2]}")
         def structure(x, y, z):
             return min([slab] + [h for (x0, y0, x1, y1), h in beams if x0 <= x <= x1 and y0 <= y <= y1])
         scribed, found = to_suit.resolve(rr, structure, cap=slab)
@@ -821,7 +836,15 @@ def ceiling_plan_failures():
     west = specs['kitchen-west']
     parts, length = G.PARTS['tiered'](west, G.reference_ceiling(west))
     raised = [dict(p, z=(p['z'][0], 2.997)) if p['kind'] == 'carcass' and abs(p['z'][1] - 2.697) < 1e-6 else p for p in parts]      # the fridge cupboard up to the door line
-    if not any(rule == 'beam or soffit' for rule, _ in G.rule_breaks(west, raised, length, G.reference_ceiling(west))): fails.append('a carcass up into beam Δ4 broke no rule')
+    broken = G.house_rules(west, raised, length, G.reference_ceiling(west))[0]
+    if not any(': beam or soffit: ' in b and b.endswith('(modules[0])') for b in broken): fails.append(f'a carcass up into beam Δ4 broke no rule naming its module: {broken}')
+    given = json.load(open(os.path.join(ROOT, 'specs', 'ceiling_plans', 'kitchen.json')))['beams']
+    modelled = json.load(open(os.path.join(FIX, 'archive', '_previews', 'rcp.json')))['beams']
+    for beam in given:
+        box = [v * 1e-3 for v in (beam['x'][0], beam['y'][0], beam['x'][1], beam['y'][1])]
+        if not any(all(abs(m['b'][i] - v) < 1e-3 for i, v in zip((0, 1, 3, 4), box)) and abs(m['b'][2] - G.FINISHED_FLOOR['GF'] - beam['underside'] * 1e-3) < to_suit.LEVEL_TOLERANCE
+                   for m in modelled):
+            fails.append(f"{beam['name']} in the ceiling plan is not a beam in the model export at {beam['x']}, {beam['y']}, {beam['underside']}")
     lines = report['ceiling_plan']
     if not any('kitchen-east: carcass' in l and '120.0 deep' in l and '297.0 high' in l for l in lines): fails.append(f'the notch is not in the report: {lines}')
     return fails

@@ -9,7 +9,7 @@ from the left end to the right end as you face the run; the run is `depth` deep 
 A spec records intended sizes. The house rules below are applied here and checked on every run; a spec breaks one
 only through an entry in its `exceptions` list: {"rule": ..., "reason": ...}.
 """
-import functools, json, os, sys
+import functools, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'sheets'))
@@ -1373,9 +1373,12 @@ def ceiling_plan_report(rows):
         for (kind, n, name), pieces in notches.items():
             d = 1 - k
             whole = [min(p['b'][i] for p in pieces) for i in range(3)] + [max(p['b'][i] for p in pieces) for i in range(3, 6)]
-            above = whole[d + 3] - whole[d] - (n[d + 3] - n[d])
+            faces = [v for r in rr if r['kind'] == 'front' and min(r['b'][k + 3], whole[k + 3]) - max(r['b'][k], whole[k]) > 1e-6 and r['b'][5] > n[2]
+                     for v in (r['b'][d], r['b'][d + 3])]
+            near = min((n[d], n[d + 3]), key=lambda v: min(abs(v - f) for f in faces)) if faces else None
+            above = f'; {mm(max(abs(near - f) for f in faces))} deep from the door face above it' if faces else ''
             out.append(f"{run}: {kind} at {along(whole)} notched round {name} at its back top: {mm(n[d + 3] - n[d])} deep ({'xy'[d]} {mm(n[d])} to "
-                       f"{mm(n[d + 3])}) by {mm(n[5] - n[2])} high ({mm(n[2])} to {mm(n[5])}); {mm(above)} deep above the notch")
+                       f"{mm(n[d + 3])}) by {mm(n[5] - n[2])} high ({mm(n[2])} to {mm(n[5])}){above}")
     return out
 
 
@@ -1759,10 +1762,24 @@ def strip_breaks(spec, parts):
     return out
 
 
+def module_named(parts, what):
+    """' (modules[i])' for a break placed 'at <mm> along the run': the spec's module whose fronts span that place, so the spec's author
+    finds it; '' for a break placed nowhere, or past the run's modules."""
+    at = re.search(r' at (-?[\d.]+) along the run', what)
+    if at is None: return ''
+    u, spans = float(at.group(1)) * MM, {}
+    for p in parts:
+        if p['kind'] == 'front' and 'module' in p and not p.get('beyond') and p.get('side') != 'back':
+            a, b = spans.get(p['module'], (p['u'][0], p['u'][1]))
+            spans[p['module']] = (min(a, p['u'][0]), max(b, p['u'][1]))
+    near = [(a, i) for i, (a, b) in spans.items() if a - GAP - 1e-6 <= u < b + GAP / 2]
+    return f' (modules[{max(near)[1]}])' if near else ''
+
+
 def house_rules(spec, parts, length, ceiling, across=()):
     """The rule breaks the spec does not excuse, the exceptions it uses, and the exceptions it no longer needs. across: the
     (rule, what) breaks found between this run and others."""
-    breaks = rule_breaks(spec, parts, length, ceiling) + list(across)
+    breaks = [(rule, what + module_named(parts, what)) for rule, what in rule_breaks(spec, parts, length, ceiling)] + list(across)
     exceptions = spec.get('exceptions', [])
     # An exception with `where` excuses only the breaks whose text contains it; without, every break of its rule.
     excuse = lambda rule, what: next((e for e in exceptions if e['rule'] == rule and e.get('where', '') in what), None)
@@ -1819,6 +1836,7 @@ def generate(ceilings=None):
     rows, report, built = {}, {'breaks': [], 'exceptions': [], 'unused_exceptions': [], 'pending': [], 'drawers': [], 'warnings': [], 'hinges': [], 'corner_cupboards': [], 'ceiling_plan': []}, []
     boxes = drawer_boxes()
     for spec in load_specs():
+        assert 'ceiling_plan' not in spec or spec['type'] == 'tiered', f"{spec['run']}: only a tiered run is built to a ceiling plan"
         ceiling = (ceilings or {}).get(spec['run'], reference_ceiling(spec))
         parts, length = PARTS[spec['type']](spec, ceiling)
         finish_visible_carcasses(spec, parts, length)

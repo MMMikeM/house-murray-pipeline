@@ -172,6 +172,23 @@ def undeclared(found, items, floor):
             for (what, z, name), (x, y) in sorted(found.items()) if what == 'beam' and not declared(x, y, z)]
 
 
+def unfound(found, items, box, floor):
+    """The names of the items of a run's ceiling plan over its plan box that `found` (structure_over's) has no beam or bulkhead
+    for, at their level: the model lacks them, or names them as something else."""
+    over = [(n, b, h) for n, b, h in items if min(box[3], b[2]) - max(box[0], b[0]) > LEAST_OVERLAP and min(box[4], b[3]) - max(box[1], b[1]) > LEAST_OVERLAP]
+    return [n for n, b, h in over if not any(what == 'beam' and b[0] - INSET <= x <= b[2] + INSET and b[1] - INSET <= y <= b[3] + INSET
+                                              and abs(z - floor - h) <= LEVEL_TOLERANCE for (what, z, _), (x, y) in found.items())]
+
+
+def with_plan(cast_up, items, floor):
+    """cast_up, but no higher than an item of the run's ceiling plan over (x, y): the run is generated to its plan, so a part under a
+    declared bulkhead the model lacks, or names otherwise, still stops under it and is not closed by others."""
+    def cast(x, y, z):
+        heights = [h for h in [cast_up(x, y, z)] + [floor + u for _, b, u in items if b[0] <= x <= b[2] and b[1] <= y <= b[3] and floor + u > z] if h is not None]
+        return min(heights, default=None)
+    return cast
+
+
 def level_breaks(found, recorded, floor):
     """The surfaces of `found` (structure_over's) not within LEVEL_TOLERANCE of the level recorded for what they are, as text.
     recorded: {'beam': height, 'slab': height} above the finished floor `floor`. A surface above the recorded slab is the floor

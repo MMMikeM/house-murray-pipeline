@@ -687,13 +687,6 @@
     "rot": 0.0
    },
    {
-    "s": "2 697",
-    "x": 212.83,
-    "y": 233.8,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
     "s": "ceiling",
     "x": 212.83,
     "y": 247.25,
@@ -703,7 +696,7 @@
    {
     "s": "to suit,\nmeasure on site",
     "x": 217.27,
-    "y": 240.53,
+    "y": 227.27,
     "size": 6.0,
     "rot": 0.0
    },
@@ -1369,7 +1362,7 @@
     "rot": 0.0
    },
    {
-    "s": "Over the hob and the corner the wall units are notched at the\nback top round the beam: 120 deep by 297 high, 191 deep above\nit. Slab over, beam dashed.",
+    "s": "Over the hob and the corner the wall units are notched at the\nback top round the beam, 120 deep and to suit in height; above\nit they are 210 deep from the door face. Beam dashed.",
     "x": 234.93,
     "y": 47.51,
     "size": 6.5,
@@ -1593,13 +1586,6 @@
     "rot": 0.0
    },
    {
-    "s": "2 697",
-    "x": 195.07,
-    "y": 233.8,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
     "s": "ceiling",
     "x": 195.07,
     "y": 247.25,
@@ -1609,7 +1595,7 @@
    {
     "s": "to suit,\nmeasure on site",
     "x": 199.51,
-    "y": 240.53,
+    "y": 213.4,
     "size": 6.0,
     "rot": 0.0
    },
@@ -1887,13 +1873,6 @@
     "rot": 0.0
    },
    {
-    "s": "300",
-    "x": 311.06,
-    "y": 93.77,
-    "size": 5.2,
-    "rot": 90.0
-   },
-   {
     "s": "wall",
     "x": 242.89,
     "y": 53.97,
@@ -1908,7 +1887,7 @@
     "rot": 90.0
    },
    {
-    "s": "beam Δ14,\nnotch 120 x 297",
+    "s": "beam Δ14",
     "x": 250.85,
     "y": 93.77,
     "size": 5.5,

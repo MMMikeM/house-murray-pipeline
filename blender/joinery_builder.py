@@ -366,7 +366,9 @@ def build(repo, default=None, zones=None, open=None):
             found = to_suit.structure_over(plan, structure_up, floor + RAY_START)
             disagree += [f'{run}: {b}' for b in to_suit.level_breaks(found, SOFFIT[spec['storey']], floor)]
             if run in planned:
-                disagree += [f'{run}: {b}' for b in to_suit.undeclared(found, joinery_rows.ceiling_plan(spec['ceiling_plan'])[1], floor)]
+                items = joinery_rows.ceiling_plan(spec['ceiling_plan'])[1]
+                disagree += [f'{run}: {b}' for b in to_suit.undeclared(found, items, floor)]
+                report += [f'{run}: {n}, in its ceiling plan, is not a beam or bulkhead over it in the model: built to the plan' for n in to_suit.unfound(found, items, plan, floor)]
         if run in planned: continue        # generated to its ceiling plan, never lowered to what the model has over it
         lowest = to_suit.lowest_over(plan, cast_up, floor + RAY_START)
         if lowest is None: report.append(f'{run}: nothing over the run; the door top follows the zone ceiling')
@@ -384,7 +386,7 @@ def build(repo, default=None, zones=None, open=None):
         floor = joinery_rows.finished_floor(spec)
         cap = joinery_rows.FINISHED_FLOOR[spec['storey']] + M.ZONE_CEILING[slab]
         if run in planned:      # each part already meets its beam, soffit or the slab: scribed to the structure for what the model adds
-            rows, found = to_suit.resolve(rows, structure_cast_up, cap=cap)
+            rows, found = to_suit.resolve(rows, to_suit.with_plan(structure_cast_up, joinery_rows.ceiling_plan(spec['ceiling_plan'])[1], floor), cap=cap)
         else:
             reach = None if door_top is None else (floor + door_top + joinery_rows.STRIP_MAX, floor + door_top + joinery_rows.strip_height(spec))
             rows, found = to_suit.resolve(rows, cast_up, cap=cap, reach=reach)

@@ -187,7 +187,7 @@ def section_details(fig, column, details, rows):
         for o in det.get('by_others', ()):
             (a, b), (c, d) = o['d'], o['z']
             ax.add_patch(Rectangle((-b, c), b - a, d - c, fc='none', ec='k', lw=0.6, ls=(0, (4, 2))))
-            face_level += [c, d]
+            if o.get('dimension', True): face_level += [c, d]
         for r in cut:
             if r.get('shadow_gap'): face_level += [v - floor for v in r['shadow_gap']]
         levels = [v for v in merge([v for v in face_level if z0 - 1e-6 <= v <= z1 + 1e-6], 0.0015)]
@@ -230,7 +230,7 @@ def sheet(pdf, outdir, sh, rows):
             continue
         h0, h1 = ph(b)
         d0, d1 = pd_(b)
-        R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit', varies=x.get('height') == 'to suit', own=x['run'] in sh['runs'],
+        R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit', varies=x.get('height') == 'to suit', beam_filler='filler_beside' in x, own=x['run'] in sh['runs'],
                       strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh), hinge_angle=x.get('hinge_angle'), no_gap=x.get('no_gap', ()), shadow_gap=x.get('shadow_gap'),
                       inner=list(x['inner_drawer']['z']) if 'inner_drawer' in x else None, inner_box=x.get('inner_drawer'), box=x.get('box'), merged=x.get('merged', False),
                       body=(x['fixture'], ph(x['fixture_body']), pd_(x['fixture_body'])) if 'fixture_body' in x and x['run'] in sh['runs'] else None,
@@ -364,7 +364,10 @@ def sheet(pdf, outdir, sh, rows):
     prio = merge([r['v1'] for r in R if 0.015 <= r['v1'] - r['v0'] <= 0.065 and r['h1'] - r['h0'] >= 0.3 and r['kind'] not in NOT_SOLID and r['m'] != 'Black Steel'
                   and visible(r) and not lining_floor(r) and all(abs(r['v1'] - v) >= 0.045 or abs(r['v1'] - v) < 1e-6 for v in lines)] + [V1] + lines)
     # a front's edge sits half a gap inside its design line: the levels are the lines, the middle of each gap
-    norm = merge([v for r in fronts for v in (r['v0'] - (0 if 'bottom' in r['no_gap'] else GAP_MM / 2000), r['v1'] + (0 if 'top' in r['no_gap'] else GAP_MM / 2000))])
+    # the top of a front stopped under a beam, and the filler over it, follow the beam: to suit, so no level is given for them
+    under_beam = lambda r: r['varies'] and r['v1'] < HT - ON_DOOR_LINE
+    norm = merge([v for r in fronts for v, follows in ((r['v0'] - (0 if 'bottom' in r['no_gap'] else GAP_MM / 2000), r['beam_filler']),
+                                                      (r['v1'] + (0 if 'top' in r['no_gap'] else GAP_MM / 2000), under_beam(r))) if not follows])
     _cab = [r for r in R if 'Cabinet' in r['o'] and 'Mirror' not in r['o'].replace('Mirror Cabinet', '') and r['kind'] != 'fitting']
     if _cab:
         prio = merge(prio + [min(r['v0'] for r in _cab), max(r['v1'] for r in _cab)])   # mirror cabinet: always show its bottom and top
