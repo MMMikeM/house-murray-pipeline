@@ -38,7 +38,7 @@
     "rot": 0.0
    },
    {
-    "s": "Kitchen: west run with fridge housing, tall cupboards and oven tower",
+    "s": "Kitchen: west run with fridge housing, tall cupboard and oven tower",
     "x": 48.31,
     "y": 221.51,
     "size": 10.0,
@@ -66,7 +66,7 @@
     "rot": 0.0
    },
    {
-    "s": "Kitchen: east run with hob and tall unit",
+    "s": "Kitchen: east run with hob",
     "x": 48.31,
     "y": 207.25,
     "size": 10.0,
@@ -569,7 +569,7 @@
    },
    {
     "s": "OVEN",
-    "x": 136.71,
+    "x": 150.28,
     "y": 169.95,
     "size": 6.8,
     "rot": 0.0
@@ -757,7 +757,7 @@
     "rot": 0.0
    },
    {
-    "s": "Kitchen: west run with fridge\nhousing, tall cupboards and\noven tower",
+    "s": "Kitchen: west run with fridge\nhousing, tall cupboard and\noven tower",
     "x": 346.55,
     "y": 246.36,
     "size": 11.0,
@@ -778,100 +778,100 @@
     "rot": 0.0
    },
    {
-    "s": "- Over the oak top row an oak fascia set back 20,\n  to suit, by the joiner or the builder; over it,\n  where the soffit is higher, a plasterboard\n  bulkhead by others.",
+    "s": "- Oak veneer: every front, the vent panel and the\n  end panel. Matt white lacquer: the cupboard\n  over the counter, full depth, from 1 500 to the\n  north wall, two 450 doors.",
     "x": 346.55,
     "y": 209.33,
     "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Oak veneer: the top row of doors, 2 100 to the\n  door top, and the cupboards over the counter\n  unit, full depth and flush with the tall units,\n  from 1 500, on to the north wall: one 1 200\n  cupboard, two 600 doors per tier. Matt white\n  lacquer elsewhere, the vent panel included.",
+    "s": "- Handleless base units, 30 channels, oak: see\n  section A on J-03. Front sizes are the reduced\n  sizes.",
     "x": 346.55,
     "y": 194.27,
     "size": 6.3,
     "rot": 0.0
    },
    {
+    "s": "- Corner cupboard: L-shaped, one carcass with the\n  first unit of the north run, no side between;\n  its door hinges south, 165° hinge.",
+    "x": 346.55,
+    "y": 182.65,
+    "size": 6.3,
+    "rot": 0.0
+   },
+   {
     "s": "- Fridge-freezer space, 880 clear: model to be\n  confirmed, proud of the fronts by design. Vent\n  panel over it: section B.",
     "x": 346.55,
-    "y": 172.31,
+    "y": 171.03,
     "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Grey opening = built-in oven niche, 900 to 1\n  500.",
+    "s": "- Grey opening = built-in oven niche, 900 to\n  1 500. Splash zone over the counter, 900 to\n  1 500: by others.",
     "x": 346.55,
-    "y": 160.69,
-    "size": 6.3,
-    "rot": 0.0
-   },
-   {
-    "s": "- Splash zone over the counter, 900 to 1 500: by\n  others.",
-    "x": 346.55,
-    "y": 152.52,
+    "y": 159.41,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 144.34,
+    "y": 147.79,
     "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Top of doors 100 mm below finished bulkhead\n  soffit, measure on site before manufacture.\n  Sizes marked to suit follow the ceiling; the\n  others are fixed.",
+    "s": "- Top of doors 3 below the finished ceiling, a\n  shadow line; measure on site before\n  manufacture. Sizes marked to suit follow the\n  ceiling; the others are fixed.",
     "x": 346.55,
-    "y": 139.62,
+    "y": 143.07,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 124.55,
+    "y": 128.0,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 113.32,
+    "y": 116.77,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 105.66,
+    "y": 109.11,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 98.0,
+    "y": 101.44,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 90.34,
+    "y": 93.78,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Channel or gap lining, matt black",
     "x": 355.57,
-    "y": 82.68,
+    "y": 86.12,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side",
     "x": 355.57,
-    "y": 75.02,
+    "y": 78.46,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1245,79 +1245,86 @@
     "rot": 0.0
    },
    {
-    "s": "- Handleless base units, 30 channels: see\n  section A on J-03. Front sizes are the\n  reduced sizes.",
+    "s": "- Handleless base units, 30 channels, matt\n  white: see section A on J-03. Front sizes\n  are the reduced sizes.",
     "x": 346.55,
-    "y": 196.82,
+    "y": 200.14,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "- Corner cupboards at both ends: each end\n  unit is one L-shaped carcass with the\n  corner unit of the west or east run, no\n  side between; doors hinge away from the\n  corners, 165° hinges.",
+    "x": 346.55,
+    "y": 187.12,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- 900 sink unit under the window: no back or\n  shelf, cut for the plumbing.",
     "x": 346.55,
-    "y": 179.33,
+    "y": 166.43,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Space for a freestanding dishwasher, 600\n  wide, open from the floor; the units\n  either side close it.",
     "x": 346.55,
-    "y": 166.82,
+    "y": 157.24,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- The oak wall units of the west and east\n  runs run on to this wall: see their\n  sheets.",
+    "s": "- The wall units of the west and east runs\n  run on to this wall: see their sheets.",
     "x": 346.55,
-    "y": 149.32,
+    "y": 144.22,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 131.83,
+    "y": 135.02,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 124.3,
+    "y": 129.66,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 113.06,
+    "y": 118.43,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 105.4,
+    "y": 110.77,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 97.74,
+    "y": 103.1,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 90.08,
+    "y": 95.44,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side",
     "x": 355.57,
-    "y": 82.42,
+    "y": 87.78,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1348,7 +1355,7 @@
   "sheet": "J-03",
   "texts": [
    {
-    "s": "Handleless base units: a 30 channel, 25 deep behind the\nfronts, matt black, at the top of each base unit and over\nevery lower front. Front sizes on the elevation are the\nreduced sizes.",
+    "s": "Handleless base units: a 30 channel, 25 deep behind the\nfronts, lined in the run's rail finish (matt white here, oak\non the west run and the island), at the top of each base unit\nand over every lower front; none on tall units. Front sizes on\nthe elevation are the reduced sizes.",
     "x": 238.6,
     "y": 146.6,
     "size": 6.5,
@@ -1642,7 +1649,7 @@
     "rot": 0.0
    },
    {
-    "s": "Kitchen: east run with hob and\ntall unit",
+    "s": "Kitchen: east run with hob",
     "x": 346.55,
     "y": 246.36,
     "size": 11.0,
@@ -1663,100 +1670,93 @@
     "rot": 0.0
    },
    {
-    "s": "- Above the white doors a strip set back 20, wall\n  colour, to suit, by the joiner or the builder;\n  over it, where the soffit is higher, a\n  plasterboard bulkhead by others.",
+    "s": "- Oak wall units from 1 500, 330 deep, 200 in\n  front of the column; doors 25 below the\n  carcass, a finger pull. Over the corner, one\n  1 120 cupboard: two 560 doors.",
     "x": 346.55,
     "y": 209.33,
     "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Oak wall units 330 deep, under an oak fascia\n  set back 20. Over the corner, one 1 050\n  cupboard: two 525 doors per tier. Finger pull:\n  doors 25 below the carcass, bottom 1 395.",
+    "s": "- Base units 600 deep; the south 1 040, in front\n  of the column, 470. The run ends flush with the\n  column.",
     "x": 346.55,
     "y": 194.27,
     "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Handleless base units, 30 channels: section A.",
+    "s": "- Handleless base units, 30 channels, matt white:\n  section A.",
     "x": 346.55,
-    "y": 179.2,
+    "y": 182.65,
     "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Integrated extractor, 900 wide, 1 420 to 1 560.",
+    "s": "- Venting hob, 830 x 516, centred on the middle\n  1 040: model to be confirmed. No extractor.",
     "x": 346.55,
     "y": 174.48,
     "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Hob over the 900 drawer unit, model to be\n  confirmed. If it vents down, its duct runs\n  through this unit.",
+    "s": "- Corner cupboard: L-shaped, one carcass with the\n  last unit of the north run, no side between;\n  its door hinges south, 165° hinge.",
     "x": 346.55,
-    "y": 169.75,
-    "size": 6.3,
-    "rot": 0.0
-   },
-   {
-    "s": "- Tall unit doors split on the 1 980 line.",
-    "x": 346.55,
-    "y": 158.13,
+    "y": 166.31,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 153.41,
+    "y": 154.69,
     "size": 6.3,
     "rot": 0.0
    },
    {
-    "s": "- Top of doors 100 mm below finished bulkhead\n  soffit, measure on site before manufacture.\n  Sizes marked to suit follow the ceiling; the\n  others are fixed.",
+    "s": "- Top of doors 3 below the finished ceiling, a\n  shadow line; measure on site before\n  manufacture. Sizes marked to suit follow the\n  ceiling; the others are fixed.",
     "x": 346.55,
-    "y": 148.69,
+    "y": 149.96,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 133.62,
+    "y": 134.9,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 122.38,
+    "y": 123.66,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 114.72,
+    "y": 116.0,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 107.06,
+    "y": 108.34,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side",
     "x": 355.57,
-    "y": 99.4,
+    "y": 100.68,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Inner drawer behind the front",
     "x": 355.57,
-    "y": 91.74,
+    "y": 93.02,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2067,72 +2067,72 @@
     "rot": 0.0
    },
    {
-    "s": "- Handleless base units, 30 channels: see\n  section A on J-03. Front sizes are the\n  reduced sizes.",
+    "s": "- Handleless base units, 30 channels, oak:\n  see section A on J-03. Front sizes are the\n  reduced sizes.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Drawers on the east side only, facing the\n  kitchen.",
+    "s": "- Three drawer stacks, 653, 654 and 653,\n  between the waterfall ends by others;\n  drawers on the east side only, on 500\n  runners.",
     "x": 346.55,
     "y": 191.84,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Oak back panel on the west side, from the\n  floor to the top of the units, under the\n  overhang for the stools.",
+    "s": "- 600 deep: the units 580, and an oak back\n  panel 20 on the west side, from the floor\n  to the top of the units, under the\n  overhang for the stools.",
     "x": 346.55,
-    "y": 179.33,
+    "y": 169.37,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Kickplate runs the full length of the\n  unit, set back 50 from the drawer fronts,\n  as on the wall runs.",
     "x": 346.55,
-    "y": 161.84,
+    "y": 146.9,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Carcass ends: carcass board.",
     "x": 346.55,
-    "y": 144.34,
+    "y": 129.41,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Concealed steel support to the overhang\n  over the stools: by others.",
+    "s": "- Concealed steel support to the 400\n  overhang over the stools: by others.",
     "x": 346.55,
-    "y": 136.81,
+    "y": 121.87,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 124.3,
+    "y": 109.36,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 113.06,
+    "y": 98.13,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 105.4,
+    "y": 90.46,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Inner drawer behind the front",
     "x": 355.57,
-    "y": 97.74,
+    "y": 82.8,
     "size": 7.0,
     "rot": 0.0
    },

@@ -47,7 +47,7 @@
  "sheets": [
   {
    "id": "kitchen-west",
-   "title": "Kitchen: west run with fridge housing, tall cupboards and oven tower",
+   "title": "Kitchen: west run with fridge housing, tall cupboard and oven tower",
    "runs": [
     "kitchen-west"
    ],
@@ -63,11 +63,11 @@
    },
    "storey": "GF",
    "notes": [
-    "Over the oak top row an oak fascia set back 20, to suit, by the joiner or the builder; over it, where the soffit is higher, a plasterboard bulkhead by others.",
-    "Oak veneer: the top row of doors, 2 100 to the door top, and the cupboards over the counter unit, full depth and flush with the tall units, from 1 500, on to the north wall: one 1 200 cupboard, two 600 doors per tier. Matt white lacquer elsewhere, the vent panel included.",
+    "Oak veneer: every front, the vent panel and the end panel. Matt white lacquer: the cupboard over the counter, full depth, from 1 500 to the north wall, two 450 doors.",
+    "Handleless base units, 30 channels, oak: see section A on {kitchen-east}. Front sizes are the reduced sizes.",
+    "Corner cupboard: L-shaped, one carcass with the first unit of the north run, no side between; its door hinges south, 165° hinge.",
     "Fridge-freezer space, 880 clear: model to be confirmed, proud of the fronts by design. Vent panel over it: section B.",
-    "Grey opening = built-in oven niche, 900 to 1 500.",
-    "Splash zone over the counter, 900 to 1 500: by others.",
+    "Grey opening = built-in oven niche, 900 to 1 500. Splash zone over the counter, 900 to 1 500: by others.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [
@@ -77,7 +77,7 @@
      "FRIDGE-FREEZER\nspace, 880 clear"
     ],
     [
-     2.1,
+     2.4,
      1.2,
      "OVEN"
     ],
@@ -95,7 +95,7 @@
      "fridge-freezer"
     ]
    ],
-   "door_top_rule": "Top of doors 100 mm below finished bulkhead soffit, measure on site before manufacture.",
+   "door_top_rule": "Top of doors 3 below the finished ceiling, a shadow line; measure on site before manufacture.",
    "details": [
     {
      "title": "SECTION B: vent panel over the fridge",
@@ -151,10 +151,11 @@
    "storey": "GF",
    "notes": [
     "Base units only: nothing is built above them, where the window is taller.",
-    "Handleless base units, 30 channels: see section A on {kitchen-east}. Front sizes are the reduced sizes.",
+    "Handleless base units, 30 channels, matt white: see section A on {kitchen-east}. Front sizes are the reduced sizes.",
+    "Corner cupboards at both ends: each end unit is one L-shaped carcass with the corner unit of the west or east run, no side between; doors hinge away from the corners, 165° hinges.",
     "900 sink unit under the window: no back or shelf, cut for the plumbing.",
     "Space for a freestanding dishwasher, 600 wide, open from the floor; the units either side close it.",
-    "The oak wall units of the west and east runs run on to this wall: see their sheets.",
+    "The wall units of the west and east runs run on to this wall: see their sheets.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [
@@ -192,7 +193,7 @@
   },
   {
    "id": "kitchen-east",
-   "title": "Kitchen: east run with hob and tall unit",
+   "title": "Kitchen: east run with hob",
    "runs": [
     "kitchen-east"
    ],
@@ -205,12 +206,11 @@
    },
    "storey": "GF",
    "notes": [
-    "Above the white doors a strip set back 20, wall colour, to suit, by the joiner or the builder; over it, where the soffit is higher, a plasterboard bulkhead by others.",
-    "Oak wall units 330 deep, under an oak fascia set back 20. Over the corner, one 1 050 cupboard: two 525 doors per tier. Finger pull: doors 25 below the carcass, bottom 1 395.",
-    "Handleless base units, 30 channels: section A.",
-    "Integrated extractor, 900 wide, 1 420 to 1 560.",
-    "Hob over the 900 drawer unit, model to be confirmed. If it vents down, its duct runs through this unit.",
-    "Tall unit doors split on the 1 980 line.",
+    "Oak wall units from 1 500, 330 deep, 200 in front of the column; doors 25 below the carcass, a finger pull. Over the corner, one 1 120 cupboard: two 560 doors.",
+    "Base units 600 deep; the south 1 040, in front of the column, 470. The run ends flush with the column.",
+    "Handleless base units, 30 channels, matt white: section A.",
+    "Venting hob, 830 x 516, centred on the middle 1 040: model to be confirmed. No extractor.",
+    "Corner cupboard: L-shaped, one carcass with the last unit of the north run, no side between; its door hinges south, 165° hinge.",
     "Depth shown = wall to door face."
    ],
    "elevation_labels": [
@@ -226,7 +226,7 @@
     ]
    ],
    "closure_above": true,
-   "door_top_rule": "Top of doors 100 mm below finished bulkhead soffit, measure on site before manufacture.",
+   "door_top_rule": "Top of doors 3 below the finished ceiling, a shadow line; measure on site before manufacture.",
    "details": [
     {
      "title": "SECTION A: base unit",
@@ -271,7 +271,7 @@
        "plinth"
       ]
      ],
-     "note": "Handleless base units: a 30 channel, 25 deep behind the fronts, matt black, at the top of each base unit and over every lower front. Front sizes on the elevation are the reduced sizes."
+     "note": "Handleless base units: a 30 channel, 25 deep behind the fronts, lined in the run's rail finish (matt white here, oak on the west run and the island), at the top of each base unit and over every lower front; none on tall units. Front sizes on the elevation are the reduced sizes."
     }
    ]
   },
@@ -293,12 +293,12 @@
    "storey": "GF",
    "freestanding": true,
    "notes": [
-    "Handleless base units, 30 channels: see section A on {kitchen-east}. Front sizes are the reduced sizes.",
-    "Drawers on the east side only, facing the kitchen.",
-    "Oak back panel on the west side, from the floor to the top of the units, under the overhang for the stools.",
+    "Handleless base units, 30 channels, oak: see section A on {kitchen-east}. Front sizes are the reduced sizes.",
+    "Three drawer stacks, 653, 654 and 653, between the waterfall ends by others; drawers on the east side only, on 500 runners.",
+    "600 deep: the units 580, and an oak back panel 20 on the west side, from the floor to the top of the units, under the overhang for the stools.",
     "Kickplate runs the full length of the unit, set back 50 from the drawer fronts, as on the wall runs.",
     "Carcass ends: carcass board.",
-    "Concealed steel support to the overhang over the stools: by others."
+    "Concealed steel support to the 400 overhang over the stools: by others."
    ]
   },
   {
