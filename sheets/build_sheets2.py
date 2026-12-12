@@ -27,7 +27,7 @@ PT = 72 / 25.4
 SCALE = 50
 X0, X1, Y0, Y1 = -1.45, 15.95, -2.95, 9.35
 TRUE_NORTH = 17.7
-DATE = '07.12.2026'
+from issue import DATE
 REV = 'issue 1'          # first issue: no revision history to carry
 INK = '#161616'
 ALIGN_C = '#1d6fd6'

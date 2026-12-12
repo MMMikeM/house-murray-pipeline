@@ -3,6 +3,7 @@ usage: python3 rcp_sheets.py outdir"""
 import sys, json, os
 sys.argv = [sys.argv[0], sys.argv[1] if len(sys.argv) > 1 else 'outR']
 import build_sheets2 as B
+from issue import DATE
 import matplotlib.pyplot as plt
 import house_font  # noqa: F401  pins Inter
 from joinery_sheets import PRINTED as JOINERY_SHEET
@@ -117,7 +118,7 @@ def sheet(pdf, S, bs):
     fig.add_artist(Rectangle((8 / W, 8 / H), (W - 16) / W, TB / H, fill=False, lw=0.9, transform=fig.transFigure))
     T = lambda x, y, s, size, w='normal', **k: fig.text(x / W, y / H, s, fontsize=size, weight=w, va='top', **k)
     T(12, 8 + TB - 4, 'House Murray', 11, 'bold'); T(12, 8 + TB - 10, 'Geroskipou, Paphos', 7.5)
-    T(12, 8 + TB - 17, S['title'], 11, 'bold'); T(12, 8 + TB - 24, f"Sheet {S['no']}   First issue   Scale 1:50 at A3   {B.DATE}", 7)
+    T(12, 8 + TB - 17, S['title'], 11, 'bold'); T(12, 8 + TB - 24, f"Sheet {S['no']}   First issue   Scale 1:50 at A3   {DATE}", 7)
     notes = ['Reflected ceiling plan: the ceiling drawn as if seen in a mirror on the floor. North is up, same as the floor plans.',
              'Red dashed = cast beam hanging below the slab.',
              'No ceiling or bulkhead heights are given: measure on site.',

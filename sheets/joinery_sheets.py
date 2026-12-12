@@ -20,7 +20,7 @@ from matplotlib.backends.backend_pdf import PdfPages
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROWS_FILE = os.path.join(HERE, 'joinery_patched.json')
 SHEETS_FILE = os.path.join(HERE, 'joinery_sheets.json')
-DATE = '07.12.2026'
+from issue import DATE
 NOT_SOLID = ('shadow', 'opening')
 GAP_MM = 3
 

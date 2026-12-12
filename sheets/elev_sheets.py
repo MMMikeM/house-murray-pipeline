@@ -9,7 +9,7 @@ from levels import SLAB_TOP
 from matplotlib.patches import Rectangle
 from matplotlib.backends.backend_pdf import PdfPages
 from PIL import Image
-DATE = '07.12.2026'
+from issue import DATE
 ASPECT = 1500 / 2400
 # camera: centre (x, y, z), ortho scale, u = horizontal world coordinate mapped left->right
 CAMS = {
