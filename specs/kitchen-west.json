@@ -95,13 +95,18 @@
   },
   {
    "width": 300,
+   "corner_cupboard": {
+    "run": "kitchen-north",
+    "module": 0
+   },
    "units": [
     {
      "face": "doors",
      "bottom": "plinth",
      "top": "base top",
      "finish": "oak veneer",
-     "hinge": "left"
+     "hinge": "left",
+     "hinge_angle": 165
     },
     {
      "face": "doors",

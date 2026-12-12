@@ -53,19 +53,22 @@ def carcass_panels(carcass, out, back=True, top=True):
     """Sides, bottom, top (unless top is False) and back (unless back is False) of a carcass box, each BOARD thick, open on the
     face toward out. A box too small to hollow stays solid, but a carcass behind a channel of the rail is its sides and back
     only, however low: the rail's profile is in front of it and the space behind the profile is open. A carcass that houses an
-    appliance in its bottom has its bottom board cut round the appliance."""
+    appliance in its bottom has its bottom board cut round the appliance. A leg of an L corner cupboard has no side on its
+    open side: its boards run on there into the other leg."""
     b = carcass['b']
     k, sign = axis_of(out)
     al = 1 - k
     rear = {f'i{k}': b[k + 3] - BOARD} if sign < 0 else {f'i{k + 3}': b[k] + BOARD}
+    open_side = carcass.get('open_side')
+    a0, a1 = b[al] + (0 if open_side == 'min' else BOARD), b[al + 3] - (0 if open_side == 'max' else BOARD)
+    sides = ([] if open_side == 'min' else [boxed(b, **{f'i{al + 3}': b[al] + BOARD})]) + ([] if open_side == 'max' else [boxed(b, **{f'i{al}': b[al + 3] - BOARD})])
     if carcass.get('behind_channel'):
-        return [boxed(b, **{f'i{al + 3}': b[al] + BOARD}), boxed(b, **{f'i{al}': b[al + 3] - BOARD})] + ([boxed(b, **{f'i{al}': b[al] + BOARD, f'i{al + 3}': b[al + 3] - BOARD}, **rear)] if back else [])
+        return sides + ([boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1}, **rear)] if back else [])
     if min(b[3] - b[0], b[4] - b[1], b[5] - b[2]) < 3 * BOARD: return [b]
-    a0, a1 = b[al] + BOARD, b[al + 3] - BOARD
     z0, z1 = b[2] + BOARD, b[5] - BOARD
     body = carcass.get('houses', {}).get('body')
     floor = [(a0, a1)] if body is None else [(s, e) for s, e in ((a0, body[al]), (body[al + 3], a1)) if e - s > 1e-6]
-    out_boxes = [boxed(b, **{f'i{al + 3}': b[al] + BOARD}), boxed(b, **{f'i{al}': b[al + 3] - BOARD})] + \
+    out_boxes = sides + \
         [boxed(b, **{f'i{al}': s, f'i{al + 3}': e, 'i5': z0}) for s, e in floor] + ([boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i2': z1})] if top else [])
     if back:
         out_boxes.append(boxed(b, **{f'i{al}': a0, f'i{al + 3}': a1, 'i2': z0, 'i5': z1}, **rear))

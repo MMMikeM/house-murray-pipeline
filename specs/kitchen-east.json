@@ -32,12 +32,17 @@
  "modules": [
   {
    "width": 520,
+   "corner_cupboard": {
+    "run": "kitchen-north",
+    "module": 4
+   },
    "units": [
     {
      "face": "doors",
      "bottom": "plinth",
      "top": "base top",
-     "hinge": "right"
+     "hinge": "right",
+     "hinge_angle": 165
     },
     {
      "face": "doors",

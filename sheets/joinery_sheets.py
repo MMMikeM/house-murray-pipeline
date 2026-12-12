@@ -224,7 +224,7 @@ def sheet(pdf, outdir, sh, rows):
         h0, h1 = ph(b)
         d0, d1 = pd_(b)
         R.append(dict(h0=h0, h1=h1, v0=b[2], v1=b[5], d0=d0, d1=d1, m=x['m'], o=x['o'], kind=x['kind'], to_suit=x.get('top') == 'to suit', own=x['run'] in sh['runs'],
-                      strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh), no_gap=x.get('no_gap', ()), shadow_gap=x.get('shadow_gap'),
+                      strip_height=x.get('strip_height'), hinge=hinge_seen(x, sh), hinge_angle=x.get('hinge_angle'), no_gap=x.get('no_gap', ()), shadow_gap=x.get('shadow_gap'),
                       inner=list(x['inner_drawer']['z']) if 'inner_drawer' in x else None, inner_box=x.get('inner_drawer'), box=x.get('box'), merged=x.get('merged', False),
                       body=(x['fixture'], ph(x['fixture_body']), pd_(x['fixture_body'])) if 'fixture_body' in x and x['run'] in sh['runs'] else None,
                       houses=(x['houses']['what'], ph(x['houses']['body']), [x['houses']['body'][2], x['houses']['body'][5]]) if 'houses' in x and x['run'] in sh['runs'] else None))
@@ -312,6 +312,10 @@ def sheet(pdf, outdir, sh, rows):
     hinged = [r for r in fronts if r['hinge']]
     for r in hinged:
         hinge_mark(ax, r)
+        if r['hinge_angle'] and r['hinge'] in ('left', 'right'):
+            left = r['hinge'] == 'left'
+            ax.text(r['h0'] + 0.012 if left else r['h1'] - 0.012, (r['v0'] + r['v1']) / 2 - 0.06, f"{r['hinge_angle']}°", ha='left' if left else 'right', va='center',
+                    fontsize=5.5, color='#333')
     inner = [r for r in fronts if r['inner']]
     for r in inner:
         a, b = r['inner']

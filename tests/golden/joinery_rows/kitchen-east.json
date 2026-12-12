@@ -46,6 +46,7 @@
   "no_gap": [
    "top"
   ],
+  "hinge_angle": 165,
   "face": "doors",
   "out": [
    -1.0,
@@ -66,7 +67,8 @@
    5.72,
    7.695,
    0.87
-  ]
+  ],
+  "corner_cupboard": "kitchen-east + kitchen-north"
  },
  {
   "run": "kitchen-east",
@@ -82,7 +84,8 @@
    7.695,
    0.9
   ],
-  "behind_channel": true
+  "behind_channel": true,
+  "corner_cupboard": "kitchen-east + kitchen-north"
  },
  {
   "run": "kitchen-east",

@@ -754,6 +754,47 @@ def east_depth_failures():
     return fails
 
 
+def corner_cupboard_failures():
+    """Mike, 12 Dec: the L-shaped corner cupboards. West: the west run's 300, the corner square and the north run's first 600;
+    east: the east run's 520, the corner square and the north run's last 600. Each is one carcass, its legs meeting with no side
+    between them, rendered with no board there; legs that do not meet break a rule; each corner door hinges away from the corner
+    on a 165 degree hinge, in the hinge schedule."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import copy, joinery_rows as G, render_fronts as RF
+    rows, report = G.generate()
+    fails = []
+    want = {'kitchen-west + kitchen-north': 1.781, 'kitchen-east + kitchen-north': 5.139}
+    named = {line.split(':')[0]: line for line in report['corner_cupboards']}
+    if set(named) != set(want) or any('no side between the legs' not in v or '100 to 900 high' not in v for v in named.values()):
+        fails.append(f"corner cupboards reported {report['corner_cupboards']}")
+    for name, join in want.items():
+        legs = [r for run in rows.values() for r in run if r.get('corner_cupboard') == name]
+        if {r['run'] for r in legs} != set(name.split(' + ')): fails.append(f"{name}: legs on {sorted({r['run'] for r in legs})}"); continue
+        for r in legs:
+            out = next(f['out'] for f in rows[r['run']] if f['kind'] == 'front')
+            boards = RF.carcass_panels(r, out)
+            between = [b for b in boards if b[3] - b[0] < 0.02 + 1e-6 and min(abs(b[0] - join), abs(b[3] - join)) < 0.03 and b[4] - b[1] > 0.1]
+            if between: fails.append(f"{name}: {r['run']}'s carcass at z {r['b'][2]} to {r['b'][5]} has a board between the legs: {between}")
+    if G.corner_cupboard_breaks(rows): fails.append(f'corner cupboards break: {G.corner_cupboard_breaks(rows)}')
+    apart = copy.deepcopy(rows)
+    for r in apart['kitchen-north']:
+        if 'open_side' in r: r['b'][0] += 0.01; r['b'][3] += 0.01
+    if len(G.corner_cupboard_breaks(apart)) != 2: fails.append('legs 10 apart broke no rule at each corner')
+    angles = sorted((line.split(':')[0], 'hinged ' + line.split('hinged ')[1]) for line in report['hinges'])
+    sides = sorted([('kitchen-west', 'hinged left, 165° wide-angle hinge'), ('kitchen-north', 'hinged right, 165° wide-angle hinge'),
+                    ('kitchen-north', 'hinged left, 165° wide-angle hinge'), ('kitchen-east', 'hinged right, 165° wide-angle hinge')])
+    if angles != sides: fails.append(f"hinge schedule {report['hinges']}")
+    specs = G.load_specs()
+    west = next(s for s in specs if s['run'] == 'kitchen-west')
+    west['modules'][3]['corner_cupboard']['module'] = 2
+    try:
+        G.with_corner_cupboards(specs)
+        fails.append('a corner cupboard joined to a module in the middle of the north run was taken')
+    except AssertionError:
+        pass
+    return fails
+
+
 def merged_cupboard_failures():
     """Mike, 11 Dec: the wall units that run on past a corner end are one cupboard with the end module's, one carcass per tier
     reaching the 45 filler at the wall behind the next run, its doors divided evenly; two single doors side by side of one width
@@ -1151,6 +1192,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'tall unit rail: {e}' for e in tall_unit_rail_failures()]
         fails += [f'hob choice: {e}' for e in hob_choice_failures()]
         fails += [f'east depths: {e}' for e in east_depth_failures()]
+        fails += [f'corner cupboard: {e}' for e in corner_cupboard_failures()]
         fails += [f'vent panel: {e}' for e in vent_panel_failures()]
         fails += [f'inner drawers: {e}' for e in inner_drawer_failures()]
         fails += [f'drawer boxes: {e}' for e in drawer_box_failures()]

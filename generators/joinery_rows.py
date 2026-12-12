@@ -437,7 +437,11 @@ def tiered_parts(spec, ceiling):
 
     def carcass_span(m, unit):
         """Behind the corner strip a full-depth unit runs on into the corner square, the blind corner; a shallower one stops at the end,
-        or at its own edge where the wall units run on past the corner."""
+        or at its own edge where the wall units run on past the corner. The leg of an L corner cupboard round the corner runs on
+        past the end, which is on the other run's door face, to the face of that run's carcass."""
+        if 'corner_leg' in m and back_of(unit) == 0:
+            a, b = inside(m)
+            return (-FRONT, b) if m is modules[0] else (a, length + FRONT)
         if back_of(unit) and blind_side and 'uppers_to_wall' in spec: return inside(m)
         if blind_side == 'right' and m is modules[-1]:
             return m['u0'], length + (blind if back_of(unit) == 0 else 0)
@@ -516,6 +520,13 @@ def tiered_parts(spec, ceiling):
         a, b = max(u[0], mid - half_width), min(u[1], mid + half_width)
         return {'houses': {'what': unit['houses'], 'body': ((a, b), d, (bottom, bottom + f['body_height'] * MM))}} if b > a else {}
 
+    def corner_marks(m, unit):
+        """The marks on a full-depth carcass of an L corner cupboard: the cupboard both legs share, and on the leg round the corner
+        the side it has no board on."""
+        if back_of(unit) or not ('corner_cupboard' in m or 'corner_leg' in m): return {}
+        if 'corner_leg' in m: return {'corner_cupboard': f"{m['corner_leg']} + {spec['run']}", 'open_side': 'left' if m is modules[0] else 'right'}
+        return {'corner_cupboard': f"{spec['run']} + {m['corner_cupboard']['run']}"}
+
     def inner_drawer(z1):
         """The inner drawer behind an upper drawer front that ends at z1: the inner box size, and the height it takes at the top of
         the space behind the front, the least front height of that box."""
@@ -544,7 +555,7 @@ def tiered_parts(spec, ceiling):
             for k in range(count):
                 u = (m['u0'] + k * width + half, m['u0'] + (k + 1) * width - half)
                 given = hinges[k] if isinstance(hinges, list) else hinges
-                leaf = {'module': i_of[id(m)], 'leaf': k, 'leaves': count} | ({'hinge': given} if given else {}) | (({'fixture': m['fixture']} | ({'fixture_body': fixture_body(m)} if fixture_body(m) else {})) if under_fixture(m, unit) else {})
+                leaf = {'module': i_of[id(m)], 'leaf': k, 'leaves': count} | ({'hinge': given} if given else {}) | ({'hinge_angle': unit['hinge_angle']} if 'hinge_angle' in unit else {}) | (({'fixture': m['fixture']} | ({'fixture_body': fixture_body(m)} if fixture_body(m) else {})) if under_fixture(m, unit) else {})
                 hang = {'finger_pull': m['hang'][id(unit)]} if id(unit) in m['hang'] else {}
                 if m.get('beyond') and (u[1] <= 1e-9 or u[0] >= length - 1e-9): hang['beyond'] = True
                 z0, z1, no_gap = front_z(m, unit, bottom, top)
@@ -568,7 +579,8 @@ def tiered_parts(spec, ceiling):
                         banks = [(front_d, (back + deep) / 2), ((back + deep) / 2, deep - carcass_back)] if back_to_back else [(front_d, deep - carcass_back)]
                         for d in banks:
                             houses = housed(m, unit, (a, b), d, zb) if 'houses' in unit else {}
-                            part('carcass', named('carcass', m, unit), unit.get('finish', finish['carcass']), (a, b), d, (zb, zt), **how, **varies, **houses, **in_room(m))
+                            part('carcass', named('carcass', m, unit), unit.get('finish', finish['carcass']), (a, b), d, (zb, zt), **how, **varies, **houses, **corner_marks(m, unit),
+                                 **in_room(m))
 
     past = None
     if 'uppers_to_wall' in spec:
@@ -581,7 +593,7 @@ def tiered_parts(spec, ceiling):
         given = spec['uppers_to_wall']
         width = given['width'] * MM
         units = [dict(u, fronts=given['fronts']) for u, _, _ in tier]
-        past = {k: v for k, v in end_m.items() if k not in ('fixture', 'side_panels')} | dict(
+        past = {k: v for k, v in end_m.items() if k not in ('fixture', 'side_panels', 'corner_cupboard', 'corner_leg')} | dict(
             units=units, built=[(c, b, t) for c, (_, b, t) in zip(units, tier)], beyond=True, side=side, wall=length + blind if side == 'right' else -blind,
             u0=end_m['u0'] if side == 'right' else end_m['u0'] - width, u1=end_m['u1'] + width if side == 'right' else end_m['u1'])
         past['hang'] = {id(units[0]): pull} if pull and units[0]['face'] in HINGED_FACES else {}
@@ -1150,6 +1162,55 @@ def swing_points(row, n=12):
     return [(hx + (lx * i + ox * j) * w / n, hy + (ly * i + oy * j) * w / n) for i in range(n + 1) for j in range(n + 1) if i * i + j * j <= n * n]
 
 
+def run_axes(rows):
+    """{run: 0 if it runs along x, 1 along y}, from the way its fronts face."""
+    return {run: 0 if abs(f['out'][1]) > 0.5 else 1 for run, rr in rows.items() for f in rr[::-1] if f['kind'] == 'front'}
+
+
+def corner_cupboard_breaks(rows):
+    """(run, rule, what) for each L corner cupboard whose legs do not meet: the open side of the leg round the corner must close on
+    the other leg's carcass, at the same heights. Behind the rail's channel the corner square's carcass stands back for the
+    channel, so only the carcass under it is checked."""
+    out, axis = [], run_axes(rows)
+    legs = [r for run in rows.values() for r in run if r['kind'] == 'carcass' and 'corner_cupboard' in r and not r.get('behind_channel')]
+    for r in (r for r in legs if 'open_side' in r):
+        k = axis[r['run']]
+        face = r['b'][k] if r['open_side'] == 'min' else r['b'][k + 3]
+        meets = [o for o in legs if o['corner_cupboard'] == r['corner_cupboard'] and o['run'] != r['run'] and o['b'][2] == r['b'][2] and o['b'][5] == r['b'][5]
+                 and abs((o['b'][k + 3] if r['open_side'] == 'min' else o['b'][k]) - face) < 1e-4]
+        if not meets:
+            out.append((r['run'], 'corner cupboard', f"{r['corner_cupboard']}: the leg's open side at {face}, {round(r['b'][2], 3)} to {round(r['b'][5], 3)} high, meets no carcass of the other leg"))
+    return out
+
+
+def corner_cupboard_report(rows):
+    """One line per L corner cupboard: its legs, each a run's carcass, and that it is one carcass with no side between them."""
+    out, axis = [], run_axes(rows)
+    for name in sorted({r['corner_cupboard'] for run in rows.values() for r in run if 'corner_cupboard' in r}):
+        whole = [r for run in rows.values() for r in run if r.get('corner_cupboard') == name]
+        legs = [r for r in whole if not r.get('behind_channel')]
+        z0, z1 = min(r['b'][2] for r in whole), max(r['b'][5] for r in whole)
+        spans = []
+        for run in sorted({r['run'] for r in legs}, key=name.index):
+            mine = [r for r in legs if r['run'] == run]
+            k = axis[run]
+            a, b = min(r['b'][k] for r in mine), max(r['b'][k + 3] for r in mine)
+            spans.append(f"{run} {round((b - a) * 1000)} ({'xy'[k]} {round(a * 1000)} to {round(b * 1000)})")
+        out.append(f"{name}: one L carcass, legs {' and '.join(spans)}, {round(z0 * 1000)} to {round(z1 * 1000)} high, no side between the legs")
+    return out
+
+
+def hinge_report(rows):
+    """The hinge schedule: each door whose spec gives its hinge angle, with its size and side."""
+    out, axis = [], run_axes(rows)
+    for run, rr in rows.items():
+        for r in (r for r in rr if r['kind'] == 'front' and 'hinge_angle' in r):
+            k = axis[run]
+            out.append(f"{run}: {r['o']} at {'xy'[k]} {round(r['b'][k] * 1000, 1)}, {round((r['b'][k + 3] - r['b'][k]) * 1000, 1)} x {round((r['b'][5] - r['b'][2]) * 1000, 1)}: "
+                       f"hinged {r['hinge']}, {r['hinge_angle']}° wide-angle hinge")
+    return out
+
+
 def corner_swing_breaks(rows):
     """(run, rule, what) for each pair of doors on different runs whose swings overlap, at overlapping heights: doors that open into
     each other at an internal corner."""
@@ -1186,6 +1247,9 @@ def rows_from(spec, parts):
                     | ({'fixture_body': [round(v, 4) for v in world(*p['fixture_body'])]} if 'fixture_body' in p else {})
                     | ({'houses': {'what': p['houses']['what'], 'body': [round(v, 4) for v in world(*p['houses']['body'])]}} if 'houses' in p else {})
                     | ({k: True for k in ('open_top', 'behind_channel', 'merged') if p.get(k)})
+                    | ({'corner_cupboard': p['corner_cupboard']} if 'corner_cupboard' in p else {})
+                    | ({'open_side': 'min' if (p['open_side'] == 'left') == (ax + ay > 0) else 'max'} if 'open_side' in p else {})
+                    | ({'hinge_angle': p['hinge_angle']} if 'hinge_angle' in p else {})
                     | ({'inner_drawer': p['inner_drawer'] | {'z': [round(floor + v, 4) for v in p['inner_drawer']['z']]}} if 'inner_drawer' in p else {})
                     | ({'box': chosen_box(p, boxes)} if p['kind'] == 'front' and p.get('face') == 'drawers' and chosen_box(p, boxes) else {})
                     | front_facts(p, (ax, ay)))
@@ -1545,7 +1609,27 @@ RENDER_CEILINGS = 'render_ceilings.json'      # the builder's, not a run
 
 
 def load_specs():
-    return [json.load(open(os.path.join(SPECS, f))) for f in sorted(os.listdir(SPECS)) if f.endswith('.json') and f != RENDER_CEILINGS]
+    return with_corner_cupboards([json.load(open(os.path.join(SPECS, f))) for f in sorted(os.listdir(SPECS)) if f.endswith('.json') and f != RENDER_CEILINGS])
+
+
+def with_corner_cupboards(specs):
+    """Mike, 12 Dec: an L-shaped corner cupboard is declared on the end module at a run's blind corner (`corner_cupboard`: the run
+    and module round the corner, which must end against this run's fronts). The two make one carcass: this module's runs on into
+    the corner square as before, the module round the corner runs on to meet it with no side between them. That module is told
+    here, as `corner_leg`: the run it joins."""
+    by_run = {s['run']: s for s in specs}
+    for s in specs:
+        for i, m in enumerate(s.get('modules', [])):
+            if 'corner_cupboard' not in m: continue
+            c = m['corner_cupboard']
+            side = 'right' if i == len(s['modules']) - 1 else 'left'
+            assert i in (0, len(s['modules']) - 1) and s['ends'][side] == 'corner' and s.get('blind_corner'), f"{s['run']}: a corner cupboard is the end module at the blind corner"
+            other = by_run[c['run']]
+            j = c['module'] % len(other['modules'])
+            assert j in (0, len(other['modules']) - 1) and other['ends']['left' if j == 0 else 'right'] == 'against fronts', \
+                f"{c['run']}: the corner cupboard's other leg is the end module against {s['run']}'s fronts"
+            other['modules'][j]['corner_leg'] = s['run']
+    return specs
 
 
 def wall_shelf_rows(spec):
@@ -1562,7 +1646,7 @@ def generate(ceilings=None):
 
     ceilings: {run: ceiling above its finished floor, in metres}, for the Blender builder. A run not in it, and every run
     when it is left out, is generated at its reference ceiling: the rows the drawings are made from."""
-    rows, report, built = {}, {'breaks': [], 'exceptions': [], 'unused_exceptions': [], 'pending': [], 'drawers': [], 'warnings': []}, []
+    rows, report, built = {}, {'breaks': [], 'exceptions': [], 'unused_exceptions': [], 'pending': [], 'drawers': [], 'warnings': [], 'hinges': [], 'corner_cupboards': []}, []
     boxes = drawer_boxes()
     for spec in load_specs():
         ceiling = (ceilings or {}).get(spec['run'], reference_ceiling(spec))
@@ -1570,13 +1654,14 @@ def generate(ceilings=None):
         finish_visible_carcasses(spec, parts, length)
         rows[spec['run']] = rows_from(spec, parts) + (wall_shelf_rows(spec) if 'wall_shelf' in spec else [])
         built.append((spec, parts, length, ceiling))
-    across = corner_swing_breaks(rows)
+    across = corner_swing_breaks(rows) + corner_cupboard_breaks(rows)
     for spec, parts, length, ceiling in built:
         mine = [(rule, what) for run, rule, what in across if run == spec['run']]
         for key, found in zip(report, house_rules(spec, parts, length, ceiling, mine)): report[key] += found
         report['pending'] += [f"{spec['run']}: {p['item']}: {p['reason']}" for p in spec.get('pending', [])]
         report['drawers'] += drawer_report(spec, parts, boxes)
         report['warnings'] += run_warnings(spec, parts)
+    report['hinges'], report['corner_cupboards'] = hinge_report(rows), corner_cupboard_report(rows)
     return rows, report
 
 
