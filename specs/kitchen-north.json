@@ -25,15 +25,10 @@
    "width": 600,
    "units": [
     {
-     "face": "drawers",
+     "face": "doors",
      "bottom": "plinth",
-     "top": "two drawers"
-    },
-    {
-     "face": "drawers",
-     "bottom": "two drawers",
      "top": "base top",
-     "inner_drawer": true
+     "hinge": "right"
     }
    ]
   },
@@ -74,15 +69,10 @@
    "width": 600,
    "units": [
     {
-     "face": "drawers",
+     "face": "doors",
      "bottom": "plinth",
-     "top": "two drawers"
-    },
-    {
-     "face": "drawers",
-     "bottom": "two drawers",
      "top": "base top",
-     "inner_drawer": true
+     "hinge": "left"
     }
    ]
   }
@@ -114,6 +104,16 @@
    "rule": "door swing",
    "reason": "the sink unit's pair opens outward from its centre, so its west leaf hinges beside the dishwasher space",
    "where": "at 1211.5 along the run"
+  },
+  {
+   "rule": "door swing",
+   "where": "at 11.5 along the run",
+   "reason": "Mike, 12 Dec 2026: the west corner cupboard's north door hinges east, away from the corner, beside the dishwasher space"
+  },
+  {
+   "rule": "corner swing",
+   "where": "the door at [1.812, 7.095]",
+   "reason": "Mike, 12 Dec 2026: on wide-angle hinges each corner door folds flat against the fronts beside it, so both open together; the check swings every door to 90"
   }
  ],
  "pending": [
@@ -122,12 +122,15 @@
    "reason": "the pair opens outward from its centre, so its west leaf hinges beside the dishwasher space; hinge both east, or keep the pair?"
   },
   {
-   "item": "inner drawers",
-   "reason": "each upper drawer with an inner drawer behind it takes a Legrabox M inner drawer (placeholder in specs/hardware/legrabox.json) over a C box: confirm the inner drawer range with the joiner"
-  },
-  {
    "item": "sink bowl",
    "reason": "placeholder sink body in specs/hardware/appliances.json (70 back from the face): check against the model for the top channel"
+  },
+  {
+   "item": "corner door beside the dishwasher",
+   "reason": "the west corner cupboard's 600 north door (11.5 to 608.5 along the run) hinges east, beside the dishwasher space: folded back on its 165° hinge it lies across the dishwasher door. Accept?"
   }
- ]
+ ],
+ "rail": {
+  "finish": "matt white lacquer"
+ }
 }

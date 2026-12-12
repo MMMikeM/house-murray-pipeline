@@ -34,7 +34,7 @@
   "room": "Kitchen",
   "kind": "front",
   "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
+  "m": "Oak",
   "b": [
    1.781,
    4.0515,
@@ -265,14 +265,14 @@
   "room": "Kitchen",
   "kind": "front",
   "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
+  "m": "Oak",
   "b": [
    1.781,
    4.9515,
    0.1015,
    1.8,
-   5.3985,
-   2.0985
+   5.5485,
+   0.8985
   ],
   "face": "doors",
   "out": [
@@ -286,14 +286,14 @@
   "room": "Kitchen",
   "kind": "front",
   "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
+  "m": "Oak",
   "b": [
    1.781,
-   5.4015,
+   5.5515,
    0.1015,
    1.8,
-   5.8485,
-   2.0985
+   6.1485,
+   0.8985
   ],
   "face": "doors",
   "out": [
@@ -307,14 +307,14 @@
   "room": "Kitchen",
   "kind": "carcass",
   "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
+  "m": "Oak",
   "b": [
    1.2,
    4.95,
    0.1,
    1.781,
-   5.85,
-   2.1
+   6.15,
+   0.9
   ]
  },
  {
@@ -326,9 +326,9 @@
   "b": [
    1.781,
    4.9515,
-   2.1015,
+   0.9015,
    1.8,
-   5.3985,
+   5.5485,
    2.7985
   ],
   "height": "to suit",
@@ -347,10 +347,10 @@
   "m": "Oak",
   "b": [
    1.781,
-   5.4015,
-   2.1015,
+   5.5515,
+   0.9015,
    1.8,
-   5.8485,
+   6.1485,
    2.7985
   ],
   "height": "to suit",
@@ -370,9 +370,9 @@
   "b": [
    1.2,
    4.95,
-   2.1,
+   0.9,
    1.781,
-   5.85,
+   6.15,
    2.8
   ],
   "height": "to suit"
@@ -382,88 +382,38 @@
   "room": "Kitchen",
   "kind": "front",
   "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
+  "m": "Oak",
   "b": [
    1.781,
-   5.8515,
+   6.1515,
    0.1015,
    1.8,
-   6.4485,
-   0.47
+   6.7485,
+   0.87
   ],
   "no_gap": [
    "top"
   ],
-  "box": {
-   "box": "F",
-   "side": 241,
-   "inside": 225
-  },
-  "face": "drawers",
+  "face": "doors",
   "out": [
    1.0,
    0.0
-  ]
+  ],
+  "hinge": "left"
  },
  {
   "run": "kitchen-west",
   "room": "Kitchen",
   "kind": "carcass",
   "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
+  "m": "Oak",
   "b": [
    1.2,
-   5.85,
+   6.15,
    0.1,
    1.781,
-   6.43,
-   0.47
-  ],
-  "open_top": true
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
-  "b": [
-   1.2,
-   5.85,
-   0.47,
-   1.754,
-   6.43,
-   0.5
-  ],
-  "behind_channel": true
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   1.781,
-   5.8515,
-   0.5,
-   1.8,
-   6.4485,
+   6.73,
    0.87
-  ],
-  "no_gap": [
-   "bottom",
-   "top"
-  ],
-  "box": {
-   "box": "F",
-   "side": 241,
-   "inside": 225
-  },
-  "face": "drawers",
-  "out": [
-   1.0,
-   0.0
   ]
  },
  {
@@ -471,29 +421,13 @@
   "room": "Kitchen",
   "kind": "carcass",
   "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
+  "m": "Oak",
   "b": [
    1.2,
-   5.85,
-   0.5,
-   1.781,
-   6.43,
-   0.87
-  ],
-  "open_top": true
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
-  "b": [
-   1.2,
-   5.85,
+   6.15,
    0.87,
    1.754,
-   6.43,
+   6.73,
    0.9
   ],
   "behind_channel": true
@@ -506,10 +440,10 @@
   "m": "Gap Shadow",
   "b": [
    1.2,
-   5.85,
+   6.15,
    0.9,
    1.781,
-   6.43,
+   6.73,
    1.5
   ]
  },
@@ -518,49 +452,13 @@
   "room": "Kitchen",
   "kind": "front",
   "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   1.781,
-   5.8515,
-   1.5015,
-   1.8,
-   6.4485,
-   2.0985
-  ],
-  "face": "doors",
-  "out": [
-   1.0,
-   0.0
-  ],
-  "hinge": "right"
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
-  "b": [
-   1.2,
-   5.85,
-   1.5,
-   1.781,
-   6.43,
-   2.1
-  ]
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
   "m": "Oak",
   "b": [
    1.781,
-   5.8515,
-   2.1015,
+   6.1515,
+   1.5015,
    1.8,
-   6.4485,
+   6.7485,
    2.7985
   ],
   "height": "to suit",
@@ -579,10 +477,10 @@
   "m": "Oak",
   "b": [
    1.2,
-   5.85,
-   2.1,
+   6.15,
+   1.5,
    1.781,
-   6.43,
+   6.73,
    2.8
   ],
   "height": "to suit"
@@ -592,45 +490,13 @@
   "room": "Kitchen",
   "kind": "panel",
   "o": "V4 Kitchen Carcass",
-  "m": "Matt White Joinery",
+  "m": "Oak",
   "b": [
    1.2,
-   6.43,
+   6.73,
    0.1,
    1.781,
-   6.45,
-   0.47
-  ],
-  "height": "to suit"
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Carcass",
-  "m": "Matt White Joinery",
-  "b": [
-   1.2,
-   6.43,
-   0.47,
-   1.754,
-   6.45,
-   0.5
-  ],
-  "height": "to suit"
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "panel",
-  "o": "V4 Kitchen Carcass",
-  "m": "Matt White Joinery",
-  "b": [
-   1.2,
-   6.43,
-   0.5,
-   1.781,
-   6.45,
+   6.75,
    0.87
   ],
   "height": "to suit"
@@ -640,13 +506,13 @@
   "room": "Kitchen",
   "kind": "panel",
   "o": "V4 Kitchen Carcass",
-  "m": "Matt White Joinery",
+  "m": "Oak",
   "b": [
    1.2,
-   6.43,
+   6.73,
    0.87,
    1.754,
-   6.45,
+   6.75,
    0.9
   ],
   "height": "to suit"
@@ -656,13 +522,13 @@
   "room": "Kitchen",
   "kind": "panel",
   "o": "V4 Kitchen Carcass",
-  "m": "Matt White Joinery",
+  "m": "Oak",
   "b": [
    1.2,
-   6.43,
+   6.73,
    0.9,
    1.781,
-   6.45,
+   6.75,
    2.8
   ],
   "height": "to suit"
@@ -672,88 +538,38 @@
   "room": "Kitchen",
   "kind": "front",
   "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
+  "m": "Oak",
   "b": [
    1.781,
-   6.4515,
+   6.7515,
    0.1015,
    1.8,
    7.0485,
-   0.47
+   0.87
   ],
   "no_gap": [
    "top"
   ],
-  "box": {
-   "box": "F",
-   "side": 241,
-   "inside": 225
-  },
-  "face": "drawers",
+  "face": "doors",
   "out": [
    1.0,
    0.0
-  ]
+  ],
+  "hinge": "left"
  },
  {
   "run": "kitchen-west",
   "room": "Kitchen",
   "kind": "carcass",
   "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
+  "m": "Oak",
   "b": [
    1.2,
-   6.45,
+   6.75,
    0.1,
    1.781,
    7.695,
-   0.47
-  ],
-  "open_top": true
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
-  "b": [
-   1.2,
-   6.45,
-   0.47,
-   1.754,
-   7.695,
-   0.5
-  ],
-  "behind_channel": true
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   1.781,
-   6.4515,
-   0.5,
-   1.8,
-   7.0485,
    0.87
-  ],
-  "no_gap": [
-   "bottom",
-   "top"
-  ],
-  "box": {
-   "box": "F",
-   "side": 241,
-   "inside": 225
-  },
-  "face": "drawers",
-  "out": [
-   1.0,
-   0.0
   ]
  },
  {
@@ -761,26 +577,10 @@
   "room": "Kitchen",
   "kind": "carcass",
   "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
+  "m": "Oak",
   "b": [
    1.2,
-   6.45,
-   0.5,
-   1.781,
-   7.695,
-   0.87
-  ],
-  "open_top": true
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
-  "b": [
-   1.2,
-   6.45,
+   6.75,
    0.87,
    1.754,
    7.695,
@@ -793,15 +593,16 @@
   "room": "Kitchen",
   "kind": "front",
   "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
+  "m": "Matt White Joinery",
   "b": [
    1.781,
-   6.4515,
+   6.7515,
    1.5015,
    1.8,
-   7.0485,
-   2.0985
+   7.1985,
+   2.7985
   ],
+  "height": "to suit",
   "merged": true,
   "face": "doors",
   "out": [
@@ -815,15 +616,16 @@
   "room": "Kitchen",
   "kind": "front",
   "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
+  "m": "Matt White Joinery",
   "b": [
    1.781,
-   7.0515,
+   7.2015,
    1.5015,
    1.8,
    7.6485,
-   2.0985
+   2.7985
   ],
+  "height": "to suit",
   "merged": true,
   "face": "doors",
   "out": [
@@ -837,72 +639,11 @@
   "room": "Kitchen",
   "kind": "carcass",
   "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
+  "m": "Matt White Joinery",
   "b": [
    1.2,
-   6.45,
+   6.75,
    1.5,
-   1.781,
-   7.65,
-   2.1
-  ]
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   1.781,
-   6.4515,
-   2.1015,
-   1.8,
-   7.0485,
-   2.7985
-  ],
-  "height": "to suit",
-  "merged": true,
-  "face": "doors",
-  "out": [
-   1.0,
-   0.0
-  ],
-  "hinge": "left"
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   1.781,
-   7.0515,
-   2.1015,
-   1.8,
-   7.6485,
-   2.7985
-  ],
-  "height": "to suit",
-  "merged": true,
-  "face": "doors",
-  "out": [
-   1.0,
-   0.0
-  ],
-  "hinge": "right"
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
-  "b": [
-   1.2,
-   6.45,
-   2.1,
    1.781,
    7.65,
    2.8
@@ -914,7 +655,7 @@
   "room": "Kitchen",
   "kind": "filler",
   "o": "V4 Kitchen Wall Units",
-  "m": "Oak",
+  "m": "Matt White Joinery",
   "b": [
    1.781,
    7.6515,
@@ -930,14 +671,14 @@
   "room": "Kitchen",
   "kind": "panel",
   "o": "V4 Kitchen Carcass",
-  "m": "Matt White Joinery",
+  "m": "Oak",
   "b": [
    1.2,
    4.05,
    0.0,
    1.781,
    4.07,
-   2.9
+   2.803
   ],
   "top": "to suit"
  },
@@ -946,26 +687,11 @@
   "room": "Kitchen",
   "kind": "filler",
   "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
+  "m": "Oak",
   "b": [
    1.781,
    7.0515,
    0.1015,
-   1.8,
-   7.095,
-   0.47
-  ]
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "filler",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   1.781,
-   7.0515,
-   0.5,
    1.8,
    7.095,
    0.87
@@ -976,67 +702,10 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
+  "m": "Oak",
   "b": [
    1.754,
-   5.85,
-   0.47,
-   1.756,
-   7.141,
-   0.5
-  ],
-  "shadow_gap": [
-   0.47,
-   0.5
-  ]
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "shadow",
-  "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
-  "b": [
-   1.756,
-   5.85,
-   0.47,
-   1.781,
-   7.141,
-   0.472
-  ],
-  "shadow_gap": [
-   0.47,
-   0.5
-  ]
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "shadow",
-  "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
-  "b": [
-   1.756,
-   5.85,
-   0.498,
-   1.781,
-   7.141,
-   0.5
-  ],
-  "shadow_gap": [
-   0.47,
-   0.5
-  ]
- },
- {
-  "run": "kitchen-west",
-  "room": "Kitchen",
-  "kind": "shadow",
-  "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
-  "b": [
-   1.754,
-   5.85,
+   6.15,
    0.87,
    1.756,
    7.141,
@@ -1052,10 +721,10 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
+  "m": "Oak",
   "b": [
    1.756,
-   5.85,
+   6.15,
    0.87,
    1.781,
    7.141,
@@ -1071,13 +740,13 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
+  "m": "Oak",
   "b": [
    1.756,
-   5.85,
+   6.15,
    0.898,
    1.781,
-   6.45,
+   6.75,
    0.9
   ],
   "shadow_gap": [
@@ -1096,10 +765,27 @@
    4.05,
    2.8,
    1.78,
-   7.695,
-   2.9
+   6.75,
+   2.803
   ],
   "top": "to suit",
-  "strip_height": 0.1
+  "strip_height": 0.003
+ },
+ {
+  "run": "kitchen-west",
+  "room": "Kitchen",
+  "kind": "strip",
+  "o": "V4 Kitchen Strip",
+  "m": "Render White",
+  "b": [
+   1.778,
+   6.75,
+   2.8,
+   1.78,
+   7.695,
+   2.803
+  ],
+  "top": "to suit",
+  "strip_height": 0.003
  }
 ]

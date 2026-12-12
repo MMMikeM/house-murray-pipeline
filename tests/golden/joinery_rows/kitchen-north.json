@@ -41,21 +41,17 @@
    0.1015,
    2.4085,
    7.114,
-   0.47
+   0.87
   ],
   "no_gap": [
    "top"
   ],
-  "box": {
-   "box": "F",
-   "side": 241,
-   "inside": 225
-  },
-  "face": "drawers",
+  "face": "doors",
   "out": [
    0.0,
    -1.0
-  ]
+  ],
+  "hinge": "right"
  },
  {
   "run": "kitchen-north",
@@ -69,79 +65,8 @@
    0.1,
    2.41,
    7.695,
-   0.47
-  ],
-  "open_top": true
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
-  "b": [
-   1.81,
-   7.141,
-   0.47,
-   2.41,
-   7.695,
-   0.5
-  ],
-  "behind_channel": true
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   1.8115,
-   7.095,
-   0.5,
-   2.4085,
-   7.114,
    0.87
-  ],
-  "no_gap": [
-   "bottom",
-   "top"
-  ],
-  "inner_drawer": {
-   "box": "M",
-   "side": 90.5,
-   "inside": 74.5,
-   "z": [
-    0.738,
-    0.87
-   ]
-  },
-  "box": {
-   "box": "C",
-   "side": 177,
-   "inside": 161
-  },
-  "face": "drawers",
-  "out": [
-   0.0,
-   -1.0
   ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
-  "b": [
-   1.81,
-   7.114,
-   0.5,
-   2.41,
-   7.695,
-   0.87
-  ],
-  "open_top": true
  },
  {
   "run": "kitchen-north",
@@ -338,21 +263,17 @@
    0.1015,
    5.1085,
    7.114,
-   0.47
+   0.87
   ],
   "no_gap": [
    "top"
   ],
-  "box": {
-   "box": "F",
-   "side": 241,
-   "inside": 225
-  },
-  "face": "drawers",
+  "face": "doors",
   "out": [
    0.0,
    -1.0
-  ]
+  ],
+  "hinge": "left"
  },
  {
   "run": "kitchen-north",
@@ -366,79 +287,8 @@
    0.1,
    5.11,
    7.695,
-   0.47
-  ],
-  "open_top": true
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
-  "b": [
-   4.51,
-   7.141,
-   0.47,
-   5.11,
-   7.695,
-   0.5
-  ],
-  "behind_channel": true
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "front",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   4.5115,
-   7.095,
-   0.5,
-   5.1085,
-   7.114,
    0.87
-  ],
-  "no_gap": [
-   "bottom",
-   "top"
-  ],
-  "inner_drawer": {
-   "box": "M",
-   "side": 90.5,
-   "inside": 74.5,
-   "z": [
-    0.738,
-    0.87
-   ]
-  },
-  "box": {
-   "box": "C",
-   "side": 177,
-   "inside": 161
-  },
-  "face": "drawers",
-  "out": [
-   0.0,
-   -1.0
   ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "carcass",
-  "o": "V4 Kitchen Carcass",
-  "m": "White Matt Carcass",
-  "b": [
-   4.51,
-   7.114,
-   0.5,
-   5.11,
-   7.695,
-   0.87
-  ],
-  "open_top": true
  },
  {
   "run": "kitchen-north",
@@ -468,21 +318,6 @@
    0.1015,
    1.8085,
    7.114,
-   0.47
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "filler",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   1.8,
-   7.095,
-   0.5,
-   1.8085,
-   7.114,
    0.87
   ]
  },
@@ -498,21 +333,6 @@
    0.1015,
    5.12,
    7.114,
-   0.47
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "filler",
-  "o": "V4 Kitchen Fronts",
-  "m": "Matt White Joinery",
-  "b": [
-   5.1115,
-   7.095,
-   0.5,
-   5.12,
-   7.114,
    0.87
   ]
  },
@@ -521,64 +341,7 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
-  "b": [
-   1.756,
-   7.139,
-   0.47,
-   2.41,
-   7.141,
-   0.5
-  ],
-  "shadow_gap": [
-   0.47,
-   0.5
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "shadow",
-  "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
-  "b": [
-   1.756,
-   7.114,
-   0.47,
-   2.41,
-   7.139,
-   0.472
-  ],
-  "shadow_gap": [
-   0.47,
-   0.5
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "shadow",
-  "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
-  "b": [
-   1.756,
-   7.114,
-   0.498,
-   2.41,
-   7.139,
-   0.5
-  ],
-  "shadow_gap": [
-   0.47,
-   0.5
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "shadow",
-  "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
+  "m": "Matt White Joinery",
   "b": [
    1.756,
    7.139,
@@ -597,7 +360,7 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
+  "m": "Matt White Joinery",
   "b": [
    1.756,
    7.114,
@@ -616,7 +379,7 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
+  "m": "Matt White Joinery",
   "b": [
    3.01,
    7.139,
@@ -635,7 +398,7 @@
   "room": "Kitchen",
   "kind": "shadow",
   "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
+  "m": "Matt White Joinery",
   "b": [
    3.01,
    7.114,
@@ -647,63 +410,6 @@
   "shadow_gap": [
    0.87,
    0.9
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "shadow",
-  "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
-  "b": [
-   4.51,
-   7.139,
-   0.47,
-   5.164,
-   7.141,
-   0.5
-  ],
-  "shadow_gap": [
-   0.47,
-   0.5
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "shadow",
-  "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
-  "b": [
-   4.51,
-   7.114,
-   0.47,
-   5.164,
-   7.139,
-   0.472
-  ],
-  "shadow_gap": [
-   0.47,
-   0.5
-  ]
- },
- {
-  "run": "kitchen-north",
-  "room": "Kitchen",
-  "kind": "shadow",
-  "o": "V4 Kitchen Carcass",
-  "m": "Matt Black",
-  "b": [
-   4.51,
-   7.114,
-   0.498,
-   5.164,
-   7.139,
-   0.5
-  ],
-  "shadow_gap": [
-   0.47,
-   0.5
   ]
  }
 ]

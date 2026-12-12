@@ -35,7 +35,8 @@
      "face": "vent panel",
      "gap": 25,
      "bottom": "appliance top",
-     "top": "west top"
+     "top": "west top",
+     "finish": "oak veneer"
     },
     {
      "face": "doors",
@@ -47,17 +48,18 @@
    ]
   },
   {
-   "width": 900,
+   "width": 1200,
    "units": [
     {
      "face": "doors",
      "bottom": "plinth",
-     "top": "west top",
+     "top": "base top",
+     "finish": "oak veneer",
      "fronts": 2
     },
     {
      "face": "doors",
-     "bottom": "west top",
+     "bottom": "base top",
      "top": "door top",
      "finish": "oak veneer",
      "fronts": 2
@@ -68,14 +70,11 @@
    "width": 600,
    "units": [
     {
-     "face": "drawers",
+     "face": "doors",
      "bottom": "plinth",
-     "top": "two drawers"
-    },
-    {
-     "face": "drawers",
-     "bottom": "two drawers",
-     "top": "base top"
+     "top": "base top",
+     "finish": "oak veneer",
+     "hinge": "left"
     },
     {
      "face": "appliance",
@@ -86,11 +85,6 @@
     {
      "face": "doors",
      "bottom": "tower joint",
-     "top": "west top"
-    },
-    {
-     "face": "doors",
-     "bottom": "west top",
      "top": "door top",
      "finish": "oak veneer"
     }
@@ -100,30 +94,19 @@
    ]
   },
   {
-   "width": 600,
+   "width": 300,
    "units": [
     {
-     "face": "drawers",
+     "face": "doors",
      "bottom": "plinth",
-     "top": "two drawers"
-    },
-    {
-     "face": "drawers",
-     "bottom": "two drawers",
-     "top": "base top"
+     "top": "base top",
+     "finish": "oak veneer",
+     "hinge": "left"
     },
     {
      "face": "doors",
      "bottom": "tower joint",
-     "top": "west top",
-     "finish": "oak veneer",
-     "object": "V4 Kitchen Wall Units"
-    },
-    {
-     "face": "doors",
-     "bottom": "west top",
      "top": "door top",
-     "finish": "oak veneer",
      "object": "V4 Kitchen Wall Units"
     }
    ]
@@ -133,7 +116,7 @@
   "fronts": "matt white lacquer",
   "filler": "matt white lacquer",
   "carcass": "white carcass board",
-  "end_panel": "matt white lacquer",
+  "end_panel": "oak veneer",
   "strip": "wall colour"
  },
  "object_names": {
@@ -153,14 +136,19 @@
  ],
  "exceptions": [
   {
-   "rule": "door swing",
-   "where": "at 901.5 along the run",
-   "reason": "Mike, 11 Dec 2026: the tall cupboard pair opens outward from its centre, so its south door hinges beside the fridge-freezer space"
+   "rule": "strip",
+   "where": "the strip is 3 high",
+   "reason": "Mike, 12 Dec 2026: the west run's doors go up to 3 below the ceiling, a shadow line in place of the strip"
   },
   {
    "rule": "door swing",
-   "where": "at 1351.5 along the run",
-   "reason": "Mike, 11 Dec 2026: the tall cupboard pair opens outward from its centre, so its north door hinges beside the oven"
+   "where": "at 901.5 along the run",
+   "reason": "Mike, 12 Dec 2026: the 1 200 tall cupboard's pairs open outward from their centre, so the south doors hinge beside the fridge-freezer space"
+  },
+  {
+   "rule": "door swing",
+   "where": "at 1501.5 along the run",
+   "reason": "Mike, 12 Dec 2026: the 1 200 tall cupboard's pairs open outward from their centre, so the upper north door hinges beside the oven"
   }
  ],
  "pending": [
@@ -173,20 +161,24 @@
    "reason": "tall units and the cupboards above the base units have no rail: push-to-open, edge grip or a vertical channel?"
   },
   {
-   "item": "tall cupboard doors",
-   "reason": "the 900 tall cupboard pair (two 450 doors, 100 to 2 100) opens outward from its centre: its south door (at 901.5 along the run) hinges beside the fridge-freezer space, its north door (at 1 351.5) beside the oven. Accept, or hinge both one way?"
-  },
-  {
-   "item": "west corner",
-   "reason": "the base corner square (600 x 600, plinth to 900) past the counter unit's drawers, behind the north run's end unit, is closed: reach it from the north run's end unit, or leave it closed?"
-  },
-  {
    "item": "run start",
    "reason": "the west run starts at 4 050, 50 north of the mudroom line (4 000): confirm the 50, or widen the end panel to close it"
+  },
+  {
+   "item": "strip",
+   "reason": "the doors stop 3 below the ceiling: the ceiling must be flat to within that along the run; confirm, or keep a scribed strip"
+  },
+  {
+   "item": "tall cupboard doors",
+   "reason": "the 1 200 tall cupboard's two pairs (600 doors, 100 to 900 and 900 to the door top) open outward from their centre: the south doors (at 901.5 along the run) hinge beside the fridge-freezer space, the upper north door (at 1 501.5) beside the oven. Accept, or hinge each pair one way?"
   }
  ],
  "uppers_to_wall": {
   "width": 600,
   "fronts": 2
- }
+ },
+ "rail": {
+  "finish": "oak veneer"
+ },
+ "strip_height": 3
 }

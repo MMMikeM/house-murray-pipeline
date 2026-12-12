@@ -11,7 +11,7 @@
   ],
   "to": [
    5120,
-   4500
+   4450
   ]
  },
  "depth": 600,
@@ -22,9 +22,10 @@
  "blind_corner": 600,
  "back_steps": [
   {
-   "from": 2015,
-   "to": 2595,
-   "depth": 480
+   "from": 1605,
+   "to": 2645,
+   "depth": 470,
+   "reason": "K6 stands 150 proud of the east wall: the south 1040 drawer unit is 470 deep over its full width, its back on K6's face, since each drawer is one box"
   }
  ],
  "back_panels": [
@@ -36,33 +37,26 @@
  "handle": "rail",
  "modules": [
   {
-   "width": 450,
+   "width": 520,
    "units": [
     {
      "face": "doors",
      "bottom": "plinth",
-     "top": "base top"
+     "top": "base top",
+     "hinge": "right"
     },
     {
      "face": "doors",
-     "bottom": "wall underside",
-     "top": "wall top",
+     "bottom": "tower joint",
+     "top": "door top",
      "depth": 330,
      "finish": "oak veneer",
      "object": "V4 Kitchen Wall Units"
-    },
-    {
-     "face": "doors",
-     "bottom": "wall top",
-     "top": "door top",
-     "object": "V4 Kitchen Wall Units",
-     "depth": 330,
-     "finish": "oak veneer"
     }
    ]
   },
   {
-   "width": 900,
+   "width": 1040,
    "fixture": "hob",
    "units": [
     {
@@ -76,35 +70,18 @@
      "top": "base top"
     },
     {
-     "face": "appliance",
-     "appliance": "extractor",
-     "bottom": "wall underside",
-     "top": "extractor top",
-     "depth": 330,
-     "object": "V4 Kitchen Wall Units"
-    },
-    {
      "face": "doors",
-     "bottom": "extractor top",
-     "top": "wall top",
+     "bottom": "tower joint",
+     "top": "door top",
      "depth": 330,
      "finish": "oak veneer",
      "object": "V4 Kitchen Wall Units",
      "fronts": 2
-    },
-    {
-     "face": "doors",
-     "bottom": "wall top",
-     "top": "door top",
-     "object": "V4 Kitchen Wall Units",
-     "fronts": 2,
-     "depth": 330,
-     "finish": "oak veneer"
     }
    ]
   },
   {
-   "width": 600,
+   "width": 1040,
    "units": [
     {
      "face": "drawers",
@@ -119,38 +96,12 @@
     },
     {
      "face": "doors",
-     "bottom": "wall underside",
-     "top": "wall top",
+     "bottom": "tower joint",
+     "top": "door top",
      "depth": 330,
      "finish": "oak veneer",
      "object": "V4 Kitchen Wall Units",
-     "hinge": "left"
-    },
-    {
-     "face": "doors",
-     "bottom": "wall top",
-     "top": "door top",
-     "object": "V4 Kitchen Wall Units",
-     "depth": 330,
-     "finish": "oak veneer",
-     "hinge": "left"
-    }
-   ]
-  },
-  {
-   "width": 600,
-   "units": [
-    {
-     "face": "doors",
-     "bottom": "plinth",
-     "top": "wall top",
-     "hinge": "right"
-    },
-    {
-     "face": "doors",
-     "bottom": "wall top",
-     "top": "door top",
-     "hinge": "right"
+     "fronts": 2
     }
    ]
   }
@@ -196,24 +147,33 @@
    "reason": "placeholder hob body in specs/hardware/appliances.json (36 under the top, 50 back from the face): check against the model for the top channel"
   },
   {
-   "item": "east wall lines",
-   "reason": "the east wall's lines (wall underside 1420, wall top 1980) differ from the west's (1500, 2100): align them?"
+   "item": "strip",
+   "reason": "the doors stop 3 below the ceiling: the ceiling must be flat to within that along the run; confirm, or keep a scribed strip"
   },
   {
-   "item": "doors beside the extractor",
-   "reason": "two oak doors hinge beside the extractor (900 wide, 1 420 to 1 560): the corner cupboard's south door (525, at -28.5 along the run) and the 600 cupboard's door (at 1 396.5); open, each stands across the extractor's edge. Accept, or hinge either away?"
+   "item": "corner door beside the hob",
+   "reason": "the corner cupboard's 520 east door (46.5 to 563.5 along the run) hinges south, beside the hob's 1 040 drawers: folded back on its 165° hinge it lies across their top drawer. Accept?"
   }
  ],
  "exceptions": [
   {
-   "rule": "door swing",
-   "where": "at -28.5 along the run",
-   "reason": "Mike, 11 Dec 2026: the 1 050 cupboard over the corner is a pair of 525 doors meeting in the middle, so its south door hinges beside the extractor"
+   "rule": "strip",
+   "where": "the strip is 3 high",
+   "reason": "Mike, 12 Dec 2026: the east run's doors go up to 3 below the ceiling, a shadow line in place of the strip"
   },
   {
    "rule": "door swing",
-   "where": "at 1396.5 along the run",
-   "reason": "Mike, 11 Dec 2026: the 600 oak cupboard beside the tall unit hinges north, beside the extractor"
+   "where": "at 46.5 along the run",
+   "reason": "Mike, 12 Dec 2026: the corner cupboard's east door hinges south, away from the corner, beside the hob's drawers"
+  },
+  {
+   "rule": "corner swing",
+   "where": "the door at [5.12, 6.532]",
+   "reason": "Mike, 12 Dec 2026: on wide-angle hinges each corner door folds flat against the fronts beside it, so both open together; the check swings every door to 90"
   }
- ]
+ ],
+ "strip_height": 3,
+ "rail": {
+  "finish": "matt white lacquer"
+ }
 }

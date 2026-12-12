@@ -435,16 +435,9 @@
   "sheet": "J-01",
   "texts": [
    {
-    "s": "Handleless base units: a 30 channel, 25 deep behind the\nfronts, matt black, at the top of each base unit and over\nevery lower front. Front sizes on the elevation are the\nreduced sizes.",
-    "x": 256.7,
-    "y": 168.72,
-    "size": 6.5,
-    "rot": 0.0
-   },
-   {
     "s": "Fixed panel, removable: push-fit clips to a cleat each side of\nthe housing. 25 gap under and over it; matt black lining on\nall it looks onto: the cupboard's underside, the panel's edges\nand back, the housing's sides, the wall behind and the cleats.\nNothing behind it. Open area and clearances to the fridge's\ninstall sheet.",
     "x": 256.7,
-    "y": 96.1,
+    "y": 222.53,
     "size": 6.5,
     "rot": 0.0
    },
@@ -456,58 +449,58 @@
     "rot": 0.0
    },
    {
-    "s": "450 x 2000",
-    "x": 92.59,
-    "y": 165.43,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "450 x 2000",
-    "x": 112.95,
-    "y": 165.43,
+    "s": "600 x to suit",
+    "x": 123.13,
+    "y": 199.36,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x to suit",
-    "x": 136.71,
-    "y": 226.51,
+    "x": 95.98,
+    "y": 199.36,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "600 x to suit",
-    "x": 191.0,
-    "y": 226.51,
+    "x": 150.28,
+    "y": 212.94,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "600 x to suit",
-    "x": 163.85,
-    "y": 226.51,
+    "s": "450 x to suit",
+    "x": 174.03,
+    "y": 212.94,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "600 x 600",
-    "x": 136.71,
-    "y": 197.1,
+    "s": "450 x to suit",
+    "x": 194.39,
+    "y": 212.94,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "600 x 600",
-    "x": 191.0,
-    "y": 197.1,
+    "s": "600 x 800",
+    "x": 123.13,
+    "y": 138.28,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "600 x 600",
-    "x": 163.85,
-    "y": 197.1,
+    "s": "600 x 800",
+    "x": 95.98,
+    "y": 138.28,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 770",
+    "x": 150.28,
+    "y": 137.64,
     "size": 7.0,
     "rot": 0.0
    },
@@ -526,46 +519,11 @@
     "rot": 0.0
    },
    {
-    "s": "450 x to suit",
-    "x": 92.59,
-    "y": 226.51,
+    "s": "300 x 770",
+    "x": 170.64,
+    "y": 137.64,
     "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "450 x to suit",
-    "x": 112.95,
-    "y": 226.51,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x 370\nbox F, 225 inside",
-    "x": 136.71,
-    "y": 146.65,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x 370\nbox F, 225 inside",
-    "x": 163.85,
-    "y": 146.65,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x 370\nbox F, 225 inside",
-    "x": 136.71,
-    "y": 128.59,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x 370\nbox F, 225 inside",
-    "x": 163.85,
-    "y": 128.59,
-    "size": 7.0,
-    "rot": 0.0
+    "rot": 90.0
    },
    {
     "s": "900 x 152",
@@ -576,14 +534,7 @@
    },
    {
     "s": "30",
-    "x": 124.04,
-    "y": 137.6,
-    "size": 5.5,
-    "rot": 90.0
-   },
-   {
-    "s": "30",
-    "x": 124.04,
+    "x": 137.61,
     "y": 155.7,
     "size": 5.5,
     "rot": 90.0
@@ -638,29 +589,29 @@
     "rot": 0.0
    },
    {
-    "s": "450",
-    "x": 92.59,
-    "y": 108.65,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "450",
-    "x": 112.95,
+    "s": "600",
+    "x": 95.98,
     "y": 108.65,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 136.71,
+    "x": 123.13,
     "y": 108.65,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 163.85,
+    "x": 150.28,
+    "y": 108.65,
+    "size": 6.8,
+    "rot": 0.0
+   },
+   {
+    "s": "300",
+    "x": 170.64,
     "y": 108.65,
     "size": 6.8,
     "rot": 0.0
@@ -690,13 +641,6 @@
     "s": "100",
     "x": 216.57,
     "y": 120.18,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "470",
-    "x": 216.57,
-    "y": 136.93,
     "size": 6.8,
     "rot": 0.0
    },
@@ -946,156 +890,72 @@
     "rot": 0.0
    },
    {
-    "s": "370",
-    "x": 324.18,
-    "y": 199.75,
-    "size": 5.2,
-    "rot": 90.0
-   },
-   {
-    "s": "30",
-    "x": 324.18,
-    "y": 217.39,
-    "size": 5.2,
-    "rot": 90.0
-   },
-   {
-    "s": "370",
-    "x": 324.18,
-    "y": 235.04,
-    "size": 5.2,
-    "rot": 90.0
-   },
-   {
-    "s": "30",
-    "x": 324.18,
-    "y": 252.68,
-    "size": 5.2,
-    "rot": 90.0
-   },
-   {
-    "s": "20",
-    "x": 324.18,
-    "y": 254.88,
-    "size": 5.2,
-    "rot": 90.0
-   },
-   {
-    "s": "wall",
-    "x": 263.76,
-    "y": 174.61,
-    "size": 5.5,
-    "rot": 90.0
-   },
-   {
-    "s": "room",
-    "x": 332.56,
-    "y": 174.61,
-    "size": 5.5,
-    "rot": 90.0
-   },
-   {
-    "s": "top, by others",
-    "x": 291.99,
-    "y": 257.97,
-    "size": 5.5,
-    "rot": 0.0
-   },
-   {
-    "s": "upper drawer",
-    "x": 291.99,
-    "y": 243.42,
-    "size": 5.5,
-    "rot": 0.0
-   },
-   {
-    "s": "lower drawer",
-    "x": 291.99,
-    "y": 201.08,
-    "size": 5.5,
-    "rot": 0.0
-   },
-   {
-    "s": "plinth",
-    "x": 291.99,
-    "y": 179.02,
-    "size": 5.5,
-    "rot": 0.0
-   },
-   {
-    "s": "SECTION A: base unit",
-    "x": 258.47,
-    "y": 263.7,
-    "size": 7.5,
-    "rot": 0.0
-   },
-   {
     "s": "25",
     "x": 324.18,
-    "y": 106.45,
+    "y": 232.88,
     "size": 5.2,
     "rot": 90.0
    },
    {
     "s": "152",
     "x": 324.18,
-    "y": 114.25,
+    "y": 240.68,
     "size": 5.2,
     "rot": 90.0
    },
    {
     "s": "25",
     "x": 324.18,
-    "y": 122.06,
+    "y": 248.49,
     "size": 5.2,
     "rot": 90.0
    },
    {
     "s": "wall",
     "x": 263.76,
-    "y": 101.99,
+    "y": 228.42,
     "size": 5.5,
     "rot": 90.0
    },
    {
     "s": "room",
     "x": 332.56,
-    "y": 101.99,
+    "y": 228.42,
     "size": 5.5,
     "rot": 90.0
    },
    {
     "s": "fridge, by others",
     "x": 291.99,
-    "y": 103.76,
+    "y": 230.18,
     "size": 5.5,
     "rot": 0.0
    },
    {
     "s": "clear space over the fridge",
     "x": 289.34,
-    "y": 114.34,
+    "y": 240.77,
     "size": 5.5,
     "rot": 0.0
    },
    {
     "s": "cleat",
     "x": 314.92,
-    "y": 110.81,
+    "y": 237.24,
     "size": 5.5,
     "rot": 0.0
    },
    {
     "s": "cupboard over",
     "x": 289.34,
-    "y": 127.57,
+    "y": 254.0,
     "size": 5.5,
     "rot": 0.0
    },
    {
     "s": "SECTION B: vent panel over the fridge",
     "x": 258.47,
-    "y": 137.28,
+    "y": 263.7,
     "size": 7.5,
     "rot": 0.0
    }
@@ -1109,6 +969,20 @@
     "x": 23.05,
     "y": 191.67,
     "size": 6.5,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 770",
+    "x": 253.15,
+    "y": 218.13,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "600 x 770",
+    "x": 99.75,
+    "y": 218.13,
+    "size": 7.0,
     "rot": 0.0
    },
    {
@@ -1131,55 +1005,6 @@
     "y": 218.13,
     "size": 7.0,
     "rot": 0.0
-   },
-   {
-    "s": "600 x 370\nbox C, 161 inside",
-    "x": 253.15,
-    "y": 225.7,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x 370\nbox C, 161 inside",
-    "x": 99.75,
-    "y": 225.7,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x 370\nbox F, 225 inside",
-    "x": 253.15,
-    "y": 206.77,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x 370\nbox F, 225 inside",
-    "x": 99.75,
-    "y": 206.77,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "inner drawer M\n74.5 inside",
-    "x": 99.75,
-    "y": 235.79,
-    "size": 5.0,
-    "rot": 0.0
-   },
-   {
-    "s": "inner drawer M\n74.5 inside",
-    "x": 253.15,
-    "y": 235.79,
-    "size": 5.0,
-    "rot": 0.0
-   },
-   {
-    "s": "30",
-    "x": 80.78,
-    "y": 218.09,
-    "size": 5.5,
-    "rot": 90.0
    },
    {
     "s": "30",
@@ -1301,13 +1126,6 @@
     "rot": 0.0
    },
    {
-    "s": "470",
-    "x": 317.34,
-    "y": 217.24,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
     "s": "900  top of base units",
     "x": 317.34,
     "y": 241.67,
@@ -1406,93 +1224,79 @@
     "rot": 0.0
    },
    {
-    "s": "- Handleless base units, 30 channels: see\n  section A on J-01. Front sizes are the\n  reduced sizes.",
+    "s": "- Handleless base units, 30 channels: see\n  section A on J-03. Front sizes are the\n  reduced sizes.",
     "x": 346.55,
-    "y": 200.14,
+    "y": 196.82,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- 900 sink unit under the window: no back or\n  shelf, cut for the plumbing.",
     "x": 346.55,
-    "y": 187.12,
+    "y": 179.33,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Space for a freestanding dishwasher, 600\n  wide, open from the floor; the units\n  either side close it.",
     "x": 346.55,
-    "y": 177.92,
+    "y": 166.82,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- The oak wall units of the west and east\n  runs run on to this wall: see their\n  sheets.",
     "x": 346.55,
-    "y": 164.9,
+    "y": 149.32,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 151.88,
+    "y": 131.83,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 146.52,
+    "y": 124.3,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 135.28,
+    "y": 113.06,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 127.62,
+    "y": 105.4,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recess, shadow gap or open niche",
     "x": 355.57,
-    "y": 119.96,
+    "y": 97.74,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 112.3,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "Channel or gap lining, matt black",
-    "x": 355.57,
-    "y": 104.64,
+    "y": 90.08,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side",
     "x": 355.57,
-    "y": 96.98,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "Inner drawer behind the front",
-    "x": 355.57,
-    "y": 89.32,
+    "y": 82.42,
     "size": 7.0,
     "rot": 0.0
    },
@@ -1523,337 +1327,281 @@
   "sheet": "J-03",
   "texts": [
    {
+    "s": "Handleless base units: a 30 channel, 25 deep behind the\nfronts, matt black, at the top of each base unit and over\nevery lower front. Front sizes on the elevation are the\nreduced sizes.",
+    "x": 237.86,
+    "y": 148.3,
+    "size": 6.5,
+    "rot": 0.0
+   },
+   {
     "s": "finished floor",
-    "x": 84.61,
+    "x": 21.76,
     "y": 117.14,
     "size": 6.5,
     "rot": 0.0
    },
    {
-    "s": "600 x 1880",
-    "x": 234.93,
-    "y": 163.11,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x to suit",
-    "x": 234.93,
-    "y": 223.96,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "450 x 770",
-    "x": 143.66,
+    "s": "520 x 770",
+    "x": 82.39,
     "y": 138.13,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "900 x 370\nbox F, 225 inside",
-    "x": 174.08,
+    "s": "1040 x 370\nbox F, 225 inside",
+    "x": 117.55,
     "y": 147.11,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "900 x 370\nbox F, 225 inside",
-    "x": 174.08,
-    "y": 129.11,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "600 x 370\nbox C, 161 inside",
-    "x": 207.89,
+    "s": "1040 x 370\nbox C, 161 inside",
+    "x": 164.42,
     "y": 144.14,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "600 x 370\nbox F, 225 inside",
-    "x": 207.89,
+    "s": "1040 x 370\nbox F, 225 inside",
+    "x": 117.55,
     "y": 129.11,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "600 x to suit",
-    "x": 207.89,
-    "y": 223.96,
+    "s": "1040 x 370\nbox F, 225 inside",
+    "x": 164.42,
+    "y": 129.11,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "525 x to suit",
-    "x": 118.3,
-    "y": 223.96,
+    "s": "560 x to suit",
+    "x": 56.24,
+    "y": 212.55,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "525 x to suit",
-    "x": 141.97,
-    "y": 223.96,
+    "s": "560 x to suit",
+    "x": 81.49,
+    "y": 212.55,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "450 x to suit",
-    "x": 184.22,
-    "y": 223.96,
+    "s": "520 x to suit",
+    "x": 105.83,
+    "y": 212.55,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "450 x to suit",
-    "x": 163.94,
-    "y": 223.96,
+    "s": "520 x to suit",
+    "x": 152.7,
+    "y": 212.55,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "600 x 585",
-    "x": 207.89,
-    "y": 192.26,
+    "s": "520 x to suit",
+    "x": 129.26,
+    "y": 212.55,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "525 x 585",
-    "x": 118.3,
-    "y": 192.26,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "525 x 585",
-    "x": 141.97,
-    "y": 192.26,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "450 x 420",
-    "x": 184.22,
-    "y": 196.02,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "450 x 420",
-    "x": 163.94,
-    "y": 196.02,
+    "s": "520 x to suit",
+    "x": 176.14,
+    "y": 212.55,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "inner drawer M\n74.5 inside",
-    "x": 207.89,
+    "x": 164.42,
     "y": 152.14,
     "size": 5.0,
     "rot": 0.0
    },
    {
     "s": "30",
-    "x": 154.7,
+    "x": 95.01,
     "y": 138.1,
     "size": 5.5,
     "rot": 90.0
    },
    {
     "s": "30",
-    "x": 130.32,
+    "x": 67.47,
     "y": 156.13,
     "size": 5.5,
     "rot": 90.0
    },
    {
-    "s": "EXTRACTOR",
-    "x": 147.04,
-    "y": 183.4,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
     "s": "HOB",
-    "x": 147.04,
+    "x": 117.55,
     "y": 159.96,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "north run\nsee J-02",
-    "x": 117.97,
+    "x": 55.12,
     "y": 138.77,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "45",
-    "x": 105.46,
+    "x": 42.61,
     "y": 109.25,
     "size": 5.5,
     "rot": 0.0
    },
    {
     "s": "600",
-    "x": 119.99,
+    "x": 57.15,
     "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "450",
-    "x": 143.66,
+    "s": "520",
+    "x": 82.39,
     "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "450",
-    "x": 163.94,
+    "s": "520",
+    "x": 105.83,
     "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "450",
-    "x": 184.22,
+    "s": "520",
+    "x": 129.26,
     "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "600",
-    "x": 207.89,
+    "s": "520",
+    "x": 152.7,
     "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "600",
-    "x": 234.93,
+    "s": "520",
+    "x": 176.14,
     "y": 109.25,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "3 195",
-    "x": 176.45,
+    "s": "3 245",
+    "x": 114.73,
     "y": 100.68,
     "size": 8.5,
     "rot": 0.0
    },
    {
     "s": "100",
-    "x": 258.37,
+    "x": 197.78,
     "y": 120.74,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "470",
-    "x": 258.37,
+    "x": 197.78,
     "y": 137.42,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "900  top of base units",
-    "x": 258.37,
+    "x": 197.78,
     "y": 156.8,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "1 420  underside of wall units",
-    "x": 258.37,
-    "y": 180.24,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "1 560",
-    "x": 258.37,
-    "y": 186.55,
-    "size": 6.8,
-    "rot": 0.0
-   },
-   {
-    "s": "1 980",
-    "x": 258.37,
-    "y": 205.48,
+    "s": "1 475",
+    "x": 197.78,
+    "y": 182.72,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "door top",
-    "x": 258.37,
+    "x": 197.78,
     "y": 242.44,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "ceiling",
-    "x": 258.37,
+    "x": 197.78,
     "y": 248.53,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "strip to suit,\nmeasure on site",
-    "x": 270.99,
+    "x": 210.4,
     "y": 244.7,
     "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "height above\nfinished floor",
-    "x": 258.37,
+    "x": 197.78,
     "y": 250.11,
     "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "ELEVATION, looking east",
-    "x": 93.17,
+    "x": 30.33,
     "y": 260.47,
     "size": 9.0,
     "rot": 0.0
    },
    {
     "s": "red dashed = units above 950",
-    "x": 248.45,
+    "x": 187.86,
     "y": 38.12,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "hob body",
-    "x": 174.08,
+    "x": 117.55,
     "y": 49.51,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "wall",
-    "x": 99.03,
+    "x": 36.19,
     "y": 69.68,
     "size": 6.5,
     "rot": 0.0
    },
    {
     "s": "620",
-    "x": 92.5,
+    "x": 29.65,
     "y": 55.7,
     "size": 8.0,
     "rot": 90.0
    },
    {
     "s": "PLAN, fronts at the bottom",
-    "x": 104.44,
+    "x": 41.6,
     "y": 78.69,
     "size": 9.0,
     "rot": 0.0
@@ -1873,7 +1621,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  3 195 long x 620 deep,\nheight to suit",
+    "s": "Overall  3 245 long x 620 deep,\nheight to suit",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -1901,7 +1649,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Handleless base units, 30 channels: see section\n  A on J-01.",
+    "s": "- Handleless base units, 30 channels: section A.",
     "x": 346.55,
     "y": 179.2,
     "size": 6.3,
@@ -1910,91 +1658,77 @@
    {
     "s": "- Integrated extractor, 900 wide, 1 420 to 1 560.",
     "x": 346.55,
-    "y": 171.03,
+    "y": 174.48,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "- Hob over the 900 drawer unit, model to be\n  confirmed. If it vents down, its duct runs\n  through this unit.",
     "x": 346.55,
-    "y": 166.31,
+    "y": 169.75,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "- Tall unit doors split on the 1 980 line.",
     "x": 346.55,
-    "y": 154.69,
+    "y": 158.13,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 149.96,
+    "y": 153.41,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "- Top of doors 100 mm below finished bulkhead\n  soffit, measure on site before manufacture.\n  Sizes marked to suit follow the ceiling; the\n  others are fixed.",
     "x": 346.55,
-    "y": 145.24,
+    "y": 148.69,
     "size": 6.3,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 130.17,
+    "y": 133.62,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 118.94,
+    "y": 122.38,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 111.28,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "Recess, shadow gap or open niche",
-    "x": 355.57,
-    "y": 103.62,
+    "y": 114.72,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 95.95,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "Channel or gap lining, matt black",
-    "x": 355.57,
-    "y": 88.29,
+    "y": 107.06,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side",
     "x": 355.57,
-    "y": 80.63,
+    "y": 99.4,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Inner drawer behind the front",
     "x": 355.57,
-    "y": 72.97,
+    "y": 91.74,
     "size": 7.0,
     "rot": 0.0
    },
@@ -2018,6 +1752,90 @@
     "y": 22.41,
     "size": 7.0,
     "rot": 0.0
+   },
+   {
+    "s": "370",
+    "x": 321.68,
+    "y": 185.55,
+    "size": 5.2,
+    "rot": 90.0
+   },
+   {
+    "s": "30",
+    "x": 321.68,
+    "y": 206.9,
+    "size": 5.2,
+    "rot": 90.0
+   },
+   {
+    "s": "370",
+    "x": 321.68,
+    "y": 228.26,
+    "size": 5.2,
+    "rot": 90.0
+   },
+   {
+    "s": "30",
+    "x": 321.68,
+    "y": 249.62,
+    "size": 5.2,
+    "rot": 90.0
+   },
+   {
+    "s": "20",
+    "x": 321.68,
+    "y": 252.28,
+    "size": 5.2,
+    "rot": 90.0
+   },
+   {
+    "s": "wall",
+    "x": 246.4,
+    "y": 155.12,
+    "size": 5.5,
+    "rot": 90.0
+   },
+   {
+    "s": "room",
+    "x": 331.82,
+    "y": 155.12,
+    "size": 5.5,
+    "rot": 90.0
+   },
+   {
+    "s": "top, by others",
+    "x": 282.7,
+    "y": 256.02,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "upper drawer",
+    "x": 282.7,
+    "y": 238.4,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "lower drawer",
+    "x": 282.7,
+    "y": 187.15,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "plinth",
+    "x": 282.7,
+    "y": 160.46,
+    "size": 5.5,
+    "rot": 0.0
+   },
+   {
+    "s": "SECTION A: base unit",
+    "x": 239.99,
+    "y": 262.96,
+    "size": 7.5,
+    "rot": 0.0
    }
   ]
  },
@@ -2026,169 +1844,169 @@
   "texts": [
    {
     "s": "finished floor",
-    "x": 74.31,
-    "y": 170.62,
+    "x": 72.66,
+    "y": 170.02,
     "size": 6.5,
     "rot": 0.0
    },
    {
-    "s": "644 x 370\nbox C, 161 inside",
-    "x": 129.67,
-    "y": 214.13,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
-    "s": "644 x 370\nbox C, 161 inside",
+    "s": "654 x 370\nbox C, 161 inside",
     "x": 176.45,
-    "y": 214.13,
+    "y": 213.8,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "644 x 370\nbox C, 161 inside",
-    "x": 223.23,
-    "y": 214.13,
+    "s": "653 x 370\nbox C, 161 inside",
+    "x": 128.68,
+    "y": 213.8,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "644 x 370\nbox F, 225 inside",
-    "x": 129.67,
-    "y": 189.92,
+    "s": "653 x 370\nbox C, 161 inside",
+    "x": 224.21,
+    "y": 213.8,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "644 x 370\nbox F, 225 inside",
+    "s": "654 x 370\nbox F, 225 inside",
     "x": 176.45,
-    "y": 189.92,
+    "y": 189.45,
     "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "644 x 370\nbox F, 225 inside",
-    "x": 223.23,
-    "y": 189.92,
+    "s": "653 x 370\nbox F, 225 inside",
+    "x": 128.68,
+    "y": 189.45,
+    "size": 7.0,
+    "rot": 0.0
+   },
+   {
+    "s": "653 x 370\nbox F, 225 inside",
+    "x": 224.21,
+    "y": 189.45,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "inner drawer M\n74.5 inside",
-    "x": 129.67,
-    "y": 227.03,
+    "x": 128.68,
+    "y": 226.78,
     "size": 5.0,
     "rot": 0.0
    },
    {
     "s": "inner drawer M\n74.5 inside",
     "x": 176.45,
-    "y": 227.03,
+    "y": 226.78,
     "size": 5.0,
     "rot": 0.0
    },
    {
     "s": "inner drawer M\n74.5 inside",
-    "x": 223.23,
-    "y": 227.03,
+    "x": 224.21,
+    "y": 226.78,
     "size": 5.0,
     "rot": 0.0
    },
    {
     "s": "30",
-    "x": 107.73,
-    "y": 204.4,
+    "x": 106.28,
+    "y": 204.01,
     "size": 5.5,
     "rot": 90.0
    },
    {
     "s": "30",
-    "x": 107.73,
-    "y": 233.45,
+    "x": 106.28,
+    "y": 233.25,
     "size": 5.5,
     "rot": 90.0
    },
    {
-    "s": "644",
-    "x": 129.67,
-    "y": 157.91,
+    "s": "653",
+    "x": 128.68,
+    "y": 157.23,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "644",
+    "s": "654",
     "x": 176.45,
-    "y": 157.91,
+    "y": 157.23,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "644",
-    "x": 223.23,
-    "y": 157.91,
+    "s": "653",
+    "x": 224.21,
+    "y": 157.23,
     "size": 6.8,
     "rot": 0.0
    },
    {
-    "s": "1 932",
+    "s": "1 960",
     "x": 176.45,
-    "y": 144.1,
+    "y": 143.35,
     "size": 8.5,
     "rot": 0.0
    },
    {
     "s": "100",
-    "x": 262.6,
-    "y": 176.43,
+    "x": 264.16,
+    "y": 175.87,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "470",
-    "x": 262.6,
-    "y": 203.31,
+    "x": 264.16,
+    "y": 202.91,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "900  top of base units",
-    "x": 262.6,
-    "y": 234.54,
+    "x": 264.16,
+    "y": 234.34,
     "size": 6.8,
     "rot": 0.0
    },
    {
     "s": "height above\nfinished floor",
-    "x": 262.6,
-    "y": 239.63,
+    "x": 264.16,
+    "y": 239.46,
     "size": 6.0,
     "rot": 0.0
    },
    {
     "s": "900",
-    "x": 87.03,
-    "y": 201.86,
+    "x": 85.45,
+    "y": 201.45,
     "size": 8.5,
     "rot": 90.0
    },
    {
     "s": "ELEVATION, looking west",
-    "x": 88.12,
-    "y": 256.34,
+    "x": 86.55,
+    "y": 256.27,
     "size": 9.0,
     "rot": 0.0
    },
    {
-    "s": "620",
-    "x": 87.03,
-    "y": 72.52,
+    "s": "600",
+    "x": 85.45,
+    "y": 72.06,
     "size": 8.0,
     "rot": 90.0
    },
    {
     "s": "PLAN, drawers on the east side",
-    "x": 106.28,
-    "y": 109.57,
+    "x": 104.82,
+    "y": 108.61,
     "size": 9.0,
     "rot": 0.0
    },
@@ -2207,7 +2025,7 @@
     "rot": 0.0
    },
    {
-    "s": "Overall  1 932 long x 620 deep x 900 high",
+    "s": "Overall  1 960 long x 600 deep x 900 high",
     "x": 346.55,
     "y": 222.1,
     "size": 8.0,
@@ -2221,7 +2039,7 @@
     "rot": 0.0
    },
    {
-    "s": "- Handleless base units, 30 channels: see\n  section A on J-01. Front sizes are the\n  reduced sizes.",
+    "s": "- Handleless base units, 30 channels: see\n  section A on J-03. Front sizes are the\n  reduced sizes.",
     "x": 346.55,
     "y": 209.33,
     "size": 7.0,
@@ -2284,16 +2102,9 @@
     "rot": 0.0
    },
    {
-    "s": "Channel or gap lining, matt black",
-    "x": 355.57,
-    "y": 97.74,
-    "size": 7.0,
-    "rot": 0.0
-   },
-   {
     "s": "Inner drawer behind the front",
     "x": 355.57,
-    "y": 90.08,
+    "y": 97.74,
     "size": 7.0,
     "rot": 0.0
    },
