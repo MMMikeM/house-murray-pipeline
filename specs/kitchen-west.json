@@ -148,12 +148,12 @@
   {
    "rule": "door swing",
    "where": "at 901.5 along the run",
-   "reason": "Mike, 12 Dec 2026: the 1 200 tall cupboard's pairs open outward from their centre, so the south doors hinge beside the fridge-freezer space"
+   "reason": "Mike, 12 Dec 2026: the 1 200 tall cupboard's pairs keep opening outward from their centre, so the south doors hinge beside the fridge-freezer space"
   },
   {
    "rule": "door swing",
    "where": "at 1501.5 along the run",
-   "reason": "Mike, 12 Dec 2026: the 1 200 tall cupboard's pairs open outward from their centre, so the upper north door hinges beside the oven"
+   "reason": "Mike, 12 Dec 2026: the 1 200 tall cupboard's pairs keep opening outward from their centre, so the upper north door hinges beside the oven"
   }
  ],
  "pending": [
@@ -168,14 +168,6 @@
   {
    "item": "run start",
    "reason": "the west run starts at 4 050, 50 north of the mudroom line (4 000): confirm the 50, or widen the end panel to close it"
-  },
-  {
-   "item": "strip",
-   "reason": "the doors stop 3 below the ceiling: the ceiling must be flat to within that along the run; confirm, or keep a scribed strip"
-  },
-  {
-   "item": "tall cupboard doors",
-   "reason": "the 1 200 tall cupboard's two pairs (600 doors, 100 to 900 and 900 to the door top) open outward from their centre: the south doors (at 901.5 along the run) hinge beside the fridge-freezer space, the upper north door (at 1 501.5) beside the oven. Accept, or hinge each pair one way?"
   }
  ],
  "uppers_to_wall": {

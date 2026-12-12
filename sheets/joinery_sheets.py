@@ -103,7 +103,16 @@ def mm(v):
     return f'{round(v * 1000):,}'.replace(',', ' ')
 
 
-LINE_SET = {spec['run']: spec['lines'] for spec in load_specs() if 'lines' in spec}
+SPECS_BY_RUN = {spec['run']: spec for spec in load_specs()}
+LINE_SET = {run: spec['lines'] for run, spec in SPECS_BY_RUN.items() if 'lines' in spec}
+HOB_NOTES = {'venting': 'Venting hob, no extractor', 'induction': 'Induction hob, extractor in the base of the cupboard over the hob'}
+
+
+def with_hob(text, specs):
+    """'{hob}' -> what the hob switch in `specs` builds (joinery_rows.with_hob_choice), so the note cannot disagree with it."""
+    if '{hob}' not in text: return text
+    hob = next(m['hob'] for s in specs for m in s.get('modules', []) if 'hob' in m)
+    return text.replace('{hob}', HOB_NOTES[hob])
 
 
 def named_lines(runs):
@@ -212,7 +221,8 @@ def depth_of(r, cut):
 
 
 def sheet(pdf, outdir, sh, rows):
-    title, view, notes = sh['title'], sh['facing'], list(sh['notes'])
+    title, view = sh['title'], sh['facing']
+    notes = [with_hob(n, [SPECS_BY_RUN[run] for run in sh['runs']]) for n in sh['notes']]
     clip = clip_to(**sh['clip'])
     shown = sh['runs'] + sh.get('context', [])
     ph, pd_ = PROJ[view]

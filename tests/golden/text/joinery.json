@@ -1656,93 +1656,93 @@
     "rot": 0.0
    },
    {
-    "s": "- Oak wall units from 1 500, 330 deep, 200 in\n  front of the column; doors 25 below the\n  carcass, a finger pull. Over the corner, one\n  1 120 cupboard: two 560 doors.",
+    "s": "- Oak wall units from 1 500, 330 deep, 200\n  in front of the column; doors 25 below the\n  carcass, a finger pull. Over the corner,\n  one 1 120 cupboard: two 560 doors.",
     "x": 346.55,
     "y": 209.33,
-    "size": 6.3,
+    "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Base units 600 deep; the south 1 040, in front\n  of the column, 470. The run ends flush with the\n  column.",
+    "s": "- Base units 600 deep; the south 1 040, in\n  front of the column, 470. The run ends\n  flush with the column.",
     "x": 346.55,
-    "y": 194.27,
-    "size": 6.3,
+    "y": 192.48,
+    "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Handleless base units, 30 channels, matt white:\n  section A.",
+    "s": "- Handleless base units, 30 channels, matt\n  white: section A.",
     "x": 346.55,
-    "y": 182.65,
-    "size": 6.3,
+    "y": 179.46,
+    "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Venting hob, 830 x 516, centred on the middle\n  1 040: model to be confirmed. No extractor.",
+    "s": "- Venting hob, no extractor. Centred on the\n  middle 1 040; model to be confirmed.",
     "x": 346.55,
-    "y": 174.48,
-    "size": 6.3,
+    "y": 170.26,
+    "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Corner cupboard: L-shaped, one carcass with the\n  last unit of the north run, no side between;\n  its door hinges south, 165° hinge.",
+    "s": "- Corner cupboard: L-shaped, one carcass\n  with the last unit of the north run, no\n  side between; its door hinges south, 165°\n  hinge.",
     "x": 346.55,
-    "y": 166.31,
-    "size": 6.3,
+    "y": 161.07,
+    "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "- Depth shown = wall to door face.",
     "x": 346.55,
-    "y": 154.69,
-    "size": 6.3,
+    "y": 144.22,
+    "size": 7.0,
     "rot": 0.0
    },
    {
-    "s": "- Top of doors 3 below the finished ceiling, a\n  shadow line; measure on site before\n  manufacture. Sizes marked to suit follow the\n  ceiling; the others are fixed.",
+    "s": "- Top of doors 3 below the finished ceiling,\n  a shadow line; measure on site before\n  manufacture. Sizes marked to suit follow\n  the ceiling; the others are fixed.",
     "x": 346.55,
-    "y": 149.96,
-    "size": 6.3,
+    "y": 138.85,
+    "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "KEY",
     "x": 346.55,
-    "y": 134.9,
+    "y": 122.0,
     "size": 8.0,
     "rot": 0.0
    },
    {
     "s": "Matt white fronts / panels",
     "x": 355.57,
-    "y": 123.66,
+    "y": 110.77,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Oak",
     "x": 355.57,
-    "y": 116.0,
+    "y": 103.1,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Recessed plinth, black steel rail or hooks",
     "x": 355.57,
-    "y": 108.34,
+    "y": 95.44,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Hinge side: the dashed lines meet\non the hinge side",
     "x": 355.57,
-    "y": 100.68,
+    "y": 87.78,
     "size": 7.0,
     "rot": 0.0
    },
    {
     "s": "Inner drawer behind the front",
     "x": 355.57,
-    "y": 93.02,
+    "y": 80.12,
     "size": 7.0,
     "rot": 0.0
    },

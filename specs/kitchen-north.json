@@ -110,7 +110,7 @@
   {
    "rule": "door swing",
    "where": "at 11.5 along the run",
-   "reason": "Mike, 12 Dec 2026: the west corner cupboard's north door hinges east, away from the corner, beside the dishwasher space"
+   "reason": "Mike, 12 Dec 2026: the west corner cupboard's north door hinges east, away from the corner; folded back on its 165° hinge it lies across the dishwasher front, as intended"
   },
   {
    "rule": "corner swing",
@@ -120,7 +120,7 @@
   {
    "rule": "corner swing",
    "where": "the door at [1.812, 7.095] (right hinge) and kitchen-west's at [1.781, 6.152]",
-   "reason": "Mike, 12 Dec 2026: the west corner cupboard's north door and the oven tower's lower door, both open at 90, overlap; on its 165° hinge the corner door folds back clear"
+   "reason": "Mike, 12 Dec 2026: the west corner cupboard's north door and the oven tower's lower door overlap if both stand at 90; they are not opened together"
   }
  ],
  "pending": [
@@ -131,14 +131,6 @@
   {
    "item": "sink bowl",
    "reason": "placeholder sink body in specs/hardware/appliances.json (70 back from the face): check against the model for the top channel"
-  },
-  {
-   "item": "corner door beside the dishwasher",
-   "reason": "the west corner cupboard's 600 north door (11.5 to 608.5 along the run) hinges east, beside the dishwasher space: folded back on its 165° hinge it lies across the dishwasher door. Accept?"
-  },
-  {
-   "item": "corner door and oven tower door",
-   "reason": "the west corner cupboard's 600 north door (hinged east, at x 1 812) and the oven tower's 600 lower door (hinged south, at y 6 152 on the west run) overlap where both open at 90, about x 1 810 to 2 400, y 6 495 to 6 750: the corner door's 165° hinge folds it back clear, but they cannot both stand at 90. Accept?"
   }
  ],
  "rail": {

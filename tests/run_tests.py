@@ -686,13 +686,16 @@ def hob_choice_failures():
     """Mike, 12 Dec: the hob module's switch. Venting: no extractor, a plain cupboard over the hob, no inner drawer under it, the
     south 1 040's kept. Induction: an extractor in the bottom of the cupboard over the hob, 900 wide and centred on it, its
     underside on the carcass bottom, from behind the doors to the carcass back; the bottom board cut round it and no shelf
-    through it; an inner drawer under the hob too; and no door found opening across the extractor."""
-    sys.path.insert(0, os.path.join(ROOT, 'generators'))
-    import joinery_rows as G, render_fronts as RF
+    through it; an inner drawer under the hob too; and no door found opening across the extractor. The sheet's hob note says which."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators')); sys.path.insert(0, os.path.join(ROOT, 'sheets'))
+    import joinery_rows as G, render_fronts as RF, joinery_sheets as JS
     east = next(s for s in G.load_specs() if s['run'] == 'kitchen-east')
     i = next(i for i, m in enumerate(east['modules']) if 'hob' in m)
     if east['modules'][i]['hob'] != 'venting': return [f"kitchen-east: the hob is {east['modules'][i]['hob']}, not venting as Mike chose"]
     fails, breaks = [], {}
+    if not any('{hob}' in n for sh in JS.SHEETS.values() if 'kitchen-east' in sh['runs'] for n in sh['notes']):
+        fails.append("the kitchen-east sheet's notes do not say which hob: no {hob} note")
+    notes = {'venting': 'Venting hob, no extractor', 'induction': 'Induction hob, extractor in the base of the cupboard over the hob'}
     near = lambda a, b: abs(a - b) < 1e-4
     for kind in ('venting', 'induction'):
         spec = json.loads(json.dumps(east))
@@ -700,6 +703,7 @@ def hob_choice_failures():
         parts, length = G.PARTS['tiered'](spec, G.reference_ceiling(spec))
         breaks[kind] = set(G.rule_breaks(spec, parts, length, G.reference_ceiling(spec)))
         rows = G.rows_from(spec, parts)
+        if JS.with_hob('{hob}', [spec]) != notes[kind]: fails.append(f"{kind}: the hob note reads {JS.with_hob('{hob}', [spec])!r}, not {notes[kind]!r}")
         hob = [r for r in rows if r['kind'] == 'front' and r.get('fixture') == 'hob']
         y0, y1 = min(r['b'][1] for r in hob), max(r['b'][4] for r in hob)
         inner = sorted(round(r['b'][1], 4) for r in rows if 'inner_drawer' in r)
