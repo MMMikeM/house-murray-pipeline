@@ -33,8 +33,8 @@
   "extractor": {
    "model": "placeholder",
    "body_width": 900,
-   "body_height": 300,
-   "note": "Mike, 12 Dec 2026: integrated in the bottom of the cupboard over an induction hob, about 900 wide, the cupboard's depth, its underside on the carcass bottom; the height is a placeholder until the model is chosen"
+   "body_height": 60,
+   "note": "Mike, 12 Dec 2026: integrated in the bottom of the cupboard over an induction hob, about 900 wide, the cupboard's depth, its underside on the carcass bottom; 60 high, as in Mike's model (1 500 to 1 560), until the model is chosen"
   }
  }
 }

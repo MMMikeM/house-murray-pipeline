@@ -524,7 +524,7 @@ def handle_rail_failures():
     rows, report = G.generate()
     fails = []
     near = lambda a, b, tol=1e-4: abs(a - b) < tol
-    walls = lambda run: [r for r in rows[run] if r['kind'] == 'shadow' and r.get('shadow_gap') and r['b'][5] - r['b'][2] > 0.02 and r['b'][5] < 1.0]
+    walls = lambda run: [r for r in rows[run] if r['kind'] == 'shadow' and r.get('shadow_gap') and r['b'][5] - r['b'][2] > 0.02]
     for run, k in (('kitchen-west', 1), ('kitchen-east', 1), ('kitchen-north', 0), ('kitchen-island', 1)):
         floor = min(r['b'][2] for r in rows[run] if r['kind'] == 'plinth')
         rr = rows[run]

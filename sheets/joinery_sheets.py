@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 from joinery_rows import DOOR_TOP_MAX, STRIP_HEIGHT, SPECS, load_specs  # noqa: E402
 
 # Where the strip is drawn up to: the reference case of the door-top rule, the ceiling at which the doors reach their cap
-# with the strip at its height. This is never printed.
+# with the strip at its height (the sheet's own, if its runs set one). This is never printed.
 TOP_LINE = DOOR_TOP_MAX + STRIP_HEIGHT
 ON_DOOR_LINE = 0.003
 from matplotlib.patches import Rectangle
@@ -237,19 +237,20 @@ def sheet(pdf, outdir, sh, rows):
         if r['shadow_gap']: r['shadow_gap'] = [v - z0 for v in r['shadow_gap']]
         if r['inner']: r['inner'] = [v - z0 for v in r['inner']]
         if r['houses']: r['houses'] = (r['houses'][0], r['houses'][1], [v - z0 for v in r['houses'][2]])
-    R = [r for r in R if r['v0'] < TOP_LINE - 1e-6]
+    strip = min((r['strip_height'] for r in R if r['own'] and r['strip_height'] is not None), default=STRIP_HEIGHT)
+    top_line = DOOR_TOP_MAX + strip
+    R = [r for r in R if r['v0'] < top_line - 1e-6]
     # Overall height: the top of what is designed. A part marked to suit, or a row that reaches the line, goes on up to the line.
-    up_to_line = [r for r in R if r['to_suit'] or r['v1'] >= TOP_LINE - 1e-6]
+    up_to_line = [r for r in R if r['to_suit'] or r['v1'] >= top_line - 1e-6]
     HT = max(r['v1'] for r in R if r['own'] and r not in up_to_line and r['kind'] not in NOT_SOLID)
     closure = any(r['own'] for r in up_to_line) or sh.get('closure_above', False)      # the runs shown beside it do not set it
     for r in up_to_line:
-        r['v1'] = TOP_LINE
+        r['v1'] = top_line
     body = [r for r in R if r['kind'] != 'fitting']     # a towel bar or pull is not part of the overall length
     H0, H1 = min(r['h0'] for r in body), max(r['h1'] for r in body)
-    V1 = TOP_LINE if closure else HT
+    V1 = top_line if closure else HT
     door_line = any(r['own'] and r['kind'] == 'front' and abs(r['v1'] - HT) < 0.01 for r in R)      # the mudroom bench has a fascia, no doors
     if closure and door_line:
-        strip = min((r['strip_height'] for r in R if r['strip_height'] is not None), default=STRIP_HEIGHT)
         cap = mm(DOOR_TOP_MAX).replace(' ', '\u00a0')       # textwrap must not split the number
         rule = sh.get('door_top_rule', f'Door tops {mm(strip)} below the ceiling or any beam over the unit, at most {cap} above the floor. Measure on site.')
         notes.append(f'{rule} Sizes marked to suit follow the ceiling; the others are fixed.')
