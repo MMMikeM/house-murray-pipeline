@@ -659,6 +659,22 @@ def handle_rail_failures():
     return fails
 
 
+def tall_unit_rail_failures():
+    """Mike, 12 Dec: the rail is a base unit's handle: a tall unit whose doors split on the base top takes none, but the door
+    under an oven, with the oven standing on it, takes it like its neighbours."""
+    sys.path.insert(0, os.path.join(ROOT, 'generators'))
+    import joinery_rows as G
+    spec = json.loads(json.dumps(next(s for s in G.load_specs() if s['run'] == 'kitchen-west')))
+    spec['modules'][1]['units'] = [{'face': 'doors', 'bottom': 'plinth', 'top': 'base top', 'fronts': 2}, {'face': 'doors', 'bottom': 'base top', 'top': 'door top', 'fronts': 2}]
+    spec['modules'][2]['units'][:2] = [{'face': 'doors', 'bottom': 'plinth', 'top': 'base top'}]
+    parts, _ = G.PARTS['tiered'](spec, G.reference_ceiling(spec))
+    fronts = lambda i: [p for p in parts if p['kind'] == 'front' and p.get('module') == i]
+    fails = []
+    if any('channel' in p for p in fronts(1)): fails.append('kitchen-west: the tall pair split on the base top takes the rail')
+    if not any('channel' in p for p in fronts(2)): fails.append('kitchen-west: the door under the oven takes no rail')
+    return fails
+
+
 def west_top_row_failures():
     """Mike, 11 Dec: on the west wall the west top line, 2 100, is the top line of the whole run: every door of the top row starts
     on it, in oak veneer, and the vent panel under the fridge's cupboard stays in the white of the fronts."""
@@ -1074,6 +1090,7 @@ def check(part, imgs, data, diff_dir):
         fails += [f'kitchen lines: {e}' for e in kitchen_lines_failures()]
         fails += [f'kitchen wall units: {e}' for e in kitchen_upper_failures()]
         fails += [f'handle rail: {e}' for e in handle_rail_failures()]
+        fails += [f'tall unit rail: {e}' for e in tall_unit_rail_failures()]
         fails += [f'vent panel: {e}' for e in vent_panel_failures()]
         fails += [f'inner drawers: {e}' for e in inner_drawer_failures()]
         fails += [f'drawer boxes: {e}' for e in drawer_box_failures()]

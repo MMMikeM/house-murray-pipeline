@@ -341,7 +341,9 @@ def tiered_parts(spec, ceiling):
 
     def rail_tier(m):
         """The units the rail runs over (Mike): every door or drawer unit whose top is at or under the rail's line, the top of the
-        base units, whatever stands above it: the drawers under an oven take it like their neighbours."""
+        base units: the drawers or door under an oven take it like their neighbours. A tall unit takes none: one whose doors
+        split on the rail's line, another hinged front standing on the one below."""
+        if any(abs(b - rail['up_to']) < 1e-9 and u['face'] in HINGED_FACES for u, b, _ in m['built']): return []
         return [(u, b, t) for u, b, t in m['built'] if u['face'] in ('doors', 'drawers') and t <= rail['up_to'] + 1e-9]
 
     for m in modules:
