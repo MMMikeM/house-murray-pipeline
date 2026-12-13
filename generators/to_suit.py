@@ -26,11 +26,12 @@ def same(h, k):
     return (h is None) == (k is None) and (h is None or abs(h - k) <= SAME_HEIGHT)
 
 
-def surfaces_along(a, b, surface):
+def surfaces_along(a, b, surface, alike=same):
     """(start, end, height) for each stretch of one surface over a to b: sampled, each step found by halving. A stretch under
-    LEAST_OVERLAP long takes its neighbour's height: a beam or ceiling edge flush with the end of a run is not over it."""
+    LEAST_OVERLAP long takes its neighbour's height: a beam or ceiling edge flush with the end of a run is not over it.
+    alike(h, k): whether two samples are the same surface; surface's values are then whatever alike compares."""
     def steps(t0, h0, t1, h1):
-        if same(h0, h1): return []
+        if alike(h0, h1): return []
         if t1 - t0 <= STEP_FOUND: return [((t0 + t1) / 2, h1)]
         tm = (t0 + t1) / 2; hm = surface(tm)
         return steps(t0, h0, tm, hm) + steps(tm, hm, t1, h1)
@@ -54,7 +55,7 @@ def surfaces_along(a, b, surface):
         del segments[short]
         merged = [segments[0]]
         for seg in segments[1:]:
-            if same(merged[-1][2], seg[2]): merged[-1][1] = seg[1]
+            if alike(merged[-1][2], seg[2]): merged[-1][1] = seg[1]
             else: merged.append(seg)
         segments = merged
     return [tuple(seg) for seg in segments]
@@ -144,22 +145,30 @@ def bulkheads(found):
 LEVEL_TOLERANCE = 0.010     # the recorded levels are "about": a surface this close to one agrees with it
 
 
-def structure_over(box, cast, start):
+def structure_over(box, cast, start, planes=()):
     """{(what, height, object): (x, y)} for each surface of the structure over a run's plan box, sampled as lowest_over samples
     it, so a surface over less than LEAST_OVERLAP of the run (an edge flush with its end) does not count. cast(x, y, z) gives
     (height, what, object) for the first surface straight above, what being 'beam' (a beam or bulkhead), 'slab', or None for
-    anything else (a dropped ceiling), or None when nothing is above."""
+    anything else (a dropped ceiling), or None when nothing is above. Each object is a surface of its own, so beams and
+    bulkheads that adjoin at one level are each found. planes: the run's front planes across it, sampled besides its back,
+    middle and front."""
     x0, y0, _, x1, y1, _ = box
     ax = 0 if x1 - x0 >= y1 - y0 else 1
     lo, hi = (y0, y1) if ax == 0 else (x0, x1)
+    one = lambda h, k: (h is None) == (k is None) and (h is None or (same(h[0], k[0]) and h[1:] == k[1:]))
     found = {}
-    for across in (lo + INSET, (lo + hi) / 2, hi - INSET):
+    for across in sorted({lo + INSET, (lo + hi) / 2, hi - INSET} | {min(max(p, lo + INSET), hi - INSET) for p in planes}):
         at = (lambda t: (t, across)) if ax == 0 else (lambda t: (across, t))
-        height = lambda t: (lambda hit: None if hit is None else hit[0])(cast(*at(t), start))
-        for e0, e1, h in surfaces_along(*((x0, x1) if ax == 0 else (y0, y1)), height):
-            hit = None if h is None else cast(*at((e0 + e1) / 2), start)
+        for e0, e1, hit in surfaces_along(*((x0, x1) if ax == 0 else (y0, y1)), lambda t: cast(*at(t), start), one):
             if hit is not None and hit[1] is not None: found.setdefault((hit[1], round(hit[0], 4), hit[2]), at((e0 + e1) / 2))
     return found
+
+
+def front_planes(rows):
+    """The planes of a run's fronts across it, in world space: x for a run along y, y for one along x."""
+    boxes = [r['b'] for r in rows]
+    k = 0 if max(b[4] for b in boxes) - min(b[1] for b in boxes) > max(b[3] for b in boxes) - min(b[0] for b in boxes) else 1
+    return sorted({round(r['b'][k + 3 * side], 4) for r in rows if r['kind'] == 'front' for side in (0, 1)})
 
 
 def undeclared(found, items, floor):

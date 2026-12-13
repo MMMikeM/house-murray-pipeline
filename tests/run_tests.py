@@ -241,6 +241,11 @@ def to_suit_failures():
         fails.append(f"an item of the ceiling plan the model lacks was not found: {to_suit.unfound({('beam', 2.7, 'A'): (1.5, 0.3)}, plan, run_box, 0.0)}")
     if to_suit.unfound({('beam', 2.5, 'A'): (1.5, 0.3)}, plan, run_box, 0.0) != ['a', 'b']:
         fails.append('an item of the ceiling plan modelled at another level was not found')
+    banded = lambda x, y, z: (2.7, 'beam', 'Bulkhead over the wall units') if 0.36 <= y <= 0.44 and x < 1.0 else (3.0, 'slab', 'Slab')
+    if not any(n == 'Bulkhead over the wall units' for _, _, n in to_suit.structure_over(run_box, banded, 1.5, [0.37, 0.43])):
+        fails.append('a bulkhead over the wall units\' door plane only, between the back, middle and front of the run, was not found')
+    if to_suit.front_planes([{'kind': 'front', 'b': [0.0, 0.33, 0.0, 1.0, 0.35, 1.0]}, {'kind': 'carcass', 'b': [0.0, 0.0, 0.0, 3.0, 0.6, 1.0]}]) != [0.33, 0.35]:
+        fails.append(f"a run's front planes: {to_suit.front_planes([{'kind': 'front', 'b': [0.0, 0.33, 0.0, 1.0, 0.35, 1.0]}])}")
     planned = to_suit.with_plan(lambda x, y, z: 3.0, plan, 0.0)
     if (planned(1.5, 0.3, 1.5), planned(2.1, 0.3, 1.5), to_suit.with_plan(lambda x, y, z: None, plan, 0.0)(2.4, 0.3, 1.5)) != (2.7, 3.0, 2.7):
         fails.append('a part under an item of its ceiling plan is not stopped under it')
@@ -832,6 +837,16 @@ def ceiling_plan_failures():
         scribed, found = to_suit.resolve(rr, structure, cap=slab)
         if found or sorted(map(str, (r['b'] for r in scribed))) != sorted(map(str, (r['b'] for r in rr))):
             fails.append(f'{run}: scribed to the structure, it changed or found {[f[1:] for f in found][:3]}')
+    live = [('Δ4 25/50 GF', 'beam', (1.2, 4.45, 5.6, 4.7)), ('V4 Bulkhead B-line 1', 'beam', (0.25, 4.15, 3.86, 4.45)),
+            ('V4 Bulkhead B-line 1 west ext', 'beam', (0.25, 4.0, 3.7, 4.15)), ('Δ14 25/50 GF', 'beam', (5.6, 5.05, 5.85, 7.705))]
+    def live_model(x, y, z):        # Mike's model, 13 Dec: beam Δ4 and the two B-line bulkheads adjoin at 2 700
+        return next(((2.7, what, n) for n, what, (x0, y0, x1, y1) in live if x0 <= x <= x1 and y0 <= y <= y1), (3.0, 'slab', 'Slab - Ground floor'))
+    for run in ('kitchen-west', 'kitchen-east'):
+        rr, floor = rows[run], G.finished_floor(specs[run])
+        box = [min(r['b'][0] for r in rr), min(r['b'][1] for r in rr), 0, max(r['b'][3] for r in rr), max(r['b'][4] for r in rr), 0]
+        found = to_suit.structure_over(box, live_model, floor + 1.5, to_suit.front_planes(rr))
+        missed, extra = to_suit.unfound(found, items, box, floor), to_suit.undeclared(found, items, floor)
+        if missed or extra: fails.append(f'{run}: against the model of 13 Dec, the plan check finds {missed} missing and {extra} undeclared')
     if any(b for b in report['breaks'] if ': beam or soffit: ' in b): fails.append(f"parts into a beam or soffit: {[b for b in report['breaks'] if ': beam or soffit: ' in b]}")
     west = specs['kitchen-west']
     parts, length = G.PARTS['tiered'](west, G.reference_ceiling(west))

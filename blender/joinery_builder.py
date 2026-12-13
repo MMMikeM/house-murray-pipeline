@@ -333,7 +333,7 @@ def build(repo, default=None, zones=None, open=None):
     dropped = {n for z in M.ZONES.values() for n in z['ceiling'] + z['hung']}
     replaced = {n for s in joinery_rows.load_specs() for n in s.get('replaces', [])}
     tree, kinds = fabric_tree(replaced, dropped)
-    structure_tree, _ = fabric_tree(replaced, dropped, structure_only=True)
+    structure_tree, structure_kinds = fabric_tree(replaced, dropped, structure_only=True)
 
     def cast_up(x, y, z):
         hit = tree.ray_cast(Vector((x, y, z)), UP)
@@ -346,6 +346,10 @@ def build(repo, default=None, zones=None, open=None):
     def structure_up(x, y, z):
         hit = tree.ray_cast(Vector((x, y, z)), UP)
         return None if hit[0] is None else (hit[0].z, *kinds[hit[2]])
+
+    def structure_only_up(x, y, z):
+        hit = structure_tree.ray_cast(Vector((x, y, z)), UP)
+        return None if hit[0] is None else (hit[0].z, *structure_kinds[hit[2]])
 
     specs = {s['run']: s for s in joinery_rows.load_specs()}
     missing_zone = sorted(set(specs) - set(M.RUN_ZONE))
@@ -363,7 +367,10 @@ def build(repo, default=None, zones=None, open=None):
         plan = [min(b[0] for b in boxes), min(b[1] for b in boxes), 0, max(b[3] for b in boxes), max(b[4] for b in boxes), 0]
         floor = joinery_rows.finished_floor(spec)
         if spec['storey'] in SOFFIT:
-            found = to_suit.structure_over(plan, structure_up, floor + RAY_START)
+            if run in planned:      # what it is scribed to: the structure, seen through any finish under it, at each of its front planes
+                found = to_suit.structure_over(plan, structure_only_up, floor + RAY_START, to_suit.front_planes(rows))
+            else:
+                found = to_suit.structure_over(plan, structure_up, floor + RAY_START)
             disagree += [f'{run}: {b}' for b in to_suit.level_breaks(found, SOFFIT[spec['storey']], floor)]
             if run in planned:
                 items = joinery_rows.ceiling_plan(spec['ceiling_plan'])[1]

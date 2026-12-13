@@ -150,10 +150,6 @@
   {
    "item": "hob choice",
    "reason": "the hob module is set \"hob\": \"venting\": no extractor, a plain cupboard over the hob, no inner drawer under it (the south 1 040 keeps its own). The model still has the extractor in the cupboard over the hob: take it out, or set \"induction\", which puts it back in the bottom of that cupboard and adds an inner drawer under the hob."
-  },
-  {
-   "item": "corner door beside the hob",
-   "reason": "the corner cupboard's 520 east door (46.5 to 563.5 along the run) hinges south, beside the hob's 1 040 drawers: folded back on its 165° hinge it lies across their top drawer. Accept?"
   }
  ],
  "exceptions": [
@@ -165,7 +161,7 @@
   {
    "rule": "door swing",
    "where": "at 46.5 along the run",
-   "reason": "Mike, 12 Dec 2026: the corner cupboard's east door hinges south, away from the corner, beside the hob's drawers"
+   "reason": "Mike, 13 Dec 2026: the corner cupboard's east door hinges south, away from the corner; folded back on its 165° hinge it lies across the hob's drawer fronts, as intended"
   },
   {
    "rule": "corner swing",
